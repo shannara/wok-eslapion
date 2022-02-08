@@ -6,7 +6,7 @@ CATEGORY="development"
 SHORT_DESC="Enhanced distutils package for python."
 MAINTAINER="maintainer@slitaz.org"
 LICENSE="GPL"
-WEB_SITE="https://launchpad.net/python-distutils-extr"
+WEB_SITE="https://launchpad.net/python-distutils-extra"
 
 TARBALL="$PACKAGE-$VERSION.tar.gz"
 WGET_URL="https://launchpad.net/$PACKAGE/trunk/$VERSION/+download/$TARBALL"
