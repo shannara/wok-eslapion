@@ -1,7 +1,7 @@
 # SliTaz package receipt.
 
 PACKAGE="fish-doc"
-VERSION="3.0.2"
+VERSION="3.3.1"
 CATEGORY="system-tools"
 SHORT_DESC="The FrIendly SHell - documentation."
 MAINTAINER="tcg.thegamer@gmail.com"
@@ -12,8 +12,6 @@ WANTED="fish"
 
 genpkg_rules()
 {
-	mkdir -p $fs/usr/share
-
-	cp -a $install/usr/share/doc	$fs/usr/share
-	cp -a $install/usr/share/man	$fs/usr/share
+	cook_copy_folders	doc
+	cook_copy_folders	man
 }
