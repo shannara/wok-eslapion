@@ -1,0 +1,17 @@
+# SliTaz package receipt.
+
+PACKAGE="util-linux-lang"
+VERSION="2.38"
+CATEGORY="localization"
+SHORT_DESC="Util Linux - localised messages."
+MAINTAINER="maintainer@slitaz.org"
+LICENSE="GPL2"
+WEB_SITE="https://en.wikipedia.org/wiki/Util-linux"
+
+WANTED="util-linux"
+
+# Rules to gen a SliTaz package suitable for Tazpkg.
+genpkg_rules()
+{
+	cook_copy_folders	locale
+}
