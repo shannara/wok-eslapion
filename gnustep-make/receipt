@@ -9,7 +9,8 @@ LICENSE="GPL3"
 WEB_SITE="http://www.gnustep.org/"
 
 TARBALL="$PACKAGE-$VERSION.tar.gz"
-WGET_URL="http://ftp.gnustep.org/pub/gnustep/core/$TARBALL"
+#WGET_URL="http://ftp.gnustep.org/pub/gnustep/core/$TARBALL"
+WGET_URL="https://kacabenggala.uny.ac.id/gentoo/distfiles/40/$TARBALL"
 
 DEPENDS=""
 

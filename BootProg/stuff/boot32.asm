@@ -79,16 +79,18 @@
 
 %define bx(label)       bx+label-boot
 %define si(label)       si+label-boot
+ExtraBootSector         equ     1
 ClusterMask             equ     1               ; +9 bytes
 NullEntryCheck          equ     1               ; +5 bytes
+CheckAttrib             equ     1               ; +6 bytes
+NonMirroredFATs         equ     1               ; +18 bytes
 ReadRetry               equ     1               ; +7 bytes
 LBA48bits               equ     1               ; +15 bytes
-CHSsupport              equ     1               ; +27 bytes
-CHSupTo8GB              equ     1               ; +11 bytes
-CHSupTo32MB             equ     1               ; +7 bytes
-SectorOf512Bytes        equ     1               ; -5 bytes
+CHSsupport              equ     1               ; +27 bytes max 16MB, 32MB or 8GB
+CHSupTo32MB             equ     1               ; +6 bytes
+CHSupTo8GB              equ     1               ; +14 bytes
+SectorOf512Bytes        equ     0               ; -5 bytes
 Always2FATs             equ     0               ; -4 bytes
-CheckAttrib             equ     0               ; +6 bytes
 
 [BITS 16]
 
@@ -173,8 +175,10 @@ start:
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 
         mov     es, ax          ; cs:0 = ds:0 = ss:0 -> top - 512 - StackSize
+%if ExtraBootSector == 0
         mov     ss, ax
         mov     sp, 512+StackSize ; bytes 0-511 are reserved for the boot code
+%endif
 
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ;; Copy ourselves to top of memory ;;
@@ -192,13 +196,25 @@ start:
 ;;;;;;;;;;;;;;;;;;;;;;
 
         push    byte main
+        push    es
+        pop     ds
         retf
 
 main:
-        push    cs
-        pop     ds
-
         xor     ebx, ebx
+%if ExtraBootSector != 0
+        add     al, 32
+        mov     es, ax
+        mov     eax, [bx(bpbHiddenSectors)]
+        inc     eax
+ %if LBA48bits != 0
+        mov     [bx(HiLBA)], bx
+ %endif
+        call    ReadSectorBoot
+        push    ds
+        pop     ss
+        mov     sp, 512+StackSize ; bytes 0-511 are reserved for the boot code
+%endif
 
 %if ClusterMask != 0
         and     byte [bx(bsRootDirectoryClusterNo+3)], 0Fh ; mask cluster value
@@ -305,7 +321,12 @@ FileReadContinue:
         mov     ss, bp
         xor     sp, sp
         push    bp                      ; cs, ds and es
+%if ExtraBootSector != 0
+        jmp     Run
+%macro BootFileName 0
+%else
         jmp     short Run
+%endif
 
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ;; Relocate, setup and run a .EXE program     ;;
@@ -356,6 +377,9 @@ Run:
 ;; All done, transfer control to the program now ;;
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
         retf
+%if ExtraBootSector != 0
+%endm
+%endif
 
 ;;;;;;;;;;;;;;;;;;;;;;;;;;
 ;; Error Messaging Code ;;
@@ -413,8 +437,19 @@ ReadClusterSector:
         div     esi                             ; eax=FAT sector #, edx=entry # in sector
 
         imul    si, dx, byte 4                  ; si=entry # in sector, clear C
-%if LBA48bits != 0
+%if NonMirroredFATs != 0
+        cwde
+        or      dl, byte [bx(bsExtendedFlags)]
+        jns     MirroredFATs                    ; Non-mirrored FATs ?
+        and     dl, 0Fh
+        imul    edx, dword [bx(bsSectorsPerFAT32)] ; we need to read the active one
+        add     eax, edx
+MirroredFATs:
+        cwde
+%else
+ %if LBA48bits != 0
         xor     dx, dx
+ %endif
 %endif
         call    ReadSectorLBAfromFAT            ; read 1 FAT32 sector
 
@@ -464,6 +499,7 @@ ReadSectorLBA:
 %if LBA48bits != 0
         adc     word [bx(HiLBA)], bx
 %endif
+ReadSectorBoot:
         mov     dx, [bx(DriveNumber)]   ; restore BIOS boot drive number
         pusha
 
@@ -572,3 +608,10 @@ ProgramName     times NameLength db 0   ; name and extension
 ;;;;;;;;;;;;;;;;;;;;;;;;;;
 
                 dw      0AA55h          ; BIOS checks for this ID
+
+%if ExtraBootSector != 0
+                dd      61415252h       ; "RRaA"
+                BootFileName
+                times (996-($-$$)) db 0
+;                dd      41617272h       ; "rrAa"
+%endif

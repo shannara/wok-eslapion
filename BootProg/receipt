@@ -14,11 +14,16 @@ BUILD_DEPENDS="nasm xz"
 compile_rules()
 {
 	mkdir -p $src && cd $src
-	sed '1,/^exit/!d' $stuff/bootprog.sh > bootprog
-	for i in boot16 boot32 bootex ; do
+	bs="boot16 bootex boot32"
+	for i in $bs ; do
 		cp $stuff/$i.asm .
-		nasm $i.asm -f bin -o $i.bin -l $i.lst && cat $i.bin
-	done | xz -z --format=lzma --lzma1=lc=0,pb=0,nice=102,dict=4k >> bootprog
+		nasm $i.asm -f bin -o $i.bin -l $i.lst || return 1
+	done
+	sed '1,2!d' $stuff/bootprog.sh > bootprog
+	{
+		sed "1,2d;s|FAT32SZ|$(stat -c %s boot32.bin)|" $stuff/bootprog.sh
+		cat ${bs// /.bin }.bin
+	} | xz -z --format=lzma --lzma1=lc=0,pb=0,nice=33,dict=4k >> bootprog
 	chmod +x bootprog
 }
 

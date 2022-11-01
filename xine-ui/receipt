@@ -7,7 +7,7 @@ SHORT_DESC="Xine media player user interface."
 MAINTAINER="pankso@slitaz.org"
 LICENSE="GPL2"
 TARBALL="$PACKAGE-$VERSION.tar.xz"
-WEB_SITE="https://www.xine-project.org/"
+WEB_SITE="https://xine-project.org/"
 WGET_URL="$SF_MIRROR/project/xine/xine-ui/$VERSION/$TARBALL"
 
 # Keep Xine small for Live system, we have MPlaye or VLC has big video player.

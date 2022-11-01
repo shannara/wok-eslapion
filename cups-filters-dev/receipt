@@ -7,7 +7,7 @@ SHORT_DESC="OpenPrinting Cups Filters devel files"
 MAINTAINER="mojo@slitaz.org"
 LICENSE="GPL"
 WANTED="cups-filters"
-WEB_SITE="http://www.linuxfoundation.org/collaborate/workgroups/openprinting"
+WEB_SITE="https://wiki.linuxfoundation.org/openprinting/cups-filters"
 
 DEPENDS="cups-filters pkg-config"
 

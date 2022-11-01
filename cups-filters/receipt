@@ -6,7 +6,7 @@ CATEGORY="system-tools"
 SHORT_DESC="OpenPrinting CUPS Filters"
 MAINTAINER="mojo@slitaz.org"
 LICENSE="GPL"
-WEB_SITE="http://www.linuxfoundation.org/collaborate/workgroups/openprinting"
+WEB_SITE="https://wiki.linuxfoundation.org/openprinting/cups-filters"
 
 TARBALL="$PACKAGE-$VERSION.tar.xz"
 WGET_URL="https://www.openprinting.org/download/cups-filters/$TARBALL"
