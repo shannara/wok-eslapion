@@ -195,11 +195,18 @@ start:
 ;; Jump to the copy ;;
 ;;;;;;;;;;;;;;;;;;;;;;
 
+%if ExtraBootSector != 0
+        push    word main
+%else
         push    byte main
+%endif
         push    es
         pop     ds
         retf
 
+%if ExtraBootSector != 0
+%macro MovedCode 0
+%endif
 main:
         xor     ebx, ebx
 %if ExtraBootSector != 0
@@ -321,11 +328,10 @@ FileReadContinue:
         mov     ss, bp
         xor     sp, sp
         push    bp                      ; cs, ds and es
-%if ExtraBootSector != 0
-        jmp     Run
-%macro BootFileName 0
-%else
         jmp     short Run
+%if ExtraBootSector != 0
+%endm
+%macro BootFileName 0
 %endif
 
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
@@ -589,6 +595,10 @@ ReadSuccess:
         popa                            ; sp += 16
         popa
         ret
+
+%if ExtraBootSector != 0
+        MovedCode
+%endif
 
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ;; Fill free space with zeroes ;;

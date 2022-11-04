@@ -10,7 +10,7 @@ LICENSE="GPL3"
 WEB_SITE="https://sourceforge.net/projects/jfs/"
 
 TARBALL="$PACKAGE-$VERSION.tar.gz"
-WGET_URL="${WEB_SITE}project/pub/$TARBALL"
+WGET_URL="https://jfs.sourceforge.net/project/pub/$TARBALL"
 
 DEPENDS="util-linux-uuid"
 BUILD_DEPENDS="util-linux-uuid-dev"

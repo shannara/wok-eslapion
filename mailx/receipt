@@ -8,7 +8,7 @@ MAINTAINER="pankso@slitaz.org"
 LICENSE="BSD"
 TARBALL="$PACKAGE-$VERSION.tar.bz2"
 WEB_SITE="https://heirloom.sourceforge.net/mailx.html"
-WGET_URL="$SF_MIRROR/heirloom/$TARBALL"
+WGET_URL="$SF_MIRROR/project/heirloom/heirloom-mailx/$VERSION/$TARBALL"
 
 DEPENDS="sendmail"
 

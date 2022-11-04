@@ -9,7 +9,7 @@ LICENSE="BSD"
 SOURCE="mailx"
 TARBALL="$SOURCE-$VERSION.tar.bz2"
 WEB_SITE="https://heirloom.sourceforge.net/mailx.html"
-WGET_URL="$SF_MIRROR/heirloom/$TARBALL"
+WGET_URL="$SF_MIRROR/project/heirloom/heirloom-mailx/$VERSION/$TARBALL"
 CONFIG_FILES="/etc/nailrc"
 TAGS="email imap pop3"
 
