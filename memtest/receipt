@@ -30,26 +30,26 @@ tune_lzma()
 {
 	file=$1
 	shift
-	for i in lzma lz4 lzsa1 ; do
-		cp $stuff/*.S $stuff/packx .
-		sed "s/VERSION/$VERSION/;s|lzma1=|&nice=${1:-64},|" -i packx
+	for i in lzma lz4 lzsa1 lzsa2 ; do
+		cp $stuff/*.S $stuff/pack .
+		sed "s/VERSION/$VERSION/;s|lzma1=|&nice=${1:-64},|" -i pack
 		while [ -n "$2" ]; do
 			sed "s|^#define PROP_$2 .*|#define PROP_$2 $3|" -i unlzma.S
 			shift 2
 		done
-		sed -i "s|uncompress|un$i|" unpackx.S
+		sed -i "s|uncompress|un$i|" unpack.S
 		asm bootloader
-		asm unpackx
-		cp packx packx.bak
-		./packx --build bootloader.bin unpackx.bin
-		PACKER=$i ./packx $file $file.$i
+		asm unpack
+		cp pack pack.bak
+		./pack --build bootloader.bin unpack.bin
+		PACKER=$i ./pack $file $file.$i
 		if [ $(stat -c %s $file.$i) -ge $((0x101F0)) ]; then
 			rm $file.$i
-			cp packx.bak packx
-			sed -e "s|^#define FLAT16.*// lzma case|#define FLAT16 0 // $i|" -i unpackx.S
-			asm unpackx
-			./packx --build bootloader.bin unpackx.bin
-			PACKER=$i ./packx $file $file.$i
+			cp pack.bak pack
+			sed -e "s|^#define FLAT16.*// lzma case|#define FLAT16 0 // $i|" -i unpack.S
+			asm unpack
+			./pack --build bootloader.bin unpack.bin
+			PACKER=$i ./pack $file $file.$i
 		fi
 	done
 }

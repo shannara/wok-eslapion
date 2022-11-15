@@ -7,7 +7,7 @@
 #define UPDATE_SYSSIZE		1
 #define HARDCODED_SYSSIZE	1
 #define HARDCODED_SETUPSIZE	1
-#define FLAT16			1
+#define FLAT16			1	// lzma case
 //#define FLAT16OUT		0
 #define SAVEREGS		0 
 #define ELKS			0
@@ -52,7 +52,7 @@ start2:
 	pushw	%ds
 	cld
 #else
-	pushw	%cs
+	pushw	%cs		// return adress is %cs:0
 # if FLAT16
 	xorw	%di, %di
 	pushw	%di
@@ -64,96 +64,89 @@ start2:
 	movw	$0x100, %ax
 	pushw	%ax
 #else
-#if UPDATE_SYSSIZE
+# if UPDATE_SYSSIZE
 	pushw	%ds			// <A>
-#else
+# else
 	pushw	%cs			// <A>
-#endif
+# endif
 #endif
 #if FLAT16
 # 1- move 9020..9020+stp -> TOPSEG
-#if ELKS
+# if ELKS
 	movb	$TOPSEG/256, %ah
 	movw	%ax, %es
-#else
+# else
 	pushw	$TOPSEG
-	popw	%es
-#endif
-	movw	$0x200, %si
-#if SAVEREGS == 0
+	popw	%es			// %es:%di = TOPSEG:0
+# endif
+	movw	$0x200, %si		// %ds:%si = 9000:0200
+# if SAVEREGS == 0
 	pushw	%es
-#if ELKS
-	movw	$cont, %ax
-	pushw	%ax
-#else
-	// pushw	$cont
-	.byte	0x6A, cont
-#endif
-	jmp	jumpinto
-#else
-# if HARDCODED_SETUPSIZE
+	call	jumpinto		// move setup & jmp %es:cont
+# else
+#  if HARDCODED_SETUPSIZE
 setup_word:
 	movw	$SETUP*256, %cx
-# else
+#  else
 	xorw	%cx, %cx
 	movb	SETUPSIZE, %ch
 	movw	%cx, %dx
-# endif
+#  endif
 	pushw	%cx			// <B>
 	pushw	%es
 	pushw	%di
 	rep
 	  movsw
 	lret
-#endif
+# endif
 cont:
 # 2- move 1000..1000+sys -> TOPSEG+stp
-#if ELKS
+# if ELKS
 	movw	$0x1000, %ax
 	movw	%ax, %ds
-#else
+# else
 	pushw	$0x1000
 	popw	%ds
-#endif
-	xorw	%si, %si
-	subw	%di, %cx
+# endif
+	xorw	%si, %si		// %ds:%si = 1000:0
+	subw	%di, %cx		// %cx = 64K - setupsz
 	rep
 	  movsb
 # 3- unlz(TOPSEG+stp:end, 1000-stp:0)
 	pushw	%es		// <C>
 # if HARDCODED_SETUPSIZE
 setup_seg:
-#if ELKS
-#  if UPDATE_SYSSIZE
+#  if ELKS
+#   if UPDATE_SYSSIZE
 	movw	$0x1000-(SETUP*32)-32, %ax
-#  else
+#   else
 	movw	$0x1000-(SETUP*32), %ax
-#  endif
+#   endif
 	movw	%ax, %es
-#else
-#  if UPDATE_SYSSIZE
-	pushw	$0x1000-(SETUP*32)-32
 #  else
+#   if UPDATE_SYSSIZE
+	pushw	$0x1000-(SETUP*32)-32
+#   else
 	pushw	$0x1000-(SETUP*32)
-#  endif
+#   endif
 	popw	%es
-#endif
+#  endif
 # else
 #  if UPDATE_SYSSIZE
 	incb	%dh
 #  endif
-#if ELKS
+#   if ELKS
 	shrw	$1, %dx
 	shrw	$1, %dx
 	shrw	$1, %dx
-#else
+#   else
 	shrw	$3, %dx
-#endif
+#   endif
 	movw	%ds, %ax
 	subw	%dx, %ax
 	movw	%ax, %es
-# endif
-#else		// FLAT16
+#  endif
+# else		// FLAT16
 # 1- move 1000..1000+sys -> 9000-sys
 # if HARDCODED_SYSSIZE
 packed_syssize:
@@ -185,27 +178,29 @@ setup_para:
 # else
 	movb	%ss:SETUPSIZE, %ch
 	movw	%cx, %ax
-#if ELKS
+#  if ELKS
 	shrw	$1, %ax
 	shrw	$1, %ax
 	shrw	$1, %ax
-#else
+#  else
 	shrw	$3, %ax
-#endif
+#  endif
 	subw	%ax, %dx
 # endif
+# if SAVEREGS != 0
 	pushw	%cx			// <B>
+# endif
 	movw	%dx, %es
-	xorw	%si, %si
-	xorw	%di, %di
+	xorw	%si, %si		// %cs:%si = 9020:0
+	xorw	%di, %di		// %es:%di = 9000-sys-stp:0
 	rep
 	  movsw	%cs:(%si),%es:(%di)
-	pushw	%es
+	pushw	%es			// <C>
 # 3- reloc itself in 0x7C00
 	pushw	$0x07C0
 	popw	%es
-	movw	$cont, %si
-	movw	%si, %di
+	movw	$cont, %si		// %cs:%si = 9020:cont
+	movw	%si, %di		// %es:%di = 7C0:cont
 	movw	$end-_start, %cx
 	pushw	%es
 	pushw	%di
@@ -233,9 +228,9 @@ setup_seg:
 # endif
 #endif		// FLAT16
 	popw	%ds			// <C>
-	movw	$end-_start, %si
+	movw	$end-_start, %si	// %ds:%si = TOPSSEG:compressed / 9000-sys-stp:compressed
 #if UPDATE_SYSSIZE
-	movw	$SYSSIZE, %di
+	movw	$SYSSIZE, %di		// %es:%di = 1000-setup-bootsector:SYSSIZE
 #else
 	xorw	%di, %di
 #endif
@@ -243,7 +238,7 @@ setup_seg:
 	pushw	%es
 	call	unpack
 	popw	%ds
-	popw	%si
+	popw	%si			// %ds:%si = 1000-setup-bootsector:SYSSIZE
 	movw	%si, %di
 #   if SAVEREGS != 0
 	popw	%cx			// <B>
@@ -253,7 +248,7 @@ setup_seg:
 	popw	%es			// <A>
 # 5- move 1000-stp..1000 -> 9020
 #   else
-	popw	%es			// <A>
+	popw	%es			// <A>  %es:%di = 9000:SYSSIZE (the last 12 bytes are missing)
 jumpinto:
 # if HARDCODED_SETUPSIZE
 setup_word:
@@ -279,6 +274,6 @@ unpack:
 #if ELKS
 #define ONLY8086	1
 #endif
-#include "unlzma.S"
+#include "uncompress.S"
 
 end:
