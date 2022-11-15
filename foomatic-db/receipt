@@ -1,7 +1,7 @@
 # SliTaz package receipt.
 
 PACKAGE="foomatic-db"
-VERSION="4.0-20221111" 
+VERSION="4.0-20221114" 
 CATEGORY="system-tools"
 SHORT_DESC="Database used by foomatic-db-engine to generate PPD files"
 MAINTAINER="jozee@slitaz.org"
