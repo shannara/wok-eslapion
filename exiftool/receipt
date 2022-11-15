@@ -1,7 +1,7 @@
 # SliTaz package receipt.
 
 PACKAGE="exiftool"
-VERSION="12.40"
+VERSION="12.50"
 CATEGORY="system-tools"
 SHORT_DESC="Application for reading, writing and editing meta information in a wide variety of files."
 MAINTAINER="gokhlayeh@slitaz.org"

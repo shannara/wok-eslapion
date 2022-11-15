@@ -1,7 +1,7 @@
 # SliTaz package receipt.
 
 PACKAGE="zlib"
-VERSION="1.2.12"
+VERSION="1.2.13"
 CATEGORY="base-system"
 SHORT_DESC="Compression library"
 MAINTAINER="pankso@slitaz.org"
@@ -15,6 +15,7 @@ HOST_ARCH="i486 arm x86_64"
 DEPENDS="glibc-base"
 BUILD_DEPENDS=""
 
+# What is the latest version available today?
 current_version()
 {
 	wget -O - $WEB_SITE 2>/dev/null | \

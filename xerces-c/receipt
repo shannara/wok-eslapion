@@ -9,20 +9,22 @@ LICENSE="Apache"
 WEB_SITE="https://xerces.apache.org/xerces-c/"
 
 TARBALL="$PACKAGE-$VERSION.tar.gz"
-WGET_URL="https://apache.org/dist/xerces/c/${VERSION%%.*}/sources/$TARBALL"
+WGET_URL="https://github.com/apache/xerces-c/archive/v$VERSION.tar.gz"
 
 DEPENDS="gcc-lib-base glibc-base icu libcrypto libcurl"
+BUILD_DEPENDS="automake"
 
 # What is the latest version available today?
 current_version()
 {
-	wget -O - $WEB_SITE 2>/dev/null | \
-	sed '/available/!d;s|.*sion ||;s| is .*||;q'
+	wget -O - ${WGET_URL%/arch*}/releases 2>/dev/null | \
+	sed '/archive.*tar/!d;s|.*/v*\(.*\).tar.*|\1|;q'
 }
 
 # Rules to configure and make the package.
 compile_rules()
 {
+	./reconf
 	./configure $CONFIGURE_ARGS &&
 	make $MAKEFLAGS &&
 	make install
