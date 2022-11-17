@@ -6,14 +6,15 @@ CATEGORY="utilities"
 SHORT_DESC="An alternative to h2testw."
 MAINTAINER="paul@slitaz.org"
 LICENSE="GPL3"
-WEB_SITE="http://oss.digirati.com.br/f3/"
+WEB_SITE="https://github.com/AltraMayor/$PACKAGE"
 
 TARBALL="$PACKAGE-$VERSION.tar.gz"
-WGET_URL="https://github.com/AltraMayor/$PACKAGE/archive/v$VERSION.tar.gz"
+WGET_URL="$WEB_SITE/archive/v$VERSION.tar.gz"
 
 DEPENDS=""
 BUILD_DEPENDS=""
 
+# What is the latest version available today?
 current_version()
 {
 	wget -O - ${WGET_URL%/arch*}/tags 2>/dev/null | \
