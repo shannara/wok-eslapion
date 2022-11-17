@@ -30,7 +30,7 @@ tune_lzma()
 {
 	file=$1
 	shift
-	for i in lz4 lzsa1 lzsa2 lzma ; do
+	for i in lzma lz4 lzsa1 lzsa2 ; do
 		cp $stuff/*.S $stuff/pack .
 		sed "s/VERSION/$VERSION/;s|lzma1=|&nice=${1:-64},|" -i pack
 		while [ -n "$2" ]; do
@@ -51,6 +51,7 @@ tune_lzma()
 			./pack --build bootloader.bin unpack.bin
 			PACKER=$i ./pack $file $file.$i
 		fi
+		mv unpack.lst unpack.lst.$i
 	done
 }
 
