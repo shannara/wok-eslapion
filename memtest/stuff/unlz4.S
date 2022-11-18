@@ -32,8 +32,10 @@ lz4main:
 # endif
 #endif
 	lodsl			// get chunkSize
+#ifndef NO_LZ4_HEADER
 	cmpl	$ARCHIVE_MAGICNUMBER, %eax
 	je	lz4main
+#endif
 	orl	%eax, %eax	// end of file ?
 	je	lz4quit
 	xchgl	%eax, %edx

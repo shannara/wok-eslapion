@@ -36,12 +36,14 @@ lzsa2main:
 	xorw	%cx, %cx
 	call	normalize
 # endif
+# ifndef NO_LZSA2_HEADER
 	lodsw
 	cmpw	$0x9E7B, %ax	// magic
 	jne	lzsa2main
 	lodsb
 	testb	$0x20, %al	// lzsa2
 	je	lzsa2main
+# endif
 lzsa2block:			// uncompress chunk
 # if !defined(FLAT32) && !defined(FLAT16)
 	xorw	%cx, %cx
@@ -78,15 +80,11 @@ lzsa2compressed:
 	xorw	%cx, %cx
 	call	normalize
 	addw	%si, %dx
-	xchgw	%ax, %dx
 # else
-	movw	%si, %ax
-	addw	%cx, %ax
+	movw	%si, %dx
+	addw	%cx, %dx
 # endif
-	call	nothing
-nothing:
-	popw	%bx
-	movw	%ax, %cs:maxsi+2-nothing(%bx)
+	shll	$16, %edx
 #else
 # if !defined(FLAT16)
 	xorw	%cx, %cx
@@ -112,7 +110,8 @@ lzsa2chunk:			// uncompress chunk
 #endif
 #ifndef RAW_FORMAT
 maxsi:
-	cmpw	$0x1234, %si
+	shld	$16, %edx, %eax
+	cmpw	%ax, %si
 	jae	lzsa2block	// bail if we hit EOD
 #endif
 #ifdef FLAT32
@@ -121,20 +120,18 @@ maxsi:
 	movb	$-1, %ah	// set offset bits 15-8 to 1
 #endif
 // XYZ
-	movb	%bl, %al
-	testb	$0xC0, %al	//  check match offset mode in token (X bit)
+	testb	$0xC0, %bl	// check match offset mode in token (X bit)
+	bt	$5, %bx		// move bit 5 to carry
 	js	rep_match_or_large_offset
 	jne	offset_9_bit
 // 00Z 5-bit offset: read a nibble for offset bits 1-4 and use the inverted bit Z of the token as bit 0 of the offset.
 //                   set bits 5-15 of the offset to 1.
-	cmpb	$0x20, %al	// test bit 5
 	call	getByteFromNibble
 	jmp	get_match_length
 offset_9_bit:
 // 01Z 9-bit offset: read a byte for offset bits 0-7 and use the inverted bit Z for bit 8 of the offset.
 //                   set bits 9-15 of the offset to 1.
-	cmpb	$0x60, %al      // test bit 5 (knowing that bit 6 is also set)
-	adcb	%ah, %ah	// clear bit 8 if Z bit is clear
+	sbbb	%cl, %ah	// clear bit 8 if Z bit is clear
 	jmp	get_match_length_0
 
 getNibble:
@@ -154,13 +151,11 @@ rep_match_or_large_offset:
 //10Z 13-bit offset: read a nibble for offset bits 9-12 and use the inverted bit Z for bit 8 of the offset,
 //                   then read a byte for offset bits 0-7. set bits 13-15 of the offset to 1.
 //                   substract 512 from the offset to get the final value.
-	cmpb	$0xA0, %al	// test bit 5 (knowing that bit 7 is also set)
 	call	getByteFromNibble
 	subb	$2, %al		// substract 512
 	jmp	get_match_length_1
 rep_match_or_16_bit:
-	testb	$0x20, %al	// test bit Z (offset bit 8)
-	jne	repeat_match	// rep-match
+	jc	repeat_match	// rep-match
 //110 16-bit offset: read a byte for offset bits 8-15, then another byte for offset bits 0-7.
 	lodsb			// Get 2-byte match offset
 get_match_length_1:
@@ -204,7 +199,7 @@ getByteFromNibble:
 	call	getNibble	// get nibble for offset bits 0-3
 	popfw
 	rclb	$1, %al
-	orb	$0xE0, %al	// set offset bits 7-5 to 1
+	xorb	$0xE1, %al	// set offset bits 7-5 to 1
 	ret
 
 lzsa2len:			// get length in %ecx
@@ -224,8 +219,7 @@ lzsa2minNumber:
 	jnc	lzsa2gotNumber  // 0-255
 #if 0
 	je	lzsa2BigNumber
-	movb	$-1, %ah
-	subb	%al, %ah	// S=-256-767, L=-256-1791
+	movb	%al, %ah	// S=256-767, L=256-1791
 	lodsb	
 	.byte	0xB1		// mask lodsb with movb $0xAD, %cl
 lzsa2BigNumber:

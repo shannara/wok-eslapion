@@ -34,12 +34,14 @@ lzsa1main:
 	xorw	%cx, %cx
 	call	normalize
 # endif
+# ifndef NO_LZSA1_HEADER
 	lodsw
 	cmpw	$0x9E7B, %ax	// magic
 	jne	lzsa1main
 	lodsb
 	cmpb	$0, %al		// lzsa1
 	jne	lzsa1main
+# endif
 lzsa1block:			// uncompress chunk
 	lodsw			// block size
 	xchgw	%ax, %cx

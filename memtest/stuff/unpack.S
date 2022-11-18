@@ -271,6 +271,9 @@ setup_word:
 
 unpack:
 #define NO_LZMA_HEADER
+#define NO_LZSA2_HEADER
+#define NO_LZSA1_HEADER
+#define NO_LZ4_HEADER
 #if ELKS
 #define ONLY8086	1
 #endif
