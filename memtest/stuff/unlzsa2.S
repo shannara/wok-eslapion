@@ -57,13 +57,13 @@ lzsa2block:			// uncompress chunk
 	jns	lzsa2compressed
 #  if !defined(FLAT32) && !defined(FLAT16OUT)
 	movw	%cx, %dx
-	andb	$0x7F, %ch
-	andw	$0x8000, %dx
-copy32k:
-	call	lzsa2movStr
+	movb	$0, %cl
+	movb	$0, %dh
+copytail:
+	call	lzsa1movStr
 	xchg	%dx, %cx
 	incw	%cx
-	loop	copy32k
+	loop	copytail
 #  else
 	movsb			// copy block
 copylp:
@@ -79,39 +79,36 @@ lzsa2compressed:
 	movw	%cx, %dx
 	xorw	%cx, %cx
 	call	normalize
+# define NeedNormalize
 	addw	%si, %dx
 # else
 	movw	%si, %dx
 	addw	%cx, %dx
 # endif
-	shll	$16, %edx
 #else
 # if !defined(FLAT16)
 	xorw	%cx, %cx
 	call	normalize
+# define NeedNormalize
 # endif
 #endif
-	movb	$1, %dh		// no nibble stored
+	movb	$0, %bh		// no nibble stored
 lzsa2chunk:			// uncompress chunk
 	lodsb			// get token XYZ|LL|MMM
-#if !defined(FLAT32) && !defined(FLAT16OUT)
-	pushw	%ax
-#else
 	movb	%al, %bl	// keep token in bl
-#endif
-	shrb	$3, %al		// shift literals length into place
-	movw	$LITERALS_RUN_LEN*256+MIN_LITERALS_SIZE, %cx
-	call	lzsa2len	// %ch = LITERALS_RUN_LEN
-#if !defined(FLAT32) && !defined(FLAT16OUT)
+	movw	$LITERALS_RUN_LEN+256*MIN_LITERALS_SIZE, %cx
+	shrb	%cl, %al	// shift literals length into place
+	call	lzsa2len	// %cl = LITERALS_RUN_LEN
+#if defined(NeedNormalize) && defined(PARANOIA)
+	pushw	%bp
 	call	lzsa2movLit	// copy %cx literals from %ds:%si to %es:%di
-	popw	%bx
+	popw	%bp
 #else
 	rep	movsb		// copy %cx literals from %ds:%si to %es:%di
 #endif
 #ifndef RAW_FORMAT
 maxsi:
-	shld	$16, %edx, %eax
-	cmpw	%ax, %si
+	cmpw	%dx, %si
 	jae	lzsa2block	// bail if we hit EOD
 #endif
 #ifdef FLAT32
@@ -126,7 +123,7 @@ maxsi:
 	jne	offset_9_bit
 // 00Z 5-bit offset: read a nibble for offset bits 1-4 and use the inverted bit Z of the token as bit 0 of the offset.
 //                   set bits 5-15 of the offset to 1.
-	call	getByteFromNibble
+	call	getByteFromNibbleAndC
 	jmp	get_match_length
 offset_9_bit:
 // 01Z 9-bit offset: read a byte for offset bits 0-7 and use the inverted bit Z for bit 8 of the offset.
@@ -135,14 +132,14 @@ offset_9_bit:
 	jmp	get_match_length_0
 
 getNibble:
-	negb	%dh
+	xorb	$0xF0, %bh	// toggle nibble stored flags
+	movb	%bh, %al
 	jns	gotnibble
 	lodsb
-	movb	%al, %dl
+	movb	$0xF0, %bh
+	orb	%al, %bh
+	shrb	$4, %al
 gotnibble:
-	rolb	$4, %dl
-	movb	%dl, %al
-	andb	$0xF, %al
 lzsa2quit:
 	ret
 
@@ -151,7 +148,7 @@ rep_match_or_large_offset:
 //10Z 13-bit offset: read a nibble for offset bits 9-12 and use the inverted bit Z for bit 8 of the offset,
 //                   then read a byte for offset bits 0-7. set bits 13-15 of the offset to 1.
 //                   substract 512 from the offset to get the final value.
-	call	getByteFromNibble
+	call	getByteFromNibbleAndC
 	subb	$2, %al		// substract 512
 	jmp	get_match_length_1
 rep_match_or_16_bit:
@@ -167,8 +164,8 @@ get_match_length:
 repeat_match:
 //111 repeat offset: reuse the offset value of the previous match command.
 
-	xchg	AX, BX		// %ax: original token
-	movw	$MATCH_RUN_LEN*256+MIN_MATCH_SIZE, %cx
+	movb	%bl, %al	// %al: original token
+	movw	$MATCH_RUN_LEN+256*MIN_MATCH_SIZE, %cx
 	call	lzsa2len
 #ifdef RAW_FORMAT
 	jz	lzsa2quit	// bail if we hit EOD
@@ -179,11 +176,31 @@ repeat_match:
 	movw	%di, %si
 	addw	%bp, %si
 	movw	%es, %ax
-	jc	dxok
+	jc	axok
 	subb	$0x10, %ah
-dxok:
+axok:
+.macro norm	reg
+	movw	%si, \reg
+	andw	$0xF, %si
+	shrw	$4, \reg
+	addw	\reg, %ax
 	movw	%ax, %ds
+lzsa2movLit:
+	movw	%di, \reg
+	andw	$0xF, %di
+	shrw	$4, \reg
+	movw	%es, %ax
+	addw	\reg, %ax
+	movw	%ax, %es
+.endm 
+	pushw	%bp
+# if defined(NeedNormalize) || defined(PARANOIA)
 	call	lzsa2movStr	// copy string
+# else
+	norm	%bp
+	rep movsb
+# endif
+	popw	%bp
 	popw	%si
 	popw	%ds
 #else
@@ -194,7 +211,7 @@ dxok:
 #endif
 	jmp	lzsa2chunk
 
-getByteFromNibble:
+getByteFromNibbleAndC:
 	pushfw
 	call	getNibble	// get nibble for offset bits 0-3
 	popfw
@@ -202,20 +219,20 @@ getByteFromNibble:
 	xorb	$0xE1, %al	// set offset bits 7-5 to 1
 	ret
 
-lzsa2len:			// get length in %ecx
-	andb	%ch, %al
+lzsa2len:			// get length in %cx
+	andb	%cl, %al
 	cbw			// clear %ah
-	cmpb	%al, %ch
+	cmpb	%al, %cl
 	jne	lzsa2minNumber	// S=0-2, L=0-6
 	call	getNibble
 	cmp	$0xF, %al
 	jne	lzsa2noExtraByte
+	addb	%al, %ch
 	lodsb
-	addb	$0xF, %cl
 lzsa2noExtraByte:
-	addb	%ch, %cl
+	addb	%cl, %ch
 lzsa2minNumber:
-	addb	%cl, %al
+	addb	%ch, %al
 	jnc	lzsa2gotNumber  // 0-255
 #if 0
 	je	lzsa2BigNumber
@@ -229,7 +246,7 @@ lzsa2gotNumber:
 	xchgw	%ax, %cx
 	ret
 
-#if !defined(FLAT32) && !defined(FLAT16OUT)
+#if defined(NeedNormalize) || defined(PARANOIA)
 # if defined(PARANOIA)
 lzsa2movlp:
 	decw	%ch
@@ -237,20 +254,9 @@ lzsa2movlp:
 	incw	%ch
 # endif
 normalize:
+	movw	%ds, %bp
 lzsa2movStr:
-	movw	%si, %ax
-	andw	$0xF, %si
-	shrw	$4, %ax
-	movw	%ds, %bx
-	addw	%ax, %bx
-	movw	%bx, %ds
-lzsa2movLit:
-	movw	%di, %ax
-	andw	$0xF, %di
-	shrw	$4, %ax
-	movw	%es, %bx
-	addw	%ax, %bx
-	movw	%bx, %es
+	norm	%bp
 # if defined(PARANOIA)
 	cmpb	$0xFF, %ch	// catch FFFX case
 	je	lzsa2movlp

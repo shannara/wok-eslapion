@@ -51,13 +51,13 @@ lzsa1block:			// uncompress chunk
 	jns	lzsa1compressed
 #  if !defined(FLAT32) && !defined(FLAT16OUT)
 	movw	%cx, %dx
-	andb	$0x7F, %ch
-	andw	$0x8000, %dx
-copy32k:
+	movb	$0, %cl
+	movb	$0, %dh
+copytail:
 	call	lzsa1movStr
 	xchg	%dx, %cx
 	incw	%cx
-	loop	copy32k
+	loop	copytail
 #  else
 	movsb			// copy block
 copylp:
@@ -73,6 +73,7 @@ lzsa1compressed:
 # if !defined(FLAT32) && !defined(FLAT16)
 	xorw	%cx, %cx
 	call	normalize
+# define NeedNormalize
 # endif
 	addw	%si, %dx
 #endif
@@ -82,7 +83,7 @@ lzsa1chunk:			// uncompress chunk
 	shrb	$4, %al		// shift literals length into place
 	movw	$LITERALS_RUN_LEN*256+MIN_LITERALS_SIZE, %cx
 	call	lzsa1len	// %ch = LITERALS_RUN_LEN
-#if !defined(FLAT32) && !defined(FLAT16OUT)
+#if defined(NeedNormalize) && defined(PARANOIA)
 	call	lzsa1movLit	// copy %cx literals from %ds:%si to %es:%di
 #else
 	rep	movsb		// copy %cx literals from %ds:%si to %es:%di
@@ -115,11 +116,29 @@ lzsa1ShortOfs:
 	movw	%di, %si
 	addw	%bx, %si
 	movw	%es, %ax
-	jc	dxok
+	jc	axok
 	subb	$0x10, %ah
-dxok:
+axok:
+.macro norm	reg
+	movw	%si, \reg
+	andw	$0xF, %si
+	shrw	$4, \reg
+	addw	\reg, %ax
 	movw	%ax, %ds
+lzsa1movLit:
+	movw	%di, \reg
+	andw	$0xF, %di
+	shrw	$4, \reg
+	movw	%es, %ax
+	addw	\reg, %ax
+	movw	%ax, %es
+.endm 
+# if defined(NeedNormalize) || defined(PARANOIA)
 	call	lzsa1movStr	// copy string
+# else
+	norm	%bp
+	rep movsb
+# endif
 	popw	%si
 	popw	%ds
 #else
@@ -133,11 +152,12 @@ dxok:
 lzsa1len:			// get length in %ecx
 	andb	%ch, %al
 	cbw			// clear %ah
-	cmpb	%al, %ch
+	cmpb	%ch, %al
 	jne	lzsa1minNumber	// S=0-6, L=0-14
 	lodsb
-	addb	%cl, %ch
-	addb	%ch, %al
+	addb	%ch, %cl
+lzsa1minNumber:
+	addb	%cl, %al
 	jnc	lzsa1gotNumber  // 0-255
 	movb	%al, %ah	// S=256-1791, L=256-3839 or S=256-511, L=256-511
 	jne	lzsa1midNumber
@@ -149,12 +169,8 @@ lzsa1gotNumber:
 	xchgw	%ax, %cx
 lzsa1quit:
 	ret
-lzsa1minNumber:
-	addb	%cl, %al
-	xchgw	%ax, %cx
-	ret
 
-#if !defined(FLAT32) && !defined(FLAT16OUT)
+#if defined(NeedNormalize) || defined(PARANOIA)
 # if defined(PARANOIA)
 lzsa1movlp:
 	decw	%ch
@@ -162,20 +178,9 @@ lzsa1movlp:
 	incw	%ch
 # endif
 normalize:
-lzsa1movStr:
-	movw	%si, %ax
-	andw	$0xF, %si
-	shrw	$4, %ax
 	movw	%ds, %bp
-	addw	%ax, %bp
-	movw	%bp, %ds
-lzsa1movLit:
-	movw	%di, %ax
-	andw	$0xF, %di
-	shrw	$4, %ax
-	movw	%es, %bp
-	addw	%ax, %bp
-	movw	%bp, %es
+lzsa1movStr:
+	norm	%bp
 # if defined(PARANOIA)
 	cmpb	$0xFF, %ch	// catch FFFX case
 	je	lzsa1movlp

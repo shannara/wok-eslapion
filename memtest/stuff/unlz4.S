@@ -43,16 +43,15 @@ lz4chunk:			// uncompress chunk
 	lodsb			// get token
 	movb	%al, %bl
 	shrb	$4, %al
-	call	lz4len		// get literal length, %eax < 255
+	call	lz4len		// get literal length
 	subl	%ecx, %edx	// count literal
-	subl	$1+2, %edx	// count token & string address
-#if !defined(FLAT32) && !defined(FLAT16OUT)
-	pushf
+#if !defined(FLAT32) && !defined(FLAT16OUT) && (!defined(FLAT16) || !defined(PARANOIA))
+#define NeedLz4mov
 	call	lz4mov		// copy literals
-	popf
 #else
 	rep movsb
 #endif
+	subl	$1+2, %edx	// count token & string address
 	jle	lz4main
 	lodsw			// get string address
 	xchgw	%ax, %bx
@@ -67,8 +66,25 @@ lz4chunk:			// uncompress chunk
 	jnc	axok
 	subb	$0x10, %ah
 axok:
+.macro norm	reg
+	movw	%si, \reg
+	andw	$0xF, %si
+	shrw	$4, \reg
+	addw	\reg, %ax
 	movw	%ax, %ds
-	call	lz4mov		// copy string
+	movw	%di, \reg
+	andw	$0xF, %di
+	shrw	$4, \reg
+	movw	%es, %ax
+	addw	\reg, %ax
+	movw	%ax, %es
+.endm 
+# if !defined (NeedLz4mov)
+	norm	%bp
+	rep movsb
+# else
+	call	lz4movStr	// copy string
+# endif
 	popw	%si
 	popw	%ds
 #else
@@ -80,7 +96,7 @@ axok:
 #endif
 	jmp	lz4chunk
 
-#if !defined(FLAT32) && !defined(FLAT16OUT)
+#if defined(NeedLz4mov)
 # if defined(PARANOIA)
 lz4movlp:
 	xchgw	%ax, %cx
@@ -90,18 +106,9 @@ lz4movlp:
 	sub	$0xF0, %ch
 # endif
 lz4mov:
-	movw	%di, %ax
-	andw	$0xF, %di
-	shrw	$4, %ax
-	movw	%es, %bp
-	addw	%ax, %bp
-	movw	%bp, %es
-	movw	%si, %ax
-	andw	$0xF, %si
-	shrw	$4, %ax
-	movw	%ds, %bp
-	addw	%ax, %bp
-	movw	%bp, %ds
+	movw	%ds, %ax
+lz4movStr:
+	norm	%bp
 # if defined(PARANOIA)
 	cmp	$0xFF, %ch	// catch FFFX case
 	jz	lz4movlp
@@ -123,4 +130,3 @@ lz4len2:
 	je	lz4len2
 lz4quit:
 	ret
-
