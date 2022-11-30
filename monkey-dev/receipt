@@ -6,7 +6,7 @@ CATEGORY="development"
 SHORT_DESC="Lightweight HTTP server - dev files"
 MAINTAINER="necrophcodr@necrophcodr.me"
 LICENSE="APL2"
-WEB_SITE="http://monkey-project.com"
+WEB_SITE="https://web.archive.org/web/20221006192715/http://monkey-project.com/"
 
 DEPENDS="monkey"
 WANTED="monkey"
