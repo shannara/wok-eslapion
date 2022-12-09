@@ -7,12 +7,12 @@ SHORT_DESC="Text Mode Web Browser"
 MAINTAINER="mojo@slitaz.org"
 LICENSE="MIT"
 WEB_SITE="https://w3m.sourceforge.net/index.en.html"
-TARBALL="$PACKAGE-$VERSION.tar.gz"
-WGET_URL="$SF_MIRROR/$PACKAGE/$PACKAGE/$TARBALL"
+TARBALL="w3m_0.5.3+git20220429.orig.tar.xz"
+WGET_URL="https://deb.debian.org/debian/pool/main/w/$PACKAGE/$TARBALL"
 TAGS="web-browser"
 
 DEPENDS="gc libcrypto libssl ncurses imlib2"
-BUILD_DEPENDS="gc gc-dev libcrypto-dev openssl-dev imlib2-dev"
+BUILD_DEPENDS="gc gc-dev libcrypto-dev openssl-dev imlib2-dev gcc83"
 
 current_version()
 {
@@ -23,17 +23,13 @@ current_version()
 # Rules to configure and make the package.
 compile_rules()
 {
-	export LDFLAGS="$LDFLAGS -Wl,--copy-dt-needed-entries"
-	for i in  $stuff/*.patch
-	do
-	        if [ -f done.$(basename $i) ]; then
-		       continue
-	        else
-		       patch -p0 < $i && touch done.$(basename $i) || return 1
-	        fi
-	done
-       ./configure --enable-image=x11,fb --with-imagelib=imlib2 $CONFIGURE_ARGS
-	make && make install
+	./configure \
+		CC=gcc-83 \
+		CXX=g++-83 \
+		--enable-image=x11,fb \
+		--with-imagelib=imlib2 \
+		$CONFIGURE_ARGS &&
+		make && make install
 }
 
 # Rules to gen a SliTaz package suitable for Tazpkg.
