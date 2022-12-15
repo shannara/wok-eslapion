@@ -10,7 +10,7 @@ LICENSE="MIT"
 WEB_SITE="https://www.basic-converter.org/"
 
 TARBALL="$PACKAGE-$VERSION.tar.gz"
-WGET_URL="${WEB_SITE}stable/$TARBALL"
+WGET_URL="${WEB_SITE}museum/$TARBALL"
 
 DEPENDS="gtk+"
 BUILD_DEPENDS="gtk+-dev"

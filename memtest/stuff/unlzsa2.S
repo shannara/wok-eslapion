@@ -238,7 +238,7 @@ lzsa2minNumber:
 	je	lzsa2BigNumber
 	movb	%al, %ah	// S=256-767, L=256-1791
 	lodsb	
-	.byte	0xB1		// mask lodsb with movb $0xAD, %cl
+	.byte	0xB1		// mask lodsw with movb $0xAD, %cl
 lzsa2BigNumber:
 #endif
 	lodsw			// 0-65535
