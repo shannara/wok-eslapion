@@ -8,7 +8,7 @@ MAINTAINER="pankso@slitaz.org"
 LICENSE="LGPL"
 WANTED="libsdl-gfx"
 SOURCE="SDL_gfx"
-WEB_SITE="http://www.ferzkopp.net/joomla/content/view/19/14/"
+WEB_SITE="https://www.ferzkopp.net/joomla/content/view/19/14/"
 
 DEPENDS="libsdl-gfx"
 

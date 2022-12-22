@@ -1,15 +1,15 @@
 # SliTaz package receipt.
 
 PACKAGE="whois"
-VERSION="5.5.13"
+VERSION="5.5.14"
 CATEGORY="network"
 SHORT_DESC="The whois client by Marco d'Itri."
 MAINTAINER="slaxemulator@gmail.com"
 LICENSE="GPL2"
 WEB_SITE="https://www.linux.it/~md/software/"
 
-TARBALL="${PACKAGE}_${VERSION}.tar.xz"
-WGET_URL="https://ftp.debian.org/debian/pool/main/${PACKAGE:0:1}/$PACKAGE/$TARBALL"
+TARBALL="$PACKAGE-$VERSION.tar.gz"
+WGET_URL="https://github.com/rfc1036/whois/archive/refs/tags/v$VERSION.tar.gz"
 
 DEPENDS="libidn"
 BUILD_DEPENDS="libidn-dev perl"

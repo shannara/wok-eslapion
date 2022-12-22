@@ -7,7 +7,7 @@ TAGS="web-browser"
 SHORT_DESC="Lightweight web browser based on GTK+/WebKit"
 MAINTAINER="pankso@slitaz.org"
 LICENSE="LGPL2.1"
-WEB_SITE="http://twotoasts.de/index.php/midori/"
+WEB_SITE="https://github.com/midori-browser/core"
 
 TARBALL="$PACKAGE-$VERSION.tar.bz2"
 WGET_URL="https://archive.xfce.org/src/archive/$PACKAGE/${VERSION%.*}/$TARBALL"

@@ -9,7 +9,7 @@ LICENSE="Apache"
 WEB_SITE="https://xmlgraphics.apache.org/fop/"
 
 TARBALL="$PACKAGE-$VERSION-bin.tar.gz"
-WGET_URL="https://apache.org/dist/xmlgraphics/$PACKAGE/binaries/$TARBALL"
+WGET_URL="https://archive.apache.org/dist/xmlgraphics/$PACKAGE/binaries/$TARBALL"
 
 SUGGESTED="java-jre"
 DEPENDS=""
