@@ -4,6 +4,7 @@
 #
 # (C) 2022 SliTaz - GNU General Public License v3.
 # Author : HGT	2022-10-12
+#	   HGT	2022-12-30
 #
 
 #	=== Initialisations ===
@@ -111,11 +112,15 @@ if [ "$version" == "latest" ]
   then
 	# Because javascript is used
 	echo "Cannot determine latest version from $WEB_SITE"
-	echo "Creating version 8u341"
-	version=8u341
+	echo "Creating version 8u351"
+	version=8u351
 fi
 # newer versions should be inserted here
 case "$version" in
+	(8u351)
+		id="247125"
+		md5="10e8cce67c7843478f41411b7003171c"
+		;;
 	(8u341)
 		id="246797"
 		md5="424b9da4b48848379167015dcc250d8d"
