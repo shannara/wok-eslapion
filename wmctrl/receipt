@@ -6,10 +6,10 @@ CATEGORY="utilities"
 SHORT_DESC="A UNIX/Linux command line tool to interact with an EWMH/NetWM compatible X Window Manager."
 MAINTAINER="yuripourre@gmail.com"
 LICENSE="GPL"
-WEB_SITE="http://tripie.sweb.cz/utils/wmctrl/"
+WEB_SITE="https://sites.google.com/site/tstyblo/wmctrl"
 
 TARBALL="$PACKAGE-$VERSION.tar.gz"
-WGET_URL="${WEB_SITE}dist/$TARBALL"
+WGET_URL="https://7010c55d-a-62cb3a1a-s-sites.googlegroups.com/site/tstyblo/wmctrl/$TARBALL"
 
 DEPENDS="glib"
 BUILD_DEPENDS="glib-dev"
@@ -18,7 +18,7 @@ BUILD_DEPENDS="glib-dev"
 current_version()
 {
 	wget -O - $WEB_SITE 2>/dev/null | \
-	sed "/latest/d;/$PACKAGE-[0-9]/!d;/tar/!d;s|.*$PACKAGE-\\(.*\\).tar.*\".*|\\1|" | sort -Vr | sed q
+	sed '/Current version/!d;s|.*: ||;s|<.*||'
 }
 
 # Rules to configure and make the package.
@@ -32,6 +32,7 @@ compile_rules()
 	make DESTDIR=$DESTDIR install
 }
 
+# Rules to gen a SliTaz package suitable for Tazpkg.
 genpkg_rules()
 {
 	mkdir -p $fs/usr
