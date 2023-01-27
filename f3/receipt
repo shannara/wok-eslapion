@@ -11,8 +11,8 @@ WEB_SITE="https://github.com/AltraMayor/$PACKAGE"
 TARBALL="$PACKAGE-$VERSION.tar.gz"
 WGET_URL="$WEB_SITE/archive/v$VERSION.tar.gz"
 
-DEPENDS=""
-BUILD_DEPENDS=""
+DEPENDS="eudev-lib parted"
+BUILD_DEPENDS="eudev-dev parted-dev"
 
 # What is the latest version available today?
 current_version()
@@ -26,8 +26,10 @@ compile_rules()
 {
 	export	LDFLAGS="$LDFLAGS -lrt"
 
-	make PREFIX=/usr &&
-	make install PREFIX=/usr
+	make	PREFIX=/usr &&
+	make	install PREFIX=/usr &&
+	make	extra PREFIX=/usr &&
+	make	install-extra PREFIX=/usr
 }
 
 # Rules to gen a SliTaz package suitable for Tazpkg.
