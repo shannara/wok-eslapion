@@ -30,28 +30,36 @@ tune_lzma()
 {
 	file=$1
 	shift
-	for i in lzma lz4 lzsa1 lzsa2 ; do
+	for i in lzma lz4x2 lzsa1x2 lzsa2x2 ; do
 		cp $stuff/*.S $stuff/pack .
 		sed "s/VERSION/$VERSION/;s|lzma1=|&nice=${1:-64},|" -i pack
 		while [ -n "$2" ]; do
 			sed "s|^#define PROP_$2 .*|#define PROP_$2 $3|" -i unlzma.S
 			shift 2
 		done
-		sed -i "s|uncompress|un$i|" unpack.S
+		sed -i "s|uncompress|un${i%x2}|" unpack.S
 		asm bootloader
 		asm unpack
 		cp pack pack.bak
 		./pack --build bootloader.bin unpack.bin
-		PACKER=$i ./pack $file $file.$i
-		if [ $(stat -c %s $file.$i) -ge $((0x101F0)) ]; then
-			rm $file.$i
+		PACKER=${i%x2} ./pack $file $file.${i%x2}
+		if [ $(stat -c %s $file.${i%x2}) -ge $((0x101F0)) ]; then
+			rm $file.${i%x2}
 			cp pack.bak pack
-			sed -e "s|^#define FLAT16.*// lzma case|#define FLAT16 0 // $i|" -i unpack.S
+			sed -e "s|^#define FLAT16.*// lzma case|#define FLAT16			0 // ${i%x2}|" -i unpack.S
 			asm unpack
 			./pack --build bootloader.bin unpack.bin
-			PACKER=$i ./pack $file $file.$i
+			PACKER=${i%x2} ./pack $file $file.${i%x2}
 		fi
-		mv unpack.lst unpack.lst.$i
+		mv unpack.lst unpack.lst.${i%x2}
+		if [ "${i#*x}" = "2" ]; then
+			cp pack.bak pack
+			sed -e "s|^#define DOUBLE_PACKED|#define DOUBLE_PACKED	1 // $i|" -i unpack.S
+			asm unpack
+			./pack --build bootloader.bin unpack.bin
+			PACKER=${i%x2} ./pack $file $file.$i
+			mv unpack.lst unpack.lst.$i
+		fi
 	done
 }
 

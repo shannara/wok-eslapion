@@ -54,7 +54,7 @@ lz4chunk:			// uncompress chunk
 	subl	$1+2, %edx	// count token & string address
 	jle	lz4main
 	lodsw			// get string address
-	xchgw	%ax, %bx
+	xchg	AX, BX
 	call	lz4len		// get string length
 	add	$4, CX
 #if !defined(FLAT32) && !defined(FLAT16OUT)
@@ -91,7 +91,7 @@ axok:
 	xchg	AX, SI
 	mov	DI, SI
 	sub	BX, SI
-	rep movsb %es(SI), %es(DI)
+	rep movsb %es:(SI), %es:(DI)
 	xchg	AX, SI
 #endif
 	jmp	lz4chunk

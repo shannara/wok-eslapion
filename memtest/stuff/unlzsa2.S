@@ -76,10 +76,11 @@ lzsa2compressed:
 # endif
 	jcxz	lzsa2quit	// bail if we hit EOD
 # if !defined(FLAT16)
-	movw	%cx, %dx
+	pushw	%cx
 	xorw	%cx, %cx
 	call	normalize
 # define NeedNormalize
+	popw	%dx
 	addw	%si, %dx
 # else
 	movw	%si, %dx
@@ -99,7 +100,7 @@ lzsa2chunk:			// uncompress chunk
 	movw	$LITERALS_RUN_LEN+256*MIN_LITERALS_SIZE, %cx
 	shrb	%cl, %al	// shift literals length into place
 	call	lzsa2len	// %cl = LITERALS_RUN_LEN
-#if defined(NeedNormalize) && defined(PARANOIA)
+#if defined(NeedNormalize)
 	pushw	%bp
 	call	lzsa2movLit	// copy %cx literals from %ds:%si to %es:%di
 	popw	%bp
@@ -181,11 +182,12 @@ repeat_match:
 axok:
 .macro norm	reg
 	movw	%si, \reg
+	subw	%si, %dx
 	andw	$0xF, %si
+	addw	%si, %dx
 	shrw	$4, \reg
 	addw	\reg, %ax
 	movw	%ax, %ds
-lzsa2movLit:
 	movw	%di, \reg
 	andw	$0xF, %di
 	shrw	$4, \reg
@@ -194,12 +196,14 @@ lzsa2movLit:
 	movw	%ax, %es
 .endm 
 	pushw	%bp
+	pushw	%dx
 # if defined(NeedNormalize) || defined(PARANOIA)
 	call	lzsa2movStr	// copy string
 # else
 	norm	%bp
 	rep movsb
 # endif
+	popw	%dx
 	popw	%bp
 	popw	%si
 	popw	%ds
@@ -254,7 +258,8 @@ lzsa2movlp:
 	incw	%ch
 # endif
 normalize:
-	movw	%ds, %bp
+lzsa2movLit:
+	movw	%ds, %ax
 lzsa2movStr:
 	norm	%bp
 # if defined(PARANOIA)

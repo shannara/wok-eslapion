@@ -10,27 +10,51 @@ WEB_SITE="https://www.plop.at/en/bootmanagers.html"
 TARBALL="plpbt-$VERSION.zip"
 WGET_URL="https://download.plop.at/files/bootmngr/$TARBALL"
 
-BUILD_DEPENDS="xz"
+BUILD_DEPENDS="xz lz4 lzsa"
 
+# What is the latest version available today?
 current_version()
 {
 	wget -O - $WEB_SITE 2>/dev/null | \
 	sed '/td align=center/!d;s|.*center>||;s|</.*||;q'
 }
 
+asm()
+{
+	cc -o $1.o -Wa,-a=$1.lst -c $1.S
+	objcopy --only-section=.text -O binary $1.o $1.bin
+}
+
 tune_lzma()
 {
-	cp $stuff/*.S $stuff/pack .
-	sed "s/VERSION/$VERSION/;s|lzma1=|&nice=$1,|" -i pack
+	cp $stuff/*.S .
+	nice=$1
 	while [ -n "$2" ]; do
 		sed "s|^#define PROP_$2 .*|#define PROP_$2 $3|" -i unlzma.S
 		shift 2
 	done
-	for i in bootloader unpack ; do
-		cc -o $i.o -Wa,-a=$i.lst -c $i.S
-		objcopy --only-section=.text -O binary $i.o $i.bin
+	cp plpbt.bin plop
+	for c in lzma lz4x2 lzsa1x2 lzsa2x2 ; do
+		sed "s|uncompress|un${c%x2}|" < $stuff/unpack.S > unpack.S
+		cp $stuff/pack .
+		sed "s/VERSION/$VERSION/;s|lzma1=|&nice=$nice,|" -i pack
+		cp pack pack.bak
+		asm bootloader
+		asm unpack
+		cp unpack.lst unpack.lst.${c%x2}
+		./pack --build bootloader.bin unpack.bin
+		PACKER=${c%x2} ./pack plpbt.bin plop.${c%x2}
+		[ $(stat -c %s plop.${c%x2}) -lt $(stat -c %s plop) ] && cp plop.${c%x2} plop
+		if [ "${c#*x}" = "2" ]; then
+			cp pack.bak pack
+			sed -e "s|^#define DOUBLE_PACKED|#define DOUBLE_PACKED	1 // $i|" -i unpack.S
+			asm unpack
+			./pack --build bootloader.bin unpack.bin
+			PACKER=${c%x2} ./pack plpbt.bin plop.$c
+			mv unpack.lst unpack.lst.$c
+		fi
 	done
-	./pack --build bootloader.bin unpack.bin
+	true
 }
 
 # Rules to configure and make the package.
@@ -38,7 +62,7 @@ compile_rules()
 {
 	while read ofs data name; do
 		echo -en "\x$data" | \
-		dd conv=notrunc of=plpbt.bin bs=1 seek=$((0x$ofs))
+		dd conv=notrunc of=plpbt.bin bs=1 seek=$((0x$ofs)) 2> /dev/null
 	done <<EOT
 0288	00	videoMode=text
 0295	00	stars=off
@@ -46,7 +70,6 @@ compile_rules()
 029A	00	zoomanimation=off
 EOT
 	tune_lzma 84,mf=bt2 LC 0 PB 0
-	./pack plpbt.bin plop
 }
 
 # Rules to gen a SliTaz package suitable for Tazpkg.

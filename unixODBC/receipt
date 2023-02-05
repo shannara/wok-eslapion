@@ -7,7 +7,7 @@ TAGS="database"
 SHORT_DESC="ODBC for unix."
 MAINTAINER="pascal.bellard@slitaz.org"
 LICENSE="LGPL2.1"
-WEB_SITE="http://www.unixodbc.org/"
+WEB_SITE="https://www.unixodbc.org/"
 
 TARBALL="$PACKAGE-$VERSION.tar.gz"
 WGET_URL="${WEB_SITE}$TARBALL"

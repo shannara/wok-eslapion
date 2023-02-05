@@ -10,7 +10,7 @@ WEB_SITE="https://decibel.fingelrest.net"
 
 SOURCE="$PACKAGE-audio-player"
 TARBALL="$SOURCE-$VERSION.tar.gz"
-WGET_URL="${WEB_SITE}uploads/Main/$TARBALL"
+WGET_URL="$WEB_SITE/uploads/Main/$TARBALL"
 
 DEPENDS="dbus-python gst-python mutagen notify-python pygtk python"
 BUILD_DEPENDS="findutils gettext"

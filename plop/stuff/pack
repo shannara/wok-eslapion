@@ -12,9 +12,20 @@ if [ "$1" == "--build" ]; then
 	x=$(grep -s setup_seg$ ${2/.bin/.lst}|sed '$!d;s/.*t:\([^ ]*\).*/\1/')
 	[ -n "$x" ] && sed -i "s/XXXSS/$((513+0x$x))/" $0 || sed -i "/XXXSS/d" $0
 	x=$(grep -s setup_keep$ ${2/.bin/.lst}|sed '$!d;s/.*t:\([^ ]*\).*/\1/')
-	[ -n "$x" ] && sed -i "s/XXXK1/1/" $0 || sed -i "/XXXK1/d" $0
-	[ -n "$x" ] && sed -i "s/skip=XXXK2 //" $0 || sed -i "s/XXXK2/1/" $0
-	[ -n "$x" ] && sed -i "s/+XXXK3//" $0 || sed -i "s/XXXK3/1/" $0
+	if [ -n "$x" ]; then
+		sed -i "s/XXXK2 //" $0 
+	else
+		x=$(grep -s setup_syssize$ ${2/.bin/.lst}|sed '$!d;s/.*t:\([^ ]*\).*/\1/')
+		if [ -n "$x" ]; then
+			sed -i "s/XXXK2/bs=500 skip=1/" $0
+		else
+			sed -i "s/XXXK2/bs=512 skip=1/" $0
+		fi
+	fi
+	x=$(grep -s double_packed$ ${2/.bin/.lst}|sed '$!d;s/.*t:\([^ ]*\).*/\1/')
+	[ -n "$x" ] && sed -i "s/| compress /&& 2 /" $0
+	x=$(grep -s update_code32_start$ ${2/.bin/.lst}|sed '$!d;s/.*t:\([^ ]*\).*/\1/')
+	[ -n "$x" ] && sed -i '/XXXU2/d; s| XXXU1||' $0 || sed -i '/XXXU1/d; s| XXXU2||' $0
 	grep -q BFF401 ${2/.bin/.lst} && sed -i 's/512 skip/500 skip/;s/1000 -/&32 - /' $0
 	grep -q 83C60D ${2/.bin/.lst} && sed -i 's/ | dd bs=1 skip=13//' $0
 	helpmsg=$(grep -s helpmsg$ ${1/.bin/.lst}|sed '$!d;s/.*t:\([^ ]*\).*/\1/')
@@ -49,7 +60,12 @@ bits()
 
 compress()
 {
-	xz -z -e --format=raw --lzma1=lc=$(bits LC),lp=$(bits LP),pb=$(bits PB) --stdout 
+	case "$PACKER" in
+	lz4) lz4 -l --best | tail -c +5 ;;
+	lzsa1) cat > /tmp/in$$$1 ; lzsa -f1 /tmp/in$$$1 /tmp/out$$$1 ; tail -c +4 /tmp/out$$$1 ; rm -f /tmp/in$$$1 /tmp/out$$$1 ;;
+	lzsa2) cat > /tmp/in$$$1 ; lzsa -f2 /tmp/in$$$1 /tmp/out$$$1 ; tail -c +4 /tmp/out$$$1 ; rm -f /tmp/in$$$1 /tmp/out$$$1 ;;
+	*) xz -z -e --format=raw --lzma1=lc=$(bits LC),lp=$(bits LP),pb=$(bits PB) --stdout 
+	esac
 }
 
 main()
@@ -58,19 +74,23 @@ main()
 	dd if=$1 bs=1 skip=497 seek=497 count=15 of=$2 conv=notrunc
 	setup="$(echo $(od -j 497 -N 1 -dAn $1))"
 	[ $setup -eq 0 ] && setup=4
-	setup=$(($setup+XXXK1))
+	store $setup $2 497 1
+	setup=$((setup+1))
 	store $setup $2 XXXSB 1
 	store $setup $2 XXXSW 1
-	store $((32 * $setup)) $2 XXXSP
-	store $((0x1000 - 32*$setup)) $2 XXXSS 
-	dd if=$1 bs=512 skip=XXXK2 | compress >>$2
+	store $((32*setup+0xF000)) $2 XXXSP
+	store $((0x1000 - 32*setup)) $2 XXXSS 
+	cp $1 /tmp/un$$ XXXU1
+	store 1 /tmp/un$$ 534 1 XXXU1
+	dd if=/tmp/un$$ XXXK2 | compress >>$2 XXXU1
+	rm -f /tmp/un$$ XXXU1
+	dd if=$1 XXXK2 | compress >>$2 XXXU2
 	size=$(stat -c %s $2)
-	syssize=$((($size-512*($setup+XXXK3)+15)/16))
-	store $(($syssize + 0x1000)) $2 XXXP
+	syssize=$(((size-512*setup+15)/16))
+	store $((syssize + 0x1000 + 0x1000)) $2 XXXP
 	store $syssize $2 500
-	store 4 $2 497 1
-	store $((($size+511)/512)) $2 4
-	store $((($size+15)/16)) $2 14
+	store $(((size+511)/512)) $2 4
+	store $(((size+15)/16)) $2 14
 	echo -e "$3" | dd conv=notrunc bs=1 seek=YYY of=$2 count=ZZZ
 }
 

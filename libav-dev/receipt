@@ -6,7 +6,7 @@ CATEGORY="development"
 SHORT_DESC="Development files for libav."
 MAINTAINER="al.bobylev@gmail.com"
 LICENSE="GPL2 GPL3 LGPL2.1 LGPL3"
-WEB_SITE="https://www.libav.org/"
+WEB_SITE="https://web.archive.org/web/20221220014926/https://www.libav.org/"
 
 DEPENDS="libav pkg-config"
 WANTED="libav"

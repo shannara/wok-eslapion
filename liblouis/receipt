@@ -6,7 +6,7 @@ CATEGORY="utilities"
 LICENSE="GPL3"
 SHORT_DESC="Open-source braille translator and back-translator."
 MAINTAINER="yuripourre@gmail.com"
-WEB_SITE="http://liblouis.org/"
+WEB_SITE="https://web.archive.org/web/20221220101611/http://liblouis.org/"
 
 TARBALL="$PACKAGE-$VERSION.tar.gz"
 WGET_URL="https://github.com/$PACKAGE/$PACKAGE/releases/download/v$VERSION/$TARBALL"
