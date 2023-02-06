@@ -31,6 +31,9 @@ lzsa2main:
 #ifdef PARANOIA
 	cld
 #endif
+#ifdef FLAT16OUT
+#define RAW_FORMAT
+#endif
 #ifndef RAW_FORMAT
 # if defined(PARANOIA) && !defined(FLAT32) && !defined(FLAT16)
 	xorw	%cx, %cx
@@ -70,7 +73,7 @@ copylp:
 	movsb			// copy block
 	loop	copylp		// handle 64K case
 #  endif
-	jmp	lzsa2block
+	jmp	lzsa2block	// end of block
 lzsa2compressed:
 	jne	lzsa2chunk	// 64Kb block
 # endif
@@ -169,7 +172,7 @@ repeat_match:
 	movw	$MATCH_RUN_LEN+256*MIN_MATCH_SIZE, %cx
 	call	lzsa2len
 #ifdef RAW_FORMAT
-	jz	lzsa2quit	// bail if we hit EOD
+	jcxz	lzsa2quit	// bail if we hit EOD
 #endif
 #if !defined(FLAT32) && !defined(FLAT16OUT)
 	pushw	%ds

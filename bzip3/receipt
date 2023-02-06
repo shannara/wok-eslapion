@@ -1,7 +1,7 @@
 # SliTaz package receipt.
 
 PACKAGE="bzip3"
-VERSION="1.1.4"
+VERSION="1.2.2"
 CATEGORY="utilities"
 TAGS="compression archive"
 SHORT_DESC="High-quality data compressor."

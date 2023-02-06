@@ -29,6 +29,9 @@ lzsa1main:
 #ifdef PARANOIA
 	cld
 #endif
+#ifdef FLAT16OUT
+#define RAW_FORMAT
+#endif
 #ifndef RAW_FORMAT
 # if defined(PARANOIA) && !defined(FLAT32) && !defined(FLAT16)
 	xorw	%cx, %cx
@@ -64,7 +67,7 @@ copylp:
 	movsb			// copy block
 	loop	copylp		// handle 64K case
 #  endif
-	jmp	lzsa1block
+	jmp	lzsa1block	// end of block
 lzsa1compressed:
 	jne	lzsa1chunk	// 64Kb block
 # endif
@@ -104,13 +107,12 @@ lzsa1chunk:			// uncompress chunk
 	.byte	0x3C		// mask lodsb with cmpb $0xAC, %al
 lzsa1ShortOfs:
 	lodsb
-#ifdef RAW_FORMAT
-	orw	%ax, %ax
-	jz	lzsa1quit	// bail if we hit EOD
-#endif
 	xchg	AX, BX		// %bx: match offset  %ax: original token
 	movw	$MATCH_RUN_LEN*256+MIN_MATCH_SIZE, %cx
 	call	lzsa1len
+#ifdef RAW_FORMAT
+	jcxz	lzsa1quit	// bail if we hit EOD
+#endif
 #if !defined(FLAT32) && !defined(FLAT16OUT)
 	pushw	%ds
 	pushw	%si
