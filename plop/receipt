@@ -34,6 +34,8 @@ tune_lzma()
 		shift 2
 	done
 	cp plpbt.bin plop
+	cp plpbt.bin plop.bin
+	dd if=/dev/zero bs=1 count=500 seek=3 conv=notrunc of=plop.bin 2> /dev/null
 	for c in lzma lz4x2 lzsa1x2 lzsa2x2 ; do
 		sed "s|uncompress|un${c%x2}|" < $stuff/unpack.S > unpack.S
 		cp $stuff/pack .
@@ -43,14 +45,14 @@ tune_lzma()
 		asm unpack
 		cp unpack.lst unpack.lst.${c%x2}
 		./pack --build bootloader.bin unpack.bin
-		PACKER=${c%x2} ./pack plpbt.bin plop.${c%x2}
+		PACKER=${c%x2} ./pack plop.bin plop.${c%x2}
 		[ $(stat -c %s plop.${c%x2}) -lt $(stat -c %s plop) ] && cp plop.${c%x2} plop
 		if [ "${c#*x}" = "2" ]; then
 			cp pack.bak pack
 			sed -e "s|^#define DOUBLE_PACKED|#define DOUBLE_PACKED	1 // $i|" -i unpack.S
 			asm unpack
 			./pack --build bootloader.bin unpack.bin
-			PACKER=${c%x2} ./pack plpbt.bin plop.$c
+			PACKER=${c%x2} ./pack plop.bin plop.$c
 			mv unpack.lst unpack.lst.$c
 		fi
 	done
@@ -69,7 +71,7 @@ compile_rules()
 0299	01	font=bios
 029A	00	zoomanimation=off
 EOT
-	tune_lzma 84,mf=bt2 LC 0 PB 0
+	tune_lzma 76,mf=bt2 LC 0 PB 0
 }
 
 # Rules to gen a SliTaz package suitable for Tazpkg.
