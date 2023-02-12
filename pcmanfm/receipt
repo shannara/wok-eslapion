@@ -7,7 +7,7 @@ TAGS="file-manager"
 SHORT_DESC="Light and easy to use file manager."
 MAINTAINER="maintainer@slitaz.org"
 LICENSE="GPL2"
-WEB_SITE="https://sourceforge.net/projects/pcmanfm"
+WEB_SITE="https://sourceforge.net/projects/pcmanfm/"
 
 TARBALL="$PACKAGE-$VERSION.tar.xz"
 WGET_URL="$SF_MIRROR/$PACKAGE/files/$TARBALL"

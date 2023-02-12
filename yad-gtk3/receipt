@@ -7,7 +7,7 @@ TAGS="gtk3"
 SHORT_DESC="Yet Another Dialog (GTK+3)."
 MAINTAINER="devl547@gmail.com"
 LICENSE="GPL3"
-WEB_SITE="https://sourceforge.net/projects/yad-dialog"
+WEB_SITE="https://sourceforge.net/projects/yad-dialog/"
 
 TARBALL="yad-$VERSION.tar.xz"
 WGET_URL="$SF_MIRROR/yad-dialog/$TARBALL"

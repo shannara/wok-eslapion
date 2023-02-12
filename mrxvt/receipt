@@ -7,7 +7,7 @@ TAGS="terminal"
 SHORT_DESC="Terminal emulator with multi-tabs support."
 MAINTAINER="pankso@slitaz.org"
 LICENSE="GPL2"
-WEB_SITE="https://sourceforge.net/projects/materm"
+WEB_SITE="https://sourceforge.net/projects/materm/"
 
 TARBALL="$PACKAGE-$VERSION.tar.gz"
 WGET_URL="$SF_MIRROR/project/materm/mrxvt%20source/$VERSION/$TARBALL"
