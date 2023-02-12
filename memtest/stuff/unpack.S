@@ -5,11 +5,11 @@
 
 #define KEEP_BOOTSECTOR		0
 #define LINUX_HEADER		0
-#define UPDATE_SYSSIZE		1
+#define UPDATE_SYSSIZE		0
 #define FLAT16			1	// lzma case
 #define FLAT16OUT		0
 #define COPYTOHIGHMEM		0
-#define UPDATE_CODE32_START	0
+#define UPDATE_CODE32_START	1
 #define DOUBLE_PACKED		0
 #define SAVEREGS		0 
 #define ELKS			0

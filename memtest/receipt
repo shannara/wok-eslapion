@@ -1,7 +1,7 @@
 # SliTaz package receipt.
 
 PACKAGE="memtest"
-VERSION="5.01"
+VERSION="6.10"
 CATEGORY="base-system"
 SHORT_DESC="Memory failures detection tool."
 MAINTAINER="pascal.bellard@slitaz.org"
@@ -9,9 +9,9 @@ LICENSE="GPL2"
 SOURCE="memtest86+"
 TARBALL="$SOURCE-$VERSION.tar.gz"
 WEB_SITE="https://www.memtest.org/"
-WGET_URL="${WEB_SITE}download/archives/$VERSION/$TARBALL"
+WGET_URL="https://github.com/memtest86plus/memtest86plus/archive/refs/tags/v$VERSION.tar.gz"
 
-BUILD_DEPENDS="xz lz4 lzsa"
+BUILD_DEPENDS="xz lz4 lzsa gcc83"
 
 # What is the latest version available today?
 current_version()
@@ -66,23 +66,12 @@ tune_lzma()
 # Rules to configure and make the package.
 compile_rules()
 {
-	# binutils 2.37 support
-	sed -i 's|\t}|&\n\t/DISCARD/ : { *(*) }|' memtest.bin.lds
-
-	ls $stuff/memtest*-$VERSION-*.patch &&
-	for i in $stuff/memtest*-$VERSION-*.patch ; do
-		patch -p1 < $i
-	done
-	make
-	mv memtest.bin memtest.bin.console
-	tune_lzma memtest.bin.console 218,mf=bt2 LC 2
-	sed -i  -e 's/SERIAL_CONSOLE_DEFAULT 0/SERIAL_CONSOLE_DEFAULT 1/' \
-		-e 's/SERIAL_BAUD_RATE 9600/SERIAL_BAUD_RATE 115200/' config.h
-	make clean
-	make
-	mv memtest.bin memtest.bin.serial
-	tune_lzma memtest.bin.serial 179,mf=bt3 LC 2
-	cp memtest.bin.serial.lzma memtest.packed-115200
+	# Need CPUID instruction (586+ cpu)
+	sed -i 's|64, MT_VERSION "." GIT_HASH|65, MT_VERSION ".SliTaz"|;s|"\.x32"|".586"|' app/display.c
+	sed 's|gcc|gcc-83|' -i build32/Makefile
+	cd build32
+	make memtest.bin
+	tune_lzma memtest.bin 122,mf=bt4 LC 3 PB 2
 } 
 
 
@@ -91,8 +80,7 @@ genpkg_rules()
 {
 	mkdir -p $fs/boot $install/usr/share/doc
 	cp $src/README* $install/usr/share/doc
-	cp $src/FAQ $install/usr/share/doc
-	cp $src/memtest.bin.console.lzma $fs/boot/memtest.exe
+	cp $src/build32/memtest.bin.lzma $fs/boot/memtest.exe
 }
 
 # Pre and post install commands for Tazpkg.
