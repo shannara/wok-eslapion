@@ -67,11 +67,15 @@ tune_lzma()
 compile_rules()
 {
 	# Need CPUID instruction (586+ cpu)
-	sed -i 's|64, MT_VERSION "." GIT_HASH|65, MT_VERSION ".SliTaz"|;s|"\.x32"|".586"|' app/display.c
-	sed 's|gcc|gcc-83|' -i build32/Makefile
+	sed -i 's|64, MT_VERSION "." GIT_HASH|65, MT_VERSION ".SliTaz"|;s|"\.x32"|".386"|' app/display.c
+	sed 's|gcc|gcc-83|;s|march=i586|march=i486|' -i build32/Makefile
+	patch -p0 < $stuff/memtest86\+-6-386.patch
 	cd build32
+	make boot/startup.o
+	objdump -t boot/startup.o | \
+	awk '/patch/ { print "sed -i \"s|" $5 "|0x" $1 "|\" ../boot/setup.S" }' | sh
 	make memtest.bin
-	tune_lzma memtest.bin 122,mf=bt4 LC 3 PB 2
+	tune_lzma memtest.bin 161,mf=bt2 LC 3 PB 2
 } 
 
 
