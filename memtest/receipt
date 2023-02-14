@@ -75,7 +75,7 @@ compile_rules()
 	objdump -t boot/startup.o | \
 	awk '/patch/ { print "sed -i \"s|" $5 "|0x" $1 "|\" ../boot/setup.S" }' | sh
 	make memtest.bin
-	tune_lzma memtest.bin 161,mf=bt2 LC 3 PB 2
+	tune_lzma memtest.bin 208,mf=bt2 LC 3 PB 2
 } 
 
 
