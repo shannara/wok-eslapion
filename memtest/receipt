@@ -66,7 +66,6 @@ tune_lzma()
 # Rules to configure and make the package.
 compile_rules()
 {
-	# Need CPUID instruction (586+ cpu)
 	sed -i 's|64, MT_VERSION "." GIT_HASH|65, MT_VERSION ".SliTaz"|;s|"\.x32"|".386"|' app/display.c
 	sed 's|gcc|gcc-83|;s|march=i586|march=i486|' -i build32/Makefile
 	patch -p0 < $stuff/memtest86\+-6-386.patch
