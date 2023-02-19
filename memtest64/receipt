@@ -10,6 +10,8 @@ TARBALL="$PACKAGE-$VERSION.zip"
 WEB_SITE="https://www.memtest.org/"	# https://github.com/memtest86plus/memtest86plus/
 WGET_URL="https://memtest.org/download/v$VERSION/mt86plus_${VERSION}.binaries.zip"
 
+BUILD_DEPENDS="xz lz4 lzsa"
+
 # What is the latest version available today?
 current_version()
 {
