@@ -1,7 +1,9 @@
 # SliTaz package receipt.
 
 PACKAGE="gvim"
-VERSION="8.2"
+VERSION="9.0.0133"
+basever=${VERSION%.*}
+basever=${basever/./}
 CATEGORY="editors"
 TAGS="text-editor"
 SHORT_DESC="Advanced text editor, with gtk+ GUI."
@@ -10,8 +12,8 @@ LICENSE="other"
 WEB_SITE="https://www.vim.org/"
 
 SOURCE="vim"
-TARBALL="$SOURCE-$VERSION.tar.bz2"
-WGET_URL="https://ftp.nluug.nl/pub/vim/unix/$TARBALL"
+TARBALL="$SOURCE-$VERSION.tar.gz"
+WGET_URL="https://github.com/$SOURCE/$SOURCE/archive/v$VERSION.tar.gz"
 
 PROVIDES="xxd"
 DEPENDS="gtk+ ncurses xorg-libXau xorg-libXdmcp xorg-libXt"
@@ -53,7 +55,7 @@ compile_rules()
 
 	make						\
 		VIMRCLOC=/etc/vim			\
-		VIMRUNTIMEDIR=/usr/share/vim/vim82	\
+		VIMRUNTIMEDIR=/usr/share/vim/vim$basever\
 		MAKE="make -e" &&
 	make DESTDIR=$DESTDIR install
 
@@ -81,14 +83,16 @@ post_install()
 	if [ ! "$cmd" = '/usr/bin/vim' ]
 	  then
 		echo ""
-		echo "**** Actual VI link : $cmd"
+		echo "**** Actual vi link : $cmd"
 		echo ""
-		echo -n "Do you want vim  for /bin/vi (y/N) ? : "; read -t 30 answer
+		echo -n "Do you want vim  for /bin/vi (y/N) ? : "
+		read -t 30 answer
 		if [ "$answer" = 'y' ]
 		  then
 			echo ""
 			echo -n "Removing vi link to make a new one pointing on /usr/bin/vim..."
-			rm "$1/bin/vi" && ln -sf /usr/bin/vim "$1/bin/vi"
+			rm "$1/bin/vi" &&
+			ln -sf /usr/bin/vim "$1/bin/vi"
 			status
 		  else
 			echo ""
@@ -99,6 +103,6 @@ post_install()
 
 post_remove()
 {
-	# restore previous symlink
+	# restore previous symbolic link
 	ln -sf busybox "$1/bin/vi"
 }
