@@ -1,0 +1,17 @@
+# SliTaz package receipt.
+
+PACKAGE="libtermkey-dev"
+VERSION="0.22"
+CATEGORY="development"
+SHORT_DESC="Library for easy processing of keyboard entry from terminal-based programs - development files."
+MAINTAINER="maintainer@slitaz.org"
+LICENSE="MIT"
+WEB_SITE="http://www.leonerd.org.uk/code/"
+
+WANTED="libtermkey"
+
+# Rules to gen a SliTaz package suitable for Tazpkg.
+genpkg_rules()
+{
+	get_dev_files
+}
