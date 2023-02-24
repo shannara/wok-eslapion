@@ -1,0 +1,17 @@
+# SliTaz package receipt.
+
+PACKAGE="libvterm-dev"
+VERSION="0.3"
+CATEGORY="development"
+SHORT_DESC="Abstract library implementation of a VT220/xterm/ECMA-48 terminal emulator - development files."
+MAINTAINER="maintainer@slitaz.org"
+LICENSE="MIT"
+WEB_SITE="http://www.leonerd.org.uk/code/libvterm/"
+
+WANTED="libvterm"
+
+# Rules to gen a SliTaz package suitable for Tazpkg.
+genpkg_rules()
+{
+	get_dev_files
+}
