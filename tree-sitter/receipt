@@ -1,0 +1,25 @@
+# SliTaz package receipt.
+
+PACKAGE="tree-sitter"
+VERSION="0.20.7"
+CATEGORY="development"
+SHORT_DESC="An incremental parsing system for programming tools."
+MAINTAINER="maintainer@slitaz.org"
+LICENSE="MIT"
+WEB_SITE="https://tree-sitter.github.io/tree-sitter/"
+
+TARBALL="$PACKAGE-$VERSION.tar.gz"
+WGET_URL="https://github.com/$PACKAGE/$PACKAGE/archive/refs/tags/v$VERSION.tar.gz"
+
+# Rules to configure and make the package.
+compile_rules()
+{
+	make	PREFIX=/usr &&
+	make	install PREFIX=/usr
+}
+
+# Rules to gen a SliTaz package suitable for Tazpkg.
+genpkg_rules()
+{
+	cook_copy_files	*.so*
+}
