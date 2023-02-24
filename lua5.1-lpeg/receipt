@@ -1,0 +1,31 @@
+# SliTaz package receipt.
+
+PACKAGE="lua5.1-lpeg"
+VERSION="1.0.2"
+CATEGORY="libs"
+TAGS="lua"
+SHORT_DESC="Pattern-matching library for Lua."
+MAINTAINER="maintainer@slitaz.org"
+LICENSE="MIT"
+WEB_SITE="http://www.inf.puc-rio.br/~roberto/lpeg/"
+
+SOURCE="lpeg"
+TARBALL="$PACKAGE-$VERSION.tar.gz"
+WGET_URL="${WEB_SITE}$SOURCE-$VERSION.tar.gz"
+
+SUGGESTED="lua5.1"
+BUILD_DEPENDS="lua5.1-dev"
+
+# Rules to configure and make the package.
+compile_rules()
+{
+	make LUADIR=/usr/include/lua/5.1
+}
+
+# Rules to gen a SliTaz package suitable for Tazpkg.
+genpkg_rules()
+{
+	mkdir -p $fs/usr/lib/lua/5.1
+	cp -a	$src/lpeg.so	$fs/usr/lib/lua/5.1
+	cp -a	$src/re.lua	$fs/usr/lib/lua/5.1
+}
