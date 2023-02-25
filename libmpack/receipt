@@ -1,0 +1,29 @@
+# SliTaz package receipt.
+
+PACKAGE="libmpack"
+VERSION="1.0.5"
+CATEGORY="libs"
+SHORT_DESC="Simple implementation of msgpack in C."
+MAINTAINER="maintainer@slitaz.org"
+LICENSE="MIT"
+WEB_SITE="https://github.com/libmpack/libmpack"
+
+TARBALL="$PACKAGE-$VERSION.tar.gz"
+WGET_URL="${WEB_SITE}/archive/$VERSION.tar.gz"
+
+BUILD_DEPENDS="libtool"
+
+# Rules to configure and make the package.
+compile_rules()
+{
+	make &&
+	make	install			\
+		DESTDIR="$DESTDIR"	\
+		PREFIX=/usr
+}
+
+# Rules to gen a SliTaz package suitable for Tazpkg.
+genpkg_rules()
+{
+	cook_copy_files	*.so*
+}
