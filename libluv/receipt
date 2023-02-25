@@ -36,3 +36,4 @@ genpkg_rules()
 {
 	cook_copy_files	*.so*
 }
+
