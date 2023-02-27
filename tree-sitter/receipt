@@ -11,6 +11,13 @@ WEB_SITE="https://tree-sitter.github.io/tree-sitter/"
 TARBALL="$PACKAGE-$VERSION.tar.gz"
 WGET_URL="https://github.com/$PACKAGE/$PACKAGE/archive/refs/tags/v$VERSION.tar.gz"
 
+# What is the latest version available today?
+current_version()
+{
+	wget -O - ${WGET_URL%/arch*}/releases 2>/dev/null | \
+	sed '/archive.*tar/!d;s|.*/v*\(.*\).tar.*|\1|;q'
+}
+
 # Rules to configure and make the package.
 compile_rules()
 {

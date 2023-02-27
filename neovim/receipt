@@ -21,6 +21,13 @@ BUILD_DEPENDS="cmake gettext gettext-tools libluv-dev libtermkey-dev
 
 CONFIG_FILES="/usr/share/nvim/sysinit.vim"
 
+# What is the latest version available today?
+current_version()
+{
+	wget -O - ${WGET_URL%/arch*}/releases 2>/dev/null | \
+	sed '/archive.*tar/!d;s|.*/v*\(.*\).tar.*|\1|;q'
+}
+
 # Rules to configure and make the package.
 compile_rules()
 {

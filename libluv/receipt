@@ -15,6 +15,13 @@ WGET_URL="$WEB_SITE/releases/download/${VERSION%.*}-${VERSION: -1}/luv-${VERSION
 DEPENDS="libuv"
 BUILD_DEPENDS="cmake libuv-dev luajit-dev ninja"
 
+# What is the latest version available today?
+current_version()
+{
+	wget -O - ${WGET_URL%/arch*}/releases 2>/dev/null | \
+	sed '/archive.*tar/!d;s|.*/v*\(.*\).tar.*|\1|;s|-|.|;q'
+}
+
 # Rules to configure and make the package.
 compile_rules()
 {
@@ -26,7 +33,7 @@ compile_rules()
 		-DLUA_BUILD_TYPE=System		\
 		-DBUILD_MODULE=OFF		\
 		-DBUILD_SHARED_LIBS=ON		\
-		-DBUILD_STATIC_LIBS=OFF
+		-DBUILD_STATIC_LIBS=ON
 	cmake	--build _build
 	DESTDIR="$DESTDIR" cmake --install _build
 }
