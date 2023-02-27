@@ -18,6 +18,13 @@ BUILD_DEPENDS="py3k-dev py3k-setuptools_scm"
 
 HOST_ARCH="i486 arm"
 
+# What is the latest version available today?
+current_version()
+{
+	wget -O - $WEB_SITE 2>/dev/null | \
+	sed '/release_/!d;/project/!d;s|.*six/||;s|/.*||;q'
+}
+
 # Rules to configure and make the package.
 compile_rules()
 {
