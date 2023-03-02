@@ -1,7 +1,7 @@
 # SliTaz package receipt.
 
 PACKAGE="aspell-pl"
-VERSION="6.0_20230101-0"
+VERSION="6.0_20230301-0"
 CATEGORY="system-tools"
 SHORT_DESC="Polish aspell dictionary."
 MAINTAINER="paul@slitaz.org"
@@ -10,7 +10,7 @@ WEB_SITE="http://aspell.net/"
 
 SOURCE="sjp-aspell6-pl"
 TARBALL="$SOURCE-$VERSION.tar.bz2"
-WGET_URL="https://sjp.pl/sl/ort/$TARBALL"
+WGET_URL="https://web.archive.org/web/20230301175948/https://sjp.pl/sl/ort/$TARBALL"
 
 DEPENDS="aspell"
 BUILD_DEPENDS="aspell aspell-dev"
@@ -18,7 +18,7 @@ BUILD_DEPENDS="aspell aspell-dev"
 # What is the latest version available today?
 current_version()
 {
-	wget -O - ${WGET_URL%/*} 2>/dev/null | \
+	wget -O - https://sjp.pl/sl/ort/ 2>/dev/null | \
 	sed "/$SOURCE/!d;s|.*$SOURCE-\\(.*\\).tar.*\".*|\\1|;q" 
 }
 
