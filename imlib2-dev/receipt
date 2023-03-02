@@ -1,12 +1,12 @@
 # SliTaz package receipt.
 
 PACKAGE="imlib2-dev"
-VERSION="1.8.0"
+VERSION="1.10.0"
 CATEGORY="development"
-SHORT_DESC="Imlib graphic library - development files."
+SHORT_DESC="Imlib graphics library - development files."
 MAINTAINER="pankso@slitaz.org"
 LICENSE="GPL LGPL2"
-WEB_SITE="https://www.enlightenment.org/"
+WEB_SITE="https://sourceforge.net/projects/enlightenment/"
 
 DEPENDS="imlib2 pkg-config"
 WANTED="imlib2"
@@ -26,6 +26,4 @@ genpkg_rules()
 	cp -a $install/usr/lib/imlib2/loaders/*.*a \
 						$fs/usr/lib/imlib2/loaders
 	cp -a $install/usr/include		$fs/usr
-	# 1.8.0 not created
-#	cp -a $install/usr/bin/imlib2-config	$fs/usr/bin
 }
