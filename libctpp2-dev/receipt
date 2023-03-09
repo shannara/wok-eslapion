@@ -6,7 +6,7 @@ CATEGORY="development"
 SHORT_DESC="Template engine completely written in C++, development files."
 MAINTAINER="pascal.bellard@slitaz.org"
 LICENSE="BSD"
-WEB_SITE="http://ctpp.havoc.ru/en/"
+WEB_SITE="https://web.archive.org/web/20180803011303/http://ctpp.havoc.ru/en/"
 
 WANTED="libctpp2"
 DEPENDS="libctpp2"

@@ -6,10 +6,10 @@ CATEGORY="system-tools"
 SHORT_DESC="Dutch aspell dictionary."
 MAINTAINER="paul@slitaz.org"
 LICENSE="GPL"
-WEB_SITE="ftp://ftp.gnu.org/gnu/aspell/dict/0index.html"
+WEB_SITE="https://ftp.gnu.org/gnu/aspell/dict/0index.html"
 
 TARBALL="$PACKAGE-${VERSION%.*}-${VERSION##*.}.tar.bz2"
-WGET_URL="ftp://ftp.gnu.org/gnu/aspell/dict/nl/$TARBALL"
+WGET_URL="https://ftp.gnu.org/gnu/aspell/dict/nl/$TARBALL"
 
 DEPENDS="aspell"
 BUILD_DEPENDS="aspell aspell-dev"

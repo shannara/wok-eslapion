@@ -6,7 +6,7 @@ CATEGORY="graphics"
 SHORT_DESC="A fast and easy painting application for digital painters, with brush dynamics"
 MAINTAINER="slaxemulator@gmail.com"
 LICENSE="GPL2"
-WEB_SITE="http://mypaint.org/"
+WEB_SITE="https://web.archive.org/web/20230116050447/http://mypaint.org/" 
 TARBALL="$PACKAGE-$VERSION.tar.bz2"
 WGET_URL="https://github.com/mypaint/mypaint/releases/download/v$VERSION/$TARBALL"
 

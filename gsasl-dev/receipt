@@ -6,7 +6,7 @@ CATEGORY="development"
 SHORT_DESC="Simple Authentication and Security Layer, development files."
 MAINTAINER="pascal.bellard@slitaz.org"
 LICENSE="GPL3"
-WEB_SITE="https://www.gnu.org/software/$PACKAGE/"
+WEB_SITE="https://www.gnu.org/software/gsasl/"
 
 DEPENDS="pkg-config"
 WANTED="gsasl"

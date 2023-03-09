@@ -6,11 +6,11 @@ CATEGORY="system-tools"
 SHORT_DESC="Indonesian aspell dictionary."
 MAINTAINER="erjo@slitaz.org"
 LICENSE="GPL2"
-WEB_SITE="ftp://ftp.gnu.org/gnu/aspell/dict/0index.html"
+WEB_SITE="https://ftp.gnu.org/gnu/aspell/dict/0index.html"
 
 SOURCE="aspell5-id"
 TARBALL="$SOURCE-${VERSION%.*}-${VERSION##*.}.tar.bz2"
-WGET_URL="ftp://ftp.gnu.org/gnu/aspell/dict/id/$TARBALL"
+WGET_URL="https://ftp.gnu.org/gnu/aspell/dict/id/$TARBALL"
 
 DEPENDS="aspell"
 BUILD_DEPENDS="aspell aspell-dev"

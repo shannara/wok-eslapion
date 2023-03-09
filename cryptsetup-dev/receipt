@@ -6,7 +6,7 @@ CATEGORY="development"
 SHORT_DESC="cryptsetup library - development files."
 MAINTAINER="b1+slitaz@nagel.org"
 LICENSE="GPL2"
-WEB_SITE="https://gitlab.com/$PACKAGE/$PACKAGE"
+WEB_SITE="https://gitlab.com/cryptsetup/cryptsetup"
 
 DEPENDS="cryptsetup pkg-config"
 WANTED="cryptsetup"

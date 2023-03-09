@@ -6,11 +6,11 @@ CATEGORY="system-tools"
 SHORT_DESC="Russian aspell dictionary."
 MAINTAINER="erjo@slitaz.org"
 LICENSE="other"
-WEB_SITE="ftp://ftp.gnu.org/gnu/aspell/dict/0index.html"
+WEB_SITE="https://ftp.gnu.org/gnu/aspell/dict/0index.html"
 
 SOURCE="aspell6-ru"
 TARBALL="$SOURCE-${VERSION%.*}-${VERSION##*.}.tar.bz2"
-WGET_URL="ftp://ftp.gnu.org/gnu/aspell/dict/ru/$TARBALL"
+WGET_URL="https://ftp.gnu.org/gnu/aspell/dict/ru/$TARBALL"
 
 DEPENDS="aspell"
 BUILD_DEPENDS="aspell aspell-dev"

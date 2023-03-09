@@ -93,8 +93,7 @@ post_install()
 	! grep -qs 'Check memory' $1/boot/isolinux/isolinux.cfg && sed -i \
 's|LABEL md5|LABEL memtest mem ram\
 	MENU LABEL Check memory\
-	COM32 c32box.c32\
-	APPEND linux /boot/memtest.exe\
+	KERNEL /boot/memtest.exe\
 \n&|' $1/boot/isolinux/isolinux.cfg
 	true
 }

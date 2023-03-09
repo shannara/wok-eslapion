@@ -79,12 +79,10 @@ genpkg_rules()
 post_install()
 {
 	[ -s $1/boot/isolinux/isolinux.cfg ] &&
-	ln $1/boot/memtest64.exe $1/boot/memtest.exe64 &&
-	! grep -qs 'Check memory' $1/boot/isolinux/isolinux.cfg && sed -i \
-'s|LABEL md5|LABEL memtest mem ram\
-	MENU LABEL Check memory\
-	COM32 c32box.c32\
-	APPEND linux /boot/memtest.exe\
+	! grep -qs 'Check 64 bits memory' $1/boot/isolinux/isolinux.cfg && sed -i \
+'s|LABEL md5|LABEL memtest64 mem64 ram64\
+	MENU LABEL Check 64 bits memory\
+	KERNEL /boot/memtest64.exe\
 \n&|' $1/boot/isolinux/isolinux.cfg
 	true
 }

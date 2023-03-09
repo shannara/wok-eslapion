@@ -6,7 +6,7 @@ CATEGORY="development"
 SHORT_DESC="Perl extensionHTTP::Server::Simple."
 MAINTAINER="pascal.bellard@slitaz.org"
 LICENSE="GPL"
-WEB_SITE="https://metacpan.org/release/HTTP-Server-Simple"
+WEB_SITE="https://metacpan.org/dist/HTTP-Server-Simple"
 
 SOURCE="HTTP-Server-Simple"
 TARBALL="$SOURCE-$VERSION.tar.gz"

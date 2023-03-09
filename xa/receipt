@@ -7,7 +7,7 @@ TAGS="cross assembler 6502"
 SHORT_DESC="6502 cross assembler."
 MAINTAINER="pascal.bellard@slitaz.org"
 LICENSE="GPL2"
-WEB_SITE="https://www.floodgap.com/retrotech/xa/"
+WEB_SITE="https://www.floodgap.com/retrotech/unsupported/xa/"
 
 TARBALL="$PACKAGE-$VERSION.tar.gz"
 WGET_URL="${WEB_SITE}dists/$TARBALL"

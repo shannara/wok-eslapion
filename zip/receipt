@@ -8,7 +8,7 @@ MAINTAINER="pankso@slitaz.org"
 LICENSE="other"
 TARBALL="$PACKAGE${VERSION//./}.tgz"
 WEB_SITE="https://infozip.sourceforge.net/"
-WGET_URL="ftp://ftp.info-zip.org/pub/infozip/src/$TARBALL"
+WGET_URL="https://www.glaver.org/infozip/src/$TARBALL"
 TAGS="archive compression"
 
 # What is the latest version available today?

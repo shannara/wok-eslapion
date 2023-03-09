@@ -6,11 +6,11 @@ CATEGORY="system-tools"
 SHORT_DESC="Brazilian aspell dictionary."
 MAINTAINER="paul@slitaz.org"
 LICENSE="LGPL2.1"
-WEB_SITE="ftp://ftp.gnu.org/gnu/aspell/dict/0index.html"
+WEB_SITE="https://ftp.gnu.org/gnu/aspell/dict/0index.html"
 
 SOURCE="aspell6-pt_BR"
 TARBALL="$SOURCE-${VERSION//./-}.tar.bz2"
-WGET_URL="ftp://ftp.gnu.org/gnu/aspell/dict/pt_BR/$TARBALL"
+WGET_URL="https://ftp.gnu.org/gnu/aspell/dict/pt_BR/$TARBALL"
 
 DEPENDS="aspell"
 BUILD_DEPENDS="aspell-dev"

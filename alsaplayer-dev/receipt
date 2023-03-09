@@ -7,7 +7,7 @@ SHORT_DESC="Alsa GTK+ PCM player devel files."
 MAINTAINER="pankso@slitaz.org"
 LICENSE="GPL3"
 WANTED="alsaplayer"
-WEB_SITE="http://www.alsaplayer.org/"
+WEB_SITE="https://alsaplayer.sourceforge.net/"
 HOST_ARCH="i486 arm"
 
 DEPENDS="alsaplayer pkg-config"

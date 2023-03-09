@@ -6,7 +6,7 @@ CATEGORY="development"
 SHORT_DESC="Abstract Data Types development files."
 MAINTAINER="pascal.bellard@slitaz.org"
 LICENSE="LGPL2.1"
-WEB_SITE="http://www.vergenet.net/linux/vanessa"
+WEB_SITE="https://projects.horms.net/projects/vanessa/"
 WANTED="vanessa_adt"
 
 DEPENDS="vanessa_adt"

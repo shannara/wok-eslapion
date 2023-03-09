@@ -9,7 +9,7 @@ LICENSE="GPL2"
 WEB_SITE="https://www.chocolate-doom.org/wiki/index.php/Chocolate_Doom"
 
 TARBALL="$PACKAGE-$VERSION.tar.gz"
-WGET_URL="https://wwww.chocolate-doom.org/downloads/$VERSION/$TARBALL"
+WGET_URL="https://www.chocolate-doom.org/downloads/$VERSION/$TARBALL"
 
 DEPENDS="libsamplerate libsdl2 libsdl2-mixer libsdl2-net"
 BUILD_DEPENDS="libsdl2-dev libsdl2-mixer-dev  libsdl2-net-dev"

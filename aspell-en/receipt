@@ -6,11 +6,11 @@ CATEGORY="system-tools"
 SHORT_DESC="English aspell dictionary."
 MAINTAINER="paul@slitaz.org"
 LICENSE="PublicDomain"
-WEB_SITE="ftp://ftp.gnu.org/gnu/aspell/dict/0index.html"
+WEB_SITE="https://ftp.gnu.org/gnu/aspell/dict/0index.html"
 
 SOURCE="aspell6-en"
 TARBALL="$SOURCE-${VERSION%.*}-${VERSION##*.}.tar.bz2"
-WGET_URL="ftp://ftp.gnu.org/gnu/aspell/dict/en/$TARBALL"
+WGET_URL="https://ftp.gnu.org/gnu/aspell/dict/en/$TARBALL"
 
 DEPENDS="aspell"
 BUILD_DEPENDS="aspell-dev"

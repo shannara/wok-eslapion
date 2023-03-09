@@ -6,7 +6,7 @@ CATEGORY="development"
 SHORT_DESC="Library for making brushstrokes - localised messages."
 MAINTAINER="maintainer@slitaz.org"
 LICENSE="ISC"
-WEB_SITE="http://mypaint.org/"
+WEB_SITE="https://web.archive.org/web/20230116050447/http://mypaint.org/"
 
 WANTED="libmypaint"
 

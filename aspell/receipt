@@ -10,7 +10,7 @@ LICENSE="LGPL2"
 WEB_SITE="http://aspell.net/"
 
 TARBALL="$PACKAGE-$VERSION.tar.gz"
-WGET_URL="ftp://ftp.gnu.org/gnu/aspell/$TARBALL"
+WGET_URL="https://ftp.gnu.org/gnu/aspell/$TARBALL"
 
 DEPENDS="ncursesw"
 BUILD_DEPENDS="libtinfo ncursesw-dev"
