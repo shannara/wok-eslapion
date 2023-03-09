@@ -6,7 +6,7 @@ CATEGORY="libdevel"
 LICENSE="GPL3"
 SHORT_DESC="A document viewer for MATE."
 MAINTAINER="yuripourre@gmail.com"
-WEB_SITE="http://www.mate-desktop.org/"
+WEB_SITE="https://www.mate-desktop.org/"
 WANTED="atril"
 DEPENDS="atril pkg-config"
 

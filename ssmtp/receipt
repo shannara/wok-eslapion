@@ -7,7 +7,7 @@ SHORT_DESC="Extremely simple MTA to get mail off the system to a mailhub."
 MAINTAINER="rocky@slitaz.org"
 LICENSE="GPL2"
 TARBALL="${PACKAGE}_${VERSION}.orig.tar.bz2"
-WEB_SITE="http://packages.debian.org/stable/mail/ssmtp"
+WEB_SITE="https://packages.debian.org/stable/mail/ssmtp"
 WGET_URL="http://ftp.debian.org/debian/pool/main/s/ssmtp/$TARBALL"
 CONFIG_FILES="/etc/ssmtp/ssmtp.conf /etc/ssmtp/revaliases"
 

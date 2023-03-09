@@ -6,7 +6,7 @@ CATEGORY="non-free"
 SHORT_DESC="Firmware files for all rt2x00 modules."
 MAINTAINER="slaxemulator@gmail.com"
 LICENSE="other"
-WEB_SITE="http://git.kernel.org/cgit/linux/kernel/git/firmware/linux-firmware.git"
+WEB_SITE="https://git.kernel.org/cgit/linux/kernel/git/firmware/linux-firmware.git"
 WANTED="firmware"
 PROVIDE="firmware-rt73 firmware-rt2561 firmware-rt2661 firmware-rt2860 \
 firmware-rt2870 firmware-rt3070 firmware-rt3071 firmware-rt3090"

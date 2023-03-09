@@ -7,7 +7,7 @@ SHORT_DESC="The reverse engineering framework."
 MAINTAINER="pascal.bellard@slitaz.org"
 LICENSE="GPL3 LGPL3"
 TARBALL="$PACKAGE-$VERSION.tar.gz"
-WEB_SITE="http://radare.org/"
+WEB_SITE="https://radare.org/"
 WGET_URL="https://github.com/radareorg/radare2/archive/$VERSION.tar.gz"
 
 current_version()

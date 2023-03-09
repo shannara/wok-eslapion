@@ -8,7 +8,7 @@ SHORT_DESC="Busybox for SlisH basic chroot."
 MAINTAINER="pankso@slitaz.org"
 LICENSE="GPL2"
 TARBALL="$SOURCE-$VERSION.tar.bz2"
-WEB_SITE="http://www.busybox.net/"
+WEB_SITE="https://busybox.net/"
 
 # Rules to configure and make the package.
 #

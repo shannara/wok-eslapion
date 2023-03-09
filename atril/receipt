@@ -6,7 +6,7 @@ CATEGORY="utilities"
 LICENSE="GPL3"
 SHORT_DESC="A document viewer for MATE. Based on evince"
 MAINTAINER="yuripourre@gmail.com"
-WEB_SITE="http://www.mate-desktop.org/"
+WEB_SITE="https://www.mate-desktop.org/"
 TARBALL="$PACKAGE-$VERSION.tar.gz"
 WGET_URL="https://github.com/mate-desktop/$PACKAGE/archive/$TARBALL"
 

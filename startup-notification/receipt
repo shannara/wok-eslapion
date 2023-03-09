@@ -7,7 +7,7 @@ SHORT_DESC="Startup notification protocol"
 MAINTAINER="erjo@slitaz.org"
 LICENSE="LGPL2"
 TARBALL="$PACKAGE-$VERSION.tar.gz"
-WEB_SITE="http://freedesktop.org/software/startup-notification/releases/"
+WEB_SITE="https://freedesktop.org/software/startup-notification/releases/"
 WGET_URL="${WEB_SITE}$TARBALL"
 HOST_ARCH="i486 arm"
 

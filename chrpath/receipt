@@ -6,7 +6,7 @@ CATEGORY="misc"
 SHORT_DESC="Change or delete the rpath or runpath in ELF files"
 MAINTAINER="slaxemulator@gmail.com"
 LICENSE="GPL2"
-WEB_SITE="http://packages.debian.org/chrpath"
+WEB_SITE="https://packages.debian.org/chrpath"
 
 TARBALL="${PACKAGE}_${VERSION}.orig.tar.gz"
 WGET_URL="http://ftp.debian.org/debian/pool/main/c/$PACKAGE/$TARBALL"

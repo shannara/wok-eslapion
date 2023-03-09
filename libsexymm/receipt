@@ -7,7 +7,7 @@ SHORT_DESC="Gtkmm binding for libsexy."
 MAINTAINER="pankso@slitaz.org"
 LICENSE="LGPL2.1"
 TARBALL="$PACKAGE-$VERSION.tar.gz"
-WEB_SITE="http://osiris.chipx86.com/projects/libsexy/"
+WEB_SITE="https://osiris.chipx86.com/projects/libsexy/"
 WGET_URL="https://releases.chipx86.com/libsexy/libsexymm/$TARBALL"
 
 DEPENDS="glibmm libgiomm cairomm gtkmm libsexy libsigc++"

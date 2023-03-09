@@ -8,7 +8,7 @@ MAINTAINER="slaxemulator@gmail.com"
 LICENSE="GPL2"
 DEPENDS="linux"
 WANTED="linux"
-WEB_SITE="http://kernel.org"
+WEB_SITE="https://kernel.org/"
 
 # Modules paths and list
 MOD_PATH="lib/modules/$VERSION-slitaz/kernel"

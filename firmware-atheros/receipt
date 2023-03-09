@@ -7,7 +7,7 @@ SHORT_DESC="Firmware files for atheros modules."
 MAINTAINER="mojo@slitaz.org"
 LICENSE="other"
 DEPENDS="linux-wireless"
-WEB_SITE="http://git.kernel.org/cgit/linux/kernel/git/firmware/linux-firmware.git"
+WEB_SITE="https://git.kernel.org/cgit/linux/kernel/git/firmware/linux-firmware.git"
 WANTED="firmware"
 
 # Rules to gen a SliTaz package suitable for Tazpkg.

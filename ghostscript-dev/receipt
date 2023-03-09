@@ -7,7 +7,7 @@ SHORT_DESC="Ghostscript development files."
 MAINTAINER="jozee@slitaz.org"
 LICENSE="GPL3"
 WANTED="ghostscript"
-WEB_SITE="http://ghostscript.com/" 
+WEB_SITE="https://ghostscript.com/" 
 
 # Rules to gen a SliTaz package suitable for Tazpkg.
 genpkg_rules()

@@ -9,7 +9,7 @@ LICENSE="MIT"
 SOURCE="docbook-xml"
 TARBALL="${SOURCE}-${VERSION}.zip"
 WEB_SITE="http://www.oasis-open.org/docbook/"
-WGET_URL="http://www.docbook.org/xml/$VERSION/$TARBALL"
+WGET_URL="https://www.docbook.org/xml/$VERSION/$TARBALL"
 
 DEPENDS="libxml2-tools libxml2"
 

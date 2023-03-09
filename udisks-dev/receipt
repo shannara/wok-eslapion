@@ -6,7 +6,7 @@ CATEGORY="development"
 SHORT_DESC="The Udisks development files."
 MAINTAINER="pankso@slitaz.org"
 LICENSE="GPL2"
-WEB_SITE="http://www.freedesktop.org/wiki/Software/udisks"
+WEB_SITE="https://www.freedesktop.org/wiki/Software/udisks"
 
 DEPENDS="pkg-config udisks"
 WANTED="udisks"

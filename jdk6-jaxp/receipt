@@ -7,7 +7,7 @@ SHORT_DESC="A component of Sun's jdk6 we use to cook icedtea6 (empty package)"
 MAINTAINER="gokhlayeh@slitaz.org"
 LICENSE="GPL2"
 TARBALL="$PACKAGE-$VERSION.zip"
-WEB_SITE="http://java.sun.com"
+WEB_SITE="https://java.sun.com/"
 WGET_URL="http://icedtea.wildebeest.org/download/drops/$TARBALL"
 COOK_OPT="!unpack !repack_src !fs"
 

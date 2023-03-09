@@ -6,7 +6,7 @@ CATEGORY="misc"
 SHORT_DESC="A defragmentation tool."
 MAINTAINER="pascal.bellard@slitaz.org"
 LICENSE="GPL3"
-WEB_SITE="http://vleu.net/shake/"
+WEB_SITE="https://vleu.net/shake/"
 
 TARBALL="$PACKAGE-$VERSION.tar.gz"
 WGET_URL="https://github.com/unbrice/$PACKAGE/archive/v$VERSION.tar.gz"

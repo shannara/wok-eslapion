@@ -6,7 +6,7 @@ CATEGORY="utilities"
 LICENSE="GPL3"
 SHORT_DESC="PolicyKit integration for the MATE desktop."
 MAINTAINER="yuripourre@gmail.com"
-WEB_SITE="http://www.mate-desktop.org/"
+WEB_SITE="https://www.mate-desktop.org/"
 WANTED="mate-polkit"
 TAGS="MATE"
 

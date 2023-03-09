@@ -7,7 +7,7 @@ SHORT_DESC="Window manager"
 MAINTAINER="al.bobylev@gmail.com"
 LICENSE="GPL2"
 TARBALL="$PACKAGE-$VERSION.tar.bz2"
-WEB_SITE="http://blogs.gnome.org/metacity/"
+WEB_SITE="https://blogs.gnome.org/metacity/"
 WGET_URL="http://ftp.acc.umu.se/pub/gnome/sources/metacity/${VERSION%.*}/$TARBALL"
 
 DEPENDS="gsettings-desktop-schemas libgio glib gtk+ xorg-libXcomposite \

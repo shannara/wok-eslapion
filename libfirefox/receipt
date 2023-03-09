@@ -7,7 +7,7 @@ SHORT_DESC="firefox/thunderbird common files"
 MAINTAINER="jozee@slitaz.org"
 LICENSE="MPL2"
 WANTED="firefox"
-WEB_SITE="http://www.mozilla.org/"
+WEB_SITE="https://www.mozilla.org/"
 
 DEPENDS="gtk+ sqlite dbus dbus-glib glib jpeg xorg-libX11 xorg-libXdamage \
 alsa-lib xorg-libXt"

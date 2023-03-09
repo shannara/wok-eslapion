@@ -6,7 +6,7 @@ CATEGORY="development"
 SHORT_DESC="Electronic Design Automation software; from prototype to product."
 MAINTAINER="pankso@slitaz.org"
 LICENSE="GPL2 GPL3 CC-BY-SA"
-WEB_SITE="http://fritzing.org"
+WEB_SITE="https://fritzing.org"
 
 TARBALL="$PACKAGE-$VERSION.tar.gz"
 WGET_URL="https://github.com/$PACKAGE/fritzing-app/archive/$VERSION.tar.gz"

@@ -6,7 +6,7 @@ CATEGORY="meta"
 SHORT_DESC="MATE X11 Desktop Environement"
 MAINTAINER="pankso@gmail.com"
 LICENSE="GPL3"
-WEB_SITE="http://www.mate-desktop.org/"
+WEB_SITE="https://www.mate-desktop.org/"
 TAGS="MATE"
 
 SUGGESTED="mate-screensaver"

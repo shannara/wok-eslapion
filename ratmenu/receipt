@@ -6,7 +6,7 @@ CATEGORY="x-window"
 SHORT_DESC="Menu generator created for ratpoison, but works with any window manager."
 MAINTAINER="gokhlayeh@slitaz.org"
 LICENSE="other"
-WEB_SITE="http://packages.debian.org"
+WEB_SITE="https://packages.debian.org"
 
 TARBALL="${PACKAGE}_$VERSION.tar.xz"
 WGET_URL="http://ftp.de.debian.org/debian/pool/main/r/ratmenu/$TARBALL"

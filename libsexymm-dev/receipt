@@ -6,7 +6,7 @@ CATEGORY="development"
 SHORT_DESC="Libsexymm devel files."
 MAINTAINER="pankso@slitaz.org"
 LICENSE="LGPL2.1"
-WEB_SITE="http://osiris.chipx86.com/projects/libsexy/"
+WEB_SITE="https://osiris.chipx86.com/projects/libsexy/"
 WANTED="libsexymm"
 
 DEPENDS="pkg-config"

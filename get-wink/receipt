@@ -6,7 +6,7 @@ CATEGORY="non-free"
 SHORT_DESC="Get a Tutorial and Presentation creation software."
 MAINTAINER="pascal.bellard@slitaz.org"
 LICENSE="BSD"
-WEB_SITE="http://www.debugmode.com/wink/"
+WEB_SITE="https://www.debugmode.com/wink/"
 TAGS="tutorial screenshot"
 
 # Rules to gen a SliTaz package suitable for Tazpkg.

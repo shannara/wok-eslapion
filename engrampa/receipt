@@ -7,7 +7,7 @@ LICENSE="GPL3"
 SHORT_DESC="MATE archive manipulator."
 MAINTAINER="yuripourre@gmail.com"
 TARBALL="$PACKAGE-$VERSION.tar.gz"
-WEB_SITE="http://www.mate-desktop.org/"
+WEB_SITE="https://www.mate-desktop.org/"
 WGET_URL="https://github.com/mate-desktop/$PACKAGE/archive/$TARBALL"
 
 DEPENDS="bzip2 caja desktop-file-utils gtk+ gzip libarchive tar"

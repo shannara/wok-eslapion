@@ -7,7 +7,7 @@ SHORT_DESC="KDElibs include files."
 MAINTAINER="pankso@slitaz.org"
 LICENSE="GPL2"
 WANTED="kdelibs"
-WEB_SITE="http://www.kde.org/"
+WEB_SITE="https://kde.org/"
 
 # Rules to gen a SliTaz package suitable for Tazpkg.
 genpkg_rules()

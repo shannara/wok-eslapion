@@ -6,7 +6,7 @@ CATEGORY="office"
 SHORT_DESC="IJS API function"
 MAINTAINER="mojo@slitaz.org"
 LICENSE="GPL3"
-WEB_SITE="http://openprinting.org"
+WEB_SITE="https://openprinting.org/"
 TARBALL="$PACKAGE-$VERSION.tar.bz2"
 WGET_URL="https://www.openprinting.org/download/ijs/download/$TARBALL"
 

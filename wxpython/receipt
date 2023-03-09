@@ -8,7 +8,7 @@ MAINTAINER="pankso@slitaz.org"
 LICENSE="LGPL"
 SOURCE="wxPython"
 TARBALL="$SOURCE-src-$VERSION.tar.bz2"
-WEB_SITE="http://www.wxpython.org/"
+WEB_SITE="https://www.wxpython.org/"
 WGET_URL="$SF_MIRROR/wxpython/$TARBALL"
 
 DEPENDS="python wxWidgets28"

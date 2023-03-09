@@ -7,7 +7,7 @@ SHORT_DESC="Isoinfo Utility programs for iso9660 images"
 MAINTAINER="jozee@slitaz.org"
 LICENSE="GPL2"
 WANTED="cdrkit"
-WEB_SITE="http://www.cdrkit.org/"
+WEB_SITE="https://www.cdrkit.org/"
 
 # Rules to gen a SliTaz package suitable for Tazpkg.
 genpkg_rules()

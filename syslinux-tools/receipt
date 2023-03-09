@@ -7,7 +7,7 @@ SHORT_DESC="Misc perl tools"
 MAINTAINER="pascal.bellard@slitaz.org"
 LICENSE="GPL2"
 WANTED="syslinux"
-WEB_SITE="http://syslinux.zytor.com/"
+WEB_SITE="https://syslinux.zytor.com/"
 DEPENDS="perl"
 
 # Rules to gen a SliTaz package suitable for Tazpkg.

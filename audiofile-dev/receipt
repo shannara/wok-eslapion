@@ -6,7 +6,7 @@ CATEGORY="development"
 SHORT_DESC="provides a uniform and elegant API for accessing a variety of audio file formats, development files"
 MAINTAINER="allan316@gmail.com"
 LICENSE="GPL2"
-WEB_SITE="http://www.68k.org/~michael/audiofile/"
+WEB_SITE="https://www.68k.org/~michael/audiofile/"
 
 WANTED="audiofile"
 HOST_ARCH="i486 arm"

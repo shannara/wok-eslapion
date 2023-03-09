@@ -7,7 +7,7 @@ TAGS="im instant-messaging"
 SHORT_DESC="Instant messaging software from Tencent Inc."
 MAINTAINER="lufeng369@slitaz.org"
 LICENSE="BSD"
-WEB_SITE="http://im.qq.com/"
+WEB_SITE="https://im.qq.com/"
 
 genpkg_rules()
 {

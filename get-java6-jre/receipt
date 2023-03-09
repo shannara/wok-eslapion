@@ -6,7 +6,7 @@ CATEGORY="non-free"
 SHORT_DESC="SUN Java Runtime"
 MAINTAINER="erjo@slitaz.org"
 LICENSE="GPL3"
-WEB_SITE="http://www.java.com"
+WEB_SITE="https://java.sun.com/"
 TAGS="java"
 
 # Rules to gen a SliTaz package suitable for Tazpkg.

@@ -7,7 +7,7 @@ SHORT_DESC="A fully free and open source MMORPG game with the looks of old-fashi
 MAINTAINER="devl547@gmail.com"
 LICENSE="GPL2"
 TARBALL="$PACKAGE-$VERSION.tar.gz"
-WEB_SITE="http://themanaworld.org/"
+WEB_SITE="https://themanaworld.org/"
 WGET_URL="https://download.tuxfamily.org/slitaz/sources/packages-cooking/${TARBALL:0:1}/$TARBALL"
 
 BUILD_DEPENDS="physfs-dev libxml2-dev libsdl-mixer-dev libsdl-image-dev \

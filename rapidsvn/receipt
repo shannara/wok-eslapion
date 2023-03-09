@@ -8,7 +8,7 @@ MAINTAINER="stefanossofroniou542@gmail.com"
 LICENSE="GPL3"
 WEB_SITE="https://rapidsvn.org/"
 TARBALL="$PACKAGE-$VERSION.tar.gz"
-WGET_URL="http://www.rapidsvn.org/download/release/$VERSION/$TARBALL"
+WGET_URL="https://www.rapidsvn.org/download/release/$VERSION/$TARBALL"
 TAGS="subversion svn version-control versioning"
 
 DEPENDS="wxWidgets28 libsvn apr libltdl xorg-libXxf86vm libproxy libsqlite \

@@ -3,7 +3,7 @@
 PACKAGE="get-src2pkg"
 VERSION="1.00"
 CATEGORY="development"
-WEB_SITE="http://amigolinux.org"
+WEB_SITE="https://amigolinux.org"
 SHORT_DESC="Package-creation and conversion software"
 MAINTAINER="pascal.bellard@slitaz.org"
 LICENSE="BSD"

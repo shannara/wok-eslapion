@@ -8,7 +8,7 @@ MAINTAINER="pankso@slitaz.org"
 LICENSE="LGPL2.1"
 TARBALL="$PACKAGE-$VERSION.tar.bz2"
 WEB_SITE="https://blog.chipx86.com/tag/libsexy/"
-WGET_URL="http://releases.chipx86.com/libsexy/libsexy/$TARBALL"
+WGET_URL="https://releases.chipx86.com/libsexy/libsexy/$TARBALL"
 HOST_ARCH="i486 arm"
 
 DEPENDS="gtk+ xorg-libXdamage"

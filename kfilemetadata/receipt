@@ -7,7 +7,7 @@ SHORT_DESC="Kfilemetadata is a framework for searching and managing metadata."
 MAINTAINER="psychomaniak@xakep.ru"
 LICENSE="GPL2"
 TARBALL="$PACKAGE-$VERSION.tar.xz"
-WEB_SITE="http://www.kde.org/"
+WEB_SITE="https://kde.org/"
 WGET_URL="https://download.kde.org/stable/$VERSION/src/$TARBALL"
 
 DEPENDS="kdelibs giflib phonon exiv2 attica poppler-qt4"

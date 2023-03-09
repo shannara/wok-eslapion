@@ -7,7 +7,7 @@ SHORT_DESC="PHP extension for PAM"
 MAINTAINER="erjo@slitaz.org"
 LICENSE="BSD"
 TARBALL="${PACKAGE}_${VERSION}.orig.tar.gz"
-WEB_SITE="http://packages.debian.org/"
+WEB_SITE="https://packages.debian.org/"
 WGET_URL="http://archive.debian.org/debian/pool/main/p/$PACKAGE/$TARBALL"
 
 DEPENDS="php-apache pam"

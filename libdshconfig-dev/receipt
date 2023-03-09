@@ -6,7 +6,7 @@ CATEGORY="development"
 SHORT_DESC="Config file parser used by dsh, development files"
 MAINTAINER="pascal.bellard@slitaz.org"
 LICENSE="GPL2"
-WEB_SITE="http://www.netfort.gr.jp/~dancer/software/dsh.html.en"
+WEB_SITE="https://www.netfort.gr.jp/~dancer/software/dsh.html.en"
 WANTED="libdshconfig"
 
 DEPENDS="libdshconfig"

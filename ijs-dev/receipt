@@ -7,7 +7,7 @@ SHORT_DESC="IJS developement files"
 MAINTAINER="mojo@slitaz.org"
 LICENSE="GPL3"
 WANTED="ijs"
-WEB_SITE="http://openprinting.org"
+WEB_SITE="https://openprinting.org/"
 
 DEPENDS="ijs pkg-config"
 

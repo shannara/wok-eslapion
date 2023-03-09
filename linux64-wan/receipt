@@ -8,7 +8,7 @@ MAINTAINER="slaxemulator@gmail.com"
 LICENSE="GPL2"
 WANTED="linux"
 PROVIDE="linux-wan:linux64"
-WEB_SITE="http://kernel.org/"
+WEB_SITE="https://kernel.org/"
 DEPENDS="linux-wireless"
 
 # Rules to gen a SliTaz package suitable for Tazpkg.

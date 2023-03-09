@@ -7,7 +7,7 @@ SHORT_DESC="QImageblitz is a graphical effect and filter library for KDE."
 MAINTAINER="psychomaniak@xakep.ru"
 LICENSE="GPL2"
 TARBALL="$PACKAGE-$VERSION.tar.bz2"
-WEB_SITE="http://www.kde.org/"
+WEB_SITE="https://kde.org/"
 WGET_URL="https://download.kde.org/stable/$PACKAGE/$TARBALL"
 
 DEPENDS="libQtCore "

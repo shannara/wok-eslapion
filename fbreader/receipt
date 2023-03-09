@@ -7,7 +7,7 @@ SHORT_DESC="E-Book Reader. Supports many e-book formats."
 MAINTAINER="devl547@gmail.com"
 LICENSE="GPL3"
 TARBALL="$PACKAGE-sources-$VERSION.tgz"
-WEB_SITE="http://www.fbreader.org/"
+WEB_SITE="https://fbreader.org/"
 WGET_URL="https://people.salixos.org/djemos/fbreader-gtk/$TARBALL"
 
 BUILD_DEPENDS="expat-dev liblinebreak-dev curl-dev fribidi-dev bzip2-dev sqlite-dev gtk+-dev"

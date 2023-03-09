@@ -9,7 +9,7 @@ LICENSE="GPL2"
 DEPENDS="linux64"
 WANTED="linux"
 PROVIDE="linux-media:linux64"
-WEB_SITE="http://kernel.org"
+WEB_SITE="https://kernel.org/"
 
 # Modules paths and list
 MOD_PATH="lib/modules/$VERSION-slitaz64/kernel"

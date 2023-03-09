@@ -9,7 +9,7 @@ LICENSE="LGPL2.1 GPL2 MIT"
 WEB_SITE="https://www.freedesktop.org/wiki/Software/PulseAudio/"
 
 TARBALL="$PACKAGE-$VERSION.tar.xz"
-WGET_URL="http://freedesktop.org/software/$PACKAGE/releases/$TARBALL"
+WGET_URL="https://freedesktop.org/software/$PACKAGE/releases/$TARBALL"
 
 DEPENDS="attr dbus flac gcc83-lib-base gdbm jack-audio-connection-kit \
 	libcap libjson-c libsamplerate libsndfile libltdl libvorbis \

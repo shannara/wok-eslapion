@@ -6,7 +6,7 @@ CATEGORY="development"
 SHORT_DESC="Uniform and elegant API for various audio file formats"
 MAINTAINER="allan316@gmail.com"
 LICENSE="GPL2"
-WEB_SITE="http://www.68k.org/~michael/audiofile/"
+WEB_SITE="https://www.68k.org/~michael/audiofile/"
 
 TARBALL="$PACKAGE-$VERSION.tar.gz"
 WGET_URL="https://audiofile.68k.org/$TARBALL"

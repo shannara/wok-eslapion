@@ -8,7 +8,7 @@ MAINTAINER="pankso@slitaz.org"
 LICENSE="LGPL"
 SOURCE="wxPython-src"
 WANTED="wxpython"
-WEB_SITE="http://www.wxpython.org/"
+WEB_SITE="https://www.wxpython.org/"
 
 DEPENDS="wxpython"
 

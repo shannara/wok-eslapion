@@ -7,7 +7,7 @@ SHORT_DESC="Library that allows to access PolicyKit API with a nice Qt-style API
 MAINTAINER="pankso@slitaz.org"
 LICENSE="LGPL2.1"
 TARBALL="$PACKAGE-1-$VERSION.tar.bz2"
-WEB_SITE="http://www.kde.org/"
+WEB_SITE="https://kde.org/"
 WGET_URL="https://download.kde.org/stable/apps/KDE4.x/admin/$TARBALL"
 
 DEPENDS="polkit"

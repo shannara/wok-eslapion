@@ -7,7 +7,7 @@ SHORT_DESC="MBR/FAT/EXT3/PXE bootloader files"
 MAINTAINER="pankso@slitaz.org"
 LICENSE="GPL2"
 WANTED="syslinux"
-WEB_SITE="http://syslinux.zytor.com/"
+WEB_SITE="https://syslinux.zytor.com/"
 
 DEPENDS="syslinux posixovl"
 BUILD_DEPENDS="lzma"

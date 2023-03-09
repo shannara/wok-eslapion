@@ -8,7 +8,7 @@ MAINTAINER="slaxemulator@gmail.com"
 LICENSE="MIT"
 TARBALL="$PACKAGE-$VERSION.zip"
 WEB_SITE="https://docbook.org/"
-WGET_URL="http://www.docbook.org/xml/$VERSION/$TARBALL"
+WGET_URL="https://www.docbook.org/xml/$VERSION/$TARBALL"
 
 DEPENDS="libxml2-tools libxml2 docbook-xml-412 docbook-xml-42 docbook-xml-43 docbook-xml-44"
 

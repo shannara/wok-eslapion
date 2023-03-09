@@ -6,7 +6,7 @@ CATEGORY="development"
 SHORT_DESC="Man files for mdocml"
 MAINTAINER="al.bobylev@gmail.com"
 LICENSE="ISC"
-WEB_SITE="http://mdocml.bsd.lv/"
+WEB_SITE="https://mdocml.bsd.lv/"
 WANTED="mdocml"
 DEPENDS="mdocml"
 

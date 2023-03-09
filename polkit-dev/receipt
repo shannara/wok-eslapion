@@ -7,7 +7,7 @@ SHORT_DESC="devel files for polkit"
 MAINTAINER="slaxemulator@gmail.com"
 LICENSE="LGPL2"
 WANTED="polkit"
-WEB_SITE="http://www.freedesktop.org/wiki/Software/PolicyKit"
+WEB_SITE="https://www.freedesktop.org/wiki/Software/PolicyKit"
 PROVIDE="PolicyKit-dev"
 
 DEPENDS="pkg-config"

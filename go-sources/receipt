@@ -6,7 +6,7 @@ CATEGORY="development"
 SHORT_DESC="The Go programming language - Sources files."
 MAINTAINER="domcox@slitaz.org"
 LICENSE="BSD"
-WEB_SITE="http://www.golang.org"
+WEB_SITE="https://golang.org/"
 WANTED="go"
 TAGS="go"
 

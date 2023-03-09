@@ -6,7 +6,7 @@ CATEGORY="development"
 MAINTAINER="jozee@slitaz.org"
 LICENSE="GPL2"
 SHORT_DESC="raptor development files"
-WEB_SITE="http://librdf.org/raptor"
+WEB_SITE="https://librdf.org/raptor"
 
 WANTED="raptor"
 DEPENDS="curl-dev libxslt-dev pkg-config raptor"

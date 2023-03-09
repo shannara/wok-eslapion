@@ -10,13 +10,13 @@ LICENSE="other"
 WEB_SITE="https://www.eclipse.org/jdt/core/"
 
 TARBALL="$PACKAGE-$VERSION.jar"
-# 3.4.2: WGET_URL="http://download.eclipse.org/eclipse/downloads/drops/R-$VERSION-200902111700/$TARBALL"
-# 3.5.2: WGET_URL="http://download.eclipse.org/eclipse/downloads/drops/R-$VERSION-201002111343/$TARBALL"
-# 3.6:   WGET_URL="http://download.eclipse.org/eclipse/downloads/drops/R-$VERSION-201006080911/$TARBALL"
+# 3.4.2: WGET_URL="https://download.eclipse.org/eclipse/downloads/drops/R-$VERSION-200902111700/$TARBALL"
+# 3.5.2: WGET_URL="https://download.eclipse.org/eclipse/downloads/drops/R-$VERSION-201002111343/$TARBALL"
+# 3.6:   WGET_URL="https://download.eclipse.org/eclipse/downloads/drops/R-$VERSION-201006080911/$TARBALL"
 # 4.10:
-WGET_URL="http://download.eclipse.org/eclipse/downloads/drops4/R-$VERSION-201812060815/$TARBALL"
+WGET_URL="https://download.eclipse.org/eclipse/downloads/drops4/R-$VERSION-201812060815/$TARBALL"
 # 4.14:
-WGET_URL="http://download.eclipse.org/eclipse/downloads/drops4/R-$VERSION-201912100610/$TARBALL"
+WGET_URL="https://download.eclipse.org/eclipse/downloads/drops4/R-$VERSION-201912100610/$TARBALL"
 
 SUGGESTED="java-jre"
 DEPENDS=""

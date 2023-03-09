@@ -7,7 +7,7 @@ SHORT_DESC="An emulator for Gameboy and Gameboy Advance systems (GTK frontend)."
 MAINTAINER="gokhlayeh@slitaz.org"
 LICENSE="GPL2"
 WANTED="visualboyadvance"
-WEB_SITE="http://vba.ngemu.com/"
+WEB_SITE="https://vba.ngemu.com/"
 TAGS="emulator gameboy"
 
 DEPENDS="libglademm visualboyadvance"

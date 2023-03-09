@@ -6,7 +6,7 @@ CATEGORY="development"
 SHORT_DESC="Support for getting and setting POSIX.1e capabilities - development files."
 MAINTAINER="pankso@slitaz.org"
 LICENSE="BSD"
-WEB_SITE="http://sites.google.com/site/fullycapable/"
+WEB_SITE="https://sites.google.com/site/fullycapable/"
 
 DEPENDS="libcap"
 WANTED="libcap"

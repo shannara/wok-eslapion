@@ -7,7 +7,7 @@ SHORT_DESC="Okular is a document viewer for KDE"
 MAINTAINER="psychomaniak@xakep.ru"
 LICENSE="GPL2"
 TARBALL="$PACKAGE-$VERSION.tar.xz"
-WEB_SITE="http://www.kde.org/"
+WEB_SITE="https://kde.org/"
 WGET_URL="https://download.kde.org/stable/$VERSION/src/$TARBALL"
 
 DEPENDS="kdelibs phonon exiv2 poppler-qt4 chmlib taglib giflib tiff djvulibre \

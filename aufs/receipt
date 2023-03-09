@@ -6,7 +6,7 @@ CATEGORY="base-system"
 SHORT_DESC="aufs3 kernel module"
 MAINTAINER="godane@slitaz.org"
 LICENSE="GPL2"
-WEB_SITE="http://aufs.sf.net/"
+WEB_SITE="https://aufs.sf.net/"
 WANTED="linux-aufs"
 
 DEPENDS="linux-aufs"

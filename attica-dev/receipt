@@ -7,7 +7,7 @@ SHORT_DESC="Attica devel file."
 MAINTAINER="pankso@slitaz.org"
 LICENSE="LGPL2.1"
 WANTED="attica"
-WEB_SITE="http://www.kde.org/"
+WEB_SITE="https://kde.org/"
 
 DEPENDS="attica pkg-config"
 

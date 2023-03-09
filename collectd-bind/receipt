@@ -10,7 +10,7 @@ LICENSE="GPL2"
 WEB_SITE="http://collectd.org"
 
 TARBALL="$SOURCE-$VERSION.tar.bz2"
-WGET_URL="http://collectd.org/files/$TARBALL"
+WGET_URL="https://collectd.org/files/$TARBALL"
 #CONFIG_FILES="/etc/collectd/collectd.conf"
 
 DEPENDS="libcurl libxml2"

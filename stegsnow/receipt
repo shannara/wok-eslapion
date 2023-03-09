@@ -8,7 +8,7 @@ SHORT_DESC="The Steganographic Nature Of Whitespace."
 MAINTAINER="pascal.bellard@slitaz.org"
 LICENSE="Apache"
 TARBALL="$SOURCE-$VERSION.tar.gz"
-WEB_SITE="http://www.darkside.com.au/snow"
+WEB_SITE="https://www.darkside.com.au/snow"
 WGET_URL="$WEB_SITE/$TARBALL"
 TAGS="stenography"
 

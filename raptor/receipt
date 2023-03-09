@@ -6,11 +6,11 @@ CATEGORY="multimedia"
 SHORT_DESC="A C library that parses RDF/XML/N-Triples into RDF triples."
 MAINTAINER="jozee@slitaz.org"
 LICENSE="GPL2"
-WEB_SITE="http://librdf.org/raptor"
+WEB_SITE="https://librdf.org/raptor"
 
 SOURCE="raptor2"
 TARBALL="$SOURCE-$VERSION.tar.gz"
-WGET_URL="http://librdf.org/dist/source/$TARBALL"
+WGET_URL="https://librdf.org/dist/source/$TARBALL"
 
 DEPENDS="curl libxml2 libxslt openssl zlib"
 BUILD_DEPENDS="curl-dev libidn-dev libxml2-dev libxslt-dev openssl-dev zlib-dev"

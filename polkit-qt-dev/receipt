@@ -7,7 +7,7 @@ SHORT_DESC="polkit for QT API devel files."
 MAINTAINER="pankso@slitaz.org"
 LICENSE="LGPL2.1"
 WANTED="polkit-qt"
-WEB_SITE="http://www.kde.org/"
+WEB_SITE="https://kde.org/"
 
 DEPENDS="pkg-config"
 

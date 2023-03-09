@@ -10,7 +10,7 @@ LICENSE="GPL2"
 WEB_SITE="https://wiki.linuxfoundation.org/networking/iproute2"
 
 TARBALL="$PACKAGE-$VERSION.tar.xz"
-WGET_URL="http://kernel.org/pub/linux/utils/net/$PACKAGE/$TARBALL"
+WGET_URL="https://kernel.org/pub/linux/utils/net/$PACKAGE/$TARBALL"
 
 DEPENDS="db iptables libmnl libnl"
 BUILD_DEPENDS="bison db-dev flex iptables-dev libmnl-dev libnl-dev"

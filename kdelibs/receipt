@@ -6,7 +6,7 @@ CATEGORY="x-window"
 SHORT_DESC="The KDE library."
 MAINTAINER="pankso@slitaz.org"
 LICENSE="GPL2"
-WEB_SITE="http://www.kde.org/"
+WEB_SITE="https://kde.org/"
 
 TARBALL="$PACKAGE-$VERSION.tar.xz"
 WGET_URL="https://download.kde.org/Attic/$VERSION/src/$TARBALL"

@@ -10,7 +10,7 @@ LICENSE="GPL2 GPL3"
 WEB_SITE="https://www.blender.org/"
 
 TARBALL="$PACKAGE-$VERSION.tar.xz"
-WGET_URL="http://download.blender.org/source/$TARBALL"
+WGET_URL="https://download.blender.org/source/$TARBALL"
 
 SUGGESTED="nvidia"
 DEPENDS="desktop-file-utils ffmpeg freeglut freetype gcc83-lib-base glew

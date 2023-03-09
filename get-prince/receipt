@@ -6,7 +6,7 @@ CATEGORY="non-free"
 SHORT_DESC="formatter for converting XML and HTML into PDF."
 MAINTAINER="rocky@slitaz.org"
 LICENSE="BSD"
-WEB_SITE="http://www.princexml.com/"
+WEB_SITE="https://www.princexml.com/"
 TAGS="utilities"
 
 # Rules to gen a SliTaz package suitable for Tazpkg.

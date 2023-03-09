@@ -7,7 +7,7 @@ SHORT_DESC="Image viewer for the framebuffer console"
 MAINTAINER="devl547@gmail.com"
 LICENSE="GPL2"
 TARBALL="$PACKAGE-$VERSION.tar.gz"
-WEB_SITE="http://linux.bytesex.org/fbida/"
+WEB_SITE="https://linux.bytesex.org/fbida/"
 WGET_URL="http://dl.bytesex.org/releases/$PACKAGE/$TARBALL"
 HOST_ARCH="i486 arm"
 

@@ -6,7 +6,7 @@ CATEGORY="network"
 SHORT_DESC="Httping is like 'ping' but for http-requests."
 MAINTAINER="paul@slitaz.org"
 LICENSE="GPL2"
-WEB_SITE="http://www.vanheusden.com/httping/"
+WEB_SITE="https://www.vanheusden.com/httping/"
 TARBALL="$PACKAGE-$VERSION.tgz"
 WGET_URL="https://critical.ch/distfiles/$TARBALL"
 

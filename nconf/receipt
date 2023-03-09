@@ -7,7 +7,7 @@ SHORT_DESC="Enterprise Nagios configurator"
 MAINTAINER="erjo@slitaz.org"
 LICENSE="GPL2"
 TARBALL="$PACKAGE-$VERSION.tgz"
-WEB_SITE="http://www.nconf.org/dokuwiki/doku.php"
+WEB_SITE="https://www.nconf.org/dokuwiki/doku.php"
 WGET_URL="$SF_MIRROR/$PACKAGE/$TARBALL"
 
 DEPENDS="mysql php-apache nagios perl perl-dbi perl-dbd-mysql"

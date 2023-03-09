@@ -6,7 +6,7 @@ CATEGORY="utilities"
 SHORT_DESC="readom as readcd for use with graveman"
 MAINTAINER="allan316@gmail.com"
 LICENSE="GPL2"
-WEB_SITE="http://www.cdrkit.org/"
+WEB_SITE="https://www.cdrkit.org/"
 WANTED="cdrkit"
 
 # Rules to gen a SliTaz package suitable for Tazpkg.
