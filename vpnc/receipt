@@ -8,7 +8,7 @@ MAINTAINER="pascal.bellard@slitaz.org"
 LICENSE="GPL2"
 TARBALL="$PACKAGE-$VERSION.tar.gz"
 WEB_SITE="https://github.com/streambinder/vpnc"
-WGET_URL="https://raw.githubusercontent.com/sailfishos/vpnc/master/$TARBALL"
+WGET_URL="https://github.com/sailfishos/vpnc/archive/refs/tags/$VERSION-6.tar.gz"
 CONFIG_FILES="/etc/vpnc"
 TAGS="vpn tunnel"
 
@@ -25,6 +25,7 @@ current_version()
 # Rules to configure and make the package.
 compile_rules()
 {
+	[ -s $TARBALL ] && tar xzf $TARBALL -C ..
 	sed -i "s|perl -w .*|&\\n	sed -i '/Automatically/,\$\$!d' vpnc-debug.h|" Makefile
 	make && make DESTDIR=$DESTDIR install
 	install -d -m 755 $DESTDIR/usr/share/man/man1 &&
