@@ -6,7 +6,7 @@ CATEGORY="non-free"
 SHORT_DESC="Get Google Talk Plugin."
 MAINTAINER="pascal.bellard@slitaz.org"
 LICENSE="BSD"
-WEB_SITE="http://www.google.com/chat/video"
+WEB_SITE="https://web.archive.org/web/20220630105502/https://tools.google.com/dlpage/hangoutplugin"
 TAGS="webcam chat"
 
 # Rules to gen a SliTaz package suitable for Tazpkg.
