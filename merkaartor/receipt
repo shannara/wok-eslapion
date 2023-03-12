@@ -12,8 +12,8 @@ WEB_SITE="http://merkaartor.be/"
 TARBALL="$PACKAGE-$VERSION.tar.gz"
 WGET_URL="https://github.com/openstreetmap/$PACKAGE/archive/$VERSION.tar.gz"
 
-DEPENDS="gdal proj libQtWebkit libQtSvg libQtXml libpostgresqlclient"
-BUILD_DEPENDS="wget Qt4-dev qmake gdal-dev proj-dev libQtWebkit"
+DEPENDS="cacerts gdal libpostgresqlclient libQtSvg libQtWebkit libQtXml proj"
+BUILD_DEPENDS="gdal-dev libQtWebkit perl proj-dev qmake Qt4-dev"
 
 current_version()
 {
@@ -25,13 +25,22 @@ current_version()
 compile_rules()
 {
 	export CXXFLAGS="$CXXFLAGS -DACCEPT_USE_OF_DEPRECATED_PROJ_API_H"
-	qmake PREFIX="/usr/" &&
-	make $MAKEFLAGS -j 1 &&
-	make INSTALL_ROOT=$DESTDIR install
+
+	qmake 	PREFIX="/usr" &&
+	make 	$MAKEFLAGS &&
+
+	# create localised messages
+	cd	translations
+	make	release &&
+	mkdir	-p	$install/usr/share/merkaartor/translations
+	cp	*.qm	$install/usr/share/merkaartor/translations
+
+	cd	..
+	make	install INSTALL_ROOT=$DESTDIR
 }
 
 # Rules to gen a SliTaz package suitable for Tazpkg.
 genpkg_rules()
 {
-	cp -a $install/usr $fs
+	cp -a $install/usr	$fs
 }
