@@ -1,17 +1,6 @@
 --- system/cpuinfo.c
 +++ system/cpuinfo.c
-@@ -490,6 +490,10 @@
- 
- static void determine_cpu_model(void)
- {
-+    if (cpuid_info.version.family <= 4) {
-+        pause_at_start = false;
-+    }
-+
-     // If we can get a brand string use it, and we are done.
-     if (cpuid_info.max_xcpuid >= 0x80000004) {
-         cpu_model = cpuid_info.brand_id.str;
-@@ -848,6 +852,12 @@
+@@ -848,6 +848,12 @@
        default:
          // Unknown processor - make a guess at the family.
          switch (cpuid_info.version.family) {
