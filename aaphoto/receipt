@@ -10,8 +10,8 @@ SOURCE="aaphoto_sources_"
 TARBALL="$SOURCE$VERSION.tar.gz"
 WEB_SITE="https://web.archive.org/web/20220728233436/http://log69.com/aaphoto_en.html"
 #WEB_SITE="https://github.com/log69/aaphoto"
-WGET_URL="http://log69.com/downloads/$TARBALL"
-#WGET_URL="http://ftp.uni-erlangen.de/pub/FreeBSD/ports/distfiles/$TARBALL"
+#WGET_URL="http://log69.com/downloads/$TARBALL"
+WGET_URL="http://ftp.twaren.net/Linux/Gentoo/distfiles/88/$TARBALL"
 TAGS="photo jpeg jpg png bmp"
 
 DEPENDS="jasper jpeg libpng zlib"
@@ -26,6 +26,7 @@ current_version()
 # Rules to configure and make the package.
 compile_rules()
 {
+	export LDFLAGS="$LDFLAGS -Wl,--copy-dt-needed-entries -lz"
 	./configure --prefix=/usr &&
 	make &&
 	make DESTDIR=$DESTDIR install
