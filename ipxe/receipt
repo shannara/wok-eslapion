@@ -49,20 +49,25 @@ compile_rules()
 	make bin/undionly.kkkpxe EMBED=$stuff/ipxelinux.ipxe,$pxelinux &&
 		mv bin/undionly.kkkpxe bin/ipxelinux.0
 	make bin/undionly.pxe bin/undionly.kpxe bin/undionly.kkpxe \
-	     bin/undionly.kkkpxe bin/ipxe.pxe bin/ipxe.kpxe bin/ipxe.kkpxe \
+	     bin/undionly.kkkpxe bin/undionly.lkrn \
+	     bin/ipxe.pxe bin/ipxe.kpxe bin/ipxe.kkpxe \
 	     bin/ipxe.kkkpxe bin/ipxe.nbi bin/ipxe.lkrn \
-	     bin/ipxe.exe EMBED=$stuff/ipxe.cmd
+	     EMBED=$stuff/ipxe.cmd
 	cp $stuff/bootloader.S .
 	cc -o bootloader.o -Wa,-a=bootloader.lst -c bootloader.S
 	objcopy --only-section=.text -O binary bootloader.o bootloader.bin
-	size=$(stat -c %s bin/ipxe.lkrn)
-	while read ofs val ; do
-		printf '\\\\x%02X\\\\x%02X' $(($val & 255)) $(($val / 256)) | \
-		xargs echo -en|dd bs=1 conv=notrunc of=bootloader.bin seek=$ofs
-	done 2> /dev/null <<EOT
+	for bin in ipxe undionly ; do
+		size=$(stat -c %s bin/$bin.lkrn)
+		cp -a bin/$bin.lkrn bin/$bin.fd
+		dd if=bootloader.bin of=bin/$bin.fd conv=notrunc
+		while read ofs val ; do
+			printf '\\\\x%02X\\\\x%02X' $(($val & 255)) $(($val / 256)) | \
+			xargs echo -en|dd bs=1 conv=notrunc of=bin/$bin.fd seek=$ofs
+		done 2> /dev/null <<EOT
 4	$((($size+511)/512))
 14	$((($size+15)/16))
 EOT
+	done
 }
 
 # Rules to gen a SliTaz package suitable for Tazpkg.
@@ -70,8 +75,7 @@ genpkg_rules()
 {
 	mkdir -p $fs/boot $install/usr/share
 	cp -a $src/src/doc $install/usr/share
-	cp -a $src/src/bin/ipxe.lkrn $fs/boot/ipxe.exe
-	dd if=$src/src/bootloader.bin of=$fs/boot/ipxe.exe conv=notrunc
+	cp -a $src/src/bin/ipxe.fd $fs/boot/ipxe.exe
 }
 
 # Pre and post install commands for Tazpkg.
