@@ -6,10 +6,10 @@ CATEGORY="development"
 SHORT_DESC="Public client interface library for NIS(YP) and NIS+."
 MAINTAINER="maintainer@slitaz.org"
 LICENSE="LGPL2+"
-WEB_SITE="https://www.thkukuk.de/nis/"
+WEB_SITE="https://github.com/thkukuk/libnsl/"
 
 TARBALL="$PACKAGE-$VERSION.tar.xz"
-WGET_URL="https://github.com/thkukuk/$PACKAGE/releases/download/v$VERSION/$TARBALL"
+WGET_URL="https://github.com/thkukuk/libnsl/releases/download/v$VERSION/$TARBALL"
 
 # What is the latest version available today?
 current_version()

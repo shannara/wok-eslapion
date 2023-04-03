@@ -80,8 +80,8 @@
 %define si(label)       si+label-boot
 NullEntryCheck          equ     1               ; +3 bytes
 ReadRetry               equ     1               ; +8 bytes
-SectorOf512Bytes        equ     1               ; -13 bytes
-CheckAttrib             equ     0               ; +19 bytes
+SectorOf512Bytes        equ     0               ; -11 bytes
+CheckAttrib             equ     0               ; +18 bytes
 
 [BITS 16]
 [CPU 386]
@@ -210,7 +210,7 @@ Attributes      equ  0Bh                ; 1 byte
         cmp     byte [es:di], 85h       ; EXFAT_ENTRY_FILE ?
         jne     NotEntryFile
         mov     al, [es:di+Attributes]
-        mov     [bx+32], al
+        mov     [ProgramName+NameLength+1], al
 NotEntryFile:
 %endif
 %if NullEntryCheck != 0
@@ -246,7 +246,7 @@ CheckName:
 VolumeLabel     equ  8
 SubDirectory    equ  10h
         jnz     SkipFindName
-        test    byte [bx+32], VolumeLabel+SubDirectory
+        test    byte [si], VolumeLabel+SubDirectory
 SkipFindName:
 %endif
         je      FindNameFound           ; cx = 0
@@ -267,6 +267,8 @@ FindNameFound:
 
 ;;;;;;;;;;;;;;;;;;;;;;;;;;
 ;; Load the entire file ;;
+;; Input: ESI = cluster ;;
+;;        CX  = 0       ;; 
 ;;;;;;;;;;;;;;;;;;;;;;;;;;
 
         push    es
@@ -396,15 +398,15 @@ Stop:
 ;; Reads a exFAT cluster         ;;
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ;; Input:  EDX:EAX = LBA         ;;
-;;         EBX     = 0           ;;
 ;;         CX      = sector cnt  ;;
 ;;         ESI     = cluster no  ;;
 ;;         ES:0   -> buffer adrs ;;
-;; Output: EBX     = 0           ;;
-;;         CX      = next cnt    ;;
+;; Output: EDX:EAX = next LBA    ;;
+;;         CX      = sector cnt  ;;
+;;         ESI     = cluster no  ;;
 ;;         EBP     = bytes/sector;;
-;;         ES:0   -> next adrs   ;;
-;;         C=0 for last sector   ;;
+;; Keep:   EDI     = 0           ;;
+;;         EBX     = 0           ;;
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 
 ReadCluster:
@@ -417,9 +419,9 @@ ReadCluster:
 %if SectorOf512Bytes != 0
         mov     al, 128
 %else
-        mov     cl, -2
-        add     cl, [bx(bpbSectorSizeBits)]
-        bts     ax, cx                          ; eax=# of exFAT entries per sector
+        mov     ah, 40h
+        mov     cx, [bx(bpbSectorSizeBits)]
+        rol     ax, cl                          ; eax=# of exFAT entries per sector
 %endif
         lea     edi, [esi-2]                    ; edi=cluster #-2
         xchg    eax, esi
@@ -433,7 +435,11 @@ ReadCluster:
 
         mov     esi, [es:si]                    ; esi=next cluster #
 
+%if SectorOf512Bytes != 0
         mov     dl, [bx(bpbSectorPerClusterBits)]
+%else
+        mov     dl, ch
+%endif
         xor     ecx, ecx
         bts     ecx, edx                        ; 10000h max (32MB cluster)
         xchg    eax, edi                        ; get cluster #-2
@@ -449,13 +455,12 @@ ReadSectorFAT:
 ;; Reads a sector using BIOS Int 13h ;;
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ;; Input:  EDX:EAX = LBA             ;;
-;;         BX      = 0               ;;
-;;         CX      = sector count    ;;
 ;;         ES:0   -> buffer address  ;;
-;; Output: BX      = 0               ;;
-;;         CX      = next count      ;;
-;;         EBP     = bytes/sector    ;;
-;;         ES:0   -> next address    ;;
+;; Output: EBP     = bytes/sector    ;;
+;; Keep:   ESI     = cluster         ;;
+;;         EDI     = FAT sector or 0 ;;
+;;         ECX     = sector count    ;;
+;;         EBX     = 0               ;;
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 
 %if SectorOf512Bytes != 0

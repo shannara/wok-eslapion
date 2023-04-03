@@ -497,7 +497,6 @@ ReadSectorLBAfromFAT:
 ;; Input:  EAX = LBA                        ;;
 ;;         CX    = sector count             ;;
 ;;         ES:BX -> buffer address          ;;
-;; Output: CF = 0 if no more sectors        ;;
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 
 ReadSectorLBA:

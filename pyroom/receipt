@@ -7,7 +7,7 @@ SHORT_DESC="Full screen editor."
 MAINTAINER="paul@slitaz.org"
 LICENSE="GPL3"
 TARBALL="$PACKAGE-$VERSION.tar.gz"
-WEB_SITE="http://pyroom.org/"
+WEB_SITE="https://launchpad.net/pyroom/"
 WGET_URL="https://launchpad.net/pyroom/${VERSION%.*}/$VERSION/+download/$TARBALL"
 
 DEPENDS="python pygtk python-xdg libffi"
@@ -16,7 +16,7 @@ BUILD_DEPENDS="python python-dev gettext"
 # What is the latest version available today?
 current_version()
 {
-	wget -O - $WEB_SITE 2>/dev/null | \
+	wget -O - http://pyroom.org/ 2>/dev/null | \
 	sed '/PyRoom [0-9]/!d;s|.*Room ||;s| released.*||;q'
 }
 

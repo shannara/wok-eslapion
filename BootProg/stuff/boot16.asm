@@ -89,7 +89,7 @@ ReadRetry               equ     1               ; +9 bytes
 LBAsupport              equ     1               ; +16 bytes
 Over2GB                 equ     1               ; +5 bytes
 GeometryCheck           equ     1               ; +18 bytes
-SectorOf512Bytes        equ     1               ; -4/-6 bytes
+SectorOf512Bytes        equ     0               ; -4/-6 bytes
 CheckAttrib             equ     0               ; +6 bytes
 
 [BITS 16]
@@ -323,7 +323,7 @@ FindNameFound:
 
 FAT12          equ       1
 FAT16          equ       1
-TINYFAT16      equ       1
+TINYFAT16      equ       1              ; < 4072 clusters fat16 support
         push    di                      ; up to 2 * 635K / BytesPerCluster = 2540 bytes
 %if FAT12 == 1
         mov     cl, 12
@@ -339,7 +339,7 @@ First64k:
  %if FAT12 == 1
         mov     dx, 0FFF6h
   %if TINYFAT16 == 1
-        test    [bx(bsFileSystem+4)], cl ; FAT12 or FAT16 ? clear C
+        test    [bx(bsFileSystem+4)], cl ; FAT12 or FAT16 ? clear C (bit 2)
         jne     ReadClusterFat16
   %else
         cmp     [bx(bpbSectorsPerFAT)], cx ; 1..12 = FAT12, 16..256 = FAT16

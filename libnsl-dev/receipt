@@ -6,7 +6,7 @@ CATEGORY="development"
 SHORT_DESC="Public client interface library for NIS(YP) and NIS+ - development files."
 MAINTAINER="maintainer@slitaz.org"
 LICENSE="LGPL2+"
-WEB_SITE="https://www.thkukuk.de/nis/"
+WEB_SITE="https://github.com/thkukuk/libnsl/"
 
 DEPENDS="libnsl"
 WANTED="libnsl"
