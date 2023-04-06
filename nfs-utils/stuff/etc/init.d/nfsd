@@ -24,6 +24,11 @@ case "$1" in
 			exit 1
 		fi
 		action 'Starting %s: %s...' "$DESC" $NAME
+		# Make sure module nfsd is loaded:
+		modprobe nfsd
+		# Mount nfsd when not already mounted:
+		mount|grep -q /proc/fs/nfsd ||
+		mount -t nfsd nfsd /proc/fs/nfsd
 		# Start rpcbind when not already running:
 		[ -n "$(pidof rpcbind)" ] || rpcbind
 		# Export directories specified in /etc/exports:
