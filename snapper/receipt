@@ -6,7 +6,7 @@ CATEGORY="base-system"
 SHORT_DESC="The ultimate snapshot tool for Linux."
 MAINTAINER="pascal.bellard@slitaz.org"
 LICENSE="GPL2"
-WEB_SITE="http://snapper.io/"
+WEB_SITE="https://github.com/openSUSE/snapper/"
 
 TARBALL="$PACKAGE-$VERSION.tar.bz2"
 WGET_URL="ftp://ftp.suse.com/pub/projects/snapper/$TARBALL"

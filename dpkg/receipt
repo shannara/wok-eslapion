@@ -10,7 +10,7 @@ WEB_SITE="https://wiki.debian.org/dpkg"
 
 TARBALL="${PACKAGE}_$VERSION.tar.xz"
 #WGET_URL="http://people.slitaz.org/~shann/packages/$PACKAGE/$TARBALL"	# 1.16.12
-WGET_URL="http://deb.debian.org/debian/pool/main/d/$PACKAGE/$TARBALL"
+WGET_URL="https://cloudfront.debian.net/debian-archive/debian/pool/main/d/dpkg/$TARBALL"
 
 DEPENDS="bzlib liblzma zlib"
 BUILD_DEPENDS="file liblzma-dev ncurses-dev perl"

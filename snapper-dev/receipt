@@ -6,7 +6,7 @@ CATEGORY="development"
 SHORT_DESC="The ultimate snapshot tool for Linux, development files."
 MAINTAINER="pascal.bellard@slitaz.org"
 LICENSE="GPL2"
-WEB_SITE="http://snapper.io/"
+WEB_SITE="https://github.com/openSUSE/snapper/"
 
 DEPENDS="snapper"
 WANTED="snapper"
