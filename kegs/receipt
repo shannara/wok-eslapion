@@ -35,6 +35,6 @@ compile_rules()
 genpkg_rules()
 {
 	mkdir -p $fs/usr/bin $fs/usr/share
-	cp $src/kegs $fs/usr/bin
+	cp $src/xkegs $fs/usr/bin
 	cp -a $src/doc $fs/usr/share
 }

@@ -6,7 +6,7 @@ CATEGORY="games"
 SHORT_DESC="Warmux game music (~35Mb)"
 MAINTAINER="slaxemulator@gmail.com"
 LICENSE="GPL2"
-WEB_SITE="https://www.wormux.org/"
+WEB_SITE="https://web.archive.org/web/20221203051925/https://www.warmux.org/"
 
 WANTED="warmux"
 DEPENDS="warmux"

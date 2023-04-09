@@ -1,12 +1,12 @@
 # SliTaz package receipt.
 
 PACKAGE="intel-microcode"
-VERSION="20220207"
+VERSION="20230214"
 CATEGORY="kernel"
 SHORT_DESC="Intel processor microcode update for Linux."
 MAINTAINER="al.bobylev@gmail.com"
 LICENSE="other"
-WEB_SITE="https://www.intel.com/content/www/us/en/download-center/home.html?keyword=processor+microcode+data+file"
+WEB_SITE="https://github.com/intel/Intel-Linux-Processor-Microcode-Data-Files"
 # See also: https://wiki.archlinux.org/index.php/Microcode
 # and https://www.archlinux.org/packages/extra/any/intel-ucode/
 
@@ -16,12 +16,14 @@ WGET_URL="https://github.com/intel/Intel-Linux-Processor-Microcode-Data-Files/ar
 
 DEPENDS="linux"
 
+# What is the latest version available today?
 current_version()
 {
 	wget -O - ${WGET_URL%/arch*}/releases 2>/dev/null | \
 	sed '/archive.*tar/!d;s|.*/microcode-\(.*\).tar.*|\1|;q'
 }
 
+# Rules to configure and make the package.
 compile_rules()
 {
 	mkdir -p $install/lib/firmware/
@@ -31,11 +33,13 @@ compile_rules()
 	install -Dm644 $stuff/LICENSE	$install/usr/share/licenses/$PACKAGE/LICENSE
 }
 
+# Rules to gen a SliTaz package suitable for Tazpkg.
 genpkg_rules()
 {
 	cp -r $install/*	$fs
 }
 
+# Pre and post install commands for Tazpkg.
 post_install()
 {
 	if [ -z "$1" -a -e /sys/devices/system/cpu/microcode/reload ]
