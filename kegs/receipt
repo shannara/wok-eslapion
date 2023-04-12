@@ -34,7 +34,7 @@ compile_rules()
 # Rules to gen a SliTaz package suitable for Tazpkg.
 genpkg_rules()
 {
-	mkdir -p $fs/usr/bin $fs/usr/share
+	mkdir -p $fs/usr/bin $install/usr/share
 	cp $src/xkegs $fs/usr/bin
-	cp -a $src/doc $fs/usr/share
+	cp -a $src/doc $install/usr/share
 }

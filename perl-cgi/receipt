@@ -11,7 +11,7 @@ REPOLOGY="perl:cgi"
 
 SOURCE="CGI"
 TARBALL="$SOURCE-$VERSION.tar.gz"
-WGET_URL="https://www.cpan.org/modules/by-module/CGI/$TARBALL"
+WGET_URL="https://cpan.metacpan.org/authors/id/L/LE/LEEJO/$TARBALL"
 
 DEPENDS="perl"
 BUILD_DEPENDS="perl"

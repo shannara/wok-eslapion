@@ -6,18 +6,19 @@ CATEGORY="system-tools"
 SHORT_DESC="Monitors disk and tape health via S.M.A.R.T."
 MAINTAINER="erjo@slitaz.org"
 LICENSE="GPL2"
-WEB_SITE="https://smartmontools.org/"
+WEB_SITE="https://github.com/smartmontools/smartmontools"
 
 TARBALL="$PACKAGE-$VERSION.tar.gz"
-WGET_URL="$SF_MIRROR/$PACKAGE/$TARBALL"
+WGET_URL="https://github.com/smartmontools/smartmontools/releases/download/RELEASE_${VERSION/./_}/$TARBALL"
 
 DEPENDS="gcc83-lib-base"
 BUILD_DEPENDS="gcc83"
 
+# What is the latest version available today?
 current_version()
 {
-	wget -O - $WEB_SITE 2>/dev/null | \
-	sed '/version/!d;s|.*version ||;s| .*||;q'
+	wget -O - ${WGET_URL%down*} 2>/dev/null | \
+	sed '/RELEASE/!d;s|.*RELEASE_||;s|".*||;s|_|.|;q'
 }
 
 # Rules to configure and make the package.
