@@ -6,7 +6,7 @@ CATEGORY="development"
 SHORT_DESC="Perl extension Digest::MD5::Perl - Perl implementation of Ron Rivests MD5 Algorithm."
 MAINTAINER="slaxemulator@gmail.com"
 LICENSE="GPL"
-WEB_SITE="https://metacpan.org/pod/Digest::MD5"
+WEB_SITE="https://metacpan.org/dist/Digest::MD5"
 REPOLOGY="perl:digest-md5"
 
 SOURCE="Digest-MD5"

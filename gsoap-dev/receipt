@@ -1,7 +1,7 @@
 # SliTaz package receipt.
 
 PACKAGE="gsoap-dev"
-VERSION="2.8.122"
+VERSION="2.8.127"
 CATEGORY="development"
 SHORT_DESC="Gsoap development files."
 MAINTAINER="slaxemulator@gmail.com"

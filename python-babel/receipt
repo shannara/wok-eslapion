@@ -7,7 +7,7 @@ LICENSE="BSD"
 SOURCE="Babel"
 TARBALL="$SOURCE-$VERSION.tar.gz"
 WEB_SITE="https://babel.edgewall.org/"
-WGET_URL="https://ftp.edgewall.com/pub/babel/$TARBALL"
+WGET_URL="https://ftp.edgewall.org/pub/babel/$TARBALL"
 
 DEPENDS="python"
 BUILD_DEPENDS="python python-dev python-setuptools"

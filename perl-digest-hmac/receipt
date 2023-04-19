@@ -6,7 +6,7 @@ CATEGORY="development"
 SHORT_DESC="Perl extension Digest::HMAC."
 MAINTAINER="pascal.bellard@slitaz.org"
 LICENSE="GPL"
-WEB_SITE="https://metacpan.org/pod/Digest::HMAC"
+WEB_SITE="https://metacpan.org/dist/Digest::HMAC"
 REPOLOGY="perl:digest-hmac"
 
 SOURCE="Digest-HMAC"
