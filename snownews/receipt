@@ -1,14 +1,14 @@
 # SliTaz package receipt.
 
 PACKAGE="snownews"
-VERSION="1.5.12"
+VERSION="1.5.13"
 CATEGORY="network"
 SHORT_DESC="Text mode RSS newsreader."
 MAINTAINER="paul@slitaz.org"
 LICENSE="GPL2"
 TARBALL="$PACKAGE-$VERSION.tar.gz"
-WEB_SITE="https://github.com/kouya/snownews"
-WGET_URL="https://ftp.radix.pro/slackware/slackware64-14.2/source/n/$PACKAGE/$TARBALL"
+WEB_SITE="https://sourceforge.net/projects/snownews/"
+WGET_URL="$SF_MIRROR/project/$PACKAGE/$TARBALL"
 
 DEPENDS="libxml2 ncurses zlib libcrypto"
 BUILD_DEPENDS="zlib-dev libxml2-dev ncurses-dev gettext perl \
@@ -17,8 +17,8 @@ openssl-dev acl libcroco wget"
 # What is the latest version available today?
 current_version()
 {
-	wget -O - $WEB_SITE/releases 2>/dev/null | \
-	sed '/archive.*tar/!d;s|.*/[A-Za-z_-]*\(.*\).tar.*|\1|;q'
+	wget -O - https://sourceforge.net/projects/$PACKAGE/files/ 2>/dev/null | \
+	sed '/snownews-/!d;s/.*snownews-//;s/.tar.*//;q'
 }
 
 # Rules to configure and make the package.
