@@ -8,7 +8,7 @@ MAINTAINER="pankso@slitaz.org"
 LICENSE="LGPL2.1"
 TARBALL="$PACKAGE-$VERSION.tar.bz2"
 WEB_SITE="https://web.archive.org/web/20220328061829/https://galago-project.org/news/index.php"
-WGET_URL="https://ftp.radix.pro/slackware/slackware_source/l/$PACKAGE/$TARBALL"
+WGET_URL="https://web.archive.org/web/20210506225836if_/https://www.galago-project.org/files/releases/source/$PACKAGE/$TARBALL"
 TAGS="python"
 
 DEPENDS="python libnotify"

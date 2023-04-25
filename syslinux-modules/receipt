@@ -7,7 +7,7 @@ SHORT_DESC="modules for syslinux"
 MAINTAINER="pankso@slitaz.org"
 LICENSE="GPL2"
 WANTED="syslinux"
-WEB_SITE="https://syslinux.zytor.com/"
+WEB_SITE="https://www.syslinux.org/"
 BUILD_DEPENDS="lzma"
 
 # Rules to gen a SliTaz package suitable for Tazpkg.

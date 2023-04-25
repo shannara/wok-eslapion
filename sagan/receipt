@@ -6,7 +6,7 @@ CATEGORY="security"
 SHORT_DESC="Multi-threaded, real time system and event log monitoring system"
 MAINTAINER="erjo@slitaz.org"
 LICENSE="GPL2"
-WEB_SITE="http://sagan.softwink.com/"
+WEB_SITE="https://github.com/quadrantsec/sagan/"
 TARBALL="$PACKAGE-$VERSION.tar.gz"
 WGET_URL="https://download.quadrantsec.com/source/sagan/$TARBALL"
 
