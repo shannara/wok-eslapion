@@ -1,0 +1,17 @@
+# SliTaz package receipt.
+
+PACKAGE="xfce4-ristretto-lang"
+VERSION="0.8.5"
+CATEGORY="localization"
+SHORT_DESC="Picture-viewer for Xfce - localised messages."
+MAINTAINER="maintainer@slitaz.org"
+LICENSE="GPL2"
+WEB_SITE="https://docs.xfce.org/apps/ristretto/start"
+
+WANTED="xfce4-ristretto"
+
+# Rules to gen a SliTaz package suitable for Tazpkg.
+genpkg_rules()
+{
+	cook_copy_folders	locale
+}
