@@ -1,0 +1,36 @@
+# SliTaz package receipt.
+
+PACKAGE="ext4magic"
+VERSION="0.3.2"
+CATEGORY="system-tools"
+TAGS="recover"
+SHORT_DESC="Recover deleted or overwritten files on ext3 and ext4 filesystems."
+MAINTAINER="maintainer@slitaz.org"
+LICENSE="GPL2+"
+WEB_SITE="https://sourceforge.net/projects/ext4magic"
+
+TARBALL="$PACKAGE-$VERSION.tar.gz"
+WGET_URL="$SF_MIRROR/$PACKAGE/$TARBALL"
+
+DEPENDS="e2fsprogs file zlib"
+BUILD_DEPENDS="e2fsprogs e2fsprogs-dev file libmagic-dev 
+	util-linux-blkid-dev util-linux-uuid-dev zlib-dev"
+
+# Rules to configure and make the package.
+compile_rules()
+{
+	patch	--strip=1	\
+		--input=$stuff/patches/ext4magic-$VERSION-i_dir_acl.patch
+	export	LIBS="$LIBS /usr/lib/libext2fs.so.2"
+
+	./configure		\
+		--prefix=/usr &&
+	make	&&
+	make	install
+}
+
+# Rules to gen a SliTaz package suitable for Tazpkg.
+genpkg_rules()
+{
+	cook_copy_folders	sbin
+}
