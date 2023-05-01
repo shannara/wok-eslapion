@@ -10,12 +10,13 @@ LICENSE="GPL2"
 WEB_SITE="https://dianne.skoll.ca/projects/rp-pppoe/"
 
 TARBALL="$PACKAGE-$VERSION.tar.gz"
-WGET_URL="${WEB_SITE}download/$TARBALL"
+WGET_URL="https://web.archive.org/web/20230128134207if_/https://dianne.skoll.ca/projects/rp-pppoe/download/$TARBALL"
 
 BUILD_DEPENDS="ppp"
 
 HOST_ARCH="i486"
 
+# What is the latest version available today?
 current_version()
 {
 	wget -O - $WEB_SITE 2>/dev/null | \

@@ -11,7 +11,7 @@ TARBALL="$SOURCE$VERSION.tar.gz"
 WEB_SITE="https://web.archive.org/web/20220728233436/http://log69.com/aaphoto_en.html"
 #WEB_SITE="https://github.com/log69/aaphoto"
 #WGET_URL="http://log69.com/downloads/$TARBALL"
-WGET_URL="http://ftp.twaren.net/Linux/Gentoo/distfiles/88/$TARBALL"
+WGET_URL="http://deb.debian.org/debian/pool/main/a/aaphoto/aaphoto_$VERSION.orig.tar.gz"
 TAGS="photo jpeg jpg png bmp"
 
 DEPENDS="jasper jpeg libpng zlib"

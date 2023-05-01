@@ -7,7 +7,7 @@ TAGS="recover"
 SHORT_DESC="Recover deleted or overwritten files on ext3 and ext4 filesystems."
 MAINTAINER="maintainer@slitaz.org"
 LICENSE="GPL2+"
-WEB_SITE="https://sourceforge.net/projects/ext4magic"
+WEB_SITE="https://sourceforge.net/projects/ext4magic/"
 
 TARBALL="$PACKAGE-$VERSION.tar.gz"
 WGET_URL="$SF_MIRROR/$PACKAGE/$TARBALL"
@@ -15,6 +15,13 @@ WGET_URL="$SF_MIRROR/$PACKAGE/$TARBALL"
 DEPENDS="e2fsprogs file zlib"
 BUILD_DEPENDS="e2fsprogs e2fsprogs-dev file libmagic-dev 
 	util-linux-blkid-dev util-linux-uuid-dev zlib-dev"
+
+# What is the latest version available today?
+current_version()
+{
+	wget -O - https://sourceforge.net/projects/ext4magic/files/ 2>/dev/null | \
+	sed '/ext4magic-/!d;s|.*ext4magic-||;s|.tar.*||;q'
+}
 
 # Rules to configure and make the package.
 compile_rules()
