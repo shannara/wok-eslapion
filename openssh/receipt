@@ -1,7 +1,7 @@
 # SliTaz package receipt.
 
 PACKAGE="openssh"
-VERSION="9.0p1"
+VERSION="9.3p1"
 CATEGORY="security"
 TAGS="ssh security"
 SHORT_DESC="Openbsd Secure Shell."

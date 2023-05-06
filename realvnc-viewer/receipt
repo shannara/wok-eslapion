@@ -8,7 +8,7 @@ MAINTAINER="pascal.bellard@slitaz.org"
 LICENSE="GPL2"
 TARBALL="vnc4_${VERSION}+X4.3.0.orig.tar.gz"
 WEB_SITE="https://www.realvnc.com/"
-WGET_URL="http://ftp.de.debian.org/debian/pool/main/v/vnc4/$TARBALL"
+WGET_URL="https://web.archive.org/web/20230504110204if_/https://launchpadlibrarian.net/201915923/$TARBALL"
 DEPENDS="gcc-lib-base xorg-libXdmcp xorg-libXau xorg-libX11 xorg-libXext \
 xorg-libICE xorg-libSM util-linux-uuid"
 BUILD_DEPENDS="xorg-libXaw-dev xorg-libXt-dev xorg-xproto xorg-libXau-dev \

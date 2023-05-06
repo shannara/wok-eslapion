@@ -6,7 +6,7 @@ CATEGORY="development"
 SHORT_DESC="Help hacking Allwinner A10 (aka sun4i) based devices."
 MAINTAINER="pascal.bellard@slitaz.org"
 LICENSE="GPL2"
-WEB_SITE="https://linux-sunxi.org/Sunxi-tools"
+WEB_SITE="https://github.com/linux-sunxi/sunxi-tools"
 
 TARBALL="$PACKAGE-$VERSION.tar.gz"
 WGET_URL="https://github.com/linux-sunxi/$PACKAGE/archive/v$VERSION.tar.gz"

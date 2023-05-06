@@ -1,14 +1,14 @@
 # SliTaz package receipt.
 
 PACKAGE="tp_smapi"
-VERSION="0.41"
+VERSION="0.43"
 CATEGORY="base-system"
 SHORT_DESC="IBM ThinkPad SMAPI BIOS driver"
 MAINTAINER="domcox@slitaz.org"
 LICENSE="GPL2"
 TARBALL="$PACKAGE-$VERSION.tar.gz"
-WEB_SITE="https://github.com/evgeni/tp_smapi"
-WGET_URL="https://github.com/downloads/evgeni/$PACKAGE/$TARBALL"
+WEB_SITE="https://github.com/linux-thinkpad/tp_smapi"
+WGET_URL="https://github.com/linux-thinkpad/tp_smapi/archive/refs/tags/tp-smapi/$VERSION.tar.gz"
 
 BUILD_DEPENDS="linux-module-headers linux-source wget"
 
@@ -22,7 +22,6 @@ current_version()
 # Rules to configure and make the package.
 compile_rules()
 {
-	cd $src
 	sed -i "s/uname -r/echo $kvers-slitaz/" Makefile
 	make modules HDAPS=1
 }
