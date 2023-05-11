@@ -523,7 +523,7 @@ ReadSectorLBAfromFAT:
 %endif
         mov     dx, [bx(bpbReservedSectors)]
         add     eax, edx
-ReadSectorLBAfromFAT:
+%if LBA48bits != 0
         pop     dx                              ; 16TB FAT32 max
         adc     dx, bx
 ReadSectorBoot:
