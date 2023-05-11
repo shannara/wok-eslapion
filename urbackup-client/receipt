@@ -1,7 +1,7 @@
 # SliTaz package receipt.
 
 PACKAGE="urbackup-client"
-VERSION="2.4.10"
+VERSION="2.5.24"
 CATEGORY="network"
 TAGS="backup"
 SHORT_DESC="An easy to setup Open Source client-server backup system."
