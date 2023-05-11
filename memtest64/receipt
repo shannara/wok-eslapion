@@ -1,7 +1,7 @@
 # SliTaz package receipt.
 
 PACKAGE="memtest64"
-VERSION="6.10"
+VERSION="6.20"
 CATEGORY="base-system"
 SHORT_DESC="Memory failures detection tool."
 MAINTAINER="pascal.bellard@slitaz.org"
@@ -65,7 +65,8 @@ tune_lzma()
 # Rules to configure and make the package.
 compile_rules()
 {
-	tune_lzma memtest64.bin 55,mf=bt2 LC 3 PB 2
+	tune_lzma memtest64.bin 144,mf=bt3 LC 3 PB 2
+
 } 
 
 # Rules to gen a SliTaz package suitable for Tazpkg.

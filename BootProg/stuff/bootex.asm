@@ -82,6 +82,9 @@ NullEntryCheck          equ     1               ; +3 bytes
 ReadRetry               equ     1               ; +8 bytes
 SectorOf512Bytes        equ     0               ; -11 bytes
 CheckAttrib             equ     0               ; +18 bytes
+WaitForKey              equ     0               ; +5 bytes
+TfatSupport             equ     1               ; +10 bytes
+CheckLBAsupport         equ     0               ; +11/21 bytes
 
 [BITS 16]
 [CPU 386]
@@ -117,11 +120,11 @@ bpbRootDirCluster       DD      0               ; 0x60 first cluster of the root
 bpbVolumeSerial         DD      0               ; 0x64 volume serial number
 bpbFSVersionMinor       DB      0               ; 0x68
 bpbFSVersionMajor       DB      0               ; 0x69
-bpbVolumeStateFlags     DW      0               ; 0x6A 
+bpbVolumeStateFlags     DW      0               ; 0x6A bit0 = fat used, bit1 = dirty, bit2 = media error 
 bpbSectorSizeBits       DB      0               ; 0x6C sector size as (1 << n)
 bpbSectorPerClusterBits DB      0               ; 0x6D sector per cluster as (1 << n)
-bpbNumberOfFATs         DB      0               ; 0x6E always 1
-bpbDriveNumber          DB      0               ; 0x6F alaways 0x80
+bpbNumberOfFATs         DB      0               ; 0x6E always 1 or 2 (Tfat case)
+bpbDriveNumber          DB      0               ; 0x6F always 0x80
 bpbAllocatedPercent     DB      0               ; 0x70 percentage of allocated space
 
 ;;;;;;;;;;;;;;;;;;;
@@ -170,7 +173,21 @@ start:
         push    word main
         retf
 
+%if CheckLBAsupport != 0
+%macro BootFileName 0
 main:
+        mov     ah, 41h                 ; clobbers AX, BX, CX, DH
+        mov     bx, 55AAh
+        int     13h
+        jc      ReadError
+;       xor     bx, 0AA55h
+;       jnz     ReadError
+;       shr     cx, 1                   ; function 42h support ?
+;       jnc     ReadError
+        xor     cx, cx
+%else
+main:
+%endif
         push    cs
         pop     ds
 
@@ -205,46 +222,45 @@ FileSize        equ  18h                ; 8 bytes
 FindNameCycle:
         pusha
 
+%if NullEntryCheck != 0
+        xor     ax, ax
+        or      al, [es:di]
+        je      FindNameFailed
+ %define curtag al 
+ %define chktag al 
+%else
+ %define curtag byte [es:di] 
+ %define chktag ax
+%endif
+        cmp     curtag, 0c0h            ; EXFAT_ENTRY_FILE_INFO ?
+        jne     NotFileInfo
+
+        mov     bl, 32
+CopyInfo:
+        mov     [bx], al
+        dec     bx
+        mov     al, [es:di+bx]
+        jnz     CopyInfo                ; keep BIOS boot drive number
+
+NotFileInfo:
 %if CheckAttrib != 0
 Attributes      equ  0Bh                ; 1 byte
-        cmp     byte [es:di], 85h       ; EXFAT_ENTRY_FILE ?
+        cmp     curtag, 85h             ; EXFAT_ENTRY_FILE ?
         jne     NotEntryFile
         mov     al, [es:di+Attributes]
         mov     [ProgramName+NameLength+1], al
 NotEntryFile:
 %endif
-%if NullEntryCheck != 0
-        xor     ax, ax
-        or      al, [es:di]
-        je      FindNameFailed
-        cmp     al, 0c0h                ; EXFAT_ENTRY_FILE_INFO ?
-%else
-        cmp     byte [es:di], 0c0h      ; EXFAT_ENTRY_FILE_INFO ?
-%endif
-        jne     NotFileInfo
-
-        mov     bl, 31
-CopyInfo:
-        mov     al, [es:di+bx]
-        mov     [bx], al
-        dec     bx
-        jnz     CopyInfo                ; keep BIOS boot drive number
-
-NotFileInfo:
-%if NullEntryCheck != 0
-        mov     al, 0c1h                ; EXFAT_ENTRY_FILE_NAME ?
-%else
-        mov     ax, 0c1h                ; EXFAT_ENTRY_FILE_NAME ?
-%endif
+        mov     chktag, 0c1h            ; EXFAT_ENTRY_FILE_NAME ?
         mov     cx, NameLength+1
         mov     si, ProgramName         ; ds:si -> program name
 CheckName:
         scasw                           ; compare UTF-16
         lodsb                           ; with ASCII
         loope   CheckName
-%if CheckAttrib != 0
 VolumeLabel     equ  8
 SubDirectory    equ  10h
+%if CheckAttrib != 0
         jnz     SkipFindName
         test    byte [si], VolumeLabel+SubDirectory
 SkipFindName:
@@ -370,6 +386,9 @@ Run:
 ;; All done, transfer control to the program now ;;
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
         retf
+%if CheckLBAsupport != 0
+%endm
+%endif
 
 ;;;;;;;;;;;;;;;;;;;;;;;;;;
 ;; Error Messaging Code ;;
@@ -385,11 +404,11 @@ PutStr:
         int     10h
         cmp     al, "."
         jne     PutStr
-
+%if WaitForKey != 0
         cbw
         int     16h                     ; wait for a key...
         int     19h                     ; bootstrap
-
+%endif
 Stop:
         hlt
         jmp     short Stop
@@ -398,6 +417,7 @@ Stop:
 ;; Reads a exFAT cluster         ;;
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ;; Input:  EDX:EAX = LBA         ;;
+;;         EBX     = 0           ;;
 ;;         CX      = sector cnt  ;;
 ;;         ESI     = cluster no  ;;
 ;;         ES:0   -> buffer adrs ;;
@@ -406,7 +426,6 @@ Stop:
 ;;         ESI     = cluster no  ;;
 ;;         EBP     = bytes/sector;;
 ;; Keep:   EDI     = 0           ;;
-;;         EBX     = 0           ;;
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 
 ReadCluster:
@@ -418,9 +437,11 @@ ReadCluster:
         mul     ebx                             ; edx:eax = 0
 %if SectorOf512Bytes != 0
         mov     al, 128
+%define SectorPerClusterBits    [bx(bpbSectorPerClusterBits)]
 %else
         mov     ah, 40h
         mov     cx, [bx(bpbSectorSizeBits)]
+%define SectorPerClusterBits    ch
         rol     ax, cl                          ; eax=# of exFAT entries per sector
 %endif
         lea     edi, [esi-2]                    ; edi=cluster #-2
@@ -431,15 +452,17 @@ ReadCluster:
 
         cdq
         add     eax, [bx(bpbFatSectorStart)]    ; sector # relative to exFAT
+%if TfatSupport
+        test    byte [bx(bpbVolumeStateFlags)], 1
+        jz      UseFat0
+        add     eax, [bx(bpbFatSectorCount)]
+UseFat0:
+%endif
         call    ReadSectorFAT                   ; read 1 exFAT sector, keep edx=0, set C
 
         mov     esi, [es:si]                    ; esi=next cluster #
 
-%if SectorOf512Bytes != 0
-        mov     dl, [bx(bpbSectorPerClusterBits)]
-%else
-        mov     dl, ch
-%endif
+        mov     dl, SectorPerClusterBits
         xor     ecx, ecx
         bts     ecx, edx                        ; 10000h max (32MB cluster)
         xchg    eax, edi                        ; get cluster #-2
@@ -455,12 +478,12 @@ ReadSectorFAT:
 ;; Reads a sector using BIOS Int 13h ;;
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ;; Input:  EDX:EAX = LBA             ;;
+;;         EBX     = 0               ;;
 ;;         ES:0   -> buffer address  ;;
 ;; Output: EBP     = bytes/sector    ;;
 ;; Keep:   ESI     = cluster         ;;
 ;;         EDI     = FAT sector or 0 ;;
 ;;         ECX     = sector count    ;;
-;;         EBX     = 0               ;;
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 
 %if SectorOf512Bytes != 0
@@ -503,6 +526,7 @@ ReadSectorRetry:
  %endif
 %endif
 
+ReadError:
         call    Error
         db      "Read error."
 
@@ -514,6 +538,10 @@ ReadSuccess:
         popa                            ; sp += 16
         popad                           ; real registers
         ret
+
+%if CheckLBAsupport != 0
+        BootFileName
+%endif
 
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ;; Fill free space with zeroes ;;

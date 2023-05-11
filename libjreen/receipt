@@ -6,10 +6,10 @@ CATEGORY="misc"
 SHORT_DESC="Qt jabber library, written in C++."
 MAINTAINER="devl547@gmail.com"
 LICENSE="GPL2"
-WEB_SITE="http://qutim.org/jreen"
+WEB_SITE="https://github.com/euroelessar/jreen"
 
-TARBALL="$PACKAGE-$VERSION.tar.bz2"
-WGET_URL="http://qutim.org/dwnl/73/$TARBALL"
+TARBALL="$PACKAGE-$VERSION.tar.gz"
+WGET_URL="https://github.com/euroelessar/jreen/archive/refs/tags/v$VERSION.tar.gz"
 
 DEPENDS="libidn libQtCore libQtNetwork qca"
 BUILD_DEPENDS="cmake gsasl-dev libidn-dev qca-dev qmake Qt4-dev"
@@ -17,8 +17,8 @@ BUILD_DEPENDS="cmake gsasl-dev libidn-dev qca-dev qmake Qt4-dev"
 # What is the latest version available today?
 current_version()
 {
-	wget -O - http://qutim.org/jreen 2>/dev/null | \
-	sed "/latest/d;/$PACKAGE-[0-9]/!d;/tar/!d;s|.*$PACKAGE-\\(.*\\).tar.*|\\1|" | sort -Vr | sed q
+	wget -O - $WEB_SITE/tags 2>/dev/null | \
+	sed '/archive.*tar/!d;s|.*/v*\(.*\).tar.*|\1|;q'
 }
 
 # Rules to configure and make the package.

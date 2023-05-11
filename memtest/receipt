@@ -1,7 +1,7 @@
 # SliTaz package receipt.
 
 PACKAGE="memtest"
-VERSION="6.10"
+VERSION="6.20"
 CATEGORY="base-system"
 SHORT_DESC="Memory failures detection tool."
 MAINTAINER="pascal.bellard@slitaz.org"
@@ -74,7 +74,7 @@ compile_rules()
 	objdump -t boot/startup.o | \
 	awk '/patch/ { print "sed -i \"s|" $5 "|0x" $1 "|\" ../boot/setup.S" }' | sh
 	make memtest.bin
-	tune_lzma memtest.bin 195,mf=bt2 LC 3 PB 2
+	tune_lzma memtest.bin 255,mf=bt2 LC 3 PB 2
 } 
 
 

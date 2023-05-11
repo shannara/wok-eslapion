@@ -25,6 +25,14 @@
 ;;   instruction and lets the BIOS continue bootstrap.                      ;;
 ;;                                                                          ;;
 ;;                                                                          ;;
+;;                             Known Limitation:                            ;;
+;;                             ~~~~~~~~~~~~~~~~~                            ;;
+;; - Need a up to date field bpbHiddenSectors to work in a partition ;      ;;
+;;   most formatters don't update it correcly in extended partitions.       ;;
+;;                                                                          ;;
+;; - Requires i80386 or better CPU.                                         ;;
+;;                                                                          ;;
+;;                                                                          ;;
 ;;                                Known Bugs:                               ;;
 ;;                                ~~~~~~~~~~~                               ;;
 ;; - All bugs are fixed as far as I know. The boot sector has been tested   ;;
@@ -86,13 +94,15 @@ CheckAttrib             equ     1               ; +6 bytes
 NonMirroredFATs         equ     1               ; +18 bytes
 ReadRetry               equ     1               ; +7 bytes
 LBA48bits               equ     1               ; +15 bytes
-CHSsupport              equ     1               ; +27 bytes max 16MB, 32MB or 8GB
-CHSupTo32MB             equ     1               ; +6 bytes
-CHSupTo8GB              equ     1               ; +14 bytes
+CHSsupport              equ     1               ; +27 bytes max 8GB
+CHSgeometryCheck        equ     1               ; +18 bytes
+CHSsanityCheck          equ     1               ; +5 bytes 
 SectorOf512Bytes        equ     0               ; -5 bytes
 Always2FATs             equ     0               ; -4 bytes
+WaitForKey              equ     0               ; +5 bytes
 
 [BITS 16]
+[CPU 386]
 
 ImageLoadSeg            equ     60h     ; <=07Fh because of "push byte ImageLoadSeg" instructions
 StackSize               equ     512
@@ -115,14 +125,14 @@ bsOemName               DB      "BootProg"      ; 0x03
 ;; BPB1 starts here ;;
 ;;;;;;;;;;;;;;;;;;;;;;
 
-bpbBytesPerSector       DW      0               ; 0x0B
-bpbSectorsPerCluster    DB      0               ; 0x0D
-bpbReservedSectors      DW      0               ; 0x0E
-bpbNumberOfFATs         DB      0               ; 0x10
-bpbRootEntries          DW      0               ; 0x11
-bpbTotalSectors         DW      0               ; 0x13
-bpbMedia                DB      0               ; 0x15
-bpbSectorsPerFAT        DW      0               ; 0x16
+bpbBytesPerSector       DW      0               ; 0x0B 512, 1024, 2048 or 4096
+bpbSectorsPerCluster    DB      0               ; 0x0D 1, 2, 4, 8, 16, 32, 64 or 128
+bpbReservedSectors      DW      0               ; 0x0E 32
+bpbNumberOfFATs         DB      0               ; 0x10 2
+bpbRootEntries          DW      0               ; 0x11 0
+bpbTotalSectors         DW      0               ; 0x13 0
+bpbMedia                DB      0               ; 0x15 F8, F0
+bpbSectorsPerFAT        DW      0               ; 0x16 0
 bpbSectorsPerTrack      DW      0               ; 0x18
 bpbHeadsPerCylinder     DW      0               ; 0x1A
 bpbHiddenSectors        DD      0               ; 0x1C
@@ -145,7 +155,7 @@ bsBackupBootSectorNo            DW      0               ; 0x32
 bsreserved             times 12 DB      0               ; 0x34
 bsDriveNumber                   DB      0               ; 0x40
 bsreserved1                     DB      0               ; 0x41
-bsExtendedBootSignature         DB      0               ; 0x42
+bsExtendedBootSignature         DB      0               ; 0x42 29
 bsVolumeSerialNumber            DD      0               ; 0x43
 bsVolumeLabel          times 11 DB      " "             ; 0x47 "NO NAME    "
 bsFileSystemName       times 8  DB      " "             ; 0x52 "FAT32   "
@@ -200,23 +210,44 @@ start:
 %else
         push    byte main
 %endif
-        push    es
-        pop     ds
         retf
 
 %if ExtraBootSector != 0
 %macro MovedCode 0
 %endif
 main:
-        xor     ebx, ebx
 %if ExtraBootSector != 0
         add     al, 32
-        mov     es, ax
-        mov     eax, [bx(bpbHiddenSectors)]
-        inc     eax
- %if LBA48bits != 0
-        mov     [bx(HiLBA)], bx
- %endif
+        push    ax
+%endif
+;;;;;;;;;;;;;;;;;;;;;;;;;;
+;; Get drive parameters ;;
+;; Update heads count   ;;
+;; for current BIOS     ;;
+;;;;;;;;;;;;;;;;;;;;;;;;;;
+
+%if CHSgeometryCheck != 0
+        mov     ah, 8                   ; update AX,BL,CX,DX,DI, and ES registers
+        int     13h                     ; may destroy SI,BP, and DS registers
+%endif
+        push    cs
+        pop     ds
+        xor     ebx, ebx
+
+%if CHSgeometryCheck != 0
+        and     cx, byte 3Fh
+        je      BadParams               ; verify updated and validity
+        mov     [bx(bpbSectorsPerTrack)], cx
+        mov     cl, dh
+        inc     cx
+        mov     [bx(bpbHeadsPerCylinder)], cx
+        xor     cx, cx
+BadParams:
+%endif
+%if ExtraBootSector != 0
+        pop     es
+        mul     ebx                     ; edx:eax = 0
+        inc     ax
         call    ReadSectorBoot
         push    ds
         pop     ss
@@ -258,9 +289,9 @@ FindNameCycle:
         mov     cl, NameLength
         mov     si, ProgramName         ; ds:si -> program name
         repe    cmpsb
-%if CheckAttrib != 0
 VolumeLabel     equ  8
 SubDirectory    equ  10h
+%if CheckAttrib != 0
         jnz     SkipFindName
         test    byte [es:di], VolumeLabel+SubDirectory
 SkipFindName:
@@ -277,6 +308,10 @@ SkipFindName:
 ErrFind:
         call    Error                   ; end of root directory (dir end reached)
         db      "File not found."
+%if ExtraBootSector != 0
+%endm
+%macro BootFileName 0
+%endif
 FindNameFound:
         push    word [es:di+14h-11]
         push    word [es:di+1Ah-11]
@@ -331,7 +366,7 @@ FileReadContinue:
         jmp     short Run
 %if ExtraBootSector != 0
 %endm
-%macro BootFileName 0
+%macro BootCode 0
 %endif
 
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
@@ -400,9 +435,11 @@ puts:
         int     10h
         cmp     al, '.'
         jne     puts
+%if WaitForKey != 0
         cbw
         int     16h                     ; wait for a key...
         int     19h                     ; bootstrap
+%endif
 
 Stop:
         hlt
@@ -428,7 +465,7 @@ ReadClusterSector:
         mov     bp, [bx(bpbBytesPerSector)]
         shr     bp, 4                           ; bp = paragraphs per sector
 %endif
-        mov     dx, 1                           ; adjust LBA for next sector
+        inc     eax                             ; adjust LBA for next sector
         inc     cx
         loop    ReadSectorLBA
 
@@ -444,17 +481,17 @@ ReadClusterSector:
 
         imul    si, dx, byte 4                  ; si=entry # in sector, clear C
 %if NonMirroredFATs != 0
-        cwde
+        cdq
         or      dl, byte [bx(bsExtendedFlags)]
         jns     MirroredFATs                    ; Non-mirrored FATs ?
         and     dl, 0Fh
         imul    edx, dword [bx(bsSectorsPerFAT32)] ; we need to read the active one
         add     eax, edx
 MirroredFATs:
-        cwde
+        cdq
 %else
  %if LBA48bits != 0
-        xor     dx, dx
+        cdq
  %endif
 %endif
         call    ReadSectorLBAfromFAT            ; read 1 FAT32 sector
@@ -475,45 +512,48 @@ MirroredFATs:
         movzx   ecx, byte [bx(bpbSectorsPerCluster)] ; 8..128
         mul     ecx                             ; edx:eax=sector number in data area
         add     eax, edi
-%if LBA48bits != 0
-        adc     dx, bx
-%endif
 
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ;; Reads a sector form the start of FAT ;;
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 
 ReadSectorLBAfromFAT:
-        add     eax, [bx(bpbHiddenSectors)]
 %if LBA48bits != 0
-        adc     dx, bx
-        mov     word [bx(HiLBA)], dx
+        push    dx
 %endif
         mov     dx, [bx(bpbReservedSectors)]
+        add     eax, edx
+ReadSectorLBAfromFAT:
+        pop     dx                              ; 16TB FAT32 max
+        adc     dx, bx
+ReadSectorBoot:
+        mov     [bx(HiLBA)], dx
+%endif
 
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ;; Reads a sector using BIOS Int 13h fn 42h ;;
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-;; Input:  EAX = LBA                        ;;
-;;         CX    = sector count             ;;
+;; Input:  EAX+EDX = LBA                    ;;
 ;;         ES:BX -> buffer address          ;;
+;; Keep:   ESI = next cluster               ;;
+;;         EDI = data cluster               ;;
+;;         BP  = paragraphs / sector        ;;
+;;         CX  = sector count               ;;
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 
 ReadSectorLBA:
-        add     eax, edx
 %if LBA48bits != 0
-        adc     word [bx(HiLBA)], bx
-%endif
-ReadSectorBoot:
-        mov     dx, [bx(DriveNumber)]   ; restore BIOS boot drive number
-        pusha
-
-        push    bx
-%if LBA48bits != 0
-        push    word [bx(HiLBA)]        ; 48-bit LBA
+        mov     dx, [bx(HiLBA)]
 %else
-        push    bx
+        xor     dx, dx                          ; 2TB FAT32 max
+ReadSectorBoot:
 %endif
+        pushad
+
+        add     eax, [bx(bpbHiddenSectors)]
+        adc     dx, bx                          ; 2TB partition offset max
+
+        push    edx
         push    eax
         push    es
         push    bx
@@ -521,58 +561,56 @@ ReadSectorBoot:
         push    byte 16 ; packet size byte = 16, reserved byte = 0
 
 %if CHSsupport != 0
- %if CHSupTo8GB != 0
-        push    eax
-        pop     cx                      ; save low LBA
-        pop     ax                      ; get high LBA
-        cwd                             ; clear dx (assume LBA offset <1TB)
-        idiv    word [bx(bpbSectorsPerTrack)] ; up to 8GB disks, avoid divide error
-
-        xchg    ax, cx                  ; restore low LBA, save high LBA / SPT
- %else
 ; Busybox mkdosfs creates fat32 for floppies.
 ; Floppies may support CHS only.
-  %if CHSupTo32MB != 0
-        xor     dx, dx                  ; clear dx (LBA offset <32MB)
-  %else
-        cwd                             ; clear dx (LBA offset <16MB)
-  %endif
-        xor     cx, cx                  ; high LBA / SPT = 0
+ %if LBA48bits != 0
+; The following check is only useful with bpbSectorsPerTrack < 8 with disk > 4TB...
+;       setnz   dl                      ; force cylinder overflow without divide error
  %endif
-        idiv    word [bx(bpbSectorsPerTrack)]
-                ; ax = LBA / SPT
-                ; dx = LBA % SPT         = sector - 1
+        movzx   ecx, word [bx(bpbSectorsPerTrack)]
+        idiv    ecx
+                ; eax = LBA / SPT
+                ; edx = LBA % SPT         = sector - 1
         inc     dx
-
-        xchg    cx, dx                  ; restore high LBA / SPT, save sector no.
-        idiv    word [bx(bpbHeadsPerCylinder)]
-                ; ax = (LBA / SPT) / HPC = cylinder
-                ; dx = (LBA / SPT) % HPC = head
+        push    dx                      ; save sector no.
+        cdq
+        mov     cx, word [bx(bpbHeadsPerCylinder)]
+        idiv    ecx
+        pop     cx
+                ; eax = (LBA / SPT) / HPC = cylinder
+                ; dl  = (LBA / SPT) % HPC = head
 
         xchg    ch, al                  ; clear al
                 ; ch = LSB 0...7 of cylinder no.
- %if CHSupTo8GB != 0 || CHSupTo32MB != 0
-        shr     ax, 2
-        or      cl, al
-                ; cl = MSB 8...9 of cylinder no. + sector no.
+ %if CHSsanityCheck != 0
+        shl     eax, 6
+ %else
+        shl     ax, 6
  %endif
+        or      cl, ah
+                ; cl = MSB 8...9 of cylinder no. + sector no.
         mov     dh, dl
                 ; dh = head no.
-        mov     dl, [bx(DriveNumber)]   ; restore BIOS boot drive number
 %endif
 
 ReadSectorRetry:
+        mov     dl, [bx(DriveNumber)]   ; restore BIOS boot drive number
         mov     si, sp
         mov     ah, 42h                 ; ah = 42h = extended read function no.
         int     13h                     ; extended read sectors (DL, DS:SI)
         jnc     ReadSuccess             ; CF = 0 if no error
 
 %if CHSsupport != 0
+ %if CHSsanityCheck != 0
+        cmp     eax, 0FFFFh             ; max cylinder = 1023
+        ja      SkipCHS
+ %endif
         mov     ax, 201h                ; al = sector count = 1
                                         ; ah = 2 = read function no.
         int     13h                     ; read sectors (AL, CX, DX, ES:BX)
 
         jnc     ReadSuccess             ; CF = 0 if no error
+SkipCHS:
 %endif
 %if ReadRetry != 0
  %if CHSsupport != 0
@@ -592,11 +630,13 @@ ReadSectorRetry:
 ReadSuccess:
 
         popa                            ; sp += 16
-        popa
+        popad
+        mov     dx, [bx(DriveNumber)]   ; restore BIOS boot drive number
         ret
 
 %if ExtraBootSector != 0
         MovedCode
+        BootCode
 %endif
 
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
@@ -616,11 +656,11 @@ ProgramName     times NameLength db 0   ; name and extension
 ;; End of the sector ID ;;
 ;;;;;;;;;;;;;;;;;;;;;;;;;;
 
-                dw      0AA55h          ; BIOS checks for this ID
+        dw      0AA55h                  ; BIOS checks for this ID
 
 %if ExtraBootSector != 0
-                dd      61415252h       ; "RRaA"
-                BootFileName
-                times (996-($-$$)) db 0
-;                dd      41617272h       ; "rrAa"
+        dd      61415252h               ; "RRaA"
+        BootFileName
+        times (996-($-$$)) db 0
+;       dd      41617272h               ; "rrAa"
 %endif

@@ -26,6 +26,14 @@
 ;; - cpu 8086 is supported                                                  ;;
 ;;                                                                          ;;
 ;;                                                                          ;;
+;;                             Known Limitation:                            ;;
+;;                             ~~~~~~~~~~~~~~~~~                            ;;
+;; - Need a up to date field bpbHiddenSectors to work in a partition ;      ;;
+;;   most formatters don't update it correcly in extended partitions.       ;;
+;;                                                                          ;;
+;; - Partition must fit in the first 8GB disk for CHS reads.                ;;
+;;                                                                          ;;
+;;                                                                          ;;
 ;;                                Known Bugs:                               ;;
 ;;                                ~~~~~~~~~~~                               ;;
 ;; - All bugs are fixed as far as I know. The boot sector has been tested   ;;
@@ -85,12 +93,14 @@
 %define bx(label)       bx+label-boot
 %define si(label)       si+label-boot
 NullEntryCheck          equ     1               ; +2 bytes
-ReadRetry               equ     1               ; +9 bytes
+ReadRetry               equ     1               ; +9/+10 bytes
 LBAsupport              equ     1               ; +16 bytes
-Over2GB                 equ     1               ; +5 bytes
+CHSsanityCheck          equ     1               ; +12/+16 bytes 
 GeometryCheck           equ     1               ; +18 bytes
-SectorOf512Bytes        equ     0               ; -4/-6 bytes
 CheckAttrib             equ     0               ; +6 bytes
+WaitForKey              equ     0               ; +5 bytes
+SectorOf512Bytes        equ     0               ; -4/-6 bytes
+Always2FATs             equ     0               ; -1 bytes
 
 [BITS 16]
 [CPU 8086]
@@ -115,10 +125,10 @@ bsOemName               DB      "BootProg"      ; 0x03
 ;; BPB starts here ;;
 ;;;;;;;;;;;;;;;;;;;;;
 
-bpbBytesPerSector       DW      0               ; 0x0B
-bpbSectorsPerCluster    DB      0               ; 0x0D
-bpbReservedSectors      DW      0               ; 0x0E
-bpbNumberOfFATs         DB      0               ; 0x10
+bpbBytesPerSector       DW      0               ; 0x0B 512, 1024, 2048 or 4096
+bpbSectorsPerCluster    DB      0               ; 0x0D 1, 2, 4, 8, 16, 32 or 64
+bpbReservedSectors      DW      0               ; 0x0E 1
+bpbNumberOfFATs         DB      0               ; 0x10 2
 bpbRootEntries          DW      0               ; 0x11
 bpbTotalSectors         DW      0               ; 0x13
 bpbMedia                DB      0               ; 0x15
@@ -134,7 +144,7 @@ bpbTotalSectorsBig      DD      0               ; 0x20
 
 bsDriveNumber           DB      0               ; 0x24
 bsUnused                DB      0               ; 0x25
-bsExtBootSignature      DB      0               ; 0x26
+bsExtBootSignature      DB      0               ; 0x26 29
 bsSerialNumber          DD      0               ; 0x27
 bsVolumeLabel  times 11 DB      " "             ; 0x2B "NO NAME    "
 bsFileSystem   times 8  DB      " "             ; 0x36 "FAT12   " or "FAT16   "
@@ -199,21 +209,23 @@ main:
 ;;;;;;;;;;;;;;;;;;;;;;;;;;
 
 %if GeometryCheck != 0
-        mov     ah, 8
+ %if ((main-boot) & 3Fh) != 0
+        xchg    ax, cx                  ; ax & 3Fh == 0
+ %endif
+        mov     ah, 8                   ; update AX,BL,CX,DX,DI, and ES registers
         int     13h                     ; may destroy SI,BP, and DS registers
 %endif
-                                        ; update AX,BL,CX,DX,DI, and ES registers
         push    cs
         pop     ds
         xor     bx, bx
 
 %if GeometryCheck != 0
         and     cx, byte 3Fh
-        cmp     [bx(bpbSectorsPerTrack)], cx
-        jne     BadParams               ; verify updated and validity
-        mov     al, dh
-        inc     ax
-        mov     [bpbHeadsPerCylinder], ax
+        je      BadParams               ; verify updated and validity
+        mov     [bx(bpbSectorsPerTrack)], cx
+        mov     cl, dh
+        inc     cx
+        mov     [bx(bpbHeadsPerCylinder)], cx
 BadParams:
 %endif
 
@@ -246,7 +258,11 @@ BadParams:
         xchg    ax, di                  ; di = root directory size in sectors, clear ah
 %endif
 
+%if Always2FATs != 0
+        mov     al, 2
+%else
         mov     al, [bpbNumberOfFATs]
+%endif
         mul     bp                      ; [bx(bpbSectorsPerFAT)], set by ReadDISectors
 
         push    es                      ; read root directory
@@ -282,7 +298,7 @@ SkipFindName:
         pop     di
         je      FindNameFound
 %if NullEntryCheck != 0
-        scasb				; Z == NC
+        scasb                           ; Z == NC
         cmc
         lea     di, [di+31]
         dec     word [bx(bpbRootEntries)]
@@ -327,6 +343,9 @@ TINYFAT16      equ       1              ; < 4072 clusters fat16 support
         push    di                      ; up to 2 * 635K / BytesPerCluster = 2540 bytes
 %if FAT12 == 1
         mov     cl, 12
+%else
+        nop
+        nop
 %endif
 ClusterLoop:
         mov     [di], si
@@ -351,6 +370,9 @@ First64k:
 %if FAT12 == 1
         add     si, [di]
         shr     si, 1                   ; si = cluster * 3 / 2
+%else
+        nop
+        nop
 %endif
 %if FAT16 == 1
 ReadClusterFat16:
@@ -502,11 +524,11 @@ PutStr:
         int     10h
         cmp     al, "."
         jne     PutStr
-
+ %if WaitForKey != 0
         cbw
         int     16h                     ; wait for a key...
         int     19h                     ; bootstrap
-
+ %endif
 Stop:
         hlt
         jmp     short Stop
@@ -523,7 +545,7 @@ Stop:
 ;;         CX    = 0                   ;;
 ;;         DI    = 0                   ;;
 ;;         DL    = drive number        ;;
-;;         DX:BP = next LBA from FAT   ;;
+;;         0:BP  = next LBA from FAT   ;;
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 
 ReadDISectors:
@@ -544,6 +566,7 @@ ReadDISectors:
 ;;         BX    = 0                   ;;
 ;;         CX or DI = 0                ;;
 ;;         DL    = drive number        ;;
+;; Keep:   BP, SI                      ;;
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 
 ReadSectors:
@@ -575,23 +598,25 @@ ReadSectorNext:
         push    di
 %endif
 
-%if Over2GB != 0
         xchg    ax, cx                  ; save low LBA
         xchg    ax, dx                  ; get high LBA
         cwd                             ; clear dx (LBA offset <1TB)
         idiv    word [bx(bpbSectorsPerTrack)] ; up to 8GB disks
 
+ %if CHSsanityCheck != 0
+        inc     ax
+        cmp     ax, [bx(bpbHeadsPerCylinder)]
+        ja      CHSoverflow
+        dec     ax
+ %endif
         xchg    ax, cx                  ; restore low LBA, save high LBA / SPT
-%else
-        xor     cx, cx                  ; up to 2GB disks otherwise divide error interrupt !
-%endif
         idiv    word [bx(bpbSectorsPerTrack)]
                 ; ax = LBA / SPT
                 ; dx = LBA % SPT         = sector - 1
         inc     dx
 
         xchg    cx, dx                  ; restore high LBA / SPT, save sector no.
-        idiv    word [bx(bpbHeadsPerCylinder)]
+        idiv    word [bx(bpbHeadsPerCylinder)] ; may overflow if SectorsPerTrack * HeadsPerCylinder < 256 or disk > 8GB
                 ; ax = (LBA / SPT) / HPC = cylinder
                 ; dx = (LBA / SPT) % HPC = head
 
@@ -604,14 +629,35 @@ ReadSectorNext:
         mov     dh, dl
                 ; dh = head no.
 
-ReadSectorRetry:
+%if CHSsanityCheck != 0
+ %if LBAsupport != 0
+        or      ah, [si+8+3]            ; 8GB max, last cylinder 1023
+ %else
+        or      ah, [si+2+3]            ; 8GB max, last cylinder 1023
+ %endif
+%endif
+CHSoverflow:
         mov     dl, [bx(DriveNumber)]
                 ; dl = drive no.
         mov     si, sp
+%if CHSsanityCheck != 0
+ %if ReadRetry != 0 || LBAsupport != 0
+        pushf
+ %endif
+%endif
+
+ReadSectorRetry:
 %if LBAsupport != 0
         mov     ah, 42h                 ; ah = 42h = extended read function no.
         int     13h                     ; extended read sectors (DL, DS:SI)
         jnc     ReadSectorNextSegment
+%endif
+%if CHSsanityCheck != 0
+ %if ReadRetry != 0 || LBAsupport != 0
+        popf
+        pushf
+ %endif
+        jne     SkipCHS
 %endif
 
         mov     ax, 201h                ; al = sector count = 1
@@ -619,6 +665,7 @@ ReadSectorRetry:
         int     13h                     ; read sectors (AL, CX, DX, ES:BX)
 
         jnc     ReadSectorNextSegment
+SkipCHS:
 %if ReadRetry != 0
         cbw                             ; ah = 0 = reset function
         int     13h                     ; reset drive (DL)
@@ -627,29 +674,34 @@ ReadSectorRetry:
         jnz     ReadSectorRetry         ; up to 15 extra attempt
 %endif
 
+ReadError:
         call    Error
         db      "Read error."
 
 ReadSectorNextSegment:
+%if CHSsanityCheck != 0 && (ReadRetry != 0 || LBAsupport != 0)
+        popf
+%endif
+
+%macro adjust_es 2
+ %if SectorOf512Bytes != 0
+        add     word %1, byte 32    ; adjust segment for next sector
+ %else
+  %if %2 != 0
+        mov     al, %2
+  %endif
+        mul     byte [bx(bpbBytesPerSector)+1] ;  = (bpbBytesPerSector/256)*16
+        add     %1, ax              ; adjust segment for next sector
+ %endif
+%endmacro
 
 %if LBAsupport != 0
         pop     ax                      ; al = 16
- %if SectorOf512Bytes != 0
-        add     word [si+6], byte 32    ; adjust segment for next sector
- %else
-        mul     byte [bx(bpbBytesPerSector)+1] ;  = (bpbBytesPerSector/256)*16
-        add     [si+6], ax              ; adjust segment for next sector
- %endif
+        adjust_es       [si+6], 0
         pop     cx                      ; sector count = 1
         pop     bx
 %else
- %if SectorOf512Bytes != 0
-        add     word [si], byte 32      ; adjust segment for next sector
- %else
-        mov     al, 16
-        mul     byte [bx(bpbBytesPerSector)+1] ;  = (bpbBytesPerSector/256)*16
-        add     [si], ax                ; adjust segment for next sector
- %endif
+        adjust_es       [si], 16
 %endif
         pop     es                      ; es:0 updated
         pop     ax

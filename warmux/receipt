@@ -1,14 +1,15 @@
 # SliTaz package receipt.
 
 PACKAGE="warmux"
+GITHASH="01f2d0071011bae5785d7a8d4502db4370c7de5a" # 20191201
 VERSION="11.04.1"
 CATEGORY="games"
 SHORT_DESC="Warmux game"
 MAINTAINER="slaxemulator@gmail.com"
 LICENSE="GPL2"
-WEB_SITE="https://web.archive.org/web/20221203051925/https://www.warmux.org/"
-TARBALL="$PACKAGE-$VERSION.tar.bz2"
-WGET_URL="$WEB_SITE$TARBALL"
+WEB_SITE="https://github.com/fluxer/warmux"
+TARBALL="$PACKAGE-$VERSION.zip"
+WGET_URL="https://github.com/fluxer/warmux/archive/$GITHASH.zip"
 PROVIDE="wormux"
 SUGGESTED="warmux-music"
 
@@ -16,18 +17,20 @@ DEPENDS="libsdl-gfx libsdl-image libsdl-mixer libsdl-net libsdl-ttf \
 curl freetype libxml2 libxml++ gcc-lib-base gettext-base"
 BUILD_DEPENDS="libsdl-dev libsdl-gfx-dev libsdl-image-dev libsdl-mixer-dev \
 libsdl-net-dev libsdl-ttf-dev curl-dev freetype-dev libxml2-dev libxml++-dev \
-pkg-config"
+automake pkg-config"
 
 # What is the latest version available today?
 current_version()
 {
-	wget -O - https://www.warmux.org/ 2>/dev/null | \
-	sed "/latest/d;/$PACKAGE-[0-9]/!d;/tar/!d;s|.*$PACKAGE-\\(.*\\).tar.*|\\1|" | sort -Vr | sed q
+	wget -O - $WEB_SITE/commits/master 2>/dev/null | \
+	sed '/Commits on/!d;s|.*on |"|;s|<.*|"|;q' | xargs date +%Y -d
 }
 
 # Rules to configure and make the package.
 compile_rules()
 {
+	./autogen.sh
+
 	sed -i 's/test -z "$(pkgdatadir)"/test -d "$(pkgdatadir)"/' data/Makefile.in
 	sed -i 's|if USE_X11|if SKIP_USE_X11|' src/tool/copynpaste.cpp
 	sed -i "s|test -d \"\\\$(pkgdatadir|test -d \"\\\$(DESTDIR)\\\$(pkgdatadir|" data/Makefile*

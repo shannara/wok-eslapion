@@ -1,17 +1,17 @@
 --- system/cpuinfo.c
 +++ system/cpuinfo.c
-@@ -848,6 +848,12 @@
+@@ -846,6 +846,12 @@
        default:
          // Unknown processor - make a guess at the family.
          switch (cpuid_info.version.family) {
 +          case 3:
-+            cpu_model = "386";
++            cpu_model = "386-class CPU (unknown)";
 +            break;
 +          case 4:
-+            cpu_model = "486";
++            cpu_model = "486-class CPU (unknown)";
 +            break;
            case 5:
-             cpu_model = "586";
+             cpu_model = "586-class CPU (unknown)";
              break;
 --- system/cpuid.c
 +++ system/cpuid.c
@@ -165,7 +165,7 @@
      // Nothing before this should access the boot parameters, in case they are located above 4GB.
      // This is the first region we map, so it is guaranteed not to fail.
      boot_params_addr = map_region(boot_params_addr, sizeof(boot_params_t), true);
-@@ -282,8 +286,8 @@
+@@ -284,8 +288,8 @@
  
      size_t program_size = (_stacks - _start) + BSP_STACK_SIZE + (num_enabled_cpus - 1) * AP_STACK_SIZE;
  
@@ -176,7 +176,7 @@
  
      trace(0, "program size %ikB", (int)(program_size / 1024));
      trace(0, " low_load_addr %0*x", 2*sizeof(uintptr_t),  low_load_addr);
-@@ -420,7 +424,7 @@
+@@ -422,7 +426,7 @@
                  // Relocation may disrupt the test.
                  window_num = 1;
              }
@@ -185,7 +185,7 @@
                  // Avoid unnecessary relocation.
                  window_num = 1;
              }
-@@ -443,10 +447,10 @@
+@@ -445,10 +449,10 @@
              switch (window_num) {
                case 0:
                  window_start = 0;
