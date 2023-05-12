@@ -1,11 +1,11 @@
 # SliTaz package receipt.
 
 PACKAGE="amule-lang"
-VERSION="2.3.2"
+VERSION="2.3.3"
 CATEGORY="localization"
 TAGS="p2p peer-to-peer fileshare - localised messages."
 SHORT_DESC="An eMule-like client for the eD2k and Kademlia networks."
-MAINTAINER="pankso@slitaz.org"
+MAINTAINER="maintainer@slitaz.org"
 LICENSE="GPL2"
 WEB_SITE="http://www.amule.org/"
 
