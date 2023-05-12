@@ -13,8 +13,9 @@ SOURCE="aMule"
 TARBALL="$SOURCE-$VERSION.tar.xz"
 WGET_URL="$SF_MIRROR/$PACKAGE/$TARBALL"
 
-DEPENDS="wxWidgets libupnp libbfd xorg-libXxf86vm cryptopp zlib"
-BUILD_DEPENDS="wxWidgets-dev libupnp-dev cryptopp zlib-dev"
+SUGGESTED="readline"	# for amulecmd
+DEPENDS="cryptopp libbfd libupnp wxWidgets28 xorg-libXxf86vm zlib"
+BUILD_DEPENDS="cryptopp libupnp-dev wxWidgets28-dev zlib-dev"
 
 # What is the latest version available today?
 current_version()
@@ -44,7 +45,7 @@ compile_rules()
 		--prefix=/usr	\
 		$CONFIGURE_ARGS &&
 	make $MAKEFLAGS &&
-	make install DESTDIR=$DESTDIR
+	make install DESTDIR=$DESTDIR &&
 	./configure			\
 		--prefix=/usr		\
 		--disable-monolithic	\
@@ -60,10 +61,13 @@ compile_rules()
 genpkg_rules()
 {
 	mkdir -p $fs/usr/share
-	rm -rf $install/usr/share/man/?? $install/usr/share/man/*_*
+
+	rm -rf				$install/usr/share/man/??
+	rm -rf				$install/usr/share/man/*_*
 	cp -a $install/usr/bin		$fs/usr
 	cp -a $install/usr/share/amule	$fs/usr/share
 	# Remove unused files in this base package.
-	rm $fs/usr/share/amule/skins/kde4.zip
-	rm $fs/usr/share/amule/skins/gnome.zip
+# not existing
+#	rm $fs/usr/share/amule/skins/kde4.zip
+#	rm $fs/usr/share/amule/skins/gnome.zip
 }
