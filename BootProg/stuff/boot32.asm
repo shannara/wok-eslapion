@@ -91,13 +91,13 @@ ExtraBootSector         equ     1
 ClusterMask             equ     1               ; +9 bytes
 NullEntryCheck          equ     1               ; +5 bytes
 CheckAttrib             equ     1               ; +6 bytes
-NonMirroredFATs         equ     1               ; +18 bytes
-ReadRetry               equ     1               ; +7 bytes
-LBA48bits               equ     1               ; +15 bytes
-CHSsupport              equ     1               ; +27 bytes max 8GB
-CHSgeometryCheck        equ     1               ; +18 bytes
-CHSsanityCheck          equ     1               ; +5 bytes 
-SectorOf512Bytes        equ     0               ; -5 bytes
+NonMirroredFATs         equ     1               ; +20 bytes
+ReadRetry               equ     1               ; +6/7 bytes
+LBA48bits               equ     1               ; +10 bytes
+CHSsupport              equ     1               ; +35 bytes max 8GB
+CHSgeometryCheck        equ     1               ; +20 bytes
+CHSsanityCheck          equ     1               ; +9 bytes 
+SectorOf512Bytes        equ     0               ; -4 bytes
 Always2FATs             equ     0               ; -4 bytes
 WaitForKey              equ     0               ; +5 bytes
 

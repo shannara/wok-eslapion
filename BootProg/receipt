@@ -26,7 +26,7 @@ compile_rules()
 	{
 		sed "1,2d;s|FAT32SZ|$(stat -c %s boot32.bin)|" $stuff/bootprog.sh
 		cat ${bs// /.bin }.bin
-	} | xz -z --format=lzma --lzma1=lc=0,pb=0,nice=100,dict=4k >> bootprog
+	} | xz -z --format=lzma --lzma1=lc=0,pb=0,nice=33,dict=4k >> bootprog
 	chmod +x bootprog
 }
 

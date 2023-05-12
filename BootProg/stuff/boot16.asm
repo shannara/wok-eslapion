@@ -11,7 +11,7 @@
 ;;                                                                          ;;
 ;;                                 Features:                                ;;
 ;;                                 ~~~~~~~~~                                ;;
-;; - FAT12 and FAT16 supported using BIOS int 13h function 42h or 02h.      ;;
+;; - FAT12 and/or FAT16 supported using BIOS int 13h function 42h or 02h.   ;;
 ;;                                                                          ;;
 ;; - Loads a 16-bit executable file in the MS-DOS .COM or .EXE format       ;;
 ;;   from the root directory of a disk and transfers control to it          ;;
@@ -31,7 +31,8 @@
 ;; - Need a up to date field bpbHiddenSectors to work in a partition ;      ;;
 ;;   most formatters don't update it correcly in extended partitions.       ;;
 ;;                                                                          ;;
-;; - Partition must fit in the first 8GB disk for CHS reads.                ;;
+;; - Partition must fit in the first 8GB disk of the for CHS reads.         ;;
+;;   (or 2TB for LBA reads).                                                ;;
 ;;                                                                          ;;
 ;;                                                                          ;;
 ;;                                Known Bugs:                               ;;
@@ -93,10 +94,10 @@
 %define bx(label)       bx+label-boot
 %define si(label)       si+label-boot
 NullEntryCheck          equ     1               ; +2 bytes
-ReadRetry               equ     1               ; +9/+10 bytes
-LBAsupport              equ     1               ; +16 bytes
+ReadRetry               equ     1               ; +9/+13 bytes
+LBAsupport              equ     1               ; +18 bytes
 CHSsanityCheck          equ     1               ; +12/+16 bytes 
-GeometryCheck           equ     1               ; +18 bytes
+GeometryCheck           equ     1               ; +20 bytes
 CheckAttrib             equ     0               ; +6 bytes
 WaitForKey              equ     0               ; +5 bytes
 SectorOf512Bytes        equ     0               ; -4/-6 bytes
@@ -210,7 +211,7 @@ main:
 
 %if GeometryCheck != 0
  %if ((main-boot) & 3Fh) != 0
-        xchg    ax, cx                  ; ax & 3Fh == 0
+        xor     cx, cx
  %endif
         mov     ah, 8                   ; update AX,BL,CX,DX,DI, and ES registers
         int     13h                     ; may destroy SI,BP, and DS registers
@@ -597,18 +598,19 @@ ReadSectorNext:
         dec     bx
         push    di
 %endif
+        mov     si, sp
 
         xchg    ax, cx                  ; save low LBA
         xchg    ax, dx                  ; get high LBA
         cwd                             ; clear dx (LBA offset <1TB)
         idiv    word [bx(bpbSectorsPerTrack)] ; up to 8GB disks
 
- %if CHSsanityCheck != 0
+%if CHSsanityCheck != 0
         inc     ax
         cmp     ax, [bx(bpbHeadsPerCylinder)]
         ja      CHSoverflow
         dec     ax
- %endif
+%endif
         xchg    ax, cx                  ; restore low LBA, save high LBA / SPT
         idiv    word [bx(bpbSectorsPerTrack)]
                 ; ax = LBA / SPT
@@ -637,16 +639,13 @@ ReadSectorNext:
  %endif
 %endif
 CHSoverflow:
-        mov     dl, [bx(DriveNumber)]
-                ; dl = drive no.
-        mov     si, sp
-%if CHSsanityCheck != 0
- %if ReadRetry != 0 || LBAsupport != 0
+%if CHSsanityCheck != 0 && (ReadRetry != 0 || LBAsupport != 0)
         pushf
- %endif
 %endif
 
 ReadSectorRetry:
+        mov     dl, [bx(DriveNumber)]
+                ; dl = drive no.
 %if LBAsupport != 0
         mov     ah, 42h                 ; ah = 42h = extended read function no.
         int     13h                     ; extended read sectors (DL, DS:SI)

@@ -78,10 +78,10 @@
 
 %define bx(label)       bx+label-boot
 %define si(label)       si+label-boot
-NullEntryCheck          equ     1               ; +3 bytes
-ReadRetry               equ     1               ; +8 bytes
-SectorOf512Bytes        equ     0               ; -11 bytes
-CheckAttrib             equ     0               ; +18 bytes
+NullEntryCheck          equ     1               ; +3/5 bytes
+ReadRetry               equ     1               ; +7 bytes
+SectorOf512Bytes        equ     0               ; -12 bytes
+CheckAttrib             equ     0               ; +16/18 bytes
 WaitForKey              equ     0               ; +5 bytes
 TfatSupport             equ     1               ; +10 bytes
 CheckLBAsupport         equ     0               ; +11/21 bytes

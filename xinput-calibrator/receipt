@@ -9,7 +9,7 @@ LICENSE="GPL2"
 SOURCE="xinput_calibrator"
 TARBALL="$SOURCE-$VERSION.tar.gz"
 WEB_SITE="https://www.freedesktop.org/wiki/Software/xinput_calibrator/"
-WGET_URL="https://github.com/downloads/tias/xinput_calibrator/$TARBALL"
+WGET_URL="https://github.com/tias/xinput_calibrator/archive/refs/tags/v$SOURCE.tar.gz"
 HOST_ARCH="i486 arm"
 
 DEPENDS="xorg-libX11"
