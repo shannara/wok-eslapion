@@ -90,7 +90,7 @@
 ExtraBootSector         equ     1
 ClusterMask             equ     1               ; +9 bytes
 NullEntryCheck          equ     1               ; +5 bytes
-CheckAttrib             equ     1               ; +6 bytes
+CheckAttrib             equ     0               ; +6 bytes
 NonMirroredFATs         equ     1               ; +20 bytes
 ReadRetry               equ     1               ; +6/7 bytes
 LBA48bits               equ     1               ; +10 bytes
@@ -601,12 +601,12 @@ ReadSectorRetry:
         jnc     ReadSuccess             ; CF = 0 if no error
 
 %if CHSsupport != 0
+        mov     ax, 201h                ; al = sector count = 1
+                                        ; ah = 2 = read function no.
  %if CHSsanityCheck != 0
         cmp     eax, 0FFFFh             ; max cylinder = 1023
         ja      SkipCHS
  %endif
-        mov     ax, 201h                ; al = sector count = 1
-                                        ; ah = 2 = read function no.
         int     13h                     ; read sectors (AL, CX, DX, ES:BX)
 
         jnc     ReadSuccess             ; CF = 0 if no error
