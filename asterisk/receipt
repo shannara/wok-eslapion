@@ -1,31 +1,35 @@
 # SliTaz package receipt.
 
 PACKAGE="asterisk"
-VERSION="11.1.1"
+VERSION="20.2.1"
 CATEGORY="misc"
+TAGS="telephony"
 SHORT_DESC="Open Source PBX and telephony toolkit."
 MAINTAINER="pascal.bellard@slitaz.org"
 LICENSE="GPL2"
+WEB_SITE="https://www.asterisk.org/"
+
 TARBALL="$PACKAGE-$VERSION.tar.gz"
 EXTRA_SOURCE_FILES="rfc3951.txt"
-WEB_SITE="https://www.asterisk.org/"
 WGET_URL="http://downloads.asterisk.org/pub/telephony/asterisk/releases/$TARBALL"
-CONFIG_FILES="/etc/asterisk"
-TAGS="telephony"
 
-DEPENDS="openssl ncurses zlib libogg libvorbis curl newt libusb-compat alsa-lib \
-speex iksemel spandsp tiff radiusclient-ng nbs freetds libpostgresqlclient \
-libmysqlclient libunixODBC popt dahdi libpri lua libcap attr net-snmp \
-portaudio sqlite libkrb5 libcomerr3 libsdl libsdl-image libssl libxml2 bluez \
-libldap libical neon util-linux-uuid opus codec2"
-BUILD_DEPENDS="gtk+-dev libxml2-dev postgresql-dev libsdl-dev ncurses-dev \
-gmime gmime-dev unixODBC-dev unixODBC openldap-dev openldap \
-dahdi-linux dahdi-tools dahdi-dev \
-newt-dev mysql-dev nbs-dev popt-dev neon-dev neon postgresql sqlite-dev \
-openssl-dev lua-dev lua libpri-dev bluez-dev bluez portaudio-dev alsa-lib-dev \
-libsdl-image-dev net-snmp iksemel libical-dev curl-dev libcap-dev iksemel-dev \
-jack-audio-connection-kit-dev radiusclient-ng-dev radiusclient-ng \
-libvorbis-dev speex-dev opus-dev codec2-dev autoconf automake libtool"
+DEPENDS="alsa-lib attr bluez codec2 curl dahdi freetds iksemel jansson
+	libcap libcomerr3 libedit libical libkrb5 libldap libmysqlclient
+	libogg libpostgresqlclient libpri libsdl libsdl-image libssl
+	libunixODBC libusb-compat libvorbis libxml2 lua nbs ncurses neon
+	net-snmp newt openssl opus popt portaudio radiusclient-ng spandsp
+	speex sqlite tiff util-linux-uuid zlib"
+BUILD_DEPENDS="alsa-lib-dev autoconf automake bluez bluez-dev codec2-dev
+	curl-dev dahdi-dev dahdi-linux dahdi-tools gmime gmime-dev 
+	gtk+-dev iksemel iksemel-dev jack-audio-connection-kit-dev 
+	jansson-dev libcap-dev libedit-dev libical-dev libpri-dev 
+	libsdl-dev libsdl-image-dev libtool libvorbis-dev libxml2-dev 
+	lua lua-dev mysql-dev nbs-dev ncurses-dev neon neon-dev net-snmp-dev 
+	newt-dev openldap openldap-dev openssl-dev opus-dev popt-dev 
+	portaudio-dev postgresql postgresql-dev radiusclient-ng 
+	radiusclient-ng-dev speex-dev sqlite-dev unixODBC unixODBC-dev"
+
+CONFIG_FILES="/etc/asterisk"
 
 # What is the latest version available today?
 current_version()
@@ -54,33 +58,44 @@ compile_rules()
 	busybox sed -i 's|lua5.1/||' pbx/pbx_lua.c
 	grep -rsl '^#define AST_PBX_MAX_STACK' * | xargs busybox sed -i \
 		's/define AST_PBX_MAX_STACK.*/define AST_PBX_MAX_STACK 1024/'
-	while read url ; do
+	while read url
+	  do
 		[ -s $SOURCES_REPOSITORY/$(basename "$url") ] ||
 		    wget --no-check-certificate -P $SOURCES_REPOSITORY "$url"
-	done <<EOT
+	  done <<EOT
 http://www.ietf.org/rfc/rfc3951.txt                                            
-https://github.com/meetecho/asterisk-opus/raw/master/asterisk_opus%2Bvp8.diff  
-http://svn.code.sf.net/p/freetel/code/codec2/branches/0.5/asterisk-11/asterisk-11.8.1-codec2.patch                                                             
-http://svn.code.sf.net/p/freetel/code/codec2/branches/0.5/asterisk-11/asterisk-11.8.1-opus-codec2.patch                                                        
 EOT
+	# suitable for 11.1.2
+#https://github.com/meetecho/asterisk-opus/raw/master/asterisk_opus+vp8.diff
+	# suitable for 11.8.1
+#http://svn.code.sf.net/p/freetel/code/codec2/branches/0.5/asterisk-11/asterisk-11.8.1-codec2.patch                                                             
+#http://svn.code.sf.net/p/freetel/code/codec2/branches/0.5/asterisk-11/asterisk-11.8.1-opus-codec2.patch                                                        
+
 	cp $SOURCES_REPOSITORY/rfc3951.txt codecs/ilbc ||
 	cp $stuff/rfc3951.txt codecs/ilbc
-	[ -f codecs/ilbc/iLBC_define.h ] || ( cd codecs/ilbc &&
-		awk -f $stuff/extract-cfile.awk rfc3951.txt > /dev/null )
-	patch -p1 < $SOURCES_REPOSITORY/asterisk_opus%2Bvp8.diff                
-	patch -p1 < $SOURCES_REPOSITORY/asterisk-11.8.1-opus-codec2.patch       
-	mkdir -p $DESTDIR/usr/bin                                               
+	[ -f codecs/ilbc/iLBC_define.h ] ||
+	( cd codecs/ilbc && awk -f $stuff/extract-cfile.awk rfc3951.txt > /dev/null )
+	# suitable for 11.1.2
+#	patch -p1 < $SOURCES_REPOSITORY/asterisk_opus+vp8.diff
+	# suitable for 11.8.1
+#	patch -p1 < $SOURCES_REPOSITORY/asterisk-11.8.1-opus-codec2.patch       
+
+	mkdir -p $DESTDIR/usr/bin
+	mkdir -p $DESTDIR/usr/include
+
 	./bootstrap.sh                                                          
-	./configure \
-		--prefix=/usr \
-		--sysconfdir=/etc \
-		--without-pwlib \
-		--with-dahdi=$WOK/dahdi/$(ls $WOK/dahdi/taz) \
-		--with-tonezone \
+	# 20.2.1 unrecognised:
+	#	--without-pwlib
+	./configure						\
+		--prefix=/usr					\
+		--sysconfdir=/etc				\
+		--with-dahdi=$WOK/dahdi/$(ls $WOK/dahdi/taz)	\
+		--with-tonezone					\
 		$CONFIGURE_ARGS &&
 	make -j 1 2>&1 | grep -v pjproject &&
 	make -j 1 DESTDIR=$DESTDIR install &&
 	make -j 1 DESTDIR=$DESTDIR samples &&
+	cp -a	$src/include/asterisk	$DESTDIR/usr/include &&
 	cd contrib/utils &&
 	gcc rawplayer.c -o $DESTDIR/usr/bin/rawplayer
 }
@@ -89,52 +104,67 @@ EOT
 genpkg_rules()
 {
 	mkdir -p $fs/usr
-	cp -a $install/etc $fs
-	cp -a $install/var $fs
-	cp -a $install/usr/lib $fs/usr
-	cp -a $install/usr/sbin $fs/usr
-	cp -a $stuff/*/ $fs
-	rm -f $fs/usr/lib/libasteriskssl.so
-	ln -s libasteriskssl.so.1 $fs/usr/lib/libasteriskssl.so
+
+	cp -a $install/etc		$fs
+	cp -a $install/var		$fs
+	cp -a $install/usr/lib		$fs/usr
+	cp -a $install/usr/sbin		$fs/usr
+	cp -a $stuff/*/			$fs
+	rm -f				$fs/usr/lib/libasteriskssl.so
+	ln -s libasteriskssl.so.1	$fs/usr/lib/libasteriskssl.so
 }
 
 # Rules to configure package
 setup_rules()
 {
 	case "$2" in
-	mysql_host)
-		sed -i "s|^hostname=.*|hostname=$3|" "$1/etc/asterisk/cdr_mysql.conf"
-		sed -i "s|^dbhost=.*|dbhost=$3|" "$1/etc/asterisk/res_mysql.conf"
+	(mysql_host)
+		sed -i "s|^hostname=.*|hostname=$3|" \
+			"$1/etc/asterisk/cdr_mysql.conf"
+		sed -i "s|^dbhost=.*|dbhost=$3|" \
+			"$1/etc/asterisk/res_mysql.conf"
 		;;
-	mysql_user)
-		sed -i "s|^user=.*|user=$3|" "$1/etc/asterisk/cdr_mysql.conf"
-		sed -i "s|^dbuser=.*|dbuser=$3|" "$1/etc/asterisk/res_mysql.conf"
+	(mysql_user)
+		sed -i "s|^user=.*|user=$3|" \
+			"$1/etc/asterisk/cdr_mysql.conf"
+		sed -i "s|^dbuser=.*|dbuser=$3|" \
+			"$1/etc/asterisk/res_mysql.conf"
 		;;
-	mysql_password)
-		sed -i "s|^password=.*|password=$3|" "$1/etc/asterisk/cdr_mysql.conf"
-		sed -i "s|^dbpass=.*|dbpass=$3|" "$1/etc/asterisk/res_mysql.conf"
+	(mysql_password)
+		sed -i "s|^password=.*|password=$3|" \
+			"$1/etc/asterisk/cdr_mysql.conf"
+		sed -i "s|^dbpass=.*|dbpass=$3|" \
+			"$1/etc/asterisk/res_mysql.conf"
 		;;
-	mysql_database)
-		sed -i "s|^dbname=.*|dbname=$3|" "$1/etc/asterisk/res_mysql.conf" \
-						 "$1/etc/asterisk/cdr_mysql.conf"
+	(mysql_database)
+		sed -i "s|^dbname=.*|dbname=$3|" \
+			"$1/etc/asterisk/res_mysql.conf" \
+			"$1/etc/asterisk/cdr_mysql.conf"
 		;;
-	pgsql_host)
-		sed -i "s|^hostname=.*|hostname=$3|" "$1/etc/asterisk/cdr_pgsql.conf"
-		sed -i "s|^dbhost=.*|dbhost=$3|" "$1/etc/asterisk/res_pgsql.conf"
+	(pgsql_host)
+		sed -i "s|^hostname=.*|hostname=$3|" \
+			"$1/etc/asterisk/cdr_pgsql.conf"
+		sed -i "s|^dbhost=.*|dbhost=$3|" \
+			"$1/etc/asterisk/res_pgsql.conf"
 		;;
-	pgsql_user)
-		sed -i "s|^user=.*|user=$3|" "$1/etc/asterisk/cdr_pgsql.conf"
-		sed -i "s|^dbuser=.*|dbuser=$3|" "$1/etc/asterisk/res_pgsql.conf"
+	(pgsql_user)
+		sed -i "s|^user=.*|user=$3|" \
+			"$1/etc/asterisk/cdr_pgsql.conf"
+		sed -i "s|^dbuser=.*|dbuser=$3|" \
+			"$1/etc/asterisk/res_pgsql.conf"
 		;;
-	pgsql_password)
-		sed -i "s|^password=.*|password=$3|" "$1/etc/asterisk/cdr_pgsql.conf"
-		sed -i "s|^dbpass=.*|dbpass=$3|" "$1/etc/asterisk/res_pgsql.conf"
+	(pgsql_password)
+		sed -i "s|^password=.*|password=$3|" \
+			"$1/etc/asterisk/cdr_pgsql.conf"
+		sed -i "s|^dbpass=.*|dbpass=$3|" \
+			"$1/etc/asterisk/res_pgsql.conf"
 		;;
-	pgsql_database)
-		sed -i "s|^dbname=.*|dbname=$3|" "$1/etc/asterisk/res_pgsql.conf" \
-						 "$1/etc/asterisk/cdr_pgsql.conf"
+	(pgsql_database)
+		sed -i "s|^dbname=.*|dbname=$3|" \
+			"$1/etc/asterisk/res_pgsql.conf" \
+			"$1/etc/asterisk/cdr_pgsql.conf"
 		;;
-	*)	cat <<EOT
+	(*)	cat <<EOT
 mysql_host	hostname or ip of mysql server
 mysql_user	username to connect to mysql server
 mysql_password	password to connect to mysql server
