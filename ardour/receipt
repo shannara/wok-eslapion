@@ -1,24 +1,28 @@
 # SliTaz package receipt.
 
 PACKAGE="ardour"
-VERSION="2.8.14"
+VERSION="7.4.0"
 CATEGORY="multimedia"
+TAGS="audio mixer recorder"
+SHORT_DESC="A multichannel hard disk recorder and digital audio workstation."
 MAINTAINER="jozee@slitaz.org"
 LICENSE="GPL2"
-SHORT_DESC="A multichannel hard disk recorder and digital audio workstation"
-WEB_SITE="http://ardour.org"
-TARBALL="$PACKAGE-$VERSION.tar.gz"
-WGET_URL="https://github.com/Ardour/ardour/archive/refs/tags/$VERSION.tar.gz"
-TAGS="audio recorder mixer"
+WEB_SITE="https://ardour.org/"
 
-DEPENDS="gcc83-lib-base liblrdf ladspa liblo libgnomecanvas libusb-compat aubio libsndfile \
-libsamplerate raptor fftw libxslt libgnomecanvasmm soundtouch"
-BUILD_DEPENDS="gcc83 scons libboost-dev libboost-thread-dev libboost-math-dev \
-jack-audio-connection-kit-dev alsa-lib-dev liblo-dev aubio-dev libxslt-dev \
-libsndfile-dev ladspa-dev liblrdf-dev libart_lgpl-dev libusb-dev \
-libsamplerate-dev curl-dev fftw-dev soundtouch-dev raptor-dev \
-libgnomecanvasmm-dev libgnomecanvas-dev pkg-config liblrdf-dev gtkmm-dev \
-libboost-system-dev"
+TARBALL="$PACKAGE-$VERSION.tar.bz2"
+WGET_URL="https://dev.gentoo.org/~fordfrog/distfiles/Ardour-$VERSION.tar.bz2"
+
+DEPENDS="aubio fftw gcc83-lib-base ladspa libgnomecanvas libgnomecanvasmm
+	liblo liblrdf libsamplerate libsndfile libusb-compat libxml2
+	libxslt raptor rubberband soundtouch"
+BUILD_DEPENDS="alsa-lib-dev aubio-dev curl-dev flac-dev fftw-dev gcc83
+	gtkmm-dev jack-audio-connection-kit-dev ladspa-dev libarchive-dev
+	libart_lgpl-dev libboost-dev libboost-math-dev libboost-system-dev
+	libboost-thread-dev libcurl libgnomecanvas-dev libgnomecanvasmm-dev
+	liblo-dev liblrdf-dev libogg-dev libsamplerate-dev libsndfile-dev
+	libusb-dev libxml2-dev libxslt-dev lilv pkg-config pulseaudio-dev
+	raptor-dev rubberband-dev serd-dev sord-dev soundtouch-dev sratom
+	taglib-dev vamp-sdk-dev"
 
 current_version()
 {
@@ -29,53 +33,34 @@ current_version()
 # Rules to configure and make the package.
 compile_rules()
 {
-	[ -s libs/ardour/svn_revision.cc ] ||
-		cat > libs/ardour/svn_revision.cc <<EOT
+#	[ -s libs/ardour/svn_revision.cc ] ||
+#		cat > libs/ardour/svn_revision.cc <<EOT
 #include "ardour/svn_revision.h"
-namespace ARDOUR {
- extern const char* svn_revision = "$VERSION";
-}
-EOT
+#namespace ARDOUR {
+# extern const char* svn_revision = "$VERSION";
+#}
+#EOT
 	# glibmm >=2.31 fix
-	grep -lr signal_timeout * | xargs sed -i '1i#include <glibmm/main.h>'
+#	grep -lr signal_timeout * | xargs sed -i '1i#include <glibmm/main.h>'
 
-	sed -i 's/uname -m/echo i686/' tools/config.guess
-	sed -i '/-O3/d' SConstruct
-	mkdir -p $DESTDIR
+#	sed -i 's/uname -m/echo i686/' tools/config.guess
+#	sed -i '/-O3/d' SConstruct
+#	mkdir -p $DESTDIR
 
 	export	CC=gcc-83
 	export	CXX=g++-83
-	CFLAGS="$CFLAGS -Wl,--copy-dt-needed-entries -lboost_system"
-	scons ${MAKEFLAGS} ARCH="${CFLAGS}" \
-		PREFIX=/usr \
-		NLS=1 \
-		FREEDESKTOP=0 \
-		SYSLIBS=1 \
-		VST=0 \
-		WIIMOTE=0 \
-		LV2=0 \
-		FREESOUND=1 \
-		LIBLO=1 \
-		AUBIO=1 \
-		TRANZPORT=1 \
-		DIST_LIBDIR=lib
 
-	scons ${MAKEFLAGS} ARCH="${CFLAGS}" \
-		PREFIX=/usr \
-		NLS=1 \
-		FREEDESKTOP=0 \
-		SYSLIBS=1 \
-		VST=0 \
-		WIIMOTE=0 \
-		LV2=0 \
-		FREESOUND=1 \
-		LIBLO=1 \
-		AUBIO=1 \
-		TRANZPORT=1 \
-		DIST_LIBDIR=lib \
-		DESTDIR=$DESTDIR install
+	./waf	configure		\
+		--also-libdir=/usr/lib	\
+		--dist-target=x86	\
+		--prefix=/usr		\
+		--keepflags		\
+		--optimize		\
+		--no-phone-home	&&
 
-	cook_pick_manpages $src/ardour.1
+	./waf	build &&
+
+	cook_pick_manpages	$src/ardour.1
 	for i in es fr ru; do
 		mkdir -p $install/usr/share/man/$i/man1
 		cp -a $src/ardour.1.$i $install/usr/share/man/$i/man1/ardour.1
@@ -85,8 +70,10 @@ EOT
 # Rules to gen a SliTaz package suitable for Tazpkg.
 genpkg_rules()
 {
-	mkdir -p $fs/usr/lib/ardour2 $fs/usr/share
-	cp -a $install/usr/bin $fs/usr
-	cp -a $install/usr/lib/ardour2/*so* $fs/usr/lib/ardour2
-	cp -a $install/usr/share/ardour2 $fs/usr/share
+	mkdir -p $fs/usr/lib/ardour2
+	mkdir -p $fs/usr/share
+
+	cp -a $install/usr/bin			$fs/usr
+	cp -a $install/usr/lib/ardour2/*so*	$fs/usr/lib/ardour2
+	cp -a $install/usr/share/ardour2	$fs/usr/share
 }
