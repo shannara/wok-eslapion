@@ -81,21 +81,21 @@ EOT
 #	patch -p1 < $SOURCES_REPOSITORY/asterisk-11.8.1-opus-codec2.patch       
 
 	mkdir -p $DESTDIR/usr/bin
-	mkdir -p $DESTDIR/usr/include
 
 	./bootstrap.sh                                                          
 	# 20.2.1 unrecognised:
 	#	--without-pwlib
 	./configure						\
 		--prefix=/usr					\
+		--includedir=/usr/include			\
 		--sysconfdir=/etc				\
 		--with-dahdi=$WOK/dahdi/$(ls $WOK/dahdi/taz)	\
 		--with-tonezone					\
 		$CONFIGURE_ARGS &&
-	make -j 1 2>&1 | grep -v pjproject &&
-	make -j 1 DESTDIR=$DESTDIR install &&
-	make -j 1 DESTDIR=$DESTDIR samples &&
-	cp -a	$src/include/asterisk	$DESTDIR/usr/include &&
+	make			-j 1 2>&1 | grep -v pjproject &&
+	make install		DESTDIR=$DESTDIR &&
+	make install-headers	DESTDIR=$DESTDIR &&
+	make samples		DESTDIR=$DESTDIR &&
 	cd contrib/utils &&
 	gcc rawplayer.c -o $DESTDIR/usr/bin/rawplayer
 }
