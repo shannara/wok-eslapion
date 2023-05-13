@@ -1,7 +1,7 @@
 # SliTaz package receipt.
 
 PACKAGE="foo2xqx-data"
-VERSION="20141104"
+VERSION="20210406"
 CATEGORY="non-free"
 SHORT_DESC="a linux printer driver for XQX stream protocol, firmware files."
 MAINTAINER="pascal.bellard@slitaz.org"
