@@ -42,6 +42,6 @@ genpkg_rules()
 	cp -a $install/nim/config	$fs/etc
 	cp -a $install/nim/lib		$fs/usr/lib/nim
 	cp -a $install/nim/nim.nimble	$fs/usr/lib/nim
-	cp -a $install/nim/compile	$fs/usr/lib/nim
+	cp -a $install/nim/compiler	$fs/usr/lib/nim
 	cp -a $install/nim/doc		$fs/usr/share/nim
 }
