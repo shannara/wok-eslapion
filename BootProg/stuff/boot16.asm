@@ -96,7 +96,7 @@
 NullEntryCheck          equ     1               ; +2 bytes
 ReadRetry               equ     1               ; +9/+13 bytes
 LBAsupport              equ     1               ; +18 bytes
-CHSsanityCheck          equ     1               ; +10/+14 bytes 
+CHSsanityCheck          equ     1               ; +9/+13 bytes 
 GeometryCheck           equ     1               ; +20 bytes
 CheckAttrib             equ     0               ; +6 bytes
 WaitForKey              equ     0               ; +5 bytes
@@ -609,7 +609,7 @@ ReadSectorNext:
 
 %if CHSsanityCheck != 0
         cmp     ax, [bx(bpbHeadsPerCylinder)]
-        jnc     CHSoverflow
+        jns     CHSoverflow
 %endif
         xchg    ax, cx                  ; restore low LBA, save high LBA / SPT
         idiv    word [bx(bpbSectorsPerTrack)]
@@ -622,7 +622,7 @@ ReadSectorNext:
                 ; ax = (LBA / SPT) / HPC = cylinder
                 ; dx = (LBA / SPT) % HPC = head
 
-        xchg    ch, al                  ; clear al
+        xchg    ch, al                  ; clear al, save cylinder no.
                 ; ch = LSB 0...7 of cylinder no.
         shr     ax, 1
         shr     ax, 1
@@ -632,7 +632,7 @@ ReadSectorNext:
                 ; dh = head no.
 
 %if CHSsanityCheck != 0
-        sub     ah, 1                   ; set C if cylinder < 1024 (8GB max)
+        dec     ah                      ; set S if cylinder < 1024 (8GB max)
 CHSoverflow:
 %endif
         mov     si, sp
@@ -655,7 +655,7 @@ ReadSectorRetry:
         popf
         pushf
  %endif
-        jnc     SkipCHS
+        jns     SkipCHS
 %endif
         int     13h                     ; read sectors (AL, CX, DX, ES:BX)
         jnc     ReadSectorNextSegment
