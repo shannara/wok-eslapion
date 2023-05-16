@@ -1,18 +1,18 @@
-/lib/libutil-2.14.1.so
-/lib/libnss_dns-2.14.1.so
-/lib/libnsl-2.14.1.so
-/lib/libanl-2.14.1.so
-/lib/libm-2.14.1.so
-/lib/libpthread-2.14.1.so
+/lib/libutil-2.19.so
+/lib/libnss_dns-2.19.so
+/lib/libnsl-2.19.so
+/lib/libanl-2.19.so
+/lib/libm-2.19.so
+/lib/libpthread-2.19.so
 /lib/libthread_db-1.0.so
-/lib/libnss_compat-2.14.1.so
-/lib/libc-2.14.1.so
-/lib/librt-2.14.1.so
-/lib/libcrypt-2.14.1.so
-/lib/ld-2.14.1.so
-/lib/libresolv-2.14.1.so
-/lib/libnss_files-2.14.1.so
-/lib/libdl-2.14.1.so
+/lib/libnss_compat-2.19.so
+/lib/libc-2.19.so
+/lib/librt-2.19.so
+/lib/libcrypt-2.19.so
+/lib/ld-2.19.so
+/lib/libresolv-2.19.so
+/lib/libnss_files-2.19.so
+/lib/libdl-2.19.so
 
 /usr/lib/gconv/UNICODE.so
 /usr/lib/gconv/gconv-modules
@@ -43,8 +43,6 @@
 /usr/share/i18n/locales/translit_narrow
 /usr/share/i18n/locales/translit_small
 /usr/share/i18n/locales/translit_wide
-
-/usr/share/zoneinfo/UTC
 
 /etc/rpc
 /etc/ld.so.conf

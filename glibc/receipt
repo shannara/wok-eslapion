@@ -1,7 +1,7 @@
 # SliTaz package receipt.
 
 PACKAGE="glibc"
-VERSION="2.14.1"
+VERSION="2.19"
 CATEGORY="meta"
 SHORT_DESC="The GNU C libraries. This package is used to compile the libc."
 MAINTAINER="pankso@slitaz.org"
@@ -84,33 +84,43 @@ compile_rules()
 	sed -i -e 's/"db1"/& \&\& $name ne "nss_test1"/' scripts/test-installation.pl
 	sed -i 's|@BASH@|/bin/bash|' elf/ldd.bash.in
 
+        # Glibc misc Bug Fixes
+        # fix for {linux,sys}/xattr.h incompatibility - commit fdbe8eae
+        patch -p1 -i $stuff/glibc-2.19-xattr_header.patch
+
+        # fix issues in sin/cos slow path calculation - commit ffe768a9
+        patch -p1 -i $stuff/glibc-2.19-fix-sign-in-bsloww1-input.patch
+
+        # fix tzselect with missing TZDIR - commit 893b4f37/c72399fb
+        patch -p1 -i $stuff/glibc-2.19-tzselect-default.patch
+
 	# Glibc misc Bug Fixes
-	patch -Np1 -i $stuff/glibc-2.14.1-fixes-1.patch
+	#patch -Np1 -i $stuff/glibc-2.14.1-fixes-1.patch
 	
 	# Glibc Bug Sort Relocatable Objects Patch
 	#patch -Np1 -i $stuff/glibc-2.14.1-sort-1.patch
 	
 	# Fix a bug that prevents Glibc from building with GCC-4.6.2
-	patch -Np1 -i $stuff/glibc-2.14.1-gcc_fix-1.patch
+	#patch -Np1 -i $stuff/glibc-2.14.1-gcc_fix-1.patch
 	
 	# Revert commit causing issues with crappy DNS servers
 	patch -Np1 -i $stuff/glibc-2.14-revert-4768ae77.patch
 	
 	# re-export RPC interface until libtirpc is ready as a replacement
 	# http://sourceware.org/git/?p=glibc.git;a=commitdiff;h=acee4873 (only fedora branch...)
-	patch -Np1 -i $stuff/glibc-2.14-reexport-rpc-interface.patch
+	#patch -Np1 -i $stuff/glibc-2.14-reexport-rpc-interface.patch
 	# http://sourceware.org/git/?p=glibc.git;a=commitdiff;h=bdd816a3 (only fedora branch...)
-	patch -Np1 -i $stuff/glibc-2.14-reinstall-nis-rpc-headers.patch
+	#patch -Np1 -i $stuff/glibc-2.14-reinstall-nis-rpc-headers.patch
 	# GHOST
-	patch -Np1 -i $stuff/glibc-2.14.1-CVE-2015-0235.patch
+	#patch -Np1 -i $stuff/glibc-2.14.1-CVE-2015-0235.patch
 
 	# Update for binutils 2.29, see https://sourceware.org/bugzilla/show_bug.cgi?id=21661
 	sed -i 's|obstack_compat;|obstack_compat  __attribute__ ((nocommon));|' malloc/obstack.c
 
 	# Fix a stack imbalance that occurs under some conditions:
-	sed -i '195,213 s/PRIVATE_FUTEX/FUTEX_CLOCK_REALTIME/' \
-		nptl/sysdeps/unix/sysv/linux/x86_64/pthread_rwlock_timedrdlock.S \
-		nptl/sysdeps/unix/sysv/linux/x86_64/pthread_rwlock_timedwrlock.S
+	#sed -i '195,213 s/PRIVATE_FUTEX/FUTEX_CLOCK_REALTIME/' \
+	#	nptl/sysdeps/unix/sysv/linux/x86_64/pthread_rwlock_timedrdlock.S \
+	#	nptl/sysdeps/unix/sysv/linux/x86_64/pthread_rwlock_timedwrlock.S
 
 	# Glibc needs ld.so.conf in the install destdir.
 	mkdir -p $WOK/$PACKAGE/install/etc
@@ -132,6 +142,7 @@ compile_rules()
 		--disable-profile \
 		--enable-add-ons \
 		--enable-kernel=2.6.30 \
+		--enable-obsolete-rpc \
 		--libexecdir=/usr/lib/glibc \
 		--build=$HOST_SYSTEM \
 		--host=$HOST_SYSTEM \
