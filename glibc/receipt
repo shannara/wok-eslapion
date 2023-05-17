@@ -1,7 +1,7 @@
 # SliTaz package receipt.
 
 PACKAGE="glibc"
-VERSION="2.19"
+VERSION="2.20"
 CATEGORY="meta"
 SHORT_DESC="The GNU C libraries. This package is used to compile the libc."
 MAINTAINER="pankso@slitaz.org"
