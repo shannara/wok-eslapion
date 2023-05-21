@@ -84,15 +84,24 @@ compile_rules()
 	sed -i -e 's/"db1"/& \&\& $name ne "nss_test1"/' scripts/test-installation.pl
 	sed -i 's|@BASH@|/bin/bash|' elf/ldd.bash.in
 
+        # Fix a bug that prevents Glibc from building with GCC-6.3.0
+        # https://bugzilla.redhat.com/show_bug.cgi?id=1312963 (-Werror=parentheses)
+        # https://sourceware.org/pipermail/libc-alpha/2015-April/059886.html (array-bounds)
+        patch -p1 -i $stuff/glibc-2.21-gcc6_fix-1.patch
+        # https://gcc.gnu.org/bugzilla/show_bug.cgi?id=68024 (patch for style-definition)
+        patch -p1 -i $stuff/glibc-2.21-gcc6_fix-2.patch
+        # https://gcc.gnu.org/legacy-ml/gcc-patches/2015-11/msg00105.html
+        patch -p1 -i $stuff/glibc-2.21-gcc6_fix-3.patch
+
         # Glibc misc Bug Fixes
         # fix for {linux,sys}/xattr.h incompatibility - commit fdbe8eae
-        patch -p1 -i $stuff/glibc-2.19-xattr_header.patch
+        #patch -p1 -i $stuff/glibc-2.19-xattr_header.patch
 
         # fix issues in sin/cos slow path calculation - commit ffe768a9
-        patch -p1 -i $stuff/glibc-2.19-fix-sign-in-bsloww1-input.patch
+        #patch -p1 -i $stuff/glibc-2.19-fix-sign-in-bsloww1-input.patch
 
         # fix tzselect with missing TZDIR - commit 893b4f37/c72399fb
-        patch -p1 -i $stuff/glibc-2.19-tzselect-default.patch
+        #patch -p1 -i $stuff/glibc-2.19-tzselect-default.patch
 
 	# Glibc misc Bug Fixes
 	#patch -Np1 -i $stuff/glibc-2.14.1-fixes-1.patch
@@ -104,7 +113,7 @@ compile_rules()
 	#patch -Np1 -i $stuff/glibc-2.14.1-gcc_fix-1.patch
 	
 	# Revert commit causing issues with crappy DNS servers
-	patch -Np1 -i $stuff/glibc-2.14-revert-4768ae77.patch
+	#patch -Np1 -i $stuff/glibc-2.14-revert-4768ae77.patch
 	
 	# re-export RPC interface until libtirpc is ready as a replacement
 	# http://sourceware.org/git/?p=glibc.git;a=commitdiff;h=acee4873 (only fedora branch...)
@@ -116,6 +125,12 @@ compile_rules()
 
 	# Update for binutils 2.29, see https://sourceware.org/bugzilla/show_bug.cgi?id=21661
 	sed -i 's|obstack_compat;|obstack_compat  __attribute__ ((nocommon));|' malloc/obstack.c
+
+        # Fix unused const variable
+        sed -i 's|static const float one=1.0;|static const float __attribute__ ((unused)) one=1.0;|' \
+        sysdeps/ieee754/flt-32/s_cosf.c 
+        sed -i 's|static const char rcsid\[\] =|static const char __attribute__ ((unused)) rcsid\[\] =|' \
+        resolv/base64.c
 
 	# Fix a stack imbalance that occurs under some conditions:
 	#sed -i '195,213 s/PRIVATE_FUTEX/FUTEX_CLOCK_REALTIME/' \

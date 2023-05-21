@@ -11,8 +11,8 @@ WEB_SITE="https://sites.google.com/site/fullycapable/"
 TARBALL="$PACKAGE-$VERSION.tar.xz"
 WGET_URL="https://www.kernel.org/pub/linux/libs/security/linux-privs/libcap2/$TARBALL"
 
-DEPENDS="attr gcc83-lib-base"
-BUILD_DEPENDS="attr-dev gcc83 gperf pam-dev"
+DEPENDS="attr gcc-lib-base"
+BUILD_DEPENDS="attr-dev gcc gperf bash pam-dev"
 
 HOST_ARCH="i486 arm"
 
@@ -32,7 +32,7 @@ esac
 compile_rules()
 {
 	make			\
-		CC=gcc-83	\
+		CC=gcc		\
 		DYNAMIC=yes	\
 		$ARCH_ARGS &&
 	make	install		\

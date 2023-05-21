@@ -11,8 +11,8 @@ WEB_SITE="https://libusb.info/"
 TARBALL="$PACKAGE-$VERSION.tar.bz2"
 WGET_URL="https://github.com/$PACKAGE/$PACKAGE/releases/download/v$VERSION/$TARBALL"
 
-DEPENDS="gcc83-lib-base udev"
-BUILD_DEPENDS="gcc83 udev-dev"
+DEPENDS="gcc-lib-base udev"
+BUILD_DEPENDS="gcc udev-dev"
 
 HOST_ARCH="i486 arm"
 
@@ -26,8 +26,8 @@ current_version()
 compile_rules()
 {
 	./configure		\
-		CC=gcc-83	\
-		CXX=g++-83	\
+		CC=gcc		\
+		CXX=g++		\
 		$CONFIGURE_ARGS &&
 	make &&
 	make install

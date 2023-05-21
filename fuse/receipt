@@ -12,8 +12,8 @@ WEB_SITE="https://github.com/libfuse/libfuse"
 TARBALL="$PACKAGE-$VERSION.tar.xz"
 WGET_URL="$WEB_SITE/releases/download/$PACKAGE-$VERSION/$TARBALL"
 
-DEPENDS="gcc83-lib-base"
-BUILD_DEPENDS="gcc83 meson ninja udev-dev"
+DEPENDS="gcc-lib-base"
+BUILD_DEPENDS="gcc meson ninja udev-dev"
 
 HOST_ARCH="i486 arm"
 
@@ -27,8 +27,8 @@ current_version()
 # Rules to configure and make the package.
 compile_rules()
 {
-	export	CC=gcc-83
-	export	CXX=g++-83
+	export	CC=gcc
+	export	CXX=g++
 
 	mkdir	_build
 	cd	_build

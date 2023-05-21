@@ -13,8 +13,8 @@ TARBALL="$PACKAGE-$VERSION.tar.xz"
 WGET_URL="https://www.kernel.org/pub/linux/utils/kbd/$TARBALL"
 
 SUGGESTED="kbd-lang"
-DEPENDS="gcc83-lib-base kbd-base"
-BUILD_DEPENDS="advancecomp automake check-dev flex gcc83 pam-dev"
+DEPENDS="gcc-lib-base kbd-base"
+BUILD_DEPENDS="advancecomp automake check-dev flex gcc pam-dev"
 
 HOST_ARCH="i486 arm"
 
@@ -51,8 +51,8 @@ compile_rules()
 			;;
 		(i486)
 			./configure				\
-				CC=gcc-83			\
-				CXX=g++-83			\
+				CC=gcc				\
+				CXX=g++				\
 				--datadir=/usr/share/kbd	\
 				--localedir=/usr/share/locale	\
 				$CONFIGURE_ARGS

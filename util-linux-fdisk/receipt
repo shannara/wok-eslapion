@@ -8,7 +8,7 @@ MAINTAINER="al.bobylev@gmail.com"
 LICENSE="GPL2"
 WEB_SITE="https://en.wikipedia.org/wiki/Util-linux"
 
-DEPENDS="gcc83-lib-base glibc-base libtinfo readline util-linux-blkid util-linux-uuid"
+DEPENDS="gcc-lib-base glibc-base libtinfo readline util-linux-blkid util-linux-uuid"
 WANTED="util-linux"
 
 HOST_ARCH="i486 arm"

@@ -8,7 +8,7 @@ MAINTAINER="al.bobylev@gmail.com"
 LICENSE="GPL3"
 WEB_SITE="https://www.gnu.org/software/gettext/"
 
-DEPENDS="acl attr glib libcroco libgomp liblzma libxml2 pcre zlib"
+DEPENDS="acl attr glib libgomp liblzma libxml2 pcre zlib" #libcroco (unmaintained)
 WANTED="gettext"
 
 # Rules to gen a SliTaz package suitable for Tazpkg.

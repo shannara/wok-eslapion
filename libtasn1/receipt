@@ -11,8 +11,8 @@ WEB_SITE="https://www.gnu.org/software/libtasn1/"
 TARBALL="$PACKAGE-$VERSION.tar.gz"
 WGET_URL="$GNU_MIRROR/$PACKAGE/$TARBALL"
 
-DEPENDS="gcc83-lib-base"
-BUILD_DEPENDS="gcc83"
+DEPENDS="gcc-lib-base"
+BUILD_DEPENDS="gcc"
 
 HOST_ARCH="i486 arm"
 
@@ -26,8 +26,8 @@ current_version()
 compile_rules()
 {
 	./configure		\
-		CC=gcc-83	\
-		CXX=g++-83	\
+		CC=gcc		\
+		CXX=g++		\
 		$CONFIGURE_ARGS &&
 	make &&
 	make install

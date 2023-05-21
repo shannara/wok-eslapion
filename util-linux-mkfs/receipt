@@ -8,7 +8,7 @@ MAINTAINER="pankso@slitaz.org"
 LICENSE="GPL2"
 WEB_SITE="https://en.wikipedia.org/wiki/Util-linux"
 
-DEPENDS="gcc83-lib-base glibc-base util-linux-blkid util-linux-uuid zlib"
+DEPENDS="gcc-lib-base glibc-base util-linux-blkid util-linux-uuid zlib"
 WANTED="util-linux"
 
 HOST_ARCH="i486 arm"

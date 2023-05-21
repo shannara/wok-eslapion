@@ -11,8 +11,8 @@ WEB_SITE="https://mj.ucw.cz/sw/pciutils/"
 TARBALL="$PACKAGE-$VERSION.tar.gz"
 WGET_URL="https://mj.ucw.cz/download/linux/pci/$TARBALL"
 
-DEPENDS="gcc83-lib-base glibc-base pciids zlib"
-BUILD_DEPENDS="gcc83"
+DEPENDS="gcc-lib-base glibc-base pciids zlib"
+BUILD_DEPENDS="gcc"
 
 # What is the latest version available today?
 current_version()
@@ -24,7 +24,7 @@ current_version()
 # Rules to configure and make the package.
 compile_rules()
 {
-	sed -i	's|CC=cc|CC=gcc-83|'	Makefile
+	#sed -i	's|CC=cc|CC=gcc-83|'	Makefile
 
 	make	all				\
 		OPT="${CFLAGS} -fPIC -DPIC"	\

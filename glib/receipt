@@ -29,6 +29,10 @@ current_version()
 # Rules to configure and make the package.
 compile_rules()
 {
+
+	# Fix build with gcc >= 6.x
+	patch -p1 -i $stuff/glib-2.41.2-ignore-format-nonliteral-warning.patch
+
 	case "$ARCH" in
 		i?86)
 			./configure \

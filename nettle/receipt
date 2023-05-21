@@ -11,8 +11,8 @@ WEB_SITE="https://www.lysator.liu.se/~nisse/nettle/"
 TARBALL="$PACKAGE-$VERSION.tar.gz"
 WGET_URL="$GNU_MIRROR/$PACKAGE/$TARBALL"
 
-DEPENDS="gcc83-lib-base gmp"
-BUILD_DEPENDS="gcc83 gmp-dev"
+DEPENDS="gcc-lib-base gmp"
+BUILD_DEPENDS="gcc gmp-dev"
 
 HOST_ARCH="i486 arm"
 		
@@ -32,8 +32,8 @@ current_version()
 compile_rules()
 {
 	./configure			\
-		CC=gcc-83		\
-		CXX=g++-83		\
+		CC=gcc			\
+		CXX=g++			\
 		--libdir=/usr/lib	\
 		--enable-shared		\
 		$CONFIGURE_ARGS		\

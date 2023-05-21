@@ -11,9 +11,9 @@ WEB_SITE="https://www.gnu.org/software/gettext/"
 TARBALL="$PACKAGE-$VERSION.tar.xz"
 WGET_URL="$GNU_MIRROR/$PACKAGE/$TARBALL"
 
-DEPENDS="acl-dev attr-dev gettext-base gettext-tools glib-dev libcroco 
-	libcroco-dev liblzma libxml2 libxml2-dev m4 ncurses pcre-dev"
-BUILD_DEPENDS="acl-dev coreutils glib-dev libcroco-dev libxml2-dev"
+DEPENDS="acl-dev attr-dev gettext-base gettext-tools glib-dev liblzma \
+libxml2 libxml2-dev m4 ncurses pcre-dev" #libcroco (security unmaintained)
+BUILD_DEPENDS="automake m4 acl-dev coreutils glib-dev libxml2-dev" #libcroco-dev
 SPLIT="gettext-base gettext-tools"
 
 HOST_ARCH="i486 arm"
@@ -35,7 +35,12 @@ current_version()
 compile_rules()
 {
 	# 0.21	for textstyle.h to be found:
-	export	CFLAGS="$CFLAGS -I../../libtextstyle/lib" &&
+	#export	CFLAGS="$CFLAGS -I../../libtextstyle/lib" &&
+
+	#Disable libtextstyle required by libcroco unmaintained
+        patch -p1 -i $stuff/gettext-0.21-disable-libtextstyle.patch
+
+	autoreconf --force
 
 	./configure		\
 		$CONFIGURE_ARGS	\

@@ -1,7 +1,7 @@
 # SliTaz package receipt.
 
 PACKAGE="perl"
-VERSION="5.14.1"
+VERSION="5.24.1"
 CATEGORY="development"
 SHORT_DESC="Full Perl interpreter and modules."
 MAINTAINER="pankso@slitaz.org"
@@ -59,7 +59,8 @@ compile_rules()
 
 	# make microperl here
 	# patch to fix compiling microperl
-	patch -p0 -i $stuff/miniperlmain.patch
+	#patch -p0 -i $stuff/miniperlmain.patch
+        patch -p1 -i $stuff/perl-5.24.1-microperl-fix.patch
 	# Install in /usr (default is /usr/local).
 	sed -i s/'usr\/local'/'usr'/ uconfig.sh
 	# Sed to search mods in /usr/lib/perl5.

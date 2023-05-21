@@ -1,0 +1,104 @@
+diff -up glibc-arm-linux-gnu-2.23/glibc-2.23/nis/nis_call.c.gcc61 glibc-arm-linux-gnu-2.23/glibc-2.23/nis/nis_call.c
+--- glibc-2.23/nis/nis_call.c.gcc61	2016-02-18 18:54:00.000000000 +0100
++++ glibc-2.23/nis/nis_call.c	2016-05-19 18:44:24.288550322 +0200
+@@ -680,6 +680,7 @@ nis_server_cache_add (const_nis_name nam
+   /* Choose which entry should be evicted from the cache.  */
+   loc = &nis_server_cache[0];
+   if (*loc != NULL)
++  {
+     for (i = 1; i < 16; ++i)
+       if (nis_server_cache[i] == NULL)
+ 	{
+@@ -690,6 +691,7 @@ nis_server_cache_add (const_nis_name nam
+ 	       || ((*loc)->uses == nis_server_cache[i]->uses
+ 		   && (*loc)->expires > nis_server_cache[i]->expires))
+ 	loc = &nis_server_cache[i];
++  }
+   old = *loc;
+   *loc = new;
+ 
+diff -up glibc-arm-linux-gnu-2.23/glibc-2.23/stdlib/setenv.c.gcc61 glibc-arm-linux-gnu-2.23/glibc-2.23/stdlib/setenv.c
+--- glibc-2.23/stdlib/setenv.c.gcc61	2016-02-18 18:54:00.000000000 +0100
++++ glibc-2.23/stdlib/setenv.c	2016-05-19 18:41:09.778640989 +0200
+@@ -277,6 +277,7 @@ unsetenv (const char *name)
+ 
+   ep = __environ;
+   if (ep != NULL)
++  {
+     while (*ep != NULL)
+       if (!strncmp (*ep, name, len) && (*ep)[len] == '=')
+ 	{
+@@ -290,6 +291,7 @@ unsetenv (const char *name)
+ 	}
+       else
+ 	++ep;
++  }
+ 
+   UNLOCK;
+
+	* elf/dl-open.c (_dl_open): Use __glibc_unlikely in invalid namespace
+	check.  Reject NSID < 0 and NSID >= dl_nns, and check for DL_NNS==1,
+	before using NSID as an index.
+
+diff --git a/elf/dl-open.c b/elf/dl-open.c
+index 0dbe07f..2d0e082 100644
+--- a/elf/dl-open.c
++++ b/elf/dl-open.c
+@@ -619,8 +619,14 @@ no more namespaces available for dlmopen()"));
+   /* Never allow loading a DSO in a namespace which is empty.  Such
+      direct placements is only causing problems.  Also don't allow
+      loading into a namespace used for auditing.  */
+-  else if (__builtin_expect (nsid != LM_ID_BASE && nsid != __LM_ID_CALLER, 0)
+-	   && (GL(dl_ns)[nsid]._ns_nloaded == 0
++  else if (__glibc_unlikely (nsid != LM_ID_BASE && nsid != __LM_ID_CALLER)
++	   && (__glibc_unlikely (nsid < 0 || nsid >= GL(dl_nns))
++	       /* This prevents the [NSID] index expressions from being
++		  evaluated, so the compiler won't think that we are
++		  accessing an invalid index here in the !SHARED case where
++		  DL_NNS is 1 and so any NSID != 0 is invalid.  */
++	       || DL_NNS == 1
++	       || GL(dl_ns)[nsid]._ns_nloaded == 0
+ 	       || GL(dl_ns)[nsid]._ns_loaded->l_auditing))
+     _dl_signal_error (EINVAL, file, NULL,
+ 		      N_("invalid target namespace in dlmopen()"));
+
+	* elf/dl-close.c (_dl_close_worker) [DL_NNS == 1]: Just assert that
+	IMAP->l_prev cannot be null, and #if out the code for the contrary
+	case, avoiding 'assert (nsid != LM_ID_BASE)' making the compiler
+	believe that NS (&_dl_ns[NSID]) could point outside the array.
+
+diff --git a/elf/dl-close.c b/elf/dl-close.c
+index cf8f9e0..412f71d 100644
+--- a/elf/dl-close.c
++++ b/elf/dl-close.c
+@@ -641,9 +641,16 @@ _dl_close_worker (struct link_map *map)
+ 	  DL_UNMAP (imap);
+ 
+ 	  /* Finally, unlink the data structure and free it.  */
+-	  if (imap->l_prev != NULL)
+-	    imap->l_prev->l_next = imap->l_next;
+-	  else
++#if DL_NNS == 1
++	  /* The assert in the (imap->l_prev == NULL) case gives
++	     the compiler license to warn that NS points outside
++	     the dl_ns array bounds in that case (as nsid != LM_ID_BASE
++	     is tantamount to nsid >= DL_NNS).  That should be impossible
++	     in this configuration, so just assert about it instead.  */
++	  assert (nsid == LM_ID_BASE);
++	  assert (imap->l_prev != NULL);
++#else
++	  if (imap->l_prev == NULL)
+ 	    {
+ 	      assert (nsid != LM_ID_BASE);
+ 	      ns->_ns_loaded = imap->l_next;
+@@ -652,6 +659,9 @@ _dl_close_worker (struct link_map *map)
+ 		 we leave for debuggers to examine.  */
+ 	      r->r_map = (void *) ns->_ns_loaded;
+ 	    }
++	  else
++#endif
++	    imap->l_prev->l_next = imap->l_next;
+ 
+ 	  --ns->_ns_nloaded;
+ 	  if (imap->l_next != NULL)
+ 

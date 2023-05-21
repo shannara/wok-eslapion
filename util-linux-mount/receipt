@@ -8,8 +8,8 @@ MAINTAINER="pankso@slitaz.org"
 LICENSE="GPL2"
 WEB_SITE="https://en.wikipedia.org/wiki/Util-linux"
 
-DEPENDS="gcc83-lib-base glibc-base udev util-linux-blkid util-linux-smartcols
-	util-linux-uuid"
+DEPENDS="gcc-lib-base glibc-base util-linux-blkid util-linux-smartcols \
+util-linux-uuid" #udev (remove udev dep)
 WANTED="util-linux"
 
 HOST_ARCH="i486 arm"

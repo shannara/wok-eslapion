@@ -11,7 +11,7 @@ WEB_SITE="https://en.wikipedia.org/wiki/Util-linux"
 TARBALL="$PACKAGE-$VERSION.tar.xz"
 WGET_URL="https://mirrors.edge.kernel.org/pub/linux/utils/$PACKAGE/v$VERSION/$TARBALL"
 
-BUILD_DEPENDS="gcc83 libcap-ng-dev ncursesw-dev readline-dev python-dev udev-dev"
+BUILD_DEPENDS="gcc libcap-ng-dev ncursesw-dev readline-dev python-dev" #udev-dev (avoid loop)
 SPLIT="util-linux-blkid
 	util-linux-blkid-dev
 	util-linux-blockdev
@@ -56,8 +56,8 @@ compile_rules()
 	esac
 
 	./configure			\
-		CC=gcc-83		\
-		CXX=g++-83		\
+		CC=gcc			\
+		CXX=g++			\
 		--prefix=/usr		\
 		--sysconfdir=/etc	\
 		$CONFIGURE_ARGS &&

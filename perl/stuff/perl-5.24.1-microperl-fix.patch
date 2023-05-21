@@ -1,0 +1,137 @@
+diff -Naur perl-5.24.1.orig/Makefile.micro perl-5.24.1/Makefile.micro
+--- perl-5.24.1.orig/Makefile.micro	2016-07-15 00:36:55.000000000 +0530
++++ perl-5.24.1/Makefile.micro	2018-05-31 18:02:44.478616268 +0530
+@@ -14,7 +14,7 @@
+ 
+ all:	microperl
+ 
+-O = uav$(_O) udeb$(_O) udoio$(_O) udoop$(_O) udquote$(_O) udump$(_O) \
++O = uav$(_O) ucaretx$(_O) udeb$(_O) udoio$(_O) udoop$(_O) udquote$(_O) udump$(_O) \
+ 	uglobals$(_O) ugv$(_O) uhv$(_O) umro$(_O)\
+ 	umg$(_O) uperlmain$(_O) uop$(_O) ureentr$(_O) \
+ 	upad$(_O) uperl$(_O) uperlio$(_O) uperly$(_O) upp$(_O) \
+@@ -37,7 +37,7 @@
+ HE = $(H) EXTERN.h
+ 
+ clean:
+-	-rm -f $(O) microperl ugenerate_uudmap$(_X) $(generated_headers)
++	-rm -f $(O) microperl ugenerate_uudmap$(_X) ugenerate_uudmap$(_O) $(generated_headers)
+ 
+ distclean:	clean
+ 
+@@ -67,6 +67,9 @@
+ uav$(_O):	$(HE) av.c
+ 	$(CC) $(CCFLAGS) -o $@ $(CFLAGS) av.c
+ 
++ucaretx$(_O):	$(HE) caretx.c
++	$(CC) $(CCFLAGS) -o $@ $(CFLAGS) caretx.c
++
+ udeb$(_O):	$(HE) deb.c
+ 	$(CC) $(CCFLAGS) -o $@ $(CFLAGS) deb.c
+ 
+diff -Naur perl-5.24.1.orig/uconfig64.sh perl-5.24.1/uconfig64.sh
+--- perl-5.24.1.orig/uconfig64.sh	2016-07-15 00:38:08.000000000 +0530
++++ perl-5.24.1/uconfig64.sh	2018-05-31 18:01:58.718279780 +0530
+@@ -96,7 +96,7 @@
+ d_ctime64='undef'
+ d_ctime_r='undef'
+ d_cuserid='undef'
+-d_dbl_dig='undef'
++d_dbl_dig='define'
+ d_dbminitproto='undef'
+ d_difftime64='undef'
+ d_difftime='undef'
+@@ -630,9 +630,9 @@
+ i_dirent='define'
+ i_dlfcn='undef'
+ i_execinfo='undef'
+-i_fcntl='undef'
++i_fcntl='define'
+ i_fenv='undef'
+-i_float='undef'
++i_float='define'
+ i_fp='undef'
+ i_fp_class='undef'
+ i_gdbm='undef'
+@@ -643,7 +643,7 @@
+ i_inttypes='undef'
+ i_langinfo='undef'
+ i_libutil='undef'
+-i_limits='undef'
++i_limits='define'
+ i_locale='undef'
+ i_machcthr='undef'
+ i_malloc='undef'
+@@ -878,7 +878,7 @@
+ usenm='false'
+ usensgetexecutablepath='undef'
+ useopcode='true'
+-useperlio='undef'
++useperlio='define'
+ useposix='true'
+ usequadmath='undef'
+ usereentrant='undef'
+diff -Naur perl-5.24.1.orig/uconfig.h perl-5.24.1/uconfig.h
+--- perl-5.24.1.orig/uconfig.h	2016-07-15 00:38:08.000000000 +0530
++++ perl-5.24.1/uconfig.h	2018-05-31 18:01:58.718279780 +0530
+@@ -94,7 +94,7 @@
+  *	of significant digits in a double precision number.  If this
+  *	symbol is not defined, a guess of 15 is usually pretty good.
+  */
+-/*#define HAS_DBL_DIG 	/ **/
++#define HAS_DBL_DIG 	/**/
+ 
+ /* HAS_DIFFTIME:
+  *	This symbol, if defined, indicates that the difftime routine is
+@@ -683,7 +683,7 @@
+  *	include <float.h> to get definition of symbols like DBL_MAX or
+  *	DBL_MIN, i.e. machine dependent floating point values.
+  */
+-/*#define I_FLOAT		/ **/
++#define I_FLOAT		/**/
+ 
+ /* I_GDBM:
+  *	This symbol, if defined, indicates that <gdbm.h> exists and should
+diff -Naur perl-5.24.1.orig/uconfig.sh perl-5.24.1/uconfig.sh
+--- perl-5.24.1.orig/uconfig.sh	2016-07-15 00:38:08.000000000 +0530
++++ perl-5.24.1/uconfig.sh	2018-05-31 18:01:58.718279780 +0530
+@@ -95,7 +95,7 @@
+ d_ctime64='undef'
+ d_ctime_r='undef'
+ d_cuserid='undef'
+-d_dbl_dig='undef'
++d_dbl_dig='define'
+ d_dbminitproto='undef'
+ d_difftime64='undef'
+ d_difftime='undef'
+@@ -629,9 +629,9 @@
+ i_dirent='define'
+ i_dlfcn='undef'
+ i_execinfo='undef'
+-i_fcntl='undef'
++i_fcntl='define'
+ i_fenv='undef'
+-i_float='undef'
++i_float='define'
+ i_fp='undef'
+ i_fp_class='undef'
+ i_gdbm='undef'
+@@ -642,7 +642,7 @@
+ i_inttypes='undef'
+ i_langinfo='undef'
+ i_libutil='undef'
+-i_limits='undef'
++i_limits='define'
+ i_locale='undef'
+ i_machcthr='undef'
+ i_malloc='undef'
+@@ -877,7 +877,7 @@
+ usenm='false'
+ usensgetexecutablepath='undef'
+ useopcode='true'
+-useperlio='undef'
++useperlio='define'
+ useposix='true'
+ usequadmath='undef'
+ usereentrant='undef'
+

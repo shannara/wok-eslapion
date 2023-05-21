@@ -14,8 +14,8 @@ WGET_URL="https://www.python.org/ftp/python/$VERSION/$TARBALL"
 
 RELATED="python-dev python-idle" # versions must match
 DEPENDS="bzlib gdbm libffi ncursesw openssl readline sqlite zlib"
-BUILD_DEPENDS="bzip2-dev db-dev gdbm-dev libffi-dev ncursesw-dev 
-	openssl-dev readline-dev sqlite-dev tcl-dev tk-dev zlib-dev"
+BUILD_DEPENDS="bzip2-dev db-dev gdbm-dev libffi-dev ncursesw-dev \
+openssl-dev readline-dev sqlite-dev tcl-dev tk-dev zlib-dev"
 
 HOST_ARCH="i486 arm"
 

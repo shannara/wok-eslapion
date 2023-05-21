@@ -12,7 +12,7 @@ TARBALL="$PACKAGE-$VERSION.tar.gz"
 WGET_URL="https://download.savannah.gnu.org/releases/$PACKAGE/$TARBALL"
 
 DEPENDS="glibc-base"
-BUILD_DEPENDS="autoconf automake m4 libtool gettext"
+BUILD_DEPENDS="autoconf automake m4 bash libtool" #gettext (avoid loop build)
 HOST_ARCH="i486 arm"
 
 # When cross compiling auto-tools, gettext and m4 build system are used.
@@ -36,13 +36,20 @@ compile_rules()
 	# No need to use rpm
 	rm /bin/rpm
 
-	export	INSTALL_USER=root
-	export	INSTALL_GROUP=root
 
-	./configure $CONFIGURE_ARGS &&
-	make &&
-	make install install-lib install-dev DIST_ROOT=$DESTDIR
-	
+        {
+                INSTALL_USER=root               \
+                INSTALL_GROUP=root              \
+                ./configure                     \
+                        $CONFIGURE_ARGS &&
+                make &&
+                make install install-lib        \
+                install-dev DIST_ROOT=$DESTDIR
+        } || {
+                mv -f /bin/sh.bak /bin/sh
+                return 1
+        }
+
 	mv -f /bin/sh.bak /bin/sh
 }
 

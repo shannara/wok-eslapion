@@ -12,7 +12,7 @@ WGET_URL="https://fedorahosted.org/releases/e/l/$PACKAGE/$VERSION/$TARBALL"
 HOST_ARCH="i486 arm"
 
 DEPENDS="glibc-base"
-BUILD_DEPENDS="wget bzip2-dev liblzma-dev"
+BUILD_DEPENDS="bzip2-dev liblzma-dev"
 
 # Handle multiarch compilation
 case "$ARCH" in
