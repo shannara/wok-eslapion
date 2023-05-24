@@ -11,7 +11,7 @@ TARBALL="$SOURCE-$VERSION.tar.bz2"
 WEB_SITE="http://etherboot.org/wiki/"
 WGET_URL="https://git.ipxe.org/release/$SOURCE/$TARBALL"
 
-BUILD_DEPENDS="perl"
+BUILD_DEPENDS="perl linld"
 
 # What is the latest version available today?
 current_version()

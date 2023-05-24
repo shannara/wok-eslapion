@@ -155,6 +155,7 @@ compile_rules()
 	esac
 	{ $src/configure \
 		--disable-profile \
+		--disable-werror \
 		--enable-add-ons \
 		--enable-kernel=2.6.30 \
 		--enable-obsolete-rpc \
