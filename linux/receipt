@@ -234,7 +234,10 @@ aufs3-standalone.patch
 aufs3-loopback.patch
 aufs3-mmap.patch
 EOT
-	
+
+	# Patch for GCC > 6.x
+	patch -p1 < $stuff/linux-with-gcc8.patch
+
 	# Mrproper and lguest
 	echo "Make kernel proper and then build lguest..."
 	make mrproper
