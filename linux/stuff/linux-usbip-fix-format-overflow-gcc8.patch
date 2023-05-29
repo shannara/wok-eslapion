@@ -23,18 +23,19 @@ diff --git a/tools/usb/usbip/libsrc/usbip_common.c b/tools/usb/usbip/libsrc/usbi
 index ac73710..01dd4b2 100644
 --- a/drivers/staging/usbip/userspace/libsrc/usbip_common.c
 +++ b/drivers/staging/usbip/userspace/libsrc/usbip_common.c
-@@ -215,9 +215,15 @@
+@@ -215,9 +215,16 @@
  		       struct usbip_usb_interface *uinf)
  {
  	char busid[SYSFS_BUS_ID_SIZE];
-+	unsigned int size;
++	int size;
  	struct udev_device *sif;
  
 -	sprintf(busid, "%s:%d.%d", udev->busid, udev->bConfigurationValue, i);
 +	size = snprintf(busid, sizeof(busid), "%s:%d.%d",
 +	udev->busid, udev->bConfigurationValue, i);
-+	if (size >= sizeof(busid)) {
-+		err("busid length %u >= %lu", size, sizeof(busid));
++	if (size < 0 || (unsigned int)size >= sizeof(busid)) {
++		err("busid length %i >= %lu or < 0", size,
++		(unsigned long)sizeof(busid));
 +		return -1;
 +	}
  
@@ -49,7 +50,7 @@ index 9d415228883d..c10379439668 100644
  static int32_t read_attr_usbip_status(struct usbip_usb_device *udev)
  {
  	char status_attr_path[SYSFS_PATH_MAX];
-+	unsigned int size;
++	int size;
  	int fd;
  	int length;
  	char status;
@@ -59,9 +60,9 @@ index 9d415228883d..c10379439668 100644
 -		 udev->path);
 +	size = snprintf(status_attr_path, sizeof(status_attr_path),
 +		"%s/usbip_status", udev->path);
-+	if (size >= sizeof(status_attr_path)) {
-+		err("usbip_status path length %u >= %lu", size,
-+		sizeof(status_attr_path));
++	if (size < 0 || (unsigned int)size >= sizeof(status_attr_path)) {
++		err("usbip_status path length %i >= %lu or < 0", size,
++		(unsigned long)sizeof(status_attr_path));
 +		return -1;
 +	}
  
@@ -71,27 +72,28 @@ index 9d415228883d..c10379439668 100644
  {
  	char attr_name[] = "usbip_sockfd";
  	char sockfd_attr_path[SYSFS_PATH_MAX];
-+	unsigned int size;
++	int size;
  	char sockfd_buff[30];
  	int ret;
  
-@@ -243,10 +250,19 @@
+@@ -244,10 +251,20 @@
  	}
  
  	/* only the first interface is true */
 -	snprintf(sockfd_attr_path, sizeof(sockfd_attr_path), "%s/%s",
 +	size = snprintf(sockfd_attr_path, sizeof(sockfd_attr_path), "%s/%s",
  		 edev->udev.path, attr_name);
-+	if (size >= sizeof(sockfd_attr_path)) {
-+		err("exported device path length %u >= %lu", size,
-+		sizeof(sockfd_attr_path));
++	if (size < 0 || (unsigned int)size >= sizeof(sockfd_attr_path)) {
++		err("exported device path length %i >= %lu or < 0", size,
++		(unsigned long)sizeof(sockfd_attr_path));
 +		return -1;
 +	}
  
 -	snprintf(sockfd_buff, sizeof(sockfd_buff), "%d\n", sockfd);
 +	size = snprintf(sockfd_buff, sizeof(sockfd_buff), "%d\n", sockfd);
-+	if (size >= sizeof(sockfd_buff)) {
-+		err("socket length %u >= %lu", size, sizeof(sockfd_buff));
++	if (size < 0 || (unsigned int)size >= sizeof(sockfd_buff)) {
++		err("socket length %i >= %lu or < 0", size,
++		(unsigned long)sizeof(sockfd_buff));
 +		return -1;
 +	}
  

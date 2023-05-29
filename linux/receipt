@@ -235,8 +235,13 @@ aufs3-loopback.patch
 aufs3-mmap.patch
 EOT
 
-	# Patch for GCC > 6.x
-	patch -p1 < $stuff/linux-with-gcc8.patch
+	# Patch for GCC > 6.x 
+	# usbip (format overflow / implicit-fallthrough)
+	# kernel (format overflow)
+	patch -p1 < $stuff/linux-usbip-fix-format-overflow-gcc8.patch
+	patch -p1 < $stuff/linux-usbip-fix-implicit-fallthrough-gcc8.patch
+	patch -p1 < $stuff/linux-fix-format-overflow-gcc8.patch
+	patch -p1 < $stuff/linux-fix-noreturn-attributes-gcc8.patch
 
 	# Mrproper and lguest
 	echo "Make kernel proper and then build lguest..."
