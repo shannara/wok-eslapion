@@ -25,5 +25,10 @@ genpkg_rules()
 	# nicely for both.
 	cp -a $install/usr/include		$fs/usr
 	cp $install/usr/bin/ncursesw6-config	$fs/usr/bin
-	cp -a $install/usr/lib/pkgconfig	$fs/usr/lib
+	# seem race condition, cook put pkgconfig in /usr/share or /usr/lib
+	if [ -d $install/usr/lib/pkgconfig ]; then
+		cp -a $install/usr/lib/pkgconfig	$fs/usr/lib
+	else
+		cp -a $install/usr/share/pkgconfig	$fs/usr/lib
+	fi
 }
