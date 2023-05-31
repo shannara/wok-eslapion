@@ -1,19 +1,19 @@
 # SliTaz package receipt.
 
 PACKAGE="gcc"
-VERSION="8.3.0"
+VERSION="6.3.0"
 CATEGORY="development"
 SHORT_DESC="The GNU Compiler Collection."
 MAINTAINER="pankso@slitaz.org"
 LICENSE="GPL2"
-TARBALL="$PACKAGE-$VERSION.tar.xz"
+TARBALL="$PACKAGE-$VERSION.tar.bz2"
 WEB_SITE="http://gcc.gnu.org/"
 WGET_URL="ftp://gcc.gnu.org/pub/gcc/releases/gcc-$VERSION/$TARBALL"
 TAGS="compiler C"
 #HOST_ARCH="i486 arm"
 
 DEPENDS="binutils libgomp libobjc gcc-lib-base mpc-library elfutils"
-BUILD_DEPENDS="mpc-library mpfr-dev gmp-dev elfutils-dev gc-dev"
+BUILD_DEPENDS="mpc-library mpfr-dev gmp-dev elfutils-dev"
 
 # Handle cross compilation (native i486/ARM gcc)
 case "$ARCH" in
@@ -49,6 +49,9 @@ compile_rules()
 	esac
 
 	#sed -i 's@\./fixinc\.sh@-c true@' gcc/Makefile.in
+
+	# Allow build gcc 6.3.0 from gcc > 6.3.0
+	patch -p1 < $stuff/gcc-6.3.0-ubsan.patch
 
 	mkdir -p ../gcc-build && cd ../gcc-build
 
