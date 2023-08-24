@@ -13,6 +13,7 @@ TARBALL="$SOURCE-$VERSION.tar.bz2"
 WGET_URL="$XORG_MIRROR/app/$TARBALL"
 
 DEPENDS="xorg-xkeyboard-config"
+BUILD_DEPENDS="xorg-libxkbfile-dev"
 
 HOST_ARCH="i486 arm"
 

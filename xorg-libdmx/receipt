@@ -12,8 +12,8 @@ SOURCE="libdmx"
 TARBALL="$SOURCE-$VERSION.tar.bz2"
 WGET_URL="$XORG_MIRROR/lib/$TARBALL"
 
-DEPENDS=""
-BUILD_DEPENDS="xorg-dmxproto"
+DEPENDS="xorg-libX11 xorg-libXext"
+BUILD_DEPENDS="xorg-libX11-dev xorg-libXext-dev xorg-dmxproto"
 
 current_version()
 {

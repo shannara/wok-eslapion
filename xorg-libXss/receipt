@@ -13,7 +13,7 @@ TARBALL="$SOURCE-$VERSION.tar.bz2"
 WGET_URL="$XORG_MIRROR/lib/$TARBALL"
 
 DEPENDS="xorg-libXext"
-BUILD_DEPENDS="xorg-scrnsaverproto"
+BUILD_DEPENDS="xorg-libXext-dev xorg-scrnsaverproto"
 
 HOST_ARCH="i486 arm"
 

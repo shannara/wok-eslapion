@@ -13,8 +13,8 @@ WGET_URL="https://www.python.org/ftp/python/$VERSION/$TARBALL"
 
 DEPENDS="openssl bzlib readline sqlite zlib xorg-libXss ncursesw gdbm \
 tk xorg-libXext"
-BUILD_DEPENDS="readline-dev gdbm-dev openssl-dev sqlite-dev zlib-dev tk-dev \
-ncursesw-dev liblzma-dev wget"
+BUILD_DEPENDS="bzip2-dev readline-dev gdbm-dev openssl-dev sqlite-dev \
+zlib-dev tk-dev ncursesw-dev liblzma-dev wget"
 
 # What is the latest version available today?
 current_version()

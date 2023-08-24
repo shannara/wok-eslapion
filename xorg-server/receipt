@@ -32,6 +32,9 @@ compile_rules()
 {
 	cd $src
 
+	# Patch to build with gcc > 5
+	patch -p1 < $stuff/xorg-gcc6.patch
+
 	# Xephyr make possible to use Xorg in a chroot.
 	./configure \
 		--prefix=/usr \
