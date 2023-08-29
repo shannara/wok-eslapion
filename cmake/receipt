@@ -11,8 +11,8 @@ WEB_SITE="https://www.cmake.org/"
 TARBALL="$PACKAGE-$VERSION.tar.gz"
 WGET_URL="https://www.cmake.org/files/v${VERSION%.*}/$TARBALL"
 
-DEPENDS="gcc83-lib-base libidn openssl"
-BUILD_DEPENDS="gcc83 gcc83-lib-base ncurses-dev openssl-dev"
+DEPENDS="libidn openssl"
+BUILD_DEPENDS="ncurses-dev openssl-dev"
 
 # What is the latest version available today?
 current_version()
@@ -24,8 +24,6 @@ current_version()
 # Rules to configure and make the package.
 compile_rules()
 {
-	export	CXX=g++-83
-
 	./bootstrap				\
 		--prefix=/usr			\
 		--docdir=/share/doc/$PACKAGE	\

@@ -11,7 +11,7 @@ TARBALL="$SOURCE-$VERSION.tar.gz"
 WEB_SITE="https://www.memtest.org/"
 WGET_URL="https://github.com/memtest86plus/memtest86plus/archive/refs/tags/v$VERSION.tar.gz"
 
-BUILD_DEPENDS="xz lz4 lzsa gcc83"
+BUILD_DEPENDS="xz lz4 lzsa"
 
 # What is the latest version available today?
 current_version()
@@ -67,7 +67,7 @@ tune_lzma()
 compile_rules()
 {
 	sed -i 's|64, MT_VERSION "." GIT_HASH|65, MT_VERSION ".SliTaz"|;s|"\.x32"|".386"|' app/display.c
-	sed 's|gcc|gcc-83|;s|march=i586|march=i486|' -i build32/Makefile
+	sed 's|march=i586|march=i486|' -i build32/Makefile
 	patch -p0 < $stuff/memtest86\+-6-386.patch
 	cd build32
 	make boot/startup.o

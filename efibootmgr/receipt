@@ -11,8 +11,8 @@ WEB_SITE="https://github.com/rhinstaller/efibootmgr"
 TARBALL="$PACKAGE-$VERSION.tar.gz"
 WGET_URL="https://github.com/rhboot/efibootmgr/archive/$VERSION.tar.gz"
 
-DEPENDS="efivar gcc83-lib-base popt"
-BUILD_DEPENDS="efivar-dev gcc83 icu-dev popt-dev"
+DEPENDS="efivar popt"
+BUILD_DEPENDS="efivar-dev icu-dev popt-dev"
 
 current_version()
 {
@@ -26,8 +26,6 @@ compile_rules()
 	patch --strip=1 --input=$stuff/patches/efibootmgr.c-17 &&
 
 	export	EFIDIR=/boot/efi
-	export	CC=gcc-83
-	export	COMPILER=gcc-83
 	export	CFLAGS="$CFLAGS -I/usr/include/unicode -I/usr/include/efivar"
 
 	make libdir=/usr/lib &&

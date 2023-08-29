@@ -11,8 +11,7 @@ WEB_SITE="https://github.com/rhboot/efivar"
 TARBALL="$PACKAGE-$VERSION.tar.gz"
 WGET_URL="$WEB_SITE/archive/$VERSION/$TARBALL"
 
-DEPENDS="gcc83-lib-base"
-BUILD_DEPENDS="gcc83 icu-dev"
+BUILD_DEPENDS="icu-dev"
 
 current_version()
 {
@@ -23,8 +22,6 @@ current_version()
 # Rules to configure and make the package.
 compile_rules()
 {
-	export CC_FOR_BUILD=gcc-83
-	export COMPILER=gcc-83
 	export CFLAGS="$CFLAGS -I/usr/include/unicode"
 
 	# replace char16_t by wchar_t:

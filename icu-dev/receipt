@@ -8,7 +8,7 @@ MAINTAINER="pankso@slitaz.org"
 LICENSE="MIT"
 WEB_SITE="https://icu.unicode.org/"
 
-DEPENDS="gcc83-lib-base icu pkg-config"
+DEPENDS="icu pkg-config"
 WANTED="icu"
 
 # Rules to gen a SliTaz package suitable for Tazpkg.
