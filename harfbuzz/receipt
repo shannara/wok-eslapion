@@ -11,8 +11,8 @@ WEB_SITE="https://www.freedesktop.org/wiki/Software/HarfBuzz/"
 TARBALL="$PACKAGE-$VERSION.tar.xz"
 WGET_URL="https://github.com/harfbuzz/harfbuzz/releases/download/$VERSION/$TARBALL"
 
-DEPENDS="cairo freetype gcc83-lib-base glib libffi pcre"
-BUILD_DEPENDS="cairo-dev fontconfig-dev freetype-dev gcc83 glib-dev"
+DEPENDS="cairo freetype glib libffi pcre"
+BUILD_DEPENDS="cairo-dev fontconfig-dev freetype-dev glib-dev"
 
 HOST_ARCH="i486 arm"
 
@@ -26,8 +26,6 @@ current_version()
 compile_rules()
 {
 	./configure		\
-		CC=gcc-83	\
-		CXX=g++-83	\
 		--with-freetype	\
 		--with-glib	\
 		--with-gobject	\
