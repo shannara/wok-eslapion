@@ -12,8 +12,8 @@ WEB_SITE="https://xiph.org/flac/"
 TARBALL="$PACKAGE-$VERSION.tar.xz"
 WGET_URL="http://downloads.xiph.org/releases/$PACKAGE/$TARBALL"
 
-DEPENDS="gcc83-lib-base libogg"
-BUILD_DEPENDS="gcc83 libogg-dev"
+DEPENDS="libogg"
+BUILD_DEPENDS="libogg-dev"
 
 HOST_ARCH="i486 arm"
 
@@ -31,7 +31,6 @@ compile_rules()
 #	busybox patch -p0 -i $stuff/flac-1.2.1_gcc4.u
 
 	./configure			\
-		CC=gcc-83		\
 		--prefix=/usr		\
 		--mandir=/usr/share/man	\
 		$CONFIGURE_ARGS &&
