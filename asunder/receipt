@@ -30,6 +30,10 @@ current_version()
 # Rules to configure and make the package.
 compile_rules()
 {
+	# Remove unknow flag for gcc 6.3.0
+	# -Wno-format-truncation -Wstringop-overflow=0 -Wno-stringop-truncation
+	patch -p1 < $stuff/asunder_gcc6.patch
+
 	./configure		\
 		--prefix=/usr	\
 		$CONFIGURE_ARGS &&
