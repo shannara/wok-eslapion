@@ -12,8 +12,8 @@ TARBALL="$PACKAGE-$VERSION.tar.xz"
 WGET_URL="$GNOME_MIRROR/$PACKAGE/${VERSION%.*}/$TARBALL"
 
 SUGGESTED="libgtop-lang"
-DEPENDS="gcc83-lib-base glib"
-BUILD_DEPENDS="gcc83 glib-dev intltool"
+DEPENDS="glib"
+BUILD_DEPENDS="glib-dev intltool"
 
 current_version()
 {
@@ -29,8 +29,6 @@ compile_rules()
 		src/daemon/Makefile*
 
 	./configure		\
-		CC=gcc-83	\
-		CXX=g++-83	\
 		--prefix=/usr	\
 		$CONFIGURE_ARGS &&
 	sed -i	-e 's|chown root |chown root $(DESTDIR)|'	\
