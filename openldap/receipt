@@ -14,7 +14,7 @@ CONFIG_FILES="/etc/openldap"
 DATABASE_FILES="/var/openldap-*"
 
 DEPENDS="libdb openssl libcomerr3 util-linux-uuid libldap"
-BUILD_DEPENDS="db-dev libdb util-linux-uuid-dev openssl-dev util-linux-uuid"
+BUILD_DEPENDS="gcc49 db-dev libdb util-linux-uuid-dev openssl-dev util-linux-uuid"
 
 # What is the latest version available today?
 current_version()
@@ -31,6 +31,8 @@ compile_rules()
 	#--with-tls openssl|gnutls|moznss
 	#--enable-spasswd to use Cyrus SASL password
 	./configure \
+		CC=gcc-49 \
+		CXX=g++-49 \
 		--prefix=/usr \
 		--sysconfdir=/etc \
 		--libexecdir=/usr/lib/$PACKAGE \
