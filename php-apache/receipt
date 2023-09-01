@@ -33,9 +33,9 @@ post_install()
 {
 	grep -q php5_module "$1/etc/apache/httpd.conf" ||
 	{
-	    sed -e 's|mod_rewrite.so|mod_rewrite.so\nLoadModule php5_module share/apache/modules/libphp5.so|' \
+	    sed -e 's|mod_rewrite.so|mod_rewrite.so\nLoadModule php5_module share/apache/modules/libphp7.so|' \
 	    	-e 's|DirectoryIndex index.html|DirectoryIndex index.html index.php|' \
-		-e 's|mime.types|mime.types\n    AddType application/x-httpd-php .php .php3 .php4 .php5\n    AddType application/x-httpd-php-source .phps|' \
+		-e 's|mime.types|mime.types\n    AddType application/x-httpd-php .php .php3 .php4 .php5 .php7\n    AddType application/x-httpd-php-source .phps|' \
 	        -i "$1/etc/apache/httpd.conf"
 	}
 
@@ -50,6 +50,7 @@ post_install()
     AllowOverride None
     Order allow,deny
     Allow from all
+    Require all granted
 </DirectoryMatch>
 EOT
 
