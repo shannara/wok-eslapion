@@ -16,7 +16,7 @@ CROSS="bug: can not run test programm"
 
 DEPENDS="busybox libmysqlclient mysql-client zlib slitaz-base-files \
 gcc-lib-base openssl readline"
-BUILD_DEPENDS="cmake openssl-dev zlib-dev ncurses-dev readline-dev"
+BUILD_DEPENDS="gcc49 cmake openssl-dev zlib-dev ncurses-dev readline-dev"
 
 # What is the latest version available today?
 current_version()
@@ -28,6 +28,9 @@ current_version()
 # Rules to configure and make the package.
 compile_rules()
 {
+	export CC=gcc-49
+	export CXX=gcc-49
+
 	mkdir -p $WOK/$PACKAGE/source/build
 	cd $WOK/$PACKAGE/source/build
 	# CFLAGS/CXXFLAGS as suggested upstream
