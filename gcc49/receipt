@@ -37,6 +37,9 @@ compile_rules()
 
 	sed -i 's/^T_CFLAGS =$/& -fomit-frame-pointer/' gcc/Makefile.in
 
+	# Patch to build with gcc >= 6
+	patch -p1 < $stuff/build_with_gcc6.patch
+
 	mkdir -p ../gcc-build && cd ../gcc-build
 
 	$src/configure \
