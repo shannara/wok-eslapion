@@ -42,7 +42,7 @@ compile_rules()
 				fi 
 			done ;;
 	esac
-	./configure \
+	LDFLAGS='-lrt' ./configure \
 		--exec-prefix="" \
 		--with-rootprefix="" \
 		--bindir=/sbin \
