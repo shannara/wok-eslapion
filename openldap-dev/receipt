@@ -9,7 +9,7 @@ LICENSE="BSD"
 WEB_SITE="https://www.openldap.org/"
 WANTED="openldap"
 
-DEPENDS="openldap libldap"
+DEPENDS="gcc49-lib-base openldap libldap"
 
 # Rules to gen a SliTaz package suitable for Tazpkg.
 genpkg_rules()
