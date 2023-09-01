@@ -11,8 +11,8 @@ WEB_SITE="https://www.webmproject.org/"
 TARBALL="$PACKAGE-v$VERSION.tar.gz"
 WGET_URL="https://github.com/webmproject/$PACKAGE/archive/v$VERSION.tar.gz"
 
-DEPENDS="gcc83-lib-base glibc-base"
-BUILD_DEPENDS="coreutils-file-format diffutils gcc83 yasm"
+DEPENDS="glibc-base"
+BUILD_DEPENDS="coreutils-file-format diffutils gcc yasm"
 
 current_version()
 {
@@ -23,9 +23,6 @@ current_version()
 # Rules to configure and make the package.
 compile_rules()
 {
-	export	CC=gcc-83
-	export	CXX=g++-83
-
 	./configure				\
 		--enable-vp8			\
 		--enable-runtime-cpu-detect	\
