@@ -71,6 +71,7 @@ compile_rules()
 		-gtkstyle \
 		-no-openvg \
 		-no-reduce-relocations \
+		-xmlpatterns \
 		-no-phonon \
 		-no-phonon-backend \
 		-graphicssystem raster \
