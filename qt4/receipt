@@ -38,6 +38,9 @@ current_version()
 # Rules to configure and make the package.
 compile_rules()
 {
+	# Patch for build with gcc 6
+	patch -p1 < $stuff/gcc6_build_fix.patch
+
 	export LD_LIBRARY_PATH="$LD_LIBRARY_PATH:${src}/lib"
 	./configure\
 		-silent \
