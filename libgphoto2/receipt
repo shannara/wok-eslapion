@@ -13,8 +13,8 @@ TARBALL="$PACKAGE-$VERSION.tar.bz2"
 WGET_URL="$SF_MIRROR/gphoto/$TARBALL"
 
 SUGGESTED="libgphoto2-lang"
-DEPENDS="gcc83-lib-base hal jpeg libexif libltdl libusb libusb-compat"
-BUILD_DEPENDS="gcc83 jpeg jpeg-dev libexif libexif-dev libltdl libtool
+DEPENDS="hal jpeg libexif libltdl libusb libusb-compat"
+BUILD_DEPENDS="jpeg jpeg-dev libexif libexif-dev libltdl libtool
 	libusb libusb-compat-dev libusb-dev pkg-config"
 
 # What is the latest version available today?
@@ -29,8 +29,6 @@ current_version()
 compile_rules()
 {
 	./configure				\
-		CC=gcc-83			\
-		CXX=g++-83			\
 		--prefix=/usr			\
 		udevscriptdir=/lib/udev		\
 		--with-camlibs=everything	\
