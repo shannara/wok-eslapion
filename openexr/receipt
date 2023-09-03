@@ -11,8 +11,8 @@ WEB_SITE="https://www.openexr.com/"
 TARBALL="$PACKAGE-$VERSION.tar.gz"
 WGET_URL="https://github.com/$PACKAGE/$PACKAGE/archive/v$VERSION/$TARBALL"
 
-DEPENDS="gcc83-lib-base ilmbase zlib"
-BUILD_DEPENDS="cmake gcc83 ilmbase-dev zlib-dev"
+DEPENDS="ilmbase zlib"
+BUILD_DEPENDS="cmake ilmbase-dev zlib-dev"
 
 current_version()
 {
@@ -23,9 +23,6 @@ current_version()
 # Rules to configure and make the package.
 compile_rules()
 {
-	export	CC=gcc-83
-	export	CXX=g++-83
-
 	mkdir	build &&
 	cd	build &&
 	cmake	..			\
