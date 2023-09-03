@@ -13,7 +13,7 @@ WGET_URL="${WEB_SITE}/archive/$VERSION.tar.gz"
 
 COOK_OPT="!repack_src !unpack"
 DEPENDS="ruby"
-BUILD_DEPENDS="ruby-dev rubygems"
+BUILD_DEPENDS="ruby-dev rubygems cacerts"
 
 current_version()
 {

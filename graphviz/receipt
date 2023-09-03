@@ -11,9 +11,9 @@ WEB_SITE="https://www.graphviz.org/"
 TARBALL="$PACKAGE-$VERSION.tar.gz"
 WGET_URL="https://gitlab.com/$PACKAGE/$PACKAGE/-/archive/$VERSION/$TARBALL"
 
-DEPENDS="expat gcc83-lib-base jpeg libgd libpng librsvg libxml2 pcre 
+DEPENDS="expat jpeg libgd libpng librsvg libxml2 pcre 
 	util-linux-uuid zlib"
-BUILD_DEPENDS="automake expat-dev gcc83 gdk-pixbuf-dev guile-dev 
+BUILD_DEPENDS="automake expat-dev gdk-pixbuf-dev guile-dev 
 	jpeg-dev libcroco-dev libgd-dev libpng-dev librsvg-dev 
 	libxml2-dev lua-dev ocaml pango-dev pcre-dev php-cli 
 	php-dev pkg-config py3k-dev ruby-dev sed swig tcl-dev
@@ -33,8 +33,6 @@ compile_rules()
 
 	./autogen.sh &&
 	./configure				\
-		CC=gcc-83			\
-		CXX=g++-83			\
 		--prefix=/usr			\
 		--docdir=/usr/share/graphviz/doc\
 		--infodir=/usr/share/info	\
