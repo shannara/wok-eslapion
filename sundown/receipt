@@ -25,6 +25,8 @@ current_version()
 compile_rules()
 {
 	#sed -i 's|O3|Os|' $src/Makefile
+	sed -i 's|-Wl||' Makefile
+
 	patch -p1 -i $stuff/sundown.options.patch
 	make
 	mkdir -p $install/usr/bin
