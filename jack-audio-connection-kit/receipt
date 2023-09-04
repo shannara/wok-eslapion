@@ -12,8 +12,8 @@ WEB_SITE="https://jackaudio.org"
 TARBALL="$PACKAGE-$VERSION.tar.gz"
 WGET_URL="https://github.com/jackaudio/jack2/archive/v$VERSION.tar.gz"
 
-DEPENDS="alsa-lib gcc83-lib-base libogg libsamplerate libsndfile ncurses readline"
-BUILD_DEPENDS="alsa-lib-dev db-dev gcc83 libsamplerate-dev py3k util-linux-uuid-dev"
+DEPENDS="alsa-lib libogg libsamplerate libsndfile ncurses readline"
+BUILD_DEPENDS="alsa-lib-dev db-dev libsamplerate-dev py3k util-linux-uuid-dev"
 
 HOST_ARCH="i486 arm"
 
@@ -28,8 +28,6 @@ current_version()
 compile_rules()
 {
 	./waf configure		\
-		CC=gcc-83	\
-		CXX=g++-83	\
 		--prefix=/usr &&
 	./waf build &&
 	./waf install DESTDIR=$DESTDIR
