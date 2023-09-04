@@ -28,6 +28,9 @@ current_version()
 # Rules to configure and make the package.
 compile_rules()
 {
+	# Patch to work with gcc >= 4.7
+	patch -p1 $stuff/gst-ffmpeg_gcc47.patch
+
 	sed -i 's|ORC_TARGET_ALTIVEC_ALTIVEC|ORC_TARGET_POWERPC_ALTIVEC|' ext/*/*.c
 	./configure \
 		--prefix=/usr \
