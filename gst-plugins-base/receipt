@@ -34,6 +34,9 @@ current_version()
 # Rules to configure and make the package.
 compile_rules()
 {
+	patch -p1 < $stuff/fix_xmmintrin_ss2.patch
+	patch -p1 < $stuff/fix_xmmintrin_gcc4.9_build.patch
+
 	find | grep Makefile | xargs sed 's|\\n\\#inc|\\n#inc|' -i common/gst-glib-gen.mak
 	case "$ARCH" in
 		i?86) ;;
