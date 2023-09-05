@@ -12,7 +12,7 @@ TARBALL="$PACKAGE-$VERSION.tar.xz"
 WGET_URL="https://www.kernel.org/pub/software/scm/git/$TARBALL"
 
 SUGGESTED="git-lang"
-DEPENDS="cacerts curl expat openssl zlib"
+DEPENDS="cacerts curl expat openssl zlib libffi"
 BUILD_DEPENDS="curl-dev expat-dev openssl-dev perl python-dev zlib-dev"
 
 # NO_NSEC=1
