@@ -105,4 +105,7 @@ genpkg_rules()
 	rm $fs/usr/lib/libboost_chrono*
 	rm $fs/usr/include/boost/chrono*
 	rm -r $fs/usr/include/boost/chrono
+
+        # Ensure remove .la files
+        find $fs -name "*.la" -delete
 }

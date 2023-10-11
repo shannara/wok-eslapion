@@ -1,7 +1,7 @@
 # SliTaz package receipt.
 
 PACKAGE="firmware"
-VERSION="20200515"
+VERSION="20230919"
 CATEGORY="meta"
 SHORT_DESC="Firmware files for Linux"
 MAINTAINER="mojo@slitaz.org"
@@ -9,7 +9,8 @@ LICENSE="other"
 TARBALL="$PACKAGE-$VERSION.tar.bz2"
 WEB_SITE="https://git.kernel.org/cgit/linux/kernel/git/firmware/linux-firmware.git"
 WGET_URL="git|git://git.kernel.org/pub/scm/linux/kernel/git/firmware/linux-firmware.git"
-BUILD_DEPENDS="git"
+BRANCH="$VERSION"
+BUILD_DEPENDS="git coreutils-multicall"
 
 # What is the latest version available today?
 current_version()

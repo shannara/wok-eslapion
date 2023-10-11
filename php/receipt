@@ -1,7 +1,7 @@
 # SliTaz package receipt.
 
 PACKAGE="php"
-VERSION="7.4.4"
+VERSION="7.4.33"
 CATEGORY="development"
 SHORT_DESC="PHP web programming language."
 MAINTAINER="pankso@slitaz.org"
@@ -35,6 +35,10 @@ case "$ARCH" in
 		# 	--enable-zip
 		#	--with-jpeg-dir=/usr
 		#	--with-png-dir=/usr
+
+		# Add --with-pic, seem issue on x86, no really know
+		# see https://forum.tinycorelinux.net/index.php/topic,22397.0.html
+		# seem also slackware 15.0 use this flag for php 7.4.x
 
 		ARCH_ARGS="						\
 			--prefix=/usr					\
@@ -70,6 +74,7 @@ case "$ARCH" in
 			--with-snmp=shared,/usr				\
 			--with-sqlite3=shared,/usr			\
 			--with-unixODBC=shared,/usr			\
+			--with-pic					\
 			--with-zlib" ;;
 	arm*)
 		BUILD_DEPENDS="sqlite-dev libxml2-dev zlib-dev curl-dev"

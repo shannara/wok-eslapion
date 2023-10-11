@@ -18,7 +18,7 @@ TAGS="compiler C C++ ada"
 
 DEPENDS="glibc-base mingw32-binutils mingw32-w32api-headers \
 mingw32-runtime-headers mingw32-w32api mingw32-runtime"
-BUILD_DEPENDS="slitaz-toolchain bison flex mingw32-binutils \
+BUILD_DEPENDS="slitaz-toolchain bison flex gcc49 mingw32-binutils \
 mingw32-runtime-headers mingw32-w32api-headers mingw32-gcc-c \
 mingw32-w32api mingw32-runtime"
 
@@ -57,6 +57,10 @@ compile_rules()
 	rm -f -r $src/binutils
 	mkdir -p $SOURCE-$VERSION-build
 	cd $SOURCE-$VERSION-build
+
+	export CC=gcc-49
+	export CXX=gcc-49
+
 	$src/configure \
 		--prefix=/usr \
 		--libexecdir=/usr/lib \

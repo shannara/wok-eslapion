@@ -20,4 +20,7 @@ genpkg_rules()
 
 	get_dev_files
 	cp -a $install/usr/share/aclocal	$fs/usr/share
+
+        # Ensure remove .la files
+        find $fs -name "*.la" -delete
 }

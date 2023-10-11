@@ -1,7 +1,7 @@
 # SliTaz package receipt.
 
 PACKAGE="libdrm-mach64"
-VERSION="20140830"
+VERSION="20180107"
 CATEGORY="x-window"
 SHORT_DESC="DRM Library for mach64 (deprecated but no alternative)."
 MAINTAINER="gokhlayeh@slitaz.org"
@@ -27,12 +27,15 @@ compile_rules()
 	find -name Makefile | xargs sed -i \
 		"s|/lib/modules/\`uname -r\`/build|/usr/src/linux|"
 	KERN_DIR=/usr/src/linux make
+
+	# make .ko.xz
+	xz -z $src/mach64.ko
 }
 
 # Rules to gen a SliTaz package suitable for Tazpkg.
 genpkg_rules()
 {
 	KERNEL_VERSION=`grep ^VERSION= $WOK/linux/receipt | cut -d "=" -f2 | sed -e 's/"//g'`
-	install -D -m644 $src/mach64.ko \
-	"$fs/lib/modules/$KERNEL_VERSION-slitaz/kernel/drivers/gpu/drm/mach64/mach64.ko"
+	install -D -m644 $src/mach64.ko.xz \
+	"$fs/lib/modules/$KERNEL_VERSION-slitaz/kernel/drivers/gpu/drm/mach64/mach64.ko.xz"
 }

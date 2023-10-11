@@ -1,0 +1,17 @@
+# Slitaz package receipt.
+
+PACKAGE="gcr-base"
+VERSION="3.28.1"
+CATEGORY="security"
+SHORT_DESC="Displaying certificates and access key stores base file"
+MAINTAINER="devel@slitaz.org"
+LICENSE="GPL2"
+WEB_SITE="https://developer.gnome.org/gcr/"
+WANTED="gcr"
+
+genpkg_rules()
+{
+	mkdir -p $fs/usr/lib
+	cp -a $install/usr/lib/libgcr-base*.so* $fs/usr/lib
+	cp -a $install/usr/lib/libgck-*.so* $fs/usr/lib
+}

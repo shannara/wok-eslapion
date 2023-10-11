@@ -1,12 +1,12 @@
 # SliTaz package receipt.
 
 PACKAGE="perl"
-VERSION="5.24.1"
+VERSION="5.24.4"
 CATEGORY="development"
 SHORT_DESC="Full Perl interpreter and modules."
 MAINTAINER="pankso@slitaz.org"
 LICENSE="GPL"
-TARBALL="$PACKAGE-$VERSION.tar.bz2"
+TARBALL="$PACKAGE-$VERSION.tar.gz"
 DEPENDS="libdb gdbm zlib"
 BUILD_DEPENDS="db gdbm zlib less"
 WEB_SITE="https://www.perl.org/"
@@ -46,6 +46,10 @@ cook_tmp_toolchain()
 #
 compile_rules()
 {
+	# patch to fix issue Perl_fp_class_denorm(). test
+	# see https://github.com/Perl/perl5/commit/488307f
+	patch -p1 -i $stuff/perl-5.24.4-math-fix.patch
+
 	./configure.gnu --prefix=/usr \
 		-Darchname="$ARCH-linux" \
 		-Dmyarchname="$ARCH-linux" \
@@ -79,6 +83,9 @@ genpkg_rules()
 	mkdir -p $fs/usr
 	cp -a $install/usr/bin $fs/usr
 	cp -a $install/usr/lib $fs/usr
+
+        # Ensure remove .la files
+        find $fs -name "*.la" -delete
 }
 
 # Pre install commands for Tazpkg.

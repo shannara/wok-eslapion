@@ -1,7 +1,7 @@
 # SliTaz package receipt.
 
 PACKAGE="linux"
-VERSION="3.16.55"
+VERSION="4.19.294"
 CATEGORY="base-system"
 SHORT_DESC="The Linux kernel and modules."
 MAINTAINER="devel@slitaz.org"
@@ -12,8 +12,9 @@ WGET_URL="https://cdn.kernel.org/pub/linux/kernel/v${VERSION%%.*}.x/$TARBALL"
 HOST_ARCH="i486 arm x86_64"
 
 DEPENDS="kmod"
-BUILD_DEPENDS="bash perl git xz lzma patch kmod uclibc-cross-compiler-x86_64 bc \
-sysfsutils-dev libtool glib-dev libwrap libwrap-dev udev-dev"
+BUILD_DEPENDS="bash perl git xz lzma patch kmod bc \
+sysfsutils-dev libtool glib-dev libwrap libwrap-dev openssl-dev udev-dev \
+autoconf automake"
 
 #
 # The Linux receipt handle cross compilation. For x86_64 we actually use
@@ -22,12 +23,13 @@ sysfsutils-dev libtool glib-dev libwrap libwrap-dev udev-dev"
 # string or Kernel SUBLEVEL because depmod and Pankso dont like that!
 #
 # The receipt also handle some cook options for faster build: 
+# --nox32    : skip the x86 compilation
 # --nox64    : Skip the x86_64 cross compilation
 # --nonomods : Skip bzImage without modules build
 #
 
 # Aufs enable chroot
-AUFS_NOT_RAMFS="uclibc-cross-compiler-x86_64 is not compatible with aufs+tmpfs 8("
+#AUFS_NOT_RAMFS="uclibc-cross-compiler-x86_64 is not compatible with aufs+tmpfs 8("
 
 current_version()
 {
@@ -88,10 +90,6 @@ install_module_headers()
 	( cd $src/drivers/media ; find i2c -name '*.h' | cpio -o -H newc ) | \
 	( cd $1/$path/drivers/media ; cpio -idmu )
 
-	# add docbook makefile
-	install -D -m644 $src/Documentation/DocBook/Makefile \
-    		$1/$path/Documentation/DocBook/Makefile
-
 	# add dm headers
 	mkdir -p $1/$path/drivers/md
 	cp -a $src/drivers/md/*.h  $1/$path/drivers/md
@@ -107,8 +105,8 @@ install_module_headers()
 	# add dvb headers for external modules
 	# in reference to:
 	# http://bugs.archlinux.org/task/9912
-	mkdir -p $1/$path/drivers/media/dvb-core
-	cp -a $src/drivers/media/dvb-core/*.h $1/$path/drivers/media/dvb-core/
+	#mkdir -p $1/$path/drivers/media/dvb-core
+	#cp -a $src/drivers/media/dvb-core/*.h $1/$path/drivers/media/dvb-core/
 
 	# add dvb headers for external modules
 	# in reference to:
@@ -138,7 +136,7 @@ install_module_headers()
 	# add xfs and shmem for aufs building
 	mkdir -p $1/$path/fs/xfs
 	mkdir -p $1/$path/mm
-	cp -a $src/fs/xfs/xfs_sb.h $1/$path/fs/xfs/xfs_sb.h
+	#cp -a $src/fs/xfs/xfs_sb.h $1/$path/fs/xfs/xfs_sb.h
 	cp -a $src/fs/*.h $1/$path/fs/
 	
 	# copy in Kconfig files
@@ -193,6 +191,7 @@ compile_rules()
 		mkdir -p $AUFSSRCDIR
 		echo "Extracting: aufs-${AUFSVER}.tar.bz2"
 		tar xjf $SRC/aufs-${AUFSVER}.tar.bz2 -C $AUFSSRCDIR/
+		mv $AUFSSRCDIR/aufs-${AUFSVER} $AUFSDIR
 		( cd $AUFSDIR ; [ -d fs ] || git checkout origin/aufs${VERSION%.*} )
 	fi
 	
@@ -202,7 +201,7 @@ compile_rules()
 	cp -a $AUFSDIR/Documentation $AUFSDIR/fs $AUFSDIR/include $src
 
 	# Use fixed patchs from stuff
-	cp -a $AUFSDIR/aufs3-*.patch $stuff
+	cp -a $AUFSDIR/aufs4-*.patch $stuff
 
 	# SliTaz db stuff
 	[ -d $WOK/$PACKAGE/source/slitaz ] && rm -rf $WOK/$PACKAGE/source/slitaz
@@ -223,17 +222,18 @@ compile_rules()
 		patch -p1 < $WOK/$PACKAGE/source/slitaz/$patch_file || return 1
 		touch done.$patch_file
 	done <<EOT
-$PACKAGE-diff.u
-$PACKAGE-freeinitrd.u
-$PACKAGE-subroot.u
-$PACKAGE-romfs.u
-$PACKAGE-tcp_stealth.u
-$PACKAGE-efi.u
-aufs3-base.patch
-aufs3-standalone.patch
-aufs3-loopback.patch
-aufs3-mmap.patch
+aufs4-base.patch
+aufs4-standalone.patch
+aufs4-mmap.patch
 EOT
+
+# Patch for 3.16.55, need tweak for 4.x
+#$PACKAGE-diff.u
+#$PACKAGE-freeinitrd.u
+#$PACKAGE-subroot.u
+#$PACKAGE-romfs.u
+#$PACKAGE-tcp_stealth.u
+#$PACKAGE-efi.u
 
 	# Patch for GCC > 6.x 
 	# usbip (format overflow / implicit-fallthrough)
@@ -243,14 +243,12 @@ EOT
 	#patch -p1 < $stuff/linux-fix-format-overflow-gcc8.patch
 	#patch -p1 < $stuff/linux-fix-noreturn-attributes-gcc8.patch
 
-	# Mrproper and lguest
-	echo "Make kernel proper and then build lguest..."
+	# Mrproper
+	echo "Make kernel proper..."
 	make mrproper
-	cd tools/lguest
-	make lguest || return 1
 
 	echo "Build usbip..."
-	cd $src/drivers/staging/usbip/userspace
+	cd $src/tools/usb/usbip
 	./autogen.sh
 	./configure CFLAGS="$CFLAGS -Wno-error=uninitialized" \
 		--with-usbids-dir=/usr/share/misc \
@@ -264,7 +262,10 @@ EOT
 	#
 	if [ ! "$nox64" ]; then
 		echo "Compiling: x86_64 Kernel"
-		
+
+		# Use cross toolchain x86_64
+		export PATH=$PATH:/cross/x86_64/tools/bin
+
 		# Build bzImage64 without modules first
 		if [ ! "$nonomods" ]; then
 			[ -d $DESTDIR/linux64 ] || mkdir -p $DESTDIR/linux64 ||
@@ -272,9 +273,9 @@ EOT
 			cp -f $stuff/$PACKAGE-slitaz.config64 .config
 			sed -i 's/CONFIG_MODULES=y/# CONFIG_MODULES is not set/' .config
 			echo -e "\n* Configure bzImage64 without modules...\n"
-			yes '' | make ARCH=x86_64 oldconfig
+			yes '' | make ARCH=x86_64 CROSS_COMPILE=x86_64-slitaz-linux- oldconfig
 			echo -e "\n* Building bzImage64 without modules...\n"
-			make ARCH=x86_64 CROSS_COMPILE=uclibc-x86_64- bzImage || exit 1
+			make ARCH=x86_64 CROSS_COMPILE=x86_64-slitaz-linux- bzImage || exit 1
 			mv arch/x86/boot/bzImage $DESTDIR/linux64
 			mv System.map System.map-without-modules64
 			mv vmlinux vmlinux-without-modules64
@@ -284,10 +285,10 @@ EOT
 		# Build bzImage64 with modules
 		cp -f $stuff/$PACKAGE-slitaz.config64 .config
 		echo -e "\n* Configure bzImage64 with modules...\n"
-		yes '' | make ARCH=x86_64 oldconfig
+		yes '' | make ARCH=x86_64 CROSS_COMPILE=x86_64-slitaz-linux- oldconfig
 		echo -e "\n* Building bzImage64 with modules...\n"
-		make ARCH=x86_64 CROSS_COMPILE=uclibc-x86_64- bzImage &&
-		make ARCH=x86_64 CROSS_COMPILE=uclibc-x86_64- modules &&
+		make ARCH=x86_64 CROSS_COMPILE=x86_64-slitaz-linux- bzImage &&
+		make ARCH=x86_64 CROSS_COMPILE=x86_64-slitaz-linux- modules &&
 		make ARCH=x86_64 INSTALL_MOD_PATH=$DESTDIR/linux64 modules_install &&
 		make ARCH=x86_64 INSTALL_HDR_PATH=$DESTDIR/linux64/usr headers_install &&
 		ln .config $WOK/$PACKAGE/source/slitaz/config64
@@ -296,6 +297,11 @@ EOT
 		mv arch/x86/boot/bzImage $DESTDIR/linux64/boot/vmlinuz-$VERSION-slitaz64
 		KVERSION=$VERSION-slitaz64
 		install_module_headers $DESTDIR/linux64
+
+		if [ -d "$DESTDIR/linux64/lib/modules/$VERSION-slitaz64" ]; then
+			$stuff/gztazmod.sh $DESTDIR/linux64/lib/modules/$VERSION-slitaz64
+		fi
+
 		ln System.map System.map-modules64
 		ln vmlinux vmlinux-modules64
 		ln Module.symvers Module.symvers-modules64
@@ -307,52 +313,53 @@ EOT
 	#
 	# Linux Arch i386 - GCC arch i486
 	#
-	echo "Compiling: i386 Kernel..."
+	if [ ! "$nox32" ]; then
+		echo "Compiling: i386 Kernel..."
 
-	# Build bzImage without modules first
-	if [ ! "$nonomods" ]; then
+		# Build bzImage without modules first
+		if [ ! "$nonomods" ]; then
+			cp -f $stuff/$PACKAGE-slitaz.config .config
+			sed -i 's/CONFIG_MODULES=y/# CONFIG_MODULES is not set/' .config
+			echo -e "\n* Configure bzImage without modules...\n"
+			yes '' | make ARCH=i386 oldconfig
+			echo -e "\n* Building bzImage without modules...\n"
+			make ARCH=i386 bzImage || exit 1
+			[ -d $DESTDIR ] || mkdir -p $DESTDIR
+			mv arch/x86/boot/bzImage $DESTDIR
+			mv System.map System.map-without-modules
+			mv vmlinux vmlinux-without-modules
+			mv .config config-without-modules
+		fi
+	
+		# Build bzImage with modules
 		cp -f $stuff/$PACKAGE-slitaz.config .config
-		sed -i 's/CONFIG_MODULES=y/# CONFIG_MODULES is not set/' .config
-		echo -e "\n* Configure bzImage without modules...\n"
+		echo -e "\n* Configure bzImage with modules...\n"
 		yes '' | make ARCH=i386 oldconfig
-		echo -e "\n* Building bzImage without modules...\n"
-		make ARCH=i386 bzImage || exit 1
-		[ -d $DESTDIR ] || mkdir -p $DESTDIR
-		mv arch/x86/boot/bzImage $DESTDIR
-		mv System.map System.map-without-modules
-		mv vmlinux vmlinux-without-modules
-		mv .config config-without-modules
-	fi
+		ln .config $WOK/$PACKAGE/source/slitaz/config
+		echo -e "\n* Building bzImage with modules...\n"
+		make ARCH=i386 bzImage &&
+		make ARCH=i386 modules &&
+		make ARCH=i386 INSTALL_MOD_PATH=$DESTDIR modules_install &&
+		make ARCH=i386 INSTALL_HDR_PATH=$DESTDIR/usr headers_install &&
+		[ -s arch/x86/boot/bzImage ] || return 1
+		mkdir -p $DESTDIR/boot 2> /dev/null
+		mv arch/x86/boot/bzImage $DESTDIR/boot/vmlinuz-$VERSION-slitaz
+		KVERSION=$VERSION-slitaz
+		install_module_headers $DESTDIR
 	
-	# Build bzImage with modules
-	cp -f $stuff/$PACKAGE-slitaz.config .config
-	echo -e "\n* Configure bzImage with modules...\n"
-	yes '' | make ARCH=i386 oldconfig
-	ln .config $WOK/$PACKAGE/source/slitaz/config
-	echo -e "\n* Building bzImage with modules...\n"
-	make ARCH=i386 bzImage &&
-	make ARCH=i386 modules &&
-	make ARCH=i386 INSTALL_MOD_PATH=$DESTDIR modules_install &&
-	make ARCH=i386 INSTALL_HDR_PATH=$DESTDIR/usr headers_install &&
-	[ -s arch/x86/boot/bzImage ] || return 1
-	mkdir -p $DESTDIR/boot 2> /dev/null
-	mv arch/x86/boot/bzImage $DESTDIR/boot/vmlinuz-$VERSION-slitaz
-	KVERSION=$VERSION-slitaz
-	install_module_headers $DESTDIR
-	
-	# Compress all modules.
-	if [ -d "$DESTDIR/lib/modules/$VERSION-slitaz" ]; then
-		$stuff/gztazmod.sh $DESTDIR/lib/modules/$VERSION-slitaz
-	else
-		return 1
-	fi
-	if [ -d "$DESTDIR/linux64/lib/modules/$VERSION-slitaz64" ]; then
-		$stuff/gztazmod.sh $DESTDIR/linux64/lib/modules/$VERSION-slitaz64
-	fi
-	ln System.map System.map-modules
-	ln vmlinux vmlinux-modules
-	ln Module.symvers Module.symvers-modules
-	cp .config config-modules
+		# Compress all modules.
+		if [ -d "$DESTDIR/lib/modules/$VERSION-slitaz" ]; then
+			$stuff/gztazmod.sh $DESTDIR/lib/modules/$VERSION-slitaz
+		else
+			return 1
+		fi
+		ln System.map System.map-modules
+		ln vmlinux vmlinux-modules
+		ln Module.symvers Module.symvers-modules
+		cp .config config-modules
+        else                                                                                                                                                             
+                echo "* Skipping: x86 Kernel..."                                                                                                                      
+        fi 
 }
 
 # Rules to gen a SliTaz package suitable for Tazpkg.

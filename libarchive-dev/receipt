@@ -15,4 +15,7 @@ WANTED="libarchive"
 genpkg_rules()
 {
 	get_dev_files
+
+        # Ensure remove .la files
+        find $fs -name "*.la" -delete
 }

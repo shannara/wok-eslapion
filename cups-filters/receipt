@@ -11,7 +11,7 @@ WEB_SITE="https://wiki.linuxfoundation.org/openprinting/cups-filters"
 TARBALL="$PACKAGE-$VERSION.tar.xz"
 WGET_URL="https://www.openprinting.org/download/cups-filters/$TARBALL"
 EXTRA_SOURCE_FILES="$PACKAGE-7371.u"
-WGET_URL2="http://bzr.linuxfoundation.org/loggerhead/openprinting/cups-filters/diff/7371"
+WGET_URL2="https://mirror.slitaz.org/sources/packages-cooking/c/cups-filters-7371.u"
 
 DEPENDS="lcms poppler qpdf ghostscript gutenprint glib"
 BUILD_DEPENDS="ijs-dev libpng-dev lcms-dev poppler-dev qpdf-dev dbus-dev \

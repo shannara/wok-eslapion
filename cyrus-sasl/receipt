@@ -13,7 +13,8 @@ TARBALL="$PACKAGE-$VERSION.tar.gz"
 WGET_URL="https://github.com/cyrusimap/cyrus-sasl/archive/$TARBALL"
 
 DEPENDS="libcomerr3 libdb libldap libsasl libsasl-modules openssl"
-BUILD_DEPENDS="db-dev openldap-dev openssl-dev"
+BUILD_DEPENDS="automake autoconf m4 libtool groff db-dev \
+openldap-dev openssl-dev"
 
 # What is the latest version available today?
 current_version()
@@ -26,6 +27,8 @@ current_version()
 compile_rules()
 {
 #	patch -Np1 -i $stuff/0027_db5_support.patch
+
+	./autogen.sh
 
 	./configure				\
 		--with-ldap=/usr		\

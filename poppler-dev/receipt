@@ -18,7 +18,6 @@ genpkg_rules()
 		$fs/usr/include/poppler/goo \
 		$fs/usr/include/poppler/splash \
 		$fs/usr/include/poppler/fofi
-	cp -a $install/usr/lib/*.*a $fs/usr/lib
 	cp -a $install/usr/lib/pkgconfig $fs/usr/lib
 	cp -a $install/usr/include $fs/usr
 	cp $src/poppler/*.h $fs/usr/include/poppler
@@ -27,7 +26,6 @@ genpkg_rules()
 	cp $src/fofi/*.h $fs/usr/include/poppler/fofi
 	#included in poppler-qt4-dev
 	rm -r $fs/usr/include/poppler/qt4
-	rm $fs/usr/lib/*qt4.*a
 	rm $fs/usr/lib/pkgconfig/poppler-qt4.pc
 }
 

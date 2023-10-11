@@ -13,11 +13,15 @@ TARBALL="$PACKAGE-$VERSION-source.tar.gz"
 WGET_URL="https://github.com/OpenPrinting/$PACKAGE/releases/download/v$VERSION/$TARBALL"
 
 SUGGESTED="cups-lang"
-DEPENDS="cups-doc cups-filters dbus libcomerr libcups libkrb5 libssl 
-	libunistring libusb-compat poppler-apps"
-BUILD_DEPENDS="acl-dev dbus-dev gnutls-dev jpeg-dev libgcrypt-dev 
-	libgnutls libpng-dev libtasn1-dev libunistring-dev libusb-compat-dev 
-	openssl-dev php-dev poppler-apps tiff-dev zlib-dev"
+DEPENDS="cups-doc dbus libcomerr libcups libkrb5 libssl \
+	libunistring libusb-compat poppler-apps cups-filters" # poppler-apps cups-filters
+BUILD_DEPENDS="acl-dev dbus-dev gnutls-dev jpeg-dev libgcrypt-dev \
+	libgnutls libpng-dev libtasn1-dev libunistring-dev libusb-compat-dev \
+	openssl-dev php-dev tiff-dev zlib-dev poppler-apps" # poppler-apps
+
+# build first without poppler-apps / cups-filters avoid loop between qt4/poppler/cups
+# and gutenprint/ghostscript.
+# Rebuild it with cups-filters / poppler-apps deps
 
 current_version()
 {

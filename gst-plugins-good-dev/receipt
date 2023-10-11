@@ -18,6 +18,7 @@ libdv-dev speex-dev taglib-dev wavpack-dev bzip2-dev"
 # Rules to gen a SliTaz package suitable for Tazpkg.
 genpkg_rules()
 {
-	mkdir -p $fs/usr/lib/gstreamer-$SERIES
-	cp -a $install/usr/lib/gstreamer-$SERIES/*.*a $fs/usr/lib/gstreamer-$SERIES
+        # dummy tree, we remove .la files
+        mkdir -p $fs/usr/lib/gstreamer-$SERIES
+	touch $fs/usr/lib/gstreamer-$SERIES/.dev
 }

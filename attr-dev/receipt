@@ -19,7 +19,6 @@ genpkg_rules()
 	mkdir -p $fs/lib
 
 	cook_copy_folders	include
-	cook_copy_files		*.*a
+	cook_copy_files		*.a
 	( cd $fs/lib ; ln -s ../usr/lib/*a . )
-	find $fs -type f -name '*.la' -exec chmod a+x \{\} \;
 }

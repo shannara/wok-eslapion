@@ -35,7 +35,8 @@ current_version()
 # Handle cross compilation.
 case "$ARCH" in
 	i?86)
-		BUILD_DEPENDS="$BUILD_DEPENDS bash cups-dev gobject-introspection-dev \
+		# Remove cups-dev (avoid loop)
+		BUILD_DEPENDS="$BUILD_DEPENDS bash gobject-introspection-dev \
 		perl pkg-config" ;;
 	arm*)
 		ARCH_ARGS="--enable-introspection=no --disable-glibtest --disable-cups \

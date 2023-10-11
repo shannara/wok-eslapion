@@ -11,8 +11,8 @@ WEB_SITE="https://mesonbuild.com/"
 TARBALL="$PACKAGE-$VERSION.tar.gz"
 WGET_URL="https://github.com/mesonbuild/$PACKAGE/releases/download/$VERSION/$TARBALL"
 
-DEPENDS="ninja py3k"
-BUILD_DEPENDS="py3k"
+DEPENDS="ninja python3-setuptools"
+BUILD_DEPENDS="python3-setuptools"
 
 current_version()
 {

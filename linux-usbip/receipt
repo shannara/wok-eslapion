@@ -1,7 +1,7 @@
 # SliTaz package receipt.
 
 PACKAGE="linux-usbip"
-VERSION="3.16.55"
+VERSION="4.19.294"
 CATEGORY="base-system"
 SHORT_DESC="The Linux kernel usbip module."
 MAINTAINER="devel@slitaz.org"
@@ -19,7 +19,7 @@ genpkg_rules()
     path=lib/modules/$VERSION-slitaz/kernel
     mkdir -p $fs/$path
     export src install
-    $wanted_stuff/list_modules.sh drivers/staging/usbip | while read module; do
+    $wanted_stuff/list_modules.sh drivers/usb/usbip | while read module; do
     	dir=$path/$(dirname $module)
     	[ -d $fs/$dir ] || mkdir -p $fs/$dir
         cp -a $install/$path/$module $fs/$dir

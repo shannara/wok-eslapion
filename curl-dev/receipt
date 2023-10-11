@@ -21,7 +21,6 @@ genpkg_rules()
 
 	cp -a $install/usr/bin/curl-config	$fs/usr/bin
 	chmod 755				$fs/usr/bin/*
-	cp -a $install/usr/lib/*.*a		$fs/usr/lib
 	cp -a $install/usr/include		$fs/usr
 	cp -a $src/libcurl.pc			$fs/usr/lib/pkgconfig
 }

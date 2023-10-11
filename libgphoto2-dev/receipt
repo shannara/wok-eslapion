@@ -16,7 +16,6 @@ genpkg_rules()
 {
 	cook_copy_folders	include
 	cook_copy_folders	pkgconfig
-	cp -a $install/usr/lib/*.*a		$fs/usr/lib
 	cp -a $install/usr/lib/libgphoto2_port	$fs/usr/lib
 
 	# remove *.so files

@@ -38,10 +38,11 @@ compile_rules()
 # Rules to gen a SliTaz package suitable for Tazpkg.
 genpkg_rules()
 {
-	mkdir -p $fs/usr
+	mkdir -p $fs/usr/lib
 	cp -a $install/usr/bin $fs/usr
 	ln -s flex $fs/usr/bin/lex
-	cp -a $install/usr/lib $fs/usr
+	cp -a $install/usr/lib/*.a $fs/usr/lib
+	cp -a $install/usr/lib/*.so* $fs/usr/lib
 	cp -a $install/usr/include $fs/usr
 
 	# locales

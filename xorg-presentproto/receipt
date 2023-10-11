@@ -37,4 +37,7 @@ genpkg_rules()
 {
 	cp -a $install/* $fs
 	rm -rf $fs/usr/share
+
+        # Ensure remove .la files
+        find $fs -name "*.la" -delete
 }

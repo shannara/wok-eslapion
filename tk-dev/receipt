@@ -16,7 +16,7 @@ HOST_ARCH="i486 arm"
 # Rules to gen a SliTaz package suitable for Tazpkg.
 genpkg_rules()
 {
+	mkdir -p $fs/usr/lib
 	cook_copy_folders	include
-	cook_copy_files		*.*a
 	cp -a $install/usr/lib/tkConfig.sh	$fs/usr/lib
 }

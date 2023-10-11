@@ -15,8 +15,7 @@ DEPENDS="udev pkg-config"
 # Rules to gen a SliTaz package suitable for Tazpkg.
 genpkg_rules()
 {
-	mkdir -p $fs/lib $fs/usr/lib/pkgconfig $fs/usr/include
-	cp -a $install/lib/libudev*a $fs/lib
+	mkdir -p $fs/usr/lib/pkgconfig $fs/usr/include
 	cp -a $install/lib/pkgconfig/libudev.pc $fs/usr/lib/pkgconfig
 	cp -a $install/usr/share/pkgconfig/* $fs/usr/lib/pkgconfig
 	cp -a $install/usr/include/libudev.h $fs/usr/include

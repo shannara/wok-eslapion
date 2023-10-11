@@ -120,6 +120,9 @@ genpkg_rules()
 	# Remove build directory.
 	rm -rf $WOK/$PACKAGE/source/$PACKAGE-build
 	rm -rf $WOK/$PACKAGE/$PACKAGE-build
+
+	# Ensure remove .la files	
+	find $fs/usr/lib -name "lib*.la" -not -path "$fs/usr/lib/gcc/*" -delete
 }
 
 # Post install commands for Tazpkg.

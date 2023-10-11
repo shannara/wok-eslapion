@@ -22,7 +22,6 @@ genpkg_rules()
 
 	cp -a $install/usr/bin			$fs/usr
 	cp -a $install/usr/include		$fs/usr
-	cp -a $install/usr/lib/*.la		$fs/usr/lib
 	cp -a $install/usr/lib/pkgconfig	$fs/usr/lib
 	cp -a $src/LICENSE \
 		$fs/usr/share/licenses/${PACKAGE%-dev}.txt

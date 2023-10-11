@@ -1,7 +1,7 @@
 # SliTaz package receipt.
 
 PACKAGE="linux-api-headers"
-VERSION="3.16.55"
+VERSION="4.19.294"
 KBASEVER="${VERSION%.*}"
 CATEGORY="development"
 SHORT_DESC="Kernel headers sanitized for use in userspace."
@@ -10,7 +10,7 @@ LICENSE="GPL2"
 SOURCE="linux"
 TARBALL="$SOURCE-$KBASEVER.tar.xz"
 WEB_SITE="https://www.kernel.org/"
-WGET_URL="https://www.kernel.org/pub/linux/kernel/v3.0/$TARBALL"
+WGET_URL="https://www.kernel.org/pub/linux/kernel/v${KBASEVER%.*}.x/$TARBALL"
 PROVIDE="linux-headers linux64-api-headers linux64-headers"
 
 BUILD_DEPENDS="bash wget"

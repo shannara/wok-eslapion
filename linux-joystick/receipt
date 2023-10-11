@@ -1,7 +1,7 @@
 # SliTaz package receipt.
 
 PACKAGE="linux-joystick"
-VERSION="3.16.55"
+VERSION="4.19.294"
 CATEGORY="base-system"
 SHORT_DESC="The Linux kernel joystick modules."
 MAINTAINER="devel@slitaz.org"
@@ -17,8 +17,7 @@ genpkg_rules()
     path=lib/modules/$VERSION-slitaz/kernel
     mkdir -p $fs/$path
     export src install
-    $wanted_stuff/list_modules.sh drivers/input/joystick drivers/input/gameport \
-	drivers/input/input-polldev.ko.xz | \
+    $wanted_stuff/list_modules.sh drivers/input/joystick drivers/input/gameport | \
 	while read module; do
     	dir=$path/$(dirname $module)
     	[ -d $fs/$dir ] || mkdir -p $fs/$dir

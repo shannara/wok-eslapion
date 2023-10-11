@@ -13,7 +13,8 @@ WGET_URL="$SF_MIRROR/mingw/$TARBALL"
 MINGW32_ID="i586-pc-mingw32"
 
 DEPENDS="mingw32-w32api"
-BUILD_DEPENDS="slitaz-toolchain mingw32-binutils mingw32-runtime-headers mingw32-w32api-headers mingw32-gcc-c mingw32-w32api"
+BUILD_DEPENDS="slitaz-toolchain mingw32-binutils \
+mingw32-runtime-headers mingw32-w32api-headers mingw32-gcc-c mingw32-w32api"
 
 # Configuration only needs included if we're in the build/wok environment
 if [ -e $WOK/mingw32-toolchain/stuff/mingw32.conf ] ; then

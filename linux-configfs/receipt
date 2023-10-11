@@ -1,7 +1,7 @@
 # SliTaz package receipt.
 
 PACKAGE="linux-configfs"
-VERSION="3.16.55"
+VERSION="4.19.294"
 CATEGORY="base-system"
 SHORT_DESC="The Linux kernel configfs module."
 MAINTAINER="devel@slitaz.org"
@@ -18,11 +18,16 @@ genpkg_rules()
     path=lib/modules/$VERSION-slitaz/kernel
     mkdir -p $fs/$path $fs/etc
     export src install
-    $wanted_stuff/list_modules.sh fs/${PACKAGE#*-} | while read module; do
+    $wanted_stuff/list_modules.sh fs/configfs | while read module; do
     	dir=$path/$(dirname $module)
     	[ -d $fs/$dir ] || mkdir -p $fs/$dir
         cp -a $install/$path/$module $fs/$dir
     done
+
+    # Workaround for configfs
+    mkdir -p $fs/$path/fs/configfs
+    cp -a $install/$path/fs/configfs/configfs.ko.xz $fs/$path/fs/configfs/
+
     touch $fs/etc/filesystems
 }
 

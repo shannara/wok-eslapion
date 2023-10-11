@@ -14,7 +14,8 @@ WGET_URL="https://github.com/cyrusimap/cyrus-sasl/archive/$TARBALL"
 
 PROVIDE="cyrus-sasl:pam"
 DEPENDS="libcomerr3 libdb libkrb5 libldap openssl pam"
-BUILD_DEPENDS="openldap-dev openssl-dev pam pam-dev"
+BUILD_DEPENDS="automake autoconf m4 libtool groff \
+openldap-dev openssl-dev pam pam-dev"
 
 # What is the latest version available today?
 current_version()
@@ -26,6 +27,8 @@ current_version()
 # Rules to configure and make the package.
 compile_rules()
 {
+	./autogen.sh
+
 	./configure				\
 		--prefix=/usr			\
 		--infodir=/usr/share/info	\

@@ -38,6 +38,8 @@ compile_rules()
 	# Enable built-in SQLite3 module to load extensions (fix FS#22122)
 	sed -i "/SQLITE_OMIT_LOAD_EXTENSION/d" \
 		setup.py
+	# Enable SSL module
+	patch -p1 < $stuff/python_enablessl.patch
 
 	case "$ARCH" in
 		(arm*)

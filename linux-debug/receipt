@@ -1,7 +1,7 @@
 # SliTaz package receipt.
 
 PACKAGE="linux-debug"
-VERSION="3.16.55"
+VERSION="4.19.294"
 CATEGORY="base-system"
 SHORT_DESC="The Linux kernel debug files."
 MAINTAINER="devel@slitaz.org"

@@ -1,7 +1,7 @@
 # SliTaz package receipt.
 
 PACKAGE="linux-kvm"
-VERSION="3.16.55"
+VERSION="4.19.294"
 CATEGORY="base-system"
 SHORT_DESC="The Linux kernel kvm and virtio modules."
 MAINTAINER="devel@slitaz.org"
@@ -17,8 +17,11 @@ genpkg_rules()
     path=lib/modules/$VERSION-slitaz/kernel
     mkdir -p $fs/$path
     export src install
-    $wanted_stuff/list_modules.sh arch/x86/kvm drivers/virtio drivers/lguest \
+    $wanted_stuff/list_modules.sh arch/x86/kvm drivers/virtio \
     drivers/char/hw_random/virtio-rng.ko.xz \
+    drivers/char/virtio_console.ko.xz \
+    drivers/ptp/ptp_kvm.ko.xz \
+    net/vmw_vsock \
     drivers/net/virtio_net.ko.xz drivers/block/virtio_blk.ko.xz | \
     while read module; do
     	dir=$path/$(dirname $module)

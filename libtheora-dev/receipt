@@ -19,6 +19,5 @@ genpkg_rules()
 	cp -a $install/usr/include $fs/usr
 	[ -d "$install/usr/lib/pkgconfig" ] && \
 		cp -a $install/usr/lib/pkgconfig $fs/usr/lib
-	cp -a $install/usr/lib/*.*a $fs/usr/lib	
 }
 

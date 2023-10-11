@@ -18,4 +18,7 @@ genpkg_rules()
 	cp -a $install/* $fs
 	rm -r $fs/usr/bin $fs/usr/lib/*.so*
 	rm -r $fs/usr/share/locale $fs/usr/share/gtk-doc
+
+        # Ensure remove .la files
+        find $fs -name "*.la" -delete
 }

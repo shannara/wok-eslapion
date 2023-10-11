@@ -12,8 +12,8 @@ WEB_SITE="http://www.slitaz.org/"
 TARBALL="$PACKAGE-$VERSION.tar.gz"
 WGET_URL="http://hg.slitaz.org/$PACKAGE/archive/$VERSION.tar.gz"
 
-DEPENDS="libwebkit"
-BUILD_DEPENDS="glib-dev gtk+-dev libsoup-dev libwebkit-dev libxslt-dev"
+DEPENDS="webkitgtk"
+BUILD_DEPENDS="glib-dev gtk+-dev libsoup-dev webkitgtk-dev libxslt-dev"
 HOST_ARCH="i486 arm"
 
 current_version()

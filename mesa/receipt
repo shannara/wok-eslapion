@@ -20,7 +20,7 @@ BUILD_DEPENDS="autoconf automake expat-dev file lesstif-dev libdrm-dev
 	libdrm-nouveau libpthread-stubs-dev libtool libxml2-python llvm 
 	pkg-config talloc udev-dev xorg-dri2proto xorg-glproto xorg-imake 
 	xorg-libXdamage-dev xorg-libXt-dev xorg-libXxf86vm-dev 
-	xorg-makedepend xorg-server-dev"
+	xorg-makedepend" # xorg-server-dev (avoid loop mesa-dev / xorg-server)
 
 # What is the latest version available today?
 current_version()

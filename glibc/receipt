@@ -1,7 +1,7 @@
 # SliTaz package receipt.
 
 PACKAGE="glibc"
-VERSION="2.21"
+VERSION="2.23"
 CATEGORY="meta"
 SHORT_DESC="The GNU C libraries. This package is used to compile the libc."
 MAINTAINER="pankso@slitaz.org"
@@ -122,6 +122,9 @@ compile_rules()
 	#patch -Np1 -i $stuff/glibc-2.14-reinstall-nis-rpc-headers.patch
 	# GHOST
 	#patch -Np1 -i $stuff/glibc-2.14.1-CVE-2015-0235.patch
+
+        # https://sourceware.org/bugzilla/show_bug.cgi?id=21661
+        patch -p1 -i $stuff/glibc-2.23-gcc.patch
 
 	# Update for binutils 2.29, see https://sourceware.org/bugzilla/show_bug.cgi?id=21661
 	sed -i 's|obstack_compat;|obstack_compat  __attribute__ ((nocommon));|' malloc/obstack.c

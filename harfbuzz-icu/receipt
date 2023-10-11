@@ -13,8 +13,8 @@ TARBALL="$SOURCE-$VERSION.tar.xz"
 WGET_URL="https://www.freedesktop.org/software/$SOURCE/release/$TARBALL"
 
 PROVIDE="harfbuzz"
-DEPENDS="freetype gcc83-lib-base glib icu"
-BUILD_DEPENDS="freetype-dev gcc83 glib-dev icu-dev"
+DEPENDS="freetype glib icu"
+BUILD_DEPENDS="freetype-dev glib-dev icu-dev"
 
 # What is the latest version available today?
 current_version()
@@ -27,8 +27,6 @@ current_version()
 compile_rules()
 {
 	./configure		\
-		CC=gcc-83	\
-		CXX=g++-83	\
 		--with-freetype	\
 		--with-glib	\
 		--with-gobject	\

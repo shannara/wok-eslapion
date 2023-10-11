@@ -18,5 +18,7 @@ genpkg_rules()
 {
 	get_dev_files
 	cook_copy_folders	bin
-}
 
+        # Ensure remove .la files
+        find $fs -name "*.la" -delete
+}

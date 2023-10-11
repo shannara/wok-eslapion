@@ -16,7 +16,6 @@ DEPENDS="atkmm-dev glibmm-dev gtkmm gtk+-dev libgiomm-dev pangomm-dev pkg-config
 genpkg_rules()
 {
 	mkdir -p $fs/usr/lib
-	cp -a $install/usr/lib/*.*a		$fs/usr/lib
 	cp -a $install/usr/lib/pkgconfig	$fs/usr/lib
 	cp -a $install/usr/lib/gtkmm-2.4	$fs/usr/lib
 	cp -a $install/usr/lib/gdkmm-2.4	$fs/usr/lib

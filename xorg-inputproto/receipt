@@ -41,4 +41,7 @@ genpkg_rules()
 
 	cp -a $src/COPYING	$fs/usr/share/licenses/$PACKAGE.txt
 	cp -a $install/*	$fs
+
+        # Ensure remove .la files
+        find $fs -name "*.la" -delete
 }

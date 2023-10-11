@@ -15,5 +15,5 @@ DEPENDS="librsvg pkg-config glib-dev libgio-dev gdk-pixbuf-dev cairo-dev"
 # Rules to gen a SliTaz package suitable for Tazpkg.
 genpkg_rules()
 {
-	cook_copy_files *.h *.la *.pc *.typelib *.gir
+	cook_copy_files *.h *.pc *.typelib *.gir
 }

@@ -1,0 +1,11 @@
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -261,7 +261,7 @@
+ # in Vala-generated C, otherwise disable warnings
+ if ((CMAKE_C_COMPILER_ID STREQUAL "GNU" AND CMAKE_C_COMPILER_VERSION VERSION_GREATER "5.0.0")
+     OR (CMAKE_C_COMPILER_ID STREQUAL "Clang" AND CMAKE_C_COMPILER_VERSION VERSION_GREATER "3.0.0"))
+-    set(VALA_CFLAGS "${VALA_CFLAGS} -Werror=implicit-function-declaration")
++    set(VALA_CFLAGS "${VALA_CFLAGS} -Wno-implicit-function-declaration")
+     set(VALA_CFLAGS "${VALA_CFLAGS} -Wno-incompatible-pointer-types")
+     set(VALA_CFLAGS "${VALA_CFLAGS} -Wno-discarded-qualifiers")
+     set(VALA_CFLAGS "${VALA_CFLAGS} -Wno-deprecated-declarations")

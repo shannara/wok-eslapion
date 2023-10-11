@@ -1,0 +1,24 @@
+diff -ruN a/GNUmakefile.in b/GNUmakefile.in
+--- a/GNUmakefile.in	2016-04-10 18:00:18.000000000 +0900
++++ b/GNUmakefile.in	2021-02-02 23:05:25.965954375 +0900
+@@ -82323,6 +82323,8 @@
+ # This target rebuilds $(DOMAIN).pot; it is an expensive operation.
+ # Note that $(DOMAIN).pot is not touched if it doesn't need to be changed.
+ $(DOMAIN).pot-update: $(POTFILES) $(top_builddir)/Source/WebCore/platform/gtk/po/POTFILES
++	$(AM_V_at)cp $(GENSOURCES_WEBCORE)/XPathGrammar.h $(GENSOURCES_WEBCORE)/XPathGrammar.hpp
++	$(AM_V_at)cp $(GENSOURCES_WEBCORE)/CSSGrammar.h $(GENSOURCES_WEBCORE)/CSSGrammar.hpp
+ 	test -d Source/WebCore/platform/gtk/po/ || mkdir -p Source/WebCore/platform/gtk/po/
+ 	package_gnu=''; \
+ 	if test -n '$(MSGID_BUGS_ADDRESS)' || test '$(PACKAGE_BUGREPORT)' = '@'PACKAGE_BUGREPORT'@'; then \
+diff -ruN a/Source/WebCore/platform/gtk/po/GNUmakefile.am b/Source/WebCore/platform/gtk/po/GNUmakefile.am
+--- a/Source/WebCore/platform/gtk/po/GNUmakefile.am	2016-04-10 15:48:37.000000000 +0900
++++ b/Source/WebCore/platform/gtk/po/GNUmakefile.am	2021-02-02 23:04:53.617111033 +0900
+@@ -70,6 +70,8 @@
+ # This target rebuilds $(DOMAIN).pot; it is an expensive operation.
+ # Note that $(DOMAIN).pot is not touched if it doesn't need to be changed.
+ $(DOMAIN).pot-update: $(POTFILES) $(top_builddir)/Source/WebCore/platform/gtk/po/POTFILES
++	$(AM_V_at)cp $(GENSOURCES_WEBCORE)/XPathGrammar.h $(GENSOURCES_WEBCORE)/XPathGrammar.hpp
++	$(AM_V_at)cp $(GENSOURCES_WEBCORE)/CSSGrammar.h $(GENSOURCES_WEBCORE)/CSSGrammar.hpp
+ 	test -d Source/WebCore/platform/gtk/po/ || mkdir -p Source/WebCore/platform/gtk/po/
+ 	package_gnu=''; \
+ 	if test -n '$(MSGID_BUGS_ADDRESS)' || test '$(PACKAGE_BUGREPORT)' = '@'PACKAGE_BUGREPORT'@'; then \

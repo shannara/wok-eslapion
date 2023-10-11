@@ -11,6 +11,8 @@ WEB_SITE="https://www.freetype.org/"
 DEPENDS="bzip2-dev freetype glib-dev harfbuzz-dev libpng-dev pcre-dev zlib-dev"
 WANTED="freetype"
 
+# At first build, do it without harfbuzz, and rebuild with it after.
+
 HOST_ARCH="i486 arm"
 
 # Rules to gen a SliTaz package suitable for Tazpkg.
@@ -19,5 +21,4 @@ genpkg_rules()
 	cook_copy_folders	bin
 	cook_copy_folders	include
 	cook_copy_folders	pkgconfig
-	cook_copy_files		*.*a
 }

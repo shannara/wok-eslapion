@@ -17,6 +17,5 @@ genpkg_rules()
 	mkdir -p $fs/usr/lib/postgresql $fs/usr/bin
 	cp -a $install/usr/include $fs/usr
 	cp -a $install/usr/bin/pg_config $fs/usr/bin
-	cp -a $install/usr/lib/postgresql/*a $fs/usr/lib/postgresql
 }
 

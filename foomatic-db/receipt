@@ -1,14 +1,14 @@
 # SliTaz package receipt.
 
 PACKAGE="foomatic-db"
-VERSION="4.0-20221117" 
+VERSION="4.0-20230930" 
 CATEGORY="system-tools"
 SHORT_DESC="Database used by foomatic-db-engine to generate PPD files"
 MAINTAINER="jozee@slitaz.org"
 LICENSE="GPL2"
 TARBALL="$PACKAGE-$VERSION.tar.xz"
 WEB_SITE="http://www.linuxprinting.org/foomatic.html"
-WGET_URL="https://web.archive.org/web/20221118084846/https://www.openprinting.org/download/foomatic/$TARBALL"
+WGET_URL="https://www.openprinting.org/download/foomatic/$TARBALL"
 TAGS="printer driver printing"
 
 DEPENDS="ghostscript perl libxml2"
@@ -28,6 +28,7 @@ compile_rules()
 		--prefix=/usr \
 		--sysconfdir=/etc \
 		$CONFIGURE_ARGS &&
+
 	make &&
 	make DESTDIR=$DESTDIR install
 	

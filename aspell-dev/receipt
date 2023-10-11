@@ -15,10 +15,6 @@ HOST_ARCH="i486 arm"
 # Rules to gen a SliTaz package suitable for Tazpkg.
 genpkg_rules()
 {
-	# Hard coded
-	mkdir -p $fs/usr/lib/aspell-0.60
-
-	cp -a $install/usr/lib/*.*a		$fs/usr/lib
+	mkdir -p $fs/usr
 	cp -a $install/usr/include		$fs/usr	
-	cp -a $install/usr/lib/aspell*/*.*a	$fs/usr/lib/aspell-0.60
 }

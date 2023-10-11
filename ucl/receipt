@@ -21,6 +21,10 @@ current_version()
 compile_rules()
 {
 	cd $src
+
+	# Use std=gnu89 to compile with gcc > 4.x
+	export CFLAGS="-std=gnu89"
+
 	./configure --enable-shared $CONFIGURE_ARGS && 
 	make && make install
 }

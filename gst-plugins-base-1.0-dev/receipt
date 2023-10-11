@@ -1,7 +1,7 @@
 # SliTaz package receipt.
 
 PACKAGE="gst-plugins-base-1.0-dev"
-VERSION="1.16.2"
+VERSION="1.10.3"
 SERIES="1.0"
 CATEGORY="development"
 SHORT_DESC="gst-plugins-base development files."
@@ -24,6 +24,4 @@ genpkg_rules()
 
 	cp -a $install/usr/include			$fs/usr
 	cp -a $install/usr/lib/pkgconfig		$fs/usr/lib
-	cp -a $install/usr/lib/*.*a			$fs/usr/lib/
-	cp -a $install/usr/lib/gstreamer-$SERIES/*.*a	$fs/usr/lib/gstreamer-$SERIES
 }

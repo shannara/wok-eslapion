@@ -9,7 +9,8 @@ LICENSE="Apache"
 WEB_SITE="https://alpineapp.email/"
 SOURCE="imap"
 TARBALL="$SOURCE-$VERSION.tar.gz"
-WGET_URL="https://ftp.icm.edu.pl/packages/$SOURCE/$TARBALL"
+#WGET_URL="https://ftp.icm.edu.pl/packages/$SOURCE/$TARBALL"
+WGET_URL="https://www.mirrorservice.org/sites/ftp.cac.washington.edu/imap/$TARBALL"
 TAGS="imap pop3 smtp"
 
 BUILD_DEPENDS="openssl-dev"
@@ -25,9 +26,19 @@ current_version()
 compile_rules()
 {
 	cd $src
-	sed -i 's|SSLCFLAGS)|SSLCFLAGS) -I/usr/include/openssl|' \
-		src/osdep/unix/Makefile
+
+	# Patch for openssl 1.1.x support
+	# see https://gitweb.gentoo.org/repo/gentoo.git/tree/net-libs/c-client
+	patch -p1 -i $stuff/c-client-2007f-openssl-1.1.patch
+
+	sed \
+	-e "s:-g -fno-omit-frame-pointer -O6:\${CFLAGS}:" \
+	-e "s:SSLDIR=/usr/local/ssl:SSLDIR=/usr:" \
+	-e "s:SSLCERTS=\$(SSLDIR)/certs:SSLCERTS=/etc/ssl/certs:" \
+	-i src/osdep/unix/Makefile
+
 	make slx
+
 	mkdir -p $DESTDIR/usr/include/c-client $DESTDIR/usr/lib
 	cp src/c-client/*.h c-client/linkage.? c-client/osdep.h c-client/env_unix.h \
 		$DESTDIR/usr/include/c-client

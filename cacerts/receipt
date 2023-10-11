@@ -12,7 +12,7 @@ TARBALL="$PACKAGE-$VERSION.txt"
 WGET_URL="https://anduin.linuxfromscratch.org/BLFS/other/certdata.txt"
 
 DEPENDS="openssl"
-BUILD_DEPENDS="locale-en openssl perl"
+BUILD_DEPENDS="openssl perl"
 
 HOST_ARCH="any"
 

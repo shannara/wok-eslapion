@@ -1,7 +1,7 @@
 # SliTaz package receipt.
 
 PACKAGE="gstreamer-1.0"
-VERSION="1.16.2"
+VERSION="1.10.3"
 SERIES="1.0"
 CATEGORY="multimedia"
 SHORT_DESC="GStreamer Multimedia Framework."
@@ -36,6 +36,10 @@ compile_rules()
 
 	# Update for make 3.81
 	sed -i 's|\\#|#|' libs/gst/controller/Makefile*
+
+	# Patch for make 4.x
+	# see bugzilla.redhat.com/show_bug.cgi?id=1820512
+	patch -p1 < $stuff/gstreamer-make4.patch
 
 	./configure						\
 		--sysconfdir=/etc				\

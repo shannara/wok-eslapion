@@ -1,0 +1,40 @@
+# SliTaz package receipt.
+
+PACKAGE="device-tree-compiler"
+SOURCE="dtc"
+VERSION="1.6.1"
+CATEGORY="development"
+SHORT_DESC="Device Tree Compiler"
+MAINTAINER="shann@tank.slitaz.org"
+LICENSE="GPL2"
+WEB_SITE="https://www.devicetree.org/"
+TARBALL="$SOURCE-$VERSION.tar.gz"
+WGET_URL="https://cdn.kernel.org/pub/software/utils/dtc/$TARBALL"
+
+DEPENDS=""
+BUILD_DEPENDS="meson python3-dev python3-setuptools swig"
+
+# Rules to configure and make the package.
+compile_rules()
+{
+	cd $src
+
+	mkdir build && cd build
+	meson .. \
+    	--buildtype=release \
+    	--prefix=/usr \
+    	--libdir=/usr/lib \
+    	--infodir=/usr/share/info \
+    	--mandir=/usr/share/man \
+    	--localstatedir=/var \
+    	--sysconfdir=/etc
+
+	ninja
+	DESTDIR=$install ninja install
+}
+
+# Rules to gen a SliTaz package suitable for Tazpkg.
+genpkg_rules()
+{
+	cp -a $install/* $fs
+}

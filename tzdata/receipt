@@ -13,7 +13,7 @@ WGET_URL="ftp://ftp.iana.org/tz/releases/$TARBALL"
 
 DEPENDS="glibc"
 # genpkg_rules expect some locale-* build tree
-BUILD_DEPENDS="glibc-dev locale-fr"
+BUILD_DEPENDS="glibc-dev"
 
 HOST_ARCH="i486 arm"
 

@@ -19,7 +19,6 @@ genpkg_rules()
 	mkdir -p $fs/usr/lib/pkgconfig \
 		$fs/usr/include/poppler/ \
 		$fs/usr/lib/pkgconfig
-	cp -a $install/usr/lib/*qt4.*a $fs/usr/lib
 	cp -a $install/usr/include/poppler/qt4 $fs/usr/include/poppler
 	cp -a $install/usr/lib/pkgconfig/poppler-qt4.pc $fs/usr/lib/pkgconfig
 }

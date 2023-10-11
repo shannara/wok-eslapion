@@ -1,7 +1,7 @@
 # SliTaz package receipt.
 
 PACKAGE="mysql"
-VERSION="5.5.27"
+VERSION="5.7.28"
 CATEGORY="office"
 SHORT_DESC="SQL database system."
 MAINTAINER="pascal.bellard@slitaz.org"
@@ -16,7 +16,8 @@ CROSS="bug: can not run test programm"
 
 DEPENDS="busybox libmysqlclient mysql-client zlib slitaz-base-files \
 gcc-lib-base openssl readline"
-BUILD_DEPENDS="gcc49 cmake openssl-dev zlib-dev ncurses-dev readline-dev"
+BUILD_DEPENDS="cmake openssl-dev zlib-dev ncurses-dev readline-dev \
+libtirpc-dev"
 
 # What is the latest version available today?
 current_version()
@@ -28,14 +29,12 @@ current_version()
 # Rules to configure and make the package.
 compile_rules()
 {
-	export CC=gcc-49
-	export CXX=gcc-49
-
 	mkdir -p $WOK/$PACKAGE/source/build
 	cd $WOK/$PACKAGE/source/build
 	# CFLAGS/CXXFLAGS as suggested upstream
+	# remove -fno-rtti with gcc6
 	CFLAGS="-fPIC ${CFLAGS} -fno-strict-aliasing -DBIG_JOINS=1 -fomit-frame-pointer" \
-	CXXFLAGS="-fPIC ${CXXFLAGS} -fno-strict-aliasing -DBIG_JOINS=1 -felide-constructors -fno-rtti" \
+	CXXFLAGS="-fPIC ${CXXFLAGS} -fno-strict-aliasing -DBIG_JOINS=1 -felide-constructors" \
 	cmake ../$PACKAGE-$VERSION \
 		-DCMAKE_BUILD_TYPE=Release \
 		-DCMAKE_INSTALL_PREFIX=/usr \
@@ -59,6 +58,8 @@ compile_rules()
 		-DWITH_ZLIB=system \
 		-DWITH_SSL=system \
 		-DWITH_LIBWRAP=OFF \
+		-DDOWNLOAD_BOOST=1 \
+		-DWITH_BOOST=$src/boost-1.59.0 \
 		-DWITH_MYSQLD_LDFLAGS="${LDFLAGS}" \
 		-DWITH_EXTRA_CHARSETS=complex \
 		-DWITH_EMBEDDED_SERVER=ON \
@@ -79,7 +80,8 @@ genpkg_rules()
 		$fs/usr/lib/mysql/plugin \
 		$fs/etc/mysql \
 		$fs/etc/mysql.d \
-		$fs/var/lib/mysql
+		$fs/var/lib/mysql \
+		$fs/var/run/mysqld
 
 	cp -a $install/usr/bin $fs/usr
 	cp -a $install/usr/lib/mysql/plugin/*.so* $fs/usr/lib/mysql/plugin
@@ -128,7 +130,8 @@ post_install()
 	fi
 	#chroot "$1/" /bin/chown ${user}.${group} $(cat "$1/$INSTALLED/$PACKAGE/files.list")
 	chroot "$1/" /bin/chown -R ${user}.${group} /var/lib/mysql
-	chroot "$1/" mysql_install_db --user=${user} --basedir=/usr
+	chroot "$1/" /bin/chown -R ${user}.${group} /var/run/mysqld
+	chroot "$1/" mysqld --initialize --user=${user} --basedir=/usr
 	cat <<EOF
 ----
 To start $PACKAGE server you can run :

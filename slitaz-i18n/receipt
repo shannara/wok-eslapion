@@ -13,10 +13,11 @@ HOST_ARCH="i486 arm"
 BUILD_DEPENDS="acl alsaplayer alsa-utils asunder atk attr dialog e2fsprogs \
 elfutils epdfview galculator gdk-pixbuf glib glibc-base glib-networking \
 gparted gpicview gtk+ gvfs kbd-base leafpad libfm libgnutls libgpg-error \
-libidn liblzma libwebkit lxappearance lxinput lxpanel lxrandr lxsession \
-lxsession-edit lxtask mhwaveedit midori mtpaint nano obconf openbox parted \
+libidn liblzma webkitgtk lxappearance lxinput lxpanel lxrandr lxsession \
+lxsession-edit lxtask mhwaveedit midori mtpaint nano parted \
 pcmanfm polkit popt sakura shared-mime-info udisks2 util-linux-blkid \
 vorbis-tools vte xorg-xkeyboard-config yad-gtk2 tzdata"
+# exclude obconf openbox to avoid loop with slitaz-configs
 
 # Handle slitaz arch: /etc/slitaz/slitaz.conf
 case "$SLITAZ_ARCH" in

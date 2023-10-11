@@ -17,4 +17,7 @@ genpkg_rules()
 	get_dev_files
 	sed -i 's|/include$|/include/libical|' \
 		$fs/usr/lib/pkgconfig/libical.pc
+
+        # Ensure remove .la files
+        find $fs -name "*.la" -delete
 }

@@ -19,7 +19,6 @@ genpkg_rules()
 {
 	cook_copy_folders	include
 	cook_copy_folders	pkgconfig
-	cook_copy_files		*.*a
 
 	# add some private files to build waterline-plugin-multiload
 	cp $src/src/private.h		$fs/usr/include/lxpanel

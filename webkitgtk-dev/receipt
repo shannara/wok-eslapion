@@ -1,0 +1,33 @@
+# SliTaz package receipt.
+
+PACKAGE="webkitgtk-dev"
+VERSION="2.4.11"
+CATEGORY="development"
+SHORT_DESC="devel files for webkitgtk"
+WANTED="webkitgtk"
+MAINTAINER="mallory@sweetpeople.org"
+LICENSE="LGPL2"
+WEB_SITE="https://webkitgtk.org"
+HOST_ARCH="i486 arm"
+
+DEPENDS="webkitgtk libsoup-dev enchant-dev libtasn1-dev sqlite-dev \
+harfbuzz-icu gstreamer-1.0 gst-plugins-base-1.0 libegl-mesa libsecret-dev \
+libwebp-dev"
+
+# Rules to gen a SliTaz package suitable for Tazpkg.
+genpkg_rules()
+{
+	mkdir -p $fs/usr/lib $fs/usr/share
+	# ARM: no pkg-config, include or gir files 
+	case "$ARCH" in
+		i?86)
+			cp -a $install/usr/lib/pkgconfig $fs/usr/lib
+			cp -a $install/usr/include $fs/usr
+		cp -a $install/usr/share/webkitgtk-1.0 $fs/usr/share
+			# webkitgtk-1.0.pc
+			if [ -f $fs/usr/lib/pkgconfig/webkit-1.0.pc ]; then
+				ln -sf /usr/lib/pkgconfig/webkit-1.0.pc \
+					$fs/usr/lib/pkgconfig/webkitgtk-1.0.pc
+			fi ;;
+	esac
+}

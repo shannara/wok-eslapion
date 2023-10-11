@@ -13,7 +13,7 @@ TARBALL="$SOURCE-$VERSION.tar.gz"
 WGET_URL="http://www.libsdl.org/release/$TARBALL"
 
 DEPENDS="xorg-libX11 xorg-libXext xorg-libXrender"
-BUILD_DEPENDS="alsa-lib-dev libglu-mesa mesa-dev xorg-libX11-dev xorg-libXext-dev \
+BUILD_DEPENDS="alsa-lib-dev mesa-dev xorg-libX11-dev xorg-libXext-dev \
 	xorg-libXrender-dev xorg-libXt-dev"
 
 HOST_ARCH="i486 arm"

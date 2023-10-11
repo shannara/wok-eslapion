@@ -11,7 +11,10 @@ WEB_SITE="https://en.wikipedia.org/wiki/Util-linux"
 TARBALL="$PACKAGE-$VERSION.tar.xz"
 WGET_URL="https://mirrors.edge.kernel.org/pub/linux/utils/$PACKAGE/v$VERSION/$TARBALL"
 
-BUILD_DEPENDS="gcc libcap-ng-dev ncursesw-dev readline-dev python-dev" #udev-dev (avoid loop)
+# To avoid loop between util-linux / udev, build first time util-linux without udev
+# and after build udev, rebuild util-linux with udev dep
+
+BUILD_DEPENDS="gcc libcap-ng-dev ncursesw-dev readline-dev python-dev udev-dev"
 SPLIT="util-linux-blkid
 	util-linux-blkid-dev
 	util-linux-blockdev
@@ -54,6 +57,8 @@ compile_rules()
 	case "$ARCH" in
 		arm) sed -i s'|LINE_MAX|25|' text-utils/*.c ;;
 	esac
+
+	# First build --without-udev and rebuild with udev-dev dep
 
 	./configure			\
 		CC=gcc			\

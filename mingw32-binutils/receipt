@@ -13,7 +13,7 @@ WGET_URL="$SF_MIRROR/mingw/$TARBALL"
 TAGS="assembler linker"
 
 DEPENDS="glibc-base zlib"
-BUILD_DEPENDS="slitaz-toolchain bison flex"
+BUILD_DEPENDS="slitaz-toolchain bison flex gcc49"
 
 # Configuration only needs included if we're in the build/wok environment
 if [ -e $WOK/mingw32-toolchain/stuff/mingw32.conf ] ; then
@@ -32,13 +32,20 @@ current_version()
 compile_rules()
 {
 	cd $src
+
+	# https://bugzilla.redhat.com/show_bug.cgi?id=1230079
+	patch -p1 < $stuff/fix_right_hand.patch
+
 	./configure \
+		CC=gcc-49 \
+		CXX=gcc-49 \
 		--prefix=/usr \
 		--infodir=/usr/share/info \
 		--mandir=/usr/share/man \
 		--with-sysroot=$MINGW32_ROOT \
 		--disable-shared \
 		--disable-debug \
+		--disable-werror \
 		--target=$MINGW32_TARGET \
 		$CONFIGURE_ARGS &&
 	make CFLAGS="-O2 -fno-exceptions -Wno-error=unused-but-set-variable" LDFLAGS="-s" &&

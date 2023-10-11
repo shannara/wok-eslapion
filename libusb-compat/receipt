@@ -14,6 +14,8 @@ WGET_URL="https://github.com/libusb/$PACKAGE-0.1/releases/download/v$VERSION/$TA
 DEPENDS="libusb"
 BUILD_DEPENDS="libusb-dev udev-dev"
 
+# Need build without udev-dev, and rebuild with it to avoid loop
+
 HOST_ARCH="i486 arm"
 
 current_version()

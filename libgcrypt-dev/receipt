@@ -18,6 +18,9 @@ genpkg_rules()
 {
 	cp -a $install/*	$fs
 
+        # Ensure remove .la files  
+        find $fs -name "*.la" -delete
+
 	rm -r			$fs/usr/bin/dumpsexp
 	rm -r			$fs/usr/bin/hmac256
 	rm -r			$fs/usr/lib/*.so*

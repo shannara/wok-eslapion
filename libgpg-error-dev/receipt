@@ -18,6 +18,9 @@ genpkg_rules()
 {
 	cp -a $install/*	$fs
 
+        # Ensure remove .la files  
+        find $fs -name "*.la" -delete
+
 	rm -r			$fs/usr/bin/gpg-error
 	rm -r			$fs/usr/lib/*.so*
 	rm -r			$fs/usr/share/man

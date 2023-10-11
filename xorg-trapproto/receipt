@@ -11,7 +11,7 @@ SOURCE="trapproto"
 TARBALL="$SOURCE-$VERSION.tar.bz2"
 WGET_URL="$XORG_MIRROR/proto/$TARBALL"
 
-DEPENDS="xorg-server-dev xorg-libXt-dev pkg-config"
+DEPENDS="xorg-libXt-dev pkg-config"
 BUILD_DEPENDS="xorg-util-macros"
 
 current_version()
@@ -38,4 +38,7 @@ genpkg_rules()
 	cp -a $src/COPYING $fs/usr/share/licenses/$PACKAGE.txt
 
 	cp -a $install/* $fs
+
+        # Ensure remove .la files
+        find $fs -name "*.la" -delete
 }

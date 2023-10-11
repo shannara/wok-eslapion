@@ -11,6 +11,8 @@ WEB_SITE="https://github.com/libusb/libusb-compat-0.1"
 WANTED="libusb-compat"
 DEPENDS="libusb-compat pkg-config udev-dev"
 
+# Need build without udev-dev, and rebuild with it to avoid loop
+
 HOST_ARCH="i486 arm"
 
 # Rules to gen a SliTaz package suitable for Tazpkg.
@@ -19,7 +21,6 @@ genpkg_rules()
 	mkdir -p $fs/usr/lib
 
 	cp -a $install/usr/bin		$fs/usr
-	cp -a $install/usr/lib/*.*a	$fs/usr/lib
 	cp -a $install/usr/lib/pkgconfig $fs/usr/lib
 	cp -a $install/usr/include	$fs/usr
 }

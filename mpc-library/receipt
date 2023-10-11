@@ -36,4 +36,7 @@ genpkg_rules()
 {
 	cook_copy_folders	include
 	cook_copy_folders	lib
+	
+	# Ensure remove .la files
+	find $fs -name "*.la" -delete
 }

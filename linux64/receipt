@@ -1,7 +1,7 @@
 # SliTaz package receipt.
 
 PACKAGE="linux64"
-VERSION="3.16.55"
+VERSION="4.19.294"
 CATEGORY="base-system"
 SHORT_DESC="The Linux 64 bits kernel and modules."
 MAINTAINER="devel@slitaz.org"
@@ -42,8 +42,8 @@ genpkg_rules()
 	rm -f $fs/lib/modules/$VERSION-slitaz64/build
 	rm -f $fs/lib/modules/$VERSION-slitaz64/source
 	# Cook all packages with a kernel module
-	for i in $(cd $WOK; grep -l 'cook linux64$' */receipt); do
-		echo cook ${i%/receipt}
+	for i in $(cd $WOK; grep -l '^WANTED="linux"' linux64-*/receipt); do
+		cook ${i%/receipt}
 	done
 	# Fixed modules.dep to use right path
 	# saves 100kb of space too

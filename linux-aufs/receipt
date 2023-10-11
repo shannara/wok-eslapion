@@ -2,22 +2,22 @@
 
 PACKAGE="linux-aufs"
 SOURCE="aufs"
-VERSION="20150928"
+VERSION="20200622"
 CATEGORY="base-system"
-SHORT_DESC="aufs3 kernel module"
+SHORT_DESC="aufs4 kernel module"
 MAINTAINER="godane@slitaz.org"
 LICENSE="GPL2"
 WEB_SITE="https://aufs.sf.net/"
 TARBALL="$SOURCE-$VERSION.tar.bz2"
-WGET_URL="git|git://aufs.git.sourceforge.net/gitroot/aufs/aufs3-standalone.git"
-BRANCH="origin/${PACKAGE}3.16"
+WGET_URL="git|https://github.com/sfjro/aufs4-standalone.git"
+BRANCH="origin/${PACKAGE}4.19"
 
 DEPENDS="linux"
 BUILD_DEPENDS="linux-module-headers git xz"
 
 current_version()
 {
-	wget -O - https://sourceforge.net/p/aufs/aufs3-standalone/ci/${BRANCH#*linux-}/tree/ 2> /dev/null | \
+	wget -O - https://sourceforge.net/p/aufs/aufs4-standalone/ci/${BRANCH#*linux-}/tree/ 2> /dev/null | \
 	sed '/History/!d;s|.*href="|https://sourceforge.net|;s|".*||' | xargs wget -O - 2> /dev/null | \
 	sed '/markdown_content/!d;s|</p>||;s|.* ||;q'
 }

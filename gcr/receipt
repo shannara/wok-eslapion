@@ -1,0 +1,30 @@
+# Slitaz package receipt.
+
+PACKAGE="gcr"
+VERSION="3.28.1"
+CATEGORY="security"
+SHORT_DESC="Displaying certificates and access key stores"
+MAINTAINER="devel@slitaz.org"
+LICENSE="GPL2"
+WEB_SITE="https://developer.gnome.org/gcr/"
+TARBALL="$PACKAGE-$VERSION.tar.xz"
+WGET_URL="https://download.gnome.org/sources/$PACKAGE/${VERSION%.*}/$TARBALL"
+
+BUILD_DEPENDS="intltool gtk-doc gobject-introspection-dev \
+gtk+3-dev vala p11-kit-dev libgcrypt-dev"
+
+# Rules to configure and make the package.
+compile_rules()
+{
+	./configure $CONFIGURE_ARGS &&
+	make &&
+	make DESTDIR=$install install
+}
+
+genpkg_rules()
+{
+	mkdir -p $fs/usr/share $fs/usr/lib
+	cp -a $install/usr/bin $fs/usr
+	cp -a $install/usr/lib/*.so* $fs/usr/lib
+	cp -a $install/usr/libexec $fs/usr
+}

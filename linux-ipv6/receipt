@@ -1,7 +1,7 @@
 # SliTaz package receipt.
 
 PACKAGE="linux-ipv6"
-VERSION="3.16.55"
+VERSION="4.19.294"
 CATEGORY="base-system"
 SHORT_DESC="The Linux kernel ipv6 modules."
 MAINTAINER="devel@slitaz.org"
@@ -28,6 +28,12 @@ genpkg_rules()
 	    rm -f $fs/$path/$i
 	fi
     done
+
+    # Workaround for nf_defrag_ipv6 / nf_reject_ipv6
+    cp -a $install/$path/net/ipv6/netfilter/nf_defrag_ipv6.ko.xz \
+        $fs/$path/net/ipv6/netfilter/
+    cp -a $install/$path/net/ipv6/netfilter/nf_reject_ipv6.ko.xz \
+        $fs/$path/net/ipv6/netfilter/
 }
 
 # Post install/remove commands for Tazpkg.

@@ -1,7 +1,7 @@
 # SliTaz package receipt.
 
 PACKAGE="linux-autofs"
-VERSION="3.16.55"
+VERSION="4.19.294"
 CATEGORY="base-system"
 SHORT_DESC="The Linux kernel automounter module."
 MAINTAINER="devel@slitaz.org"
@@ -18,7 +18,7 @@ genpkg_rules()
     path=lib/modules/$VERSION-slitaz/kernel
     mkdir -p $fs/$path $fs/etc
     export src install
-    $wanted_stuff/list_modules.sh fs/autofs4 | while read module; do
+    $wanted_stuff/list_modules.sh fs/autofs | while read module; do
     	dir=$path/$(dirname $module)
     	[ -d $fs/$dir ] || mkdir -p $fs/$dir
         cp -a $install/$path/$module $fs/$dir

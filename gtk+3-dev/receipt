@@ -28,7 +28,6 @@ genpkg_rules()
 	rm -rf					$fs/usr/lib/gtk-3.0/3.0.0/*/*.so
 
 	cp -a $install/usr/lib/pkgconfig	$fs/usr/lib
-	cp -a $install/usr/lib/*.la		$fs/usr/lib
 
 	cp -a $install/usr/share/aclocal	$fs/usr/share
 	cp -a $install/usr/share/gir-1.0	$fs/usr/share

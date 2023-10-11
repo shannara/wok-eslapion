@@ -11,7 +11,7 @@ WEB_SITE="https://www.ghostscript.com/"
 TARBALL="$PACKAGE-$VERSION.tar.xz"
 WGET_URL="https://github.com/ArtifexSoftware/ghostpdl-downloads/releases/download/gs${VERSION//./}/$TARBALL"
 
-DEPENDS="cups expat fontconfig freetype gcc83-lib-base gnutls gtk+ jasper 
+DEPENDS="cups expat fontconfig freetype gnutls gtk+ jasper 
 	jbig2dec jpeg libgcrypt libgpg-error libpng tiff xorg-libICE 
 	xorg-libSM xorg-libX11 xorg-libXau xorg-libXdmcp xorg-libXext 
 	xorg-libXt zlib" 

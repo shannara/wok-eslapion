@@ -13,7 +13,7 @@ TARBALL="$SOURCE-$VERSION.tar.gz"
 WGET_URL="https://github.com/cyrusimap/cyrus-sasl/archive/$TARBALL"
 
 DEPENDS="db openssl"
-BUILD_DEPENDS="db-dev openssl-dev"
+BUILD_DEPENDS="autoconf automake m4 libtool groff db-dev openssl-dev"
 
 # What is the latest version available today?
 current_version()
@@ -26,6 +26,8 @@ current_version()
 compile_rules()
 {
 #	patch -Np1 -i $stuff/0027_db5_support.patch
+
+	./autogen.sh
 
 	./configure				\
 		--prefix=/usr			\

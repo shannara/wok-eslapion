@@ -16,5 +16,5 @@ HOST_ARCH="i486 arm"
 # Rules to gen a SliTaz package suitable for Tazpkg.
 genpkg_rules()
 {
-	cook_copy_files libsmartcols.h libsmartcols.*a smartcols.pc
+	cook_copy_files libsmartcols.h smartcols.pc
 }

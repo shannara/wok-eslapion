@@ -40,11 +40,18 @@ compile_rules()
 {
 	# Patch for build with gcc 6
 	patch -p1 < $stuff/gcc6_build_fix.patch
+	# Patch for build with openssl 1.1.x, thanks FreeBSD / Arch Linux
+	# see https://bugs.freebsd.org/bugzilla/show_bug.cgi?id=214691
+	# and https://aur.archlinux.org/cgit/aur.git/tree/?h=qt4
+	patch -p1 < $stuff/qt4-openssl-1.1-support.patch
+	patch -p1 < $stuff/disable-sslv3.patch
+
 	# Force std=gnu++98 to sanity built qt4
 	export CXXFLAGS="$CXXFLAGS -std=gnu++98"
 
 	export LD_LIBRARY_PATH="$LD_LIBRARY_PATH:${src}/lib"
 	./configure\
+		-openssl-linked \
 		-silent \
 		-prefix /usr \
 		-confirm-license -opensource \

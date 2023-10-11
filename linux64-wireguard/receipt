@@ -12,10 +12,10 @@ TARBALL="$SOURCE-$VERSION.tar.xz"
 WGET_URL="https://git.zx2c4.com/$SOURCE/snapshot/$TARBALL"
 
 DEPENDS="linux64"
-BUILD_DEPENDS="linux64-module-headers xz uclibc-cross-compiler-x86_64"
+BUILD_DEPENDS="linux64-module-headers xz"
 SUGGESTED="wireguard-tools"
 
-AUFS_NOT_RAMFS="uclibc-cross-compiler-x86_64 is not compatible with aufs+tmpfs 8("
+# Use cross toolchain instead uclibc
 
 # What is the latest version available today?
 current_version()
@@ -30,7 +30,12 @@ compile_rules()
 	cd src
 	sed -i '/Wframe-larger-than=2048/d' Kbuild
 	patch -p0 < $stuff/socket.u
-	make -k ARCH=x86_64 KERNELDIR="/usr/src/linux" && xz wireguard.ko
+
+        # Use cross toolchain x86_64
+        export PATH=$PATH:/cross/x86_64/tools/bin
+
+	make -k ARCH=x86_64 CROSS_COMPILE=x86_64-slitaz-linux- \
+		KERNELDIR="/usr/src/linux" && xz wireguard.ko
 }
 	
 # Rules to gen a SliTaz package suitable for Tazpkg.

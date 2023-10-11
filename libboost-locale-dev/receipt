@@ -15,11 +15,8 @@ WANTED="libboost-dev"
 # Rules to gen a SliTaz package suitable for Tazpkg.
 genpkg_rules()
 {
-	mkdir -p $fs/usr/lib
 	mkdir -p $fs/usr/include/boost
 
 	cp -a $install/usr/include/boost/*$LIB_NAME*	\
 		$fs/usr/include/boost
-	cp -a $install/usr/lib/*$LIB_NAME*.*a		\
-		$fs/usr/lib
 }

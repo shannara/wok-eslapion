@@ -24,7 +24,6 @@ genpkg_rules()
 	cp -a $install/usr/lib/*.sh		$fs/usr/bin
 	chmod +x				$fs/usr/bin/*.sh
 
-	cp -a $install/usr/lib/*.*a		$fs/usr/lib
 	cp -a $install/usr/lib/pkgconfig	$fs/usr/lib
 	cp -a $install/usr/include		$fs/usr
 	cp -a $install/usr/share/aclocal	$fs/usr/share

@@ -15,5 +15,4 @@ WANTED="freetds"
 genpkg_rules()
 {
 	cook_copy_folders	include
-	cook_copy_files		*.*a
 }

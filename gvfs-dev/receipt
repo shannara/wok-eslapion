@@ -15,4 +15,7 @@ DEPENDS="gvfs glib-dev udev-dev"
 genpkg_rules()
 {
 	. $WOK/gvfs/stuff/split
+
+        # Ensure remove .la files
+        find $fs -name "*.la" -delete
 }

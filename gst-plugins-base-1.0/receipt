@@ -1,7 +1,7 @@
 # SliTaz package receipt.
 
 PACKAGE="gst-plugins-base-1.0"
-VERSION="1.16.2"
+VERSION="1.10.3"
 SERIES="1.0"
 CATEGORY="multimedia"
 SHORT_DESC="GStreamer Base Plugins."
@@ -16,7 +16,7 @@ WGET_URL="${WEB_SITE}src/gst-plugins-base/$TARBALL"
 DEPENDS="alsa-lib gstreamer-1.0 libogg libtheora libtheora-enc 
 	libvorbis opus orc pango udev vorbis-tools xorg xorg-libXv 
 	xorg-libXvMC"
-BUILD_DEPENDS="alsa-lib-dev automake gstreamer-1.0-dev libogg-dev libtheora-dev 
+BUILD_DEPENDS="alsa-lib-dev automake115 gstreamer-1.0-dev libogg-dev libtheora-dev 
 	libtheora-enc libvorbis-dev opus-dev orc-dev pango-dev udev-dev 
 	util-linux-uuid-dev xorg-libXv-dev xorg-libXvMC-dev"
 
@@ -46,6 +46,9 @@ compile_rules()
 	incl="/usr/include"
 	sed -i '/set ERROR_C/d'	configure
 	grep -rl '\\n\\#include' . | xargs sed -i 's|\\n\\#include|\\n#include|'
+
+	# temp workaround
+	find / -name "*.la" -delete
 
 	./configure							\
 		--prefix=/usr						\

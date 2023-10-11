@@ -61,6 +61,9 @@ genpkg_rules()
 	cp -a $install/usr/share/gettext		$fs/usr/share
 	cp -a $install/usr/share/gettext-$VERSION	$fs/usr/share
 
+        # Ensure remove .la files
+        find $fs -name "*.la" -delete
+
 	# Remove "gettext-base" and "gettext-tools" files.
 	for bin in gettext gettext.sh envsubst ngettext msgcat msgfmt msgmerge xgettext
 	  do

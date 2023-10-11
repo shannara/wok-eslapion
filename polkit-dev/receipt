@@ -18,10 +18,6 @@ genpkg_rules()
 	mkdir -p $fs/usr/lib/polkit-1/extensions $fs/usr/share
 	cp -a $install/usr/include $fs/usr
 	cp -a $install/usr/lib/pkgconfig $fs/usr/lib
-	cp -a $install/usr/lib/*.*a $fs/usr/lib
 	cp -a $install/usr/share/gir-1.0 $fs/usr/share
 	cp -a $install/usr/lib/girepository-1.0 $fs/usr/lib
-	cp -a $install/usr/lib/polkit-1/extensions/*.*a \
-		$fs/usr/lib/polkit-1/extensions
 }
-

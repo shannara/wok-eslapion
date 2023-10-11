@@ -19,4 +19,7 @@ genpkg_rules()
 	mkdir -p $fs/lib $fs/usr
 	cp -a $install/usr/include $fs/usr
 	ln -s security $fs/usr/include/pam
+
+        # Ensure remove .la files
+        find $fs -name "*.la" -delete
 }
