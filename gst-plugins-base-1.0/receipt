@@ -47,9 +47,6 @@ compile_rules()
 	sed -i '/set ERROR_C/d'	configure
 	grep -rl '\\n\\#include' . | xargs sed -i 's|\\n\\#include|\\n#include|'
 
-	# temp workaround
-	find / -name "*.la" -delete
-
 	./configure							\
 		--prefix=/usr						\
 		--sysconfdir=/etc					\
