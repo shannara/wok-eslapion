@@ -1,0 +1,10 @@
+--- a/cookiso
++++ b/cookiso
+@@ -40,6 +40,7 @@
+ case "$version" in
+ 	stable)  string='stable' ;;
+ 	cooking) string='cooking' ;;
++	current) string='current' ;;
+ 	*)       string='rolling'; version='cooking' ;;
+ esac
+ 
