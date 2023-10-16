@@ -14,10 +14,7 @@ WANTED="graphviz"
 # Rules to gen a SliTaz package suitable for Tazpkg.
 genpkg_rules()
 {
-	mkdir -p $fs/usr/lib/graphviz
-
-	cp -a $install/usr/lib/*a		$fs/usr/lib
-	cp -a $install/usr/lib/graphviz/*.la	$fs/usr/lib/graphviz
+	mkdir -p $fs/usr
 	cook_copy_folders	include
 }
 
