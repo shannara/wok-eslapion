@@ -1,7 +1,7 @@
 # SliTaz package receipt.
 
 PACKAGE="net-snmp"
-VERSION="5.9"
+VERSION="5.9.3"
 CATEGORY="network"
 TAGS="snmp"
 SHORT_DESC="SNMP tools."

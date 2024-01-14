@@ -1,7 +1,7 @@
 # SliTaz package receipt.
 
 PACKAGE="cyrus-sasl"
-VERSION="2.1.27"
+VERSION="2.1.28"
 CATEGORY="network"
 SHORT_DESC="SASL authentication server."
 MAINTAINER="pascal.bellard@slitaz.org"

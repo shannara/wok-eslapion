@@ -1,7 +1,8 @@
 # SliTaz package receipt.
 
 PACKAGE="xorg-inputproto"
-VERSION="2.3.2"
+VERSION="2.4"
+RVERSION="2.3.2"
 CATEGORY="development"
 SHORT_DESC="Input extension headers."
 MAINTAINER="pankso@slitaz.org"
@@ -9,7 +10,7 @@ LICENSE="other"
 WEB_SITE="https://www.x.org/wiki/"
 
 SOURCE="inputproto"
-TARBALL="$SOURCE-$VERSION.tar.bz2"
+TARBALL="$SOURCE-$RVERSION.tar.bz2"
 WGET_URL="$XORG_MIRROR/proto/$TARBALL"
 
 DEPENDS="xorg-xproto pkg-config"
@@ -26,6 +27,10 @@ current_version()
 # Rules to configure and make the package.
 compile_rules()
 {
+	# patch to bump 2.4
+	# see https://build.opensuse.org/package/show/openSUSE:Leap:15.5/inputproto
+	patch -p1 < $stuff/inputproto-2.4.patch
+
 	./configure			\
 		--sysconfdir=/etc	\
 		--localstatedir=/var	\

@@ -24,10 +24,17 @@ current_version()
 # Rules to configure and make the package.
 compile_rules()
 {
+	# patch makefiles for shared library install
+	patch -p1 < $stuff/librtmp-makefile.patch
+	# Patch for openssl 
+	# see https://github.com/JudgeZarbi/RTMPDump-OpenSSL-1.1/issues/2
+	patch -p1 < $stuff/librtmp-openssl-1.1.x-build-fixes.diff
+
 	mkdir -p $DESTDIR/usr/lib
 	make &&
 	make install			\
 		prefix="/usr"		\
+		libdir="/usr/lib"	\
 		sbindir="/usr/bin"	\
 		mandir="/usr/share/man"	\
 		DESTDIR="$DESTDIR"

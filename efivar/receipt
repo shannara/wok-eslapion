@@ -40,14 +40,27 @@ genpkg_rules()
 	cp -a $install/usr/lib/*.so*	$fs/usr/lib
 }
 
+pre_install()
+{
+	# Ensure we remove previous post_install step
+	sed -i -e '/inserted/,/END-efivar/!b' -e '/#END-efivar/!d;' \
+	-e 'd' /etc/init.d/local.sh
+}
+
 post_install()
 {
 	# if SliTaz was booted by EFI, mount evivarfs now
-	[ -d /sys/firmware/efi/efivars ] && mount -t efivarfs none /sys/firmware/efi/efivars
+	if [ -d /sys/firmware/efi/efivars ]; then
+	    grep "^nodev.efivarfs$" /proc/filesystems || modprobe efivarfs 	
+ 	    mount -t efivarfs none /sys/firmware/efi/efivars
+	fi
 	# and after reboot:
 	# insert mount into /etc/init.d/local.sh
 	grep -qs efivarfs $1/etc/init.d/local.sh ||
 	echo -e "#inserted by post_install of evifar up to END-efivar:
-[ -d /sys/firmware/efi/efivars ] && mount -t efivarfs none /sys/firmware/efi/efivars
+if [ -d /sys/firmware/efi/efivars ]; then
+ grep \"^nodev.efivarfs$\" /proc/filesystems || modprobe efivarfs
+ mount -t efivarfs none /sys/firmware/efi/efivars
+fi
 #END-efivar" >>$1/etc/init.d/local.sh
 }

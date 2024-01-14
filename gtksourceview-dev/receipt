@@ -15,7 +15,7 @@ DEPENDS="gtksourceview pkg-config"
 genpkg_rules()
 {
 	mkdir -p $fs/usr/lib $fs/usr/share
-	cp -a $install/usr/lib/*.*a $fs/usr/lib
+	#cp -a $install/usr/lib/*.*a $fs/usr/lib
 	cp -a $install/usr/lib/pkgconfig $fs/usr/lib
 	cp -a $install/usr/include $fs/usr
 }

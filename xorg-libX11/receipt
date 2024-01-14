@@ -1,7 +1,7 @@
  # SliTaz package receipt.
 
 PACKAGE="xorg-libX11"
-VERSION="1.7.0"
+VERSION="1.8.7"
 CATEGORY="x-window"
 SHORT_DESC="X Library."
 MAINTAINER="pankso@slitaz.org"
@@ -9,7 +9,7 @@ LICENSE="other"
 WEB_SITE="https://www.x.org/wiki/"
 
 SOURCE="libX11"
-TARBALL="$SOURCE-$VERSION.tar.bz2"
+TARBALL="$SOURCE-$VERSION.tar.xz"
 WGET_URL="$XORG_MIRROR/lib/$TARBALL"
 
 DEPENDS="libxcb xorg-libXau xorg-libXdmcp"

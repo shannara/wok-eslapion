@@ -30,7 +30,15 @@ current_version()
 compile_rules()
 {
 	patch -Np1 -i $stuff/remove_G_CONST_RETURN.patch || return 1
+	patch -Np1 < $stuff/libunique-1.1.6-upstream_fixes-1.patch
+
+	# Deal with old feature
+	sed -i '/DG_DISABLE_DEPRECATED/d' unique/Makefile.in
+	# Disable warnings as error, old app
+	export CFLAGS="$CFLAGS -Wno-error"
+
 	./configure \
+		--disable-werror \
 		--disable-dbus \
 		$CONFIGURE_ARGS &&
 	make && make install

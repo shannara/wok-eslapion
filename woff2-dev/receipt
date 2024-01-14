@@ -1,0 +1,21 @@
+# SliTaz package receipt.
+
+PACKAGE="woff2-dev"
+VERSION="20220330"
+CATEGORY="development"
+SHORT_DESC="Web Open Font Format 2 reference implementation"
+MAINTAINER="al.bobylev@gmail.com"
+LICENSE="MIT"
+WEB_SITE="https://github.com/google/woff2"
+
+DEPENDS="woff2 brotli-dev"
+WANTED="woff2"
+
+# Rules to gen a SliTaz package suitable for Tazpkg.
+genpkg_rules()
+{
+        mkdir -p $fs/usr/lib
+
+        cp -a $install/usr/lib/pkgconfig        $fs/usr/lib
+        cp -a $install/usr/include              $fs/usr
+}

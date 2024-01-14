@@ -1,7 +1,7 @@
 # SliTaz package receipt.
 
 PACKAGE="glibc"
-VERSION="2.23"
+VERSION="2.28"
 CATEGORY="meta"
 SHORT_DESC="The GNU C libraries. This package is used to compile the libc."
 MAINTAINER="pankso@slitaz.org"
@@ -87,11 +87,11 @@ compile_rules()
         # Fix a bug that prevents Glibc from building with GCC-6.3.0
         # https://bugzilla.redhat.com/show_bug.cgi?id=1312963 (-Werror=parentheses)
         # https://sourceware.org/pipermail/libc-alpha/2015-April/059886.html (array-bounds)
-        patch -p1 -i $stuff/glibc-2.21-gcc6_fix-1.patch
+        #patch -p1 -i $stuff/glibc-2.21-gcc6_fix-1.patch
         # https://gcc.gnu.org/bugzilla/show_bug.cgi?id=68024 (patch for style-definition)
-        patch -p1 -i $stuff/glibc-2.21-gcc6_fix-2.patch
+        #patch -p1 -i $stuff/glibc-2.21-gcc6_fix-2.patch
         # https://gcc.gnu.org/legacy-ml/gcc-patches/2015-11/msg00105.html
-        patch -p1 -i $stuff/glibc-2.21-gcc6_fix-3.patch
+        #patch -p1 -i $stuff/glibc-2.21-gcc6_fix-3.patch
 
         # Glibc misc Bug Fixes
         # fix for {linux,sys}/xattr.h incompatibility - commit fdbe8eae
@@ -124,7 +124,10 @@ compile_rules()
 	#patch -Np1 -i $stuff/glibc-2.14.1-CVE-2015-0235.patch
 
         # https://sourceware.org/bugzilla/show_bug.cgi?id=21661
-        patch -p1 -i $stuff/glibc-2.23-gcc.patch
+        #patch -p1 -i $stuff/glibc-2.23-gcc.patch
+
+	# Patch for reenable C.UTF8
+	patch -p1 -i $stuff/glibc-c-utf8-locale.patch
 
 	# Update for binutils 2.29, see https://sourceware.org/bugzilla/show_bug.cgi?id=21661
 	sed -i 's|obstack_compat;|obstack_compat  __attribute__ ((nocommon));|' malloc/obstack.c

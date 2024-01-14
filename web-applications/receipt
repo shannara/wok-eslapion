@@ -9,6 +9,9 @@ LICENSE="BSD"
 WEB_SITE="http://www.slitaz.org/"
 HOST_ARCH="any"
 
+# ensure gstreamer plugins as deps for radios
+DEPENDS="gst-libav"
+
 # Rules to gen a SliTaz package suitable for Tazpkg.
 genpkg_rules()
 {

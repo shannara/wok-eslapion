@@ -1,7 +1,7 @@
 # SliTaz package receipt.
 
 PACKAGE="libsecret-dev"
-VERSION="0.18.5"
+VERSION="0.20.4"
 CATEGORY="development"
 SHORT_DESC="GObject bindings for Secret Service API, development files"
 MAINTAINER="devl547@gmail.com"

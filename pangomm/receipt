@@ -1,7 +1,7 @@
 # SliTaz package receipt.
 
 PACKAGE="pangomm"
-VERSION="2.35.1"
+VERSION="2.42.2"
 CATEGORY="x-window"
 SHORT_DESC="Pango binding for GTKmm."
 MAINTAINER="pankso@slitaz.org"
@@ -11,7 +11,8 @@ WEB_SITE="https://www.gnome.org/"
 WGET_URL="$GNOME_MIRROR/$PACKAGE/${VERSION%.*}/$TARBALL"
 
 DEPENDS="pixman cairomm glibmm libgiomm pango gcc-lib-base"
-BUILD_DEPENDS="cairo-dev cairomm-dev glibmm-dev pango-dev libxml2-dev"
+BUILD_DEPENDS="cairo-dev cairomm-dev glibmm-dev pango-dev \
+libxml2-dev meson"
 
 current_version()
 {
@@ -23,12 +24,14 @@ current_version()
 # Rules to configure and make the package.
 compile_rules()
 {
-    cd $src
-    ./configure \
-	--disable-documentation \
-	$CONFIGURE_ARGS &&
-    make &&
-    make install
+        meson build \
+            --prefix=/usr \
+            --libdir=lib \
+            --bindir=/usr/bin \
+            --sbindir=/usr/sbin \
+            --buildtype=release &&                                                         
+        ninja -C build &&
+        ninja -C build install
 }
 
 # Rules to gen a SliTaz package suitable for Tazpkg.

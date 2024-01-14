@@ -1,7 +1,7 @@
 # SliTaz package receipt.
 
 PACKAGE="enchant"
-VERSION="1.6.0"
+VERSION="2.3.2"
 CATEGORY="x-window"
 SHORT_DESC="Enchant spell checking library."
 MAINTAINER="pankso@slitaz.org"
@@ -9,11 +9,11 @@ LICENSE="LGPL2.1"
 SUGGESTED="aspell"
 TARBALL="$PACKAGE-$VERSION.tar.gz"
 WEB_SITE="http://www.abisource.com/projects/enchant/"
-WGET_URL="http://www.abisource.com/downloads/enchant/$VERSION/$TARBALL"
+WGET_URL="https://github.com/AbiWord/enchant/releases/download/v$VERSION/$TARBALL"
 TAGS="spell check"
 HOST_ARCH="i486 arm"
 
-DEPENDS="dbus dbus-glib glib gcc-lib-base"
+DEPENDS="dbus dbus-glib glib gcc-lib-base aspell"
 BUILD_DEPENDS="pkg-config glib glib-dev aspell-dev"
 
 current_version()
@@ -36,8 +36,8 @@ genpkg_rules()
 	mkdir -p $fs/usr/lib $fs/usr/share
 	cp -a $install/usr/bin $fs/usr
 	cp -a $install/usr/lib/*.so* $fs/usr/lib
-	cp -a $install/usr/lib/enchant $fs/usr/lib
-	rm $fs/usr/lib/enchant/*.*a
+	cp -a $install/usr/lib/enchant-2 $fs/usr/lib
+	rm $fs/usr/lib/enchant-2/*.*a
 	cp -a $install/usr/share/enchant $fs/usr/share
 }
 

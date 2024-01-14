@@ -1,0 +1,19 @@
+# SliTaz package receipt.
+
+PACKAGE="sip3-dev"
+VERSION="4.19.25"
+CATEGORY="development"
+SHORT_DESC="Development files for sip3."
+MAINTAINER="allan316@gmail.com"
+LICENSE="GPL2 GPL3"
+WEB_SITE="https://www.riverbankcomputing.com/software/sip/intro"
+
+WANTED="sip3"
+DEPENDS="sip3"
+
+# Rules to gen a SliTaz package suitable for Tazpkg.
+genpkg_rules()
+{
+	mkdir -p $fs/usr
+	cp -a $install/usr/include $fs/usr
+}

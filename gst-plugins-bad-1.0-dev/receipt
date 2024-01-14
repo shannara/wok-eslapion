@@ -1,0 +1,25 @@
+
+# SliTaz package receipt.
+
+PACKAGE="gst-plugins-bad-1.0-dev"
+VERSION="1.18.5"
+SERIES="1.0"
+CATEGORY="development"
+SHORT_DESC="gst-plugins-bad devel files"
+MAINTAINER="jozee@slitaz.org"
+LICENSE="GPL2"
+WANTED="gst-plugins-bad-1.0"
+WEB_SITE="https://gstreamer.freedesktop.org/"
+
+DEPENDS="gstreamer-1.0-dev gst-plugins-base-1.0-dev
+faac-dev libpng-dev libvpx-dev openssl-dev xvidcore-dev jpeg-dev
+faad2-dev jasper-dev libmms-dev libmodplug-dev libsndfile-dev libsdl-dev
+mjpegtools-dev neon-dev schroedinger-dev expat-dev pkg-config"
+
+# Rules to gen a SliTaz package suitable for Tazpkg.
+genpkg_rules()
+{
+	mkdir -p $fs/usr/lib $fs/usr/lib/gstreamer-$SERIES
+	cp -a $install/usr/include $fs/usr
+	cp -a $install/usr/lib/pkgconfig $fs/usr/lib
+}

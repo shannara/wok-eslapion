@@ -1,7 +1,7 @@
 # SliTaz package receipt.
 
 PACKAGE="libvpx"
-VERSION="1.11.0"
+VERSION="1.12.0"
 CATEGORY="multimedia"
 SHORT_DESC="The VP8 Codec SDK."
 MAINTAINER="slaxemulator@gmail.com"

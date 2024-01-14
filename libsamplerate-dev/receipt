@@ -1,7 +1,7 @@
 # SliTaz package receipt.
 
 PACKAGE="libsamplerate-dev"
-VERSION="0.1.9"
+VERSION="0.2.2"
 CATEGORY="development"
 SHORT_DESC="Development files from the Sample Rate Converter for audio."
 MAINTAINER="pankso@slitaz.org"

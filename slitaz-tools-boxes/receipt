@@ -28,6 +28,13 @@ current_version()
 # Rules to configure and make the package.
 compile_rules()
 {
+        # Thanks Rantanplan
+	# fix typo burn-box and fr comment tazbox-tazapps
+        patch -p1 < $stuff/fix_typo_burn-box.patch
+	patch -p1 < $stuff/fr_comment_tazbox-tazapps.patch
+	# fix list videos for tazbox-video
+	patch -p1 < $stuff/fix_list_tazbox-video.patch
+
 	make && make DESTDIR=$DESTDIR install-boxes
 
 	# make zone-mini.tab for timezone selector

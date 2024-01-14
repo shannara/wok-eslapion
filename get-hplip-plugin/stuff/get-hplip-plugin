@@ -1,0 +1,121 @@
+#!/bin/sh -e
+
+PACKAGE="hplip-plugin"
+VERSION="3.20.5"
+WEB_SITE="https://hplipopensource.com/"
+CATEGORY="non-free"
+SHORT_DESC="Binary plugin for HPs hplip printer driver library."
+MAINTAINER="shann@slitaz.org"
+DEPENDS="Py3Qt-x11-gpl pygobject3 python3-distro python3-pillow"
+URL="https://www.openprinting.org/download/printdriver/auxfiles/HP/plugins"
+
+# Declare functions check_root, status, ...
+. /lib/libtaz.sh
+
+ROOT="$1"
+[ -d "$ROOT" ] || ROOT=""
+
+if test $(id -u) != 0 ; then
+        echo -e "\nYou must be root to run `basename $0`."
+        echo -e "Please type 'su' and root password to become super-user.\n"
+        exit 0
+fi
+
+if [ -d $ROOT/var/lib/tazpkg/installed/$PACKAGE ]; then
+        [ -n "$ROOT" ] && exit 1
+        tazpkg remove $PACKAGE
+        [ -d /var/lib/tazpkg/installed/$PACKAGE ] && exit 1
+fi
+
+TMP_DIR=/tmp/get-$PACKAGE-$$-$RANDOM
+CUR_DIR=$(pwd)
+mkdir -p $TMP_DIR && cd $TMP_DIR
+
+# Download tarball
+action "Fetching the archive..."
+FILE=hplip-$VERSION-plugin.run
+wget -q -O $FILE "$URL/$FILE"
+status
+
+if [ ! -f $FILE ]; then
+        cd $CUR_DIR
+        rm -rf $TMP_DIR
+        echo "Could not download $FILE from $URL. Exiting."
+        exit 1
+fi
+
+sed -i 's/df -kP/df -k/' $FILE
+
+# Extract
+action "Extracting the archive..."
+newline
+sh $FILE --noexec --target hplip-$VERSION-plugin > /dev/null
+status
+
+# Create package tree
+action "Preparing package..."
+mkdir -p $PACKAGE/fs/usr/share/hplip/data/firmware
+mkdir -p $PACKAGE/fs/usr/share/hplip/fax/plugins
+mkdir -p $PACKAGE/fs/usr/share/hplip/prnt/plugins
+mkdir -p $PACKAGE/fs/usr/share/hplip/scan/plugins
+mkdir -p $PACKAGE/fs/var/lib/hp
+mkdir -p $PACKAGE/fs/usr/share/licenses
+
+# Copy files
+cp hplip-$VERSION-plugin/plugin.spec $PACKAGE/fs/usr/share/hplip
+cp hplip-$VERSION-plugin/hp_laserjet_*.fw.gz $PACKAGE/fs/usr/share/hplip/data/firmware
+cp hplip-$VERSION-plugin/fax_marvell-x86_32.so $PACKAGE/fs/usr/share/hplip/fax/plugins
+cp hplip-$VERSION-plugin/hbpl1-x86_32.so $PACKAGE/fs/usr/share/hplip/prnt/plugins
+cp hplip-$VERSION-plugin/lj-x86_32.so $PACKAGE/fs/usr/share/hplip/prnt/plugins
+cp hplip-$VERSION-plugin/bb_*-x86_32.so $PACKAGE/fs/usr/share/hplip/scan/plugins
+cp hplip-$VERSION-plugin/license.txt $PACKAGE/fs/usr/share/licenses/hplip-plugin.txt
+
+# Create hplip.state
+cat << EOF > $PACKAGE/fs/var/lib/hp/hplip.state
+[plugin]
+installed = 1
+eula = 1
+version = $VERSION
+EOF
+
+# Symlinks
+find "$PACKAGE/fs/usr/share/hplip" -type f -name "*.so" | while read f; do
+    lib_dir="${f%/*}"
+    lib_name="${f##*/}"
+    ln -sf "$lib_name" "$lib_dir/${lib_name%%-*}.so"
+done
+
+# Ensure .so has exec permission
+find "$PACKAGE/fs/usr/share/hplip" -type f -name "*.so" -exec chmod +x {} \;
+
+# Prepare package
+mv $PACKAGE $PACKAGE-$VERSION
+
+cat > $PACKAGE-$VERSION/receipt <<EOT
+PACKAGE="$PACKAGE"
+VERSION="$VERSION"
+CATEGORY="$CATEGORY"
+SHORT_DESC="$SHORT_DESC"
+MAINTAINER="$MAINTAINER"
+DEPENDS="$DEPENDS"
+WEB_SITE="$WEB_SITE"
+EOT
+
+status
+
+# Pack
+tazpkg pack $PACKAGE-$VERSION
+
+# Clean to save RAM memory
+rm -rf $PACKAGE-$VERSION
+
+# Install pseudo package
+tazpkg install $PACKAGE-$VERSION.tazpkg --root=$ROOT
+case " $@ " in
+    *\ --k*) mv $PACKAGE-$VERSION.tazpkg $CUR_DIR && 
+	     echo Saved $PACKAGE-$VERSION.tazpkg to $CUR_DIR ;;
+esac
+
+# Remove temporary build directory
+cd $CUR_DIR
+rm -rf $TMP_DIR

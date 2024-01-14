@@ -1,7 +1,7 @@
 # SliTaz package receipt.
 
 PACKAGE="wayland-dev"
-VERSION="1.21.0"
+VERSION="1.22.0"
 CATEGORY="development"
 SHORT_DESC="Wayland X server development files."
 MAINTAINER="pankso@slitaz.org"

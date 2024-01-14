@@ -1,0 +1,36 @@
+# SliTaz package receipt.
+
+PACKAGE="woff2"
+VERSION="20220330"
+CATEGORY="system-tools"
+SHORT_DESC="Web Open Font Format 2 reference implementation"
+MAINTAINER="al.bobylev@gmail.com"
+LICENSE="MIT"
+WEB_SITE="https://github.com/google/woff2"
+
+TARBALL="$PACKAGE-$VERSION.tar.bz2"
+WGET_URL="git|https://github.com/google/woff2.git"
+BRANCH="4721483ad780ee2b63cb787bfee4aa64b61a0446"
+
+DEPENDS="brotli"
+BUILD_DEPENDS="cmake ninja git brotli-dev"
+
+# Rules to configure and make the package.         
+compile_rules()                             
+{            
+	mkdir build && cd build                             
+	cmake \
+	    -G Ninja \
+	    -DCMAKE_INSTALL_PREFIX=/usr \
+	    -DCMAKE_INSTALL_LIBDIR=/usr/lib \
+	.. &&
+	ninja &&
+	DESTDIR=$install ninja install
+}                                
+                              
+# Rules to gen a SliTaz package suitable for Tazpkg.
+genpkg_rules()                
+{                                                   
+        mkdir -p $fs/usr/bin $fs/usr/lib
+        cp -a $install/usr/lib/*.so* $fs/usr/lib    
+} 

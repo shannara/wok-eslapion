@@ -1,0 +1,20 @@
+# SliTaz package receipt.
+
+PACKAGE="libepoxy-dev"
+VERSION="1.5.10"
+CATEGORY="development"
+SHORT_DESC="Library for handling OpenGL function pointer management (devel files)."
+MAINTAINER="mantainer@slitaz.org"
+LICENSE="MIT"
+WANTED="libepoxy"
+WEB_SITE="https://github.com/anholt/libepoxy/"
+
+DEPENDS="libepoxy mesa-dev libegl-mesa"
+
+# Rules to gen a SliTaz package suitable for Tazpkg.
+genpkg_rules()
+{
+        mkdir -p $fs/usr/lib
+        cp -a $install/usr/lib/pkgconfig $fs/usr/lib
+        cp -a $install/usr/include $fs/usr
+}

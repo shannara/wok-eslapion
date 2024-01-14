@@ -12,7 +12,8 @@ TARBALL="$PACKAGE-$VERSION.tar.gz"
 WGET_URL="$WEB_SITE/download/$TARBALL"
 
 DEPENDS="cairo enchant gtk+"
-BUILD_DEPENDS="enchant-dev expat-dev gtk+-dev pkg-config"
+BUILD_DEPENDS="automake libtool enchant-dev expat-dev gtk-doc \
+gtk+-dev libxslt-dev docbook-xsl python3-pygments pkg-config"
 
 HOST_ARCH="i486 arm"
 
@@ -27,6 +28,13 @@ current_version()
 # Rules to configure and make the package.
 compile_rules()
 {
+	# Patch to be build with enchant-2
+	# Thanks Pat :)
+	patch -p1 < $stuff/gtkspell.enchant-2.diff
+
+	gtkdocize
+	autoreconf -ivf
+
 	./configure		\
 		$CONFIGURE_ARGS &&
 	make &&
@@ -36,6 +44,6 @@ compile_rules()
 # Rules to gen a SliTaz package suitable for Tazpkg.
 genpkg_rules()
 {
-	mkdir -p $fs/usr
-	cp -a $install/usr/lib $fs/usr
+	mkdir -p $fs/usr/lib
+	cp -a $install/usr/lib/*.so* $fs/usr/lib
 }

@@ -11,11 +11,11 @@ WEB_SITE="https://www.freedesktop.org/wiki/Software/PulseAudio/"
 TARBALL="$PACKAGE-$VERSION.tar.xz"
 WGET_URL="https://freedesktop.org/software/$PACKAGE/releases/$TARBALL"
 
-DEPENDS="attr dbus flac gcc83-lib-base gdbm jack-audio-connection-kit \
+DEPENDS="attr dbus flac gcc-lib-base gdbm jack-audio-connection-kit \
 	libcap libjson-c libsamplerate libsndfile libltdl libvorbis \
 	speex"
 BUILD_DEPENDS="alsa-lib-dev autoconf automake dbus-dev file flac-dev \
-	gcc83 intltool jack-audio-connection-kit-dev libcap-dev \
+	gcc intltool jack-audio-connection-kit-dev libcap-dev \
 	libjson-c-dev libsamplerate-dev libsndfile-dev libtool libvorbis-dev \
 	m4 pkg-config speex-dev udev-dev util-linux-uuid-dev"
 SPLIT="pulseaudio-locale pulseaudio-man pulseaudio-vala pulseaudio-dev"
@@ -34,9 +34,6 @@ current_version()
 compile_rules()
 {
 	grep -rsl 'uname -m' $src | xargs sed -i 's|uname -m|echo i686|'
-
-	export	CC=gcc-83
-	export	CXX=g++-83
 
 	./bootstrap.sh &&
 	./configure					\

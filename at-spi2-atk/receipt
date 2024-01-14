@@ -1,7 +1,7 @@
 # SliTaz package receipt.
 
 PACKAGE="at-spi2-atk"
-VERSION="2.15.4"
+VERSION="2.38.0"
 CATEGORY="libdevel"
 LICENSE="GPL3"
 SHORT_DESC="Bridges ATK to At-Spi2 D-Bus service."
@@ -11,7 +11,8 @@ WEB_SITE="https://www.gnome.org/"
 WGET_URL="$GNOME_MIRROR/$PACKAGE/${VERSION%.*}/$TARBALL"
 
 DEPENDS="atk dbus util-linux-uuid at-spi2"
-BUILD_DEPENDS="at-spi2 atk-dev dbus-dev util-linux-uuid-dev"
+BUILD_DEPENDS="at-spi2 atk-dev dbus-dev \
+util-linux-uuid-dev meson"
 
 current_version()
 {
@@ -22,11 +23,14 @@ current_version()
 # Rules to configure and make the package.
 compile_rules()
 {
-	./configure \
-		--prefix=/usr \
-		$CONFIGURE_ARGS &&
-	make &&
-	make DESTDIR=$DESTDIR install
+        meson build \
+            --prefix=/usr \
+            --libdir=lib \
+            --bindir=/usr/bin \
+            --sbindir=/usr/sbin \
+            --buildtype=release &&
+        ninja -C build &&
+        ninja -C build install
 }
 
 genpkg_rules()

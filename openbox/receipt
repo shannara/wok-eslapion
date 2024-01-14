@@ -16,7 +16,7 @@ SUGGESTED="obconf spacefm pcmanfm hsetroot wbar2 conky"
 DEPENDS="pango glib xorg-libX11 fontconfig freetype xorg-libXrandr \
 xorg-libXft xorg-libXinerama xorg-libXcursor libxml2 slitaz-configs"
 BUILD_DEPENDS=" pango-dev glib-dev xorg-libXft-dev util-linux-uuid-dev \
-libxml2-dev xcb-util-dev"
+libxml2-dev xcb-util-dev python-xdg"
 
 # Handle slitaz arch: /etc/slitaz/slitaz.conf
 case "$SLITAZ_ARCH" in 
@@ -40,7 +40,15 @@ current_version()
 compile_rules()
 {
 	chmod +x install-sh
-	patch -p1 < ${stuff}/openbox-rounded.patch || exit 1
+	# Disable patch to avoid artefact with round corners
+	#patch -p1 < ${stuff}/openbox-rounded.patch || exit 1
+
+	# Patch from Arch
+	patch -p1 < $stuff/openbox-3.5.0-title-matching.patch
+	patch -p1 < $stuff/openbox-3.5.0-which-2.20.patch
+	patch -p1 < $stuff/debian-887908.patch
+	patch -p1 < $stuff/9ed6fdd71890c5cc43747f105382d5677e5d37e7.patch
+
 	./configure \
 		--prefix=/usr \
 		--sysconfdir=/etc \

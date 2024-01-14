@@ -1,0 +1,14 @@
+--- a/etc/init.d/bootopts.sh
++++ b/etc/init.d/bootopts.sh
+@@ -52,6 +52,11 @@
+ 	if [ -f /etc/slim.conf ]; then
+ 		sed -i "s|default_user .*|default_user    $USER|" /etc/slim.conf
+ 	fi
++
++	# Workaround for mhwaveedit tempDir path
++	if [ -f /home/$USER/.mhwaveedit/config ]; then
++		sed -i "s|user_name|$USER|" /home/$USER/.mhwaveedit/config
++	fi
+ fi
+ 
+ # Make sure selected user has home

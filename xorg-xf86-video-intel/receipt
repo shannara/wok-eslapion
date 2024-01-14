@@ -11,11 +11,14 @@ WEB_SITE="https://www.x.org/wiki/"
 
 SOURCE="xf86-video-intel"
 TARBALL="$SOURCE-$VERSION.tar.bz2"
-WGET_URL="$XORG_MIRROR/driver/$TARBALL"
+#WGET_URL="$XORG_MIRROR/driver/$TARBALL"
+WGET_URL="git|git://anongit.freedesktop.org/xorg/driver/xf86-video-intel"
+BRANCH="d39197bb10b7d88cb4c456e7a5e8d34c1dc6eeaf"
 
-DEPENDS="libdrm libdrm-intel mesa-dri-intel xcb-util xorg-libXvMC xorg-server"
-BUILD_DEPENDS="libdrm-dev libpthread-stubs-dev xcb-util-dev 
-	xorg-libXvMC-dev xorg-server-dev"
+DEPENDS="libdrm libdrm-intel mesa-dri-intel xcb-util xorg-libXfont2 \
+xorg-libXvMC xorg-server"
+BUILD_DEPENDS="automake libtool git libdrm-dev libpthread-stubs-dev \
+xcb-util-dev xorg-libXfont2-dev xorg-libXvMC-dev xorg-server-dev"
 
 MODS='/usr/lib/X11/modules'
 
@@ -28,12 +31,39 @@ current_version()
 # Rules to configure and make the package.
 compile_rules()
 {
+	# Patch from use driver with new Xorg
+	# see https://gnats.netbsd.org/51687
+	patch -Np1 < $stuff/patch-src_compat-api.h
+	patch -Np1 < $stuff/patch-src_legacy_i810_i810__video.c
+	patch -Np1 < $stuff/patch-src_sna_sna__accel.c
+	patch -Np1 < $stuff/patch-src_sna_sna__acpi.c
+	patch -Np1 < $stuff/patch-src_sna_sna__driver.c
+	patch -Np1 < $stuff/patch-src_sna_sna.h
+	patch -Np1 < $stuff/patch-src_uxa_intel__display.c
+	patch -Np1 < $stuff/patch-src_uxa_intel.h
+	# see https://lists.x.org/archives/xorg-devel/2018-May/056924.html
+	patch -Np1 < $stuff/patch2-src_sna_sna__accel.c
+
+	# Patch to fix build for i686
+	# see https://src.fedoraproject.org/rpms/xorg-x11-drv-intel/c/f2e86334f3a168b04afddb57d4bc4f630e59a5e9
+	patch -Np1 < $stuff/fix_build_i686.patch
+
+	# Patch to build with new glibc 2.28
+	# see https://yhbt.net/lore/all/CAMKF1sqHoFmmW3-c1nPMcf04TCRT6EjUAtkQ=kksEy8aY=sMwQ@mail.gmail.com/T/ 
+	patch -Np1 < $stuff/fix_build_glibc2.28.patch
+
+	# Update src
+	autoreconf -i
+
+	# disable dri3, need check to add support
+
 	./configure				\
 		--sysconfdir=/etc		\
 		--mandir=/usr/share/man		\
 		--localstatedir=/var		\
 		--with-xorg-module-dir=$MODS	\
 		--enable-dri			\
+		--disable-dri3			\
 		--enable-xvmc			\
 		$CONFIGURE_ARGS &&
 	make &&

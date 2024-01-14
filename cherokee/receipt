@@ -8,8 +8,8 @@ MAINTAINER="slaxemulator@gmail.com"
 LICENSE="GPL2"
 WEB_SITE="https://cherokee-project.com/"
 
-TARBALL="$PACKAGE-$VERSION.tar.gz"
-WGET_URL="https://github.com/$PACKAGE/webserver/archive/v$VERSION.tar.gz"
+TARBALL="$PACKAGE-$VERSION.zip"
+WGET_URL="https://github.com/shannara/cherokee-webserver/archive/master.zip"
 
 PROVIDE="lighttpd"
 DEPENDS="cyrus-sasl ffmpeg libldap libmysqlclient openssl pcre python"

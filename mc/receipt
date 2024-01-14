@@ -13,8 +13,8 @@ TARBALL="$PACKAGE-$VERSION.tar.xz"
 WGET_URL="http://ftp.midnight-commander.org/$TARBALL"
 
 SUGGESTED="cdrkit-isoinfo file gpm lynx mc-lang poppler-apps w3m wv xz"
-DEPENDS="e2fsprogs gcc83-lib-base glib ncursesw util-linux-blkid"
-BUILD_DEPENDS="gcc83 glib-dev gpm-dev ncursesw-dev ncurses-extra
+DEPENDS="e2fsprogs gcc-lib-base glib ncursesw util-linux-blkid"
+BUILD_DEPENDS="gcc glib-dev gpm-dev ncursesw-dev ncurses-extra
 	util-linux-blkid-dev util-linux-mount-dev util-linux-uuid-dev"
 
 GENERIC_MENUS="no"
@@ -33,9 +33,11 @@ compile_rules()
 {
 	sed -i 's|lzma -cd|lzcat|'	src/editor/edit.c
 
+	# Patch to use mouse with ncurses 6.x
+	# see https://midnight-commander.org/ticket/4144
+	patch -p1 < $stuff/fix-mouse-ncurses6.patch
+
 	./configure			\
-		CC=gcc-83		\
-		CXX=g++-83		\
 		--prefix=/usr		\
 		--with-gpm-mouse	\
 		--with-screen=ncurses	\

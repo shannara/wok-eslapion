@@ -11,8 +11,8 @@ WEB_SITE="https://www.gtk.org/"
 TARBALL="$PACKAGE-$VERSION.tar.xz"
 WGET_URL="$GNOME_MIRROR/$PACKAGE/$VERSION/$TARBALL"
 
-DEPENDS="py3k"
-BUILD_DEPENDS="docbook-xml docbook-xsl itstool libxslt perl py3k"
+DEPENDS="python3"
+BUILD_DEPENDS="docbook-xml docbook-xsl itstool libxslt perl python3"
 
 current_version()
 {

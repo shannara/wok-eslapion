@@ -1,7 +1,7 @@
 # SliTaz package receipt.
 
 PACKAGE="xscreensaver"
-VERSION="5.44"
+VERSION="5.45"
 CATEGORY="x-window"
 SHORT_DESC="A collection of free screen savers."
 MAINTAINER="al.bobylev@gmail.com"
@@ -11,12 +11,12 @@ WEB_SITE="https://www.jwz.org/xscreensaver/"
 TARBALL="$PACKAGE-$VERSION.tar.gz"
 WGET_URL="http://sources.buildroot.net/$PACKAGE/$TARBALL"
 
-DEPENDS=""
-BUILD_DEPENDS="bc gdk-pixbuf-dev gtk+-dev jpeg-dev libglade-dev 
-	libxml2-dev mesa-dev xorg-libX11-dev xorg-libXext-dev 
-	xorg-libXi-dev xorg-libXinerama-dev xorg-libXmu-dev 
-	xorg-libXpm-dev xorg-libXrandr-dev xorg-libXt-dev 
-	xorg-libXxf86vm-dev"
+DEPENDS="gdk-pixbuf-xlib"
+BUILD_DEPENDS="bc gdk-pixbuf-dev gdk-pixbuf-xlib-dev gtk+-dev
+	jpeg-dev libglade-dev libxml2-dev mesa-dev
+	xorg-libX11-dev xorg-libXext-dev xorg-libXi-dev
+	xorg-libXinerama-dev xorg-libXmu-dev xorg-libXpm-dev
+	xorg-libXrandr-dev xorg-libXt-dev xorg-libXxf86vm-dev"
 
 # What is the latest version available today?
 current_version()
@@ -28,11 +28,25 @@ current_version()
 # Rules to configure and make the package.
 compile_rules()
 {
-	export LDFLAGS="$LDFLAGS $(pkg-config --libs gtk+-2.0 gdk-pixbuf-xlib-2.0 gl)"
+	#export LDFLAGS="$LDFLAGS $(pkg-config --libs gtk+-2.0 gdk-pixbuf-xlib-2.0 gl)"
 
-	./configure $CONFIGURE_ARGS &&
+	export CFLAGS="$CFLAGS -std=gnu89"
+
+	# Drop popup about version is old
+	patch -p1 < $stuff/xscreensaver.no.expiration.date.diff
+	# Patch for shadow
+	patch -p1 < $stuff/xscreensaver.setuid.diff
+
+	./configure        \
+	    --with-shadow  \
+	    --with-jpeg    \
+	    --with-gl 	   \
+	$CONFIGURE_ARGS &&
 	make && 
 	make install_prefix=$DESTDIR install
+
+	# Need for password unlock
+	chmod 2751 $install/usr/bin/xscreensaver
 }
 
 # Rules to gen a SliTaz package suitable for Tazpkg.

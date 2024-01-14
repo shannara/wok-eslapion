@@ -30,7 +30,7 @@ genpkg_rules()
 Type=Application
 $(mline Name "$name")${comment:+
 $(mline Comment "$comment")}
-Exec=sh -c "url=$url; tazweb --notoolbar \$url || browser \$url"
+Exec=sh -c "url=$url; tazweb-legacy --notoolbar \$url || browser \$url"
 Terminal=false
 Categories=Game;
 Icon=${icon:-applications-games}

@@ -34,6 +34,8 @@ compile_rules()
 	make			\
 		CC=gcc		\
 		DYNAMIC=yes	\
+		lib=lib		\
+		prefix=usr	\
 		$ARCH_ARGS &&
 	make	install		\
 		RAISE_SETCAP=no	\

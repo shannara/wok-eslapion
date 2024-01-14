@@ -1,18 +1,18 @@
-/lib/libutil-2.23.so
-/lib/libnss_dns-2.23.so
-/lib/libnsl-2.23.so
-/lib/libanl-2.23.so
-/lib/libm-2.23.so
-/lib/libpthread-2.23.so
+/lib/libutil-2.28.so
+/lib/libnss_dns-2.28.so
+/lib/libnsl-2.28.so
+/lib/libanl-2.28.so
+/lib/libm-2.28.so
+/lib/libpthread-2.28.so
 /lib/libthread_db-1.0.so
-/lib/libnss_compat-2.23.so
-/lib/libc-2.23.so
-/lib/librt-2.23.so
-/lib/libcrypt-2.23.so
-/lib/ld-2.23.so
-/lib/libresolv-2.23.so
-/lib/libnss_files-2.23.so
-/lib/libdl-2.23.so
+/lib/libnss_compat-2.28.so
+/lib/libc-2.28.so
+/lib/librt-2.28.so
+/lib/libcrypt-2.28.so
+/lib/ld-2.28.so
+/lib/libresolv-2.28.so
+/lib/libnss_files-2.28.so
+/lib/libdl-2.28.so
 
 /usr/lib/gconv/UNICODE.so
 /usr/lib/gconv/gconv-modules
@@ -31,6 +31,7 @@
 /usr/share/i18n/charmaps/UTF-8.gz
 
 /usr/share/i18n/locales/i18n
+/usr/share/i18n/locales/i18n_ctype
 /usr/share/i18n/locales/iso14651_t1 
 /usr/share/i18n/locales/iso14651_t1_common 
 /usr/share/i18n/locales/translit_neutral 

@@ -1,7 +1,7 @@
 # SliTaz package receipt.
 
 PACKAGE="hplip"
-VERSION="3.22.2" 
+VERSION="3.20.5"
 CATEGORY="system-tools"
 TAGS="printer driver printing"
 SHORT_DESC="Drivers for HP DeskJet, OfficeJet, Photosmart, Business Inkjet and some LaserJet."
@@ -12,13 +12,16 @@ WEB_SITE="https://hplipopensource.com/"
 TARBALL="$PACKAGE-$VERSION.tar.gz"
 WGET_URL="$SF_MIRROR/$PACKAGE/$TARBALL"
 
-DEPENDS="cups dbus-python gcc83-lib-base ghostscript jpeg libexif 
-	libgphoto2 libltdl libusb libv4l net-snmp pygobject 
-	PyQt-x11-gpl python sane-backends tiff"
+DEPENDS="cups dbus-python gcc-lib-base ghostscript jpeg libexif
+	libgphoto2 libltdl libusb libv4l net-snmp python3
+	python3-distro python3-pillow sane-backends tiff"
 BUILD_DEPENDS="cups-dev dbus-dev dbus-python dbus-python-dev gawk
 	ghostscript-dev jpeg-dev libexif-dev libgphoto2-dev libtool
-	libusb-dev net-snmp-dev openssl-dev pkg-config python
-	python-dev Qt4-dev sane-backends-dev tiff-dev"
+	libusb-dev net-snmp-dev openssl-dev pkg-config python3
+	python3-dev Qt4-dev sane-backends-dev tiff-dev"
+
+# Take long long time for recompress, need check why
+COOKOPTS="!gz !menus"
 
 BUGS="Unable to delete hplip.desktop from $fs.  Using hack in post_install."
 
@@ -35,12 +38,40 @@ compile_rules()
 {
 	grep -lr 'uname -m' . | xargs sed -i 's|uname -m|echo i686|'
 
-	./configure			\
-		--prefix=/usr		\
-		--sysconfdir=/etc	\
-		--disable-doc-build	\
-		--disable-network-build	\
-		--enable-qt4		\
+	# Patch from slackware
+	patch -p1 < $stuff/hplip.no.upgrade.diff
+	patch -p1 < $stuff/setup.py.lc_all.c.diff
+	patch -p1 < $stuff/hplip.python3.shebang.diff
+	patch -p1 < $stuff/hplip.is_alive.diff
+	patch -p1 < $stuff/hplip.python3.10.diff
+
+	find -name '*.py' -print0 | xargs -0 \
+    		sed -i.env-python -e 's,^#!/usr/bin/env python,#!/usr/bin/python3,'
+	sed -i.env-python -e 's,^#!/usr/bin/env python,#!/usr/bin/python3,' \
+    		prnt/filters/hpps fax/filters/pstotiff
+
+	patch -p1 < $stuff/0025-Remove-all-ImageProcessor-functionality-which-is-clo.patch
+	patch -p1 < $stuff/0021-Add-include-cups-ppd.h-in-various-places-as-CUPS-2.2.patch
+
+	# autoreconf will fail if these files do not exist:
+	for file in NEWS README AUTHORS ChangeLog ; do
+	  if [ ! -r $file ]; then
+    	    touch $file
+ 	  fi
+	done
+
+	# Needed because Makefile.am was patched:
+	autoreconf -vif
+
+	PYTHON=/usr/bin/python3				    \
+	./configure					    \
+		--prefix=/usr				    \
+		--with-cupsbackenddir=/usr/lib/cups/backend \
+		--with-cupsfilterdir=/usr/lib/cups/filter   \
+		--sysconfdir=/etc			    \
+		--disable-doc-build			    \
+		--disable-network-build			    \
+		--enable-qt4				    \
 		$CONFIGURE_ARGS &&
 	make &&
 	make -j 1 DESTDIR=$DESTDIR install
@@ -54,7 +85,7 @@ genpkg_rules()
 	mkdir -p $fs/usr/share
 
 	cp -a $install/etc		$fs
-	cp -a $install/var		$fs
+	#cp -a $install/var		$fs
 	cp -a $install/usr/bin		$fs/usr
 	cp -a $install/usr/lib/cups	$fs/usr/lib
 	cp -a $install/usr/lib/python*	$fs/usr/lib
@@ -69,8 +100,18 @@ genpkg_rules()
 	# compress non-zipped ppd files
 	find $fs/usr/share/ppd/HP -name "*.ppd" -exec gzip -n9 {} \;
 
-	# make sure hp-toolbox exist
-	ln -sf ../share/hplip/toolbox.py $fs/usr/bin/hp-toolbox	
+	# Split UI to hplip-gui
+        for file in $(cat $WOK/hplip-gui/stuff/wanted-files.list)
+        do
+                rm ${fs}$file
+        done
+	# Remove desktop files
+	rm -rf $fs/usr/share/applications
+
+	# remove hp-uninstall / hp-upgrade
+	rm $fs/usr/bin/hp-uninstall $fs/usr/bin/hp-upgrade
+	rm $fs/usr/share/hplip/uninstall.py
+	rm $fs/usr/share/hplip/upgrade.py
 
 	# remove autostart of hp-daemon
 	rm -rf				$fs/etc/sane.d

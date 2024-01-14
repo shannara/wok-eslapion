@@ -41,7 +41,8 @@ compile_rules()
 	cmake	..					\
 		-D CMAKE_INSTALL_PREFIX=/usr		\
 		-D X11_Xmu_LIB=-lXmu			\
-		-D USE_PAM=yes &&
+		-D USE_PAM=yes				\
+	-Wno-dev &&
 	make &&
 	make install DESTDIR=$DESTDIR
 }

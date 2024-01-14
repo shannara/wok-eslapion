@@ -1,7 +1,7 @@
 # SliTaz package receipt.
 
 PACKAGE="libpng"
-VERSION="1.2.56"
+VERSION="1.6.37"
 CATEGORY="x-window"
 SHORT_DESC="PNG images library."
 MAINTAINER="pankso@slitaz.org"
@@ -40,7 +40,7 @@ compile_rules()
 	make DESTDIR=$DESTDIR install
 
 	cd contrib/pngminus
-	make PNGLIB="-L$DESTDIR/usr/lib -lpng" -f makefile.std png2pnm pnm2png
+	make PNGLIB_SHARED="-L$DESTDIR/usr/lib -lpng" -f Makefile png2pnm pnm2png
 	mkdir -p $DESTDIR/usr/bin
 	cp -a png2pnm pnm2png $DESTDIR/usr/bin
 }

@@ -1,7 +1,7 @@
 # SliTaz package receipt.
 
 PACKAGE="xterm"
-VERSION="356"
+VERSION="370"
 CATEGORY="utilities"
 TAGS="terminal"
 SHORT_DESC="X terminal emulator."

@@ -1,7 +1,7 @@
 # SliTaz package receipt.
 
 PACKAGE="texinfo"
-VERSION="4.13a"
+VERSION="6.8"
 CATEGORY="development"
 SHORT_DESC="GNU documentation tools."
 MAINTAINER="rcx@zoominternet.net"
@@ -11,8 +11,8 @@ WEB_SITE="http://www.gnu.org/software/texinfo/"
 WGET_URL="$GNU_MIRROR/$PACKAGE/$TARBALL"
 TAGS="documentation"
 
-DEPENDS="ncurses"
-BUILD_DEPENDS="ncurses-dev"
+DEPENDS="ncurses perl"
+BUILD_DEPENDS="ncurses-dev perl-dev"
 
 # What is the latest version available today?
 current_version()

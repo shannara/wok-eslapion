@@ -26,6 +26,10 @@ current_version()
 # Rules to configure and make the package.
 compile_rules()
 {
+	# Patch to use recent perl
+	# see https://github.com/Perl/perl5/issues/18617
+	patch -p1 < $stuff/perl-5.34.0.patch
+
 	perl	Makefile.PL		\
 		MP_APXS=/usr/bin/apxs	\
 		MP_APR_CONFIG=/usr/bin/apr-1-config

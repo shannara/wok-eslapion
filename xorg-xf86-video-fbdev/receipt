@@ -31,11 +31,15 @@ current_version()
 compile_rules()
 {
 	# xorg-server 1.12.4 support hack...
-	sed -i	-e 's/\(fbdevHWSwitchMode.*\));/\1, 0);/' \
-		-e 's/\(fbdevHWAdjustFrame.*\)y);/\1y, 0);/' \
-		-e 's/\(fbdevHWEnterVT.*\));/\1, 0);/' \
-		-e 's/\(fbdevHWLeaveVT.*\));/\1, 0);/' \
-			src/fbdev.c
+	#sed -i	-e 's/\(fbdevHWSwitchMode.*\));/\1, 0);/' \
+	#	-e 's/\(fbdevHWAdjustFrame.*\)y);/\1y, 0);/' \
+	#	-e 's/\(fbdevHWEnterVT.*\));/\1, 0);/' \
+	#	-e 's/\(fbdevHWLeaveVT.*\));/\1, 0);/' \
+	#		src/fbdev.c
+
+	# Patch to build with gcc8
+	# see https://gitlab.archlinux.org/archlinux/packaging/packages/xf86-video-fbdev
+	patch -p1 < $stuff/fix_build_with_gcc8.patch
 
 	./configure \
 		--prefix=/usr \

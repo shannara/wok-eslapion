@@ -1,7 +1,8 @@
 # SliTaz package receipt.
 
 PACKAGE="xorg-presentproto"
-VERSION="1.1"
+VERSION="1.2"
+RVERSION="1.1"
 CATEGORY="development"
 SHORT_DESC="Present extension headers."
 MAINTAINER="pascal.bellard@slitaz.org"
@@ -9,7 +10,7 @@ LICENSE="other"
 WEB_SITE="https://www.x.org/wiki/"
 
 SOURCE="presentproto"
-TARBALL="$SOURCE-$VERSION.tar.bz2"
+TARBALL="$SOURCE-$RVERSION.tar.bz2"
 WGET_URL="$XORG_MIRROR/proto/$TARBALL"
 
 DEPENDS="pkg-config xorg-util-macros"
@@ -24,6 +25,10 @@ current_version()
 # Rules to configure and make the package.
 compile_rules()
 {
+        # Patch to bump 1.2
+        # see https://build.opensuse.org/package/show/openSUSE:Leap:15.4/presentproto
+        patch -p1 < $stuff/presentproto-2018.4.patch
+
 	./configure			\
 		--sysconfdir=/etc	\
 		--localstatedir=/var	\

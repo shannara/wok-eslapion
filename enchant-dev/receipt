@@ -1,7 +1,7 @@
 # SliTaz package receipt.
 
 PACKAGE="enchant-dev"
-VERSION="1.6.0"
+VERSION="2.3.2"
 CATEGORY="development"
 SHORT_DESC="Devel files for enchant."
 MAINTAINER="pankso@slitaz.org"
@@ -17,8 +17,8 @@ genpkg_rules()
 {
 	mkdir -p $fs/usr/lib
 	cp -a $install/usr/lib/pkgconfig $fs/usr/lib
-	cp -a $install/usr/lib/enchant $fs/usr/lib
-	rm $fs/usr/lib/enchant/*.so
+	cp -a $install/usr/lib/enchant-2 $fs/usr/lib
+	rm $fs/usr/lib/enchant-2/*.so
+	rm $fs/usr/lib/enchant-2/*.*a
 	cp -a $install/usr/include $fs/usr
 }
-

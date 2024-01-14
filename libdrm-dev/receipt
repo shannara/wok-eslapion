@@ -1,14 +1,15 @@
 # SliTaz package receipt.
 
 PACKAGE="libdrm-dev"
-VERSION="2.4.100"
+VERSION="2.4.109"
 CATEGORY="development"
 SHORT_DESC="Lib DRM - development files."
 MAINTAINER="pankso@slitaz.org"
 LICENSE="MIT"
 WEB_SITE="https://dri.freedesktop.org/"
 
-DEPENDS="libdrm libdrm-intel libdrm-radeon pkg-config"
+DEPENDS="libdrm libdrm-intel libdrm-radeon \
+libdrm-nouveau libdrm-amdgpu pkg-config"
 WANTED="libdrm"
 
 HOST_ARCH="i486 arm"

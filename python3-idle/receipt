@@ -1,0 +1,26 @@
+# SliTaz package receipt.
+
+PACKAGE="python3-idle"
+VERSION="3.9.10"
+CATEGORY="development"
+SHORT_DESC="Python GUI IDE using TK Toolkit."
+MAINTAINER="pankso@slitaz.org"
+LICENSE="PSL"
+WEB_SITE="https://www.python.org/"
+
+DEPENDS="python3 tcl tk"
+WANTED="python3"
+
+HOST_ARCH="i486 arm"
+
+# Rules to gen a SliTaz package suitable for Tazpkg.
+genpkg_rules()
+{
+	python_version=${VERSION%.*}
+	mkdir -p $fs/usr/bin
+	mkdir -p $fs/usr/lib/python$python_version
+
+	cp -a $install/usr/bin/idle3*		$fs/usr/bin
+	cp -a $install/usr/lib/python$python_version/idlelib \
+						$fs/usr/lib/python$python_version
+}

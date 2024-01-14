@@ -1,7 +1,7 @@
 # SliTaz package receipt.
 
 PACKAGE="bluez"
-VERSION="5.54"
+VERSION="5.64"
 CATEGORY="system-tools"
 TAGS="bluetooth"
 SHORT_DESC="Bluetooth protocol stack."
@@ -15,7 +15,7 @@ WGET_URL="https://www.kernel.org/pub/linux/bluetooth/$TARBALL"
 
 DEPENDS="dbus dbus-python glib libical libusb-compat linux-bluetooth pygobject"
 BUILD_DEPENDS="dbus-dev glib-dev libical-dev libusb-compat libusb-dev 
-	pkg-config readline-dev"
+	pkg-config readline-dev python-docutils"
 
 CONFIG_FILES="/etc/bluetooth"
 
@@ -43,6 +43,8 @@ compile_rules()
 #		--enable-usb \
 #		--enable-wiimote \
 
+	# Patch for CVE-2023-45866
+	patch -p1 < $stuff/CVE-2023-45866.patch
 
 	./configure			\
 		--prefix=/usr		\
@@ -51,6 +53,7 @@ compile_rules()
 		--libexecdir=/lib	\
 		--mandir=/usr/share/man	\
 		--enable-cups		\
+		--enable-hid2hci	\
 		--enable-library	\
 		--enable-sap		\
 		--enable-tools		\

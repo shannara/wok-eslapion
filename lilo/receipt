@@ -24,6 +24,9 @@ current_version()
 # Rules to configure and make the package.
 compile_rules()
 {
+	# Patches from slackware for mem > 4G and nvme
+	patch -p1 < $stuff/lilo.ignore.usable.memory.above.4G.diff
+	patch -p1 < $stuff/lilo.nvme.support.diff
 	make alles &&
 	make install
 }

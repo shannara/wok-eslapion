@@ -27,6 +27,9 @@ current_version()
 # Rules to configure and make the package.
 compile_rules()
 {
+	# Patch for support pae kernel
+	patch -p1 < $stuff/support-kernel-pae.patch
+
 	sed -i "s/^VERSION=.*/VERSION=$VERSION/" tazlito
 	make DESTDIR=$DESTDIR VERSION=$VERSION install
 }

@@ -13,7 +13,7 @@ WGET_URL="http://hg.slitaz.org/tazpanel/archive/$VERSION.tar.gz"
 CONFIG_FILES="/etc/slitaz/tazpanel.conf /etc/slitaz/httpd.conf"
 
 SUGGESTED="tazinst-gui tazinst"
-DEPENDS="busybox gettext-base libjpeg sundown"
+DEPENDS="busybox gettext-base libjpeg sundown tazweb-legacy"
 BUILD_DEPENDS="gettext jsmin tidy-html5"
 SIBLINGS="tazpanel-extra"
 HOST_ARCH="i486 arm"
@@ -28,6 +28,9 @@ current_version()
 # Rules to configure and make the package.
 compile_rules()
 {
+	# Patch to use tazweb-legacy instead tazweb with webkitgtk
+	patch -p1 < $stuff/tazweb_libwebkit.patch
+
 	make -j 1 &&
 	make DESTDIR=$DESTDIR VERSION=$VERSION install
 }

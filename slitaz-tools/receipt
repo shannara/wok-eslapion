@@ -33,6 +33,9 @@ current_version()
 # Rules to configure and make the package.
 compile_rules()
 {
+	# Patch for sakura 3.x
+	patch -p1 < $stuff/sakura-workaround.patch
+
 	mkdir -p $DESTDIR/usr/share
 	make && make DESTDIR=$DESTDIR install
 }

@@ -1,25 +1,27 @@
 # SliTaz package receipt.
 
 PACKAGE="xorg-server"
-VERSION="1.12.4"
+VERSION="1.20.14"
 CATEGORY="x-window"
 SHORT_DESC="Xorg core server."
 MAINTAINER="pankso@slitaz.org"
 LICENSE="MIT"
 SUGGESTED="xorg-xf86-input-evdev xorg-xf86-video-vesa"
-TARBALL="$PACKAGE-$VERSION.tar.bz2"
+TARBALL="$PACKAGE-$VERSION.tar.xz"
 WEB_SITE="https://www.x.org/"
 WGET_URL="http://xorg.freedesktop.org/releases/individual/xserver/$TARBALL"
 
 # Mesa build dep make also Xorg depends on libdrm.
 DEPENDS="xorg-xkeyboard-config xorg-libpciaccess xorg-libXxf86vm \
-xorg-libXfont xorg-libXau xorg-base-fonts libgcrypt pixman udev libdrm \
-xorg-xf86-input-evdev"
+xorg-libXfont xorg-libXfont2 xorg-libXau xorg-base-fonts libgcrypt \
+pixman udev libdrm xorg-xf86-input-evdev"
 BUILD_DEPENDS="xorg-libxkbfile-dev xorg-libpciaccess-dev xorg-libXxf86vm-dev \
 xorg-libXfont-dev libgcrypt-dev pixman-dev udev-dev mesa-dev pkg-config perl \
 flex xorg-xf86driproto xorg-xcmiscproto xorg-bigreqsproto xorg-randrproto \
-xorg-dri2proto xorg-libXau-dev xorg-dev-proto libdrm-dev xorg-glproto \
-xorg-libXv-dev"
+xorg-presentproto xorg-dri2proto xorg-libXau-dev xorg-dev-proto libepoxy-dev \
+xorg-xkbcomp-dev xorg-libXfont2-dev libdrm-dev xorg-glproto xorg-libXv-dev \
+xcb-util-dev xcb-util-image-dev xcb-util-renderutil-dev \
+xcb-util-keysyms-dev xcb-util-wm-dev"
 
 current_version()
 {
@@ -34,6 +36,33 @@ compile_rules()
 
 	# Patch to build with gcc > 5
 	patch -p1 < $stuff/xorg-gcc6.patch
+
+	# Patch to build xorg 1.20 with udev
+	# see https://gitlab.freedesktop.org/xorg/xserver/-/issues/879
+	patch -p1 < $stuff/xorg-udev.patch
+
+	# Patch xorg CVEs, thanks Slackware
+	# http://ftp.slackware.com/pub/slackware/slackware-15.0/patches/source/xorg-server/patch
+
+	patch -p1 < $stuff/0001-f1070c01d616c5f21f939d5ebc533738779451ac.patch
+	patch -p1 < $stuff/0002-dd8caf39e9e15d8f302e54045dd08d8ebf1025dc.patch
+	patch -p1 < $stuff/0003-6907b6ea2b4ce949cb07271f5b678d5966d9df42.patch
+	patch -p1 < $stuff/CVE-2022-3550.patch
+	patch -p1 < $stuff/CVE-2022-3551.patch
+	patch -p1 < $stuff/CVE-2022-3553.patch
+	patch -p1 < $stuff/CVE-2022-4283.patch
+	patch -p1 < $stuff/CVE-2022-46340.patch
+	patch -p1 < $stuff/CVE-2022-46341.patch
+	patch -p1 < $stuff/CVE-2022-46342.patch
+	patch -p1 < $stuff/CVE-2022-46343.patch
+	patch -p1 < $stuff/CVE-2022-46344.patch
+	patch -p1 < $stuff/CVE-2022-46340.correction.patch
+	patch -p1 < $stuff/CVE-2023-0494.patch
+	patch -p1 < $stuff/CVE-2023-1393.patch
+	patch -p1 < $stuff/CVE-2023-5367.patch
+	patch -p1 < $stuff/CVE-2023-5380.patch
+	patch -p1 < $stuff/CVE-2023-6377.patch
+	patch -p1 < $stuff/CVE-2023-6478.patch
 
 	# Xephyr make possible to use Xorg in a chroot.
 	./configure \
@@ -79,7 +108,7 @@ genpkg_rules()
 	rm $fs/usr/bin/Xvfb
 	# Kdrive/tinyX --> xorg-server-Xephyr xorg-server-Xfbdev
 	rm $fs/usr/bin/Xephyr
-	rm $fs/usr/bin/Xfbdev
+	#rm $fs/usr/bin/Xfbdev
 }
 
 # We need /var/tmp rw to let xkbcomp builr XKB definition.

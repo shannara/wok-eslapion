@@ -1,0 +1,19 @@
+# SliTaz package receipt.
+
+PACKAGE="hyphen-dev"
+VERSION="2.8.8"
+CATEGORY="development"
+SHORT_DESC="Library for high quality hyphenation and justification (dev files)."
+MAINTAINER="maintainer@slitaz.org"
+LICENSE="GPL2 LGPL2.1 MPL"
+WEB_SITE="http://hunspell.github.io/"
+
+DEPENDS="hyphen"
+WANTED="hyphen"
+
+# Rules to gen a SliTaz package suitable for Tazpkg.
+genpkg_rules()
+{
+        mkdir -p $fs/usr
+        cp -a $install/usr/include              $fs/usr
+}

@@ -1,7 +1,7 @@
 # SliTaz package receipt.
 
 PACKAGE="bluez-gatttool"
-VERSION="5.54"
+VERSION="5.64"
 CATEGORY="system-tools"
 TAGS="bluetooth"
 SHORT_DESC="Bluetooth Low Energy device tool."

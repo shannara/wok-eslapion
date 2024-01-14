@@ -1,7 +1,7 @@
 # SliTaz package receipt.
 
 PACKAGE="ppp"
-VERSION="2.4.7"
+VERSION="2.4.9"
 CATEGORY="network"
 SHORT_DESC="Implements the Point-to-Point Protocol (PPP)."
 MAINTAINER="pankso@slitaz.org"
@@ -13,7 +13,8 @@ CONFIG_FILES="/etc/ppp/options"
 SECRET_FILES="/etc/ppp/*secrets"
 HOST_ARCH="i486 arm"
 
-BUILD_DEPENDS="wget"
+DEPENDS="libpcap libssl"
+BUILD_DEPENDS="wget openssl-dev libpcap-dev"
 SUGGESTED="tazpanel"
 
 current_version()
@@ -29,6 +30,11 @@ compile_rules()
 	arm*)
 		export PATH=/cross/arm/tools/arm-slitaz-linux-gnueabi/bin:$PATH
 	esac
+
+	# Patch to use with glibc < 2.24
+	# see https://github.com/ppp-project/ppp/commit/98ec18f
+	patch -p1 < $stuff/ppp-glibc.patch
+
 	./configure --prefix=/usr \
 		$CONFIGURE_ARGS &&
 	make &&

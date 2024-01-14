@@ -12,7 +12,7 @@ WGET_URL="http://ftp.gnome.org/pub/gnome/sources/$PACKAGE/${VERSION%.*}/$TARBALL
 HOST_ARCH="i486 arm"
 
 DEPENDS="dbus gtk+ dbus-glib xorg-libXdamage"
-BUILD_DEPENDS="dbus-dev gtk+-dev dbus-glib dbus-glib-dev expat-dev"
+BUILD_DEPENDS="dbus-dev gtk+-dev dbus-glib dbus-glib-dev expat-dev shared-mime-info-dev"
 
 # Handle cross compilation
 case "$ARCH" in

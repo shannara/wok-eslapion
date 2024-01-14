@@ -1,0 +1,11 @@
+--- a/tazinst
++++ b/tazinst
+@@ -2077,6 +2077,8 @@
+ 	do
+ 		[ -e "$i" ] && sed -i s/"user_name"/"$USER_LOGIN"/g \$i
+ 	done
++	# Workaround for mhwaveedit config
++       sed -i "s|user_name|$USER_LOGIN|" /home/$USER_LOGIN/.mhwaveedit/config
+ fi
+ # Slim default user.
+ if [ -f /etc/slim.conf ]; then

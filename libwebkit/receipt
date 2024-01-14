@@ -15,12 +15,12 @@ HOST_ARCH="i486 arm"
 DEPENDS="gtk+ enchant libxslt expat gtk+ jpeg libpng libxml2 sqlite \
 xorg-libICE xorg-libSM xorg-libX11 xorg-libXau xorg-libXcomposite \
 xorg-libXcursor xorg-libXdmcp xorg-libXext xorg-libXfixes xorg-libXinerama \
-xorg-libXrandr xorg-libXrender xorg-libXt acl xorg-libXdamage libsoup \
+xorg-libXrandr xorg-libXrender xorg-libXt acl xorg-libXdamage libsoup248 \
 gcc-lib-base libtasn1 util-linux-uuid glib-networking"
 BUILD_DEPENDS="gtk+-dev enchant-dev libxslt-dev jpeg-dev libpng-dev \
-glib-dev sqlite-dev gnutls-dev xorg-libXdamage-dev acl-dev libsoup-dev \
+glib-dev sqlite-dev gnutls-dev xorg-libXdamage-dev acl-dev libsoup248-dev \
 libxml2-dev libxcb-dev xcb-util-dev util-linux-uuid-dev zlib-dev \
-libtasn1-dev glib-networking-dev"
+libtasn1-dev glib-networking gcc49"
 
 # What is the latest version available today?
 current_version()
@@ -54,8 +54,21 @@ compile_rules()
 	# Build fix with newer bison 3
 	sed -i 's|%pure_parser|%define api.pure|' Source/WebCore/css/CSSGrammar.y
 	sed -i '/\$(AM_V_at)rm -f/d' GNUmakefile* Source/WebCore/GNUmakefile*
+
+
+	export PKG_CONFIG_PATH="/usr/lib/pkgconfig:/usr/lib/libsoup248/pkgconfig"
+        #        LIBSOUP_LIBS="-L/usr/libsoup248 -lsoup-2.4" \
+        #        LIBSOUP_CFLAGS="-I/usr/libsoup248/include/libsoup-2.4" \
+
+
+	# Adjust API_VERSION to avoid clash with webkitgtk
+	patch -p1 < $stuff/libwebkit-version.patch
+
 	# Build
 	./configure \
+		CC=gcc-49 \
+		CXX=g++-49 \
+		--libdir=/usr/lib \
 		--enable-introspection=no \
 		--enable-video=no \
 		--enable-jit=yes \
@@ -65,8 +78,8 @@ compile_rules()
 		--with-gtk=2.0 \
 		--disable-gtk-doc \
 		$CONFIGURE_ARGS &&
-	make all stamp-po 2>&1 | grep -v Source/WebCore/dom/testing &&
-	make install 2>&1 | \
+	make -j4 all stamp-po 2>&1 | grep -v Source/WebCore/dom/testing &&
+	make -j4 install 2>&1 | \
 		grep -Ev '(/usr/share/gtk-doc/html|Documentation/webkitgtk/version.xml)' &&
 	cp -a $src/Programs/GtkLauncher $DESTDIR/usr/bin
 }

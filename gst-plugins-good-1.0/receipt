@@ -1,7 +1,7 @@
 # SliTaz package receipt.
 
 PACKAGE="gst-plugins-good-1.0"
-VERSION="1.16.2"
+VERSION="1.18.5"
 SERIES="1.0"
 CATEGORY="multimedia"
 SHORT_DESC="GStreamer Base Plugins."
@@ -14,8 +14,8 @@ TARBALL="$SOURCE-$VERSION.tar.xz"
 WGET_URL="${WEB_SITE}src/$SOURCE/$TARBALL"
 
 DEPENDS="alsa-lib gstreamer-1.0 jpeg mpg123 pango"
-BUILD_DEPENDS="gst-plugins-base-1.0-dev gstreamer-1.0-dev 
-	jpeg-dev mpg123-dev"
+BUILD_DEPENDS="gst-plugins-base-1.0-dev gstreamer-1.0-dev \
+jpeg-dev mpg123-dev meson"
 
 current_version()
 {
@@ -26,23 +26,18 @@ current_version()
 # Rules to configure and make the package.
 compile_rules()
 {
-	sed -i '/set ERROR_C/d'		configure
-	sed -i '/set ERROR_OBJC/d'	configure
-
-	./configure							\
-		--prefix=/usr						\
-		--sysconfdir=/etc					\
-		--localstatedir=/var					\
-		--enable-experimental					\
-		--disable-static					\
-		--disable-debug						\
-		--disable-libvisual					\
-		--enable-introspection=no				\
-		--with-package-name="GStreamer Base Plugins ($SERIES)"	\
-		--with-package-origin="http://www.slitaz.org/"		\
-		$CONFIGURE_ARGS | grep -v 'No package' &&
-	make $MAKEFLAGS &&
-	make install 2>/dev/null
+        meson build \
+            --prefix=/usr \
+            --libdir=lib \
+            --bindir=/usr/bin \
+            --sbindir=/usr/sbin \
+            --sysconfdir=/etc \
+            --localstatedir=/var \
+            --buildtype=release \
+        -Dpackage-name="GStreamer Good Plugins ($SERIES)" \
+        -Dpackage-origin="http://www.slitaz.org/" &&
+        ninja -C build &&
+        ninja -C build install
 }
 
 # Rules to gen a SliTaz package suitable for Tazpkg.

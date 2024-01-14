@@ -1,7 +1,7 @@
 # SliTaz package receipt.
 
 PACKAGE="wayland"
-VERSION="1.21.0"
+VERSION="1.22.0"
 CATEGORY="x-window"
 SHORT_DESC="Wayland simpler X display server protocol."
 MAINTAINER="pankso@slitaz.org"
@@ -13,8 +13,8 @@ WGET_URL="https://gitlab.freedesktop.org/$PACKAGE/$PACKAGE/-/releases/$VERSION/d
 
 # WARNING: wayland must be installed in chroot since build host 
 # wayland-scanner is used for cross compilation to ARM
-DEPENDS="expat gcc83-lib-base libffi"
-BUILD_DEPENDS="expat-dev gcc83 libffi-dev meson"
+DEPENDS="expat gcc-lib-base libffi"
+BUILD_DEPENDS="expat-dev gcc libffi-dev meson"
 
 HOST_ARCH="i486 arm"
 
@@ -33,11 +33,11 @@ current_version()
 # Rules to configure and make the package.
 compile_rules()
 {
-	export	CC=gcc-83
-
 	meson	_build			\
 		-D documentation=false	\
+		--buildtype=release \
 		--prefix=/usr &&
+
 	ninja	-C _build &&
 	ninja	-C _build install
 }

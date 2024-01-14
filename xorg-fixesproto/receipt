@@ -1,14 +1,15 @@
 # SliTaz package receipt.
 
 PACKAGE="xorg-fixesproto"
-VERSION="5.0"
+VERSION="6.0"
+RVERSION="5.0"
 CATEGORY="development"
 SHORT_DESC="X Fixes extension headers"
 MAINTAINER="pankso@slitaz.org"
 LICENSE="other"
 WEB_SITE="https://www.x.org/"
 SOURCE="fixesproto"
-TARBALL="$SOURCE-$VERSION.tar.bz2"
+TARBALL="$SOURCE-$RVERSION.tar.bz2"
 WGET_URL="$XORG_MIRROR/proto/$TARBALL"
 HOST_ARCH="i486 arm"
 
@@ -24,6 +25,10 @@ current_version()
 # Rules to configure and make the package.
 compile_rules()
 {
+	# Patch to bump 6.0 
+	# see https://build.opensuse.org/package/show/openSUSE:Leap:15.5/fixesproto
+	patch -p1 < $stuff/fixesproto-6.0.patch
+
 	./configure \
 		--sysconfdir=/etc \
 		--localstatedir=/var \

@@ -21,3 +21,14 @@
  		} else {
  		    os->distro = g_strdup(buf);
  		}
+--- arch/linux/common/os.h
++++ arch/linux/common/os.h
+@@ -61,7 +61,7 @@
+     tmp = strstr(buf, "version ");
+     if (!tmp) goto err;
+     
+-    p = strchr(tmp, ',');
++    p = strrchr(tmp, '.');
+     if (p) *p = '\0';
+     else goto err;
+     

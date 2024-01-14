@@ -11,9 +11,6 @@ WEB_SITE="https://github.com/smartmontools/smartmontools"
 TARBALL="$PACKAGE-$VERSION.tar.gz"
 WGET_URL="https://github.com/smartmontools/smartmontools/releases/download/RELEASE_${VERSION/./_}/$TARBALL"
 
-DEPENDS="gcc83-lib-base"
-BUILD_DEPENDS="gcc83"
-
 # What is the latest version available today?
 current_version()
 {
@@ -25,8 +22,6 @@ current_version()
 compile_rules()
 {
 	./configure			\
-		CC=gcc-83		\
-		CXX=g++-83		\
 		--prefix=/usr		\
 		--sysconfdir=/etc	\
 		--with-nvme-devicescan	\

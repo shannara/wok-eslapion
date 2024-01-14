@@ -1,7 +1,7 @@
 # SliTaz package receipt.
 
 PACKAGE="libsasl-without-ldap"
-VERSION="2.1.27"
+VERSION="2.1.28"
 CATEGORY="system-tools"
 SHORT_DESC="Cyrus Simple Authentication Service Layer (SASL) library."
 MAINTAINER="pascal.bellard@slitaz.org"
@@ -51,4 +51,7 @@ compile_rules()
 genpkg_rules()
 {
 	cp -a $install/* $fs
+
+        # Ensure remove .la files
+        find $fs -name "*.la" -delete
 }

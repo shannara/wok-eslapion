@@ -1,0 +1,12 @@
+--- a/applications/tazpanel-pkgs.desktop
++++ b/applications/tazpanel-pkgs.desktop
+@@ -5,7 +5,7 @@
+ Name[pt]=Gerenciador de Pacotes
+ Name[pt_BR]=Gerenciador de Pacotes
+ Name[ru]=Менеджер пакетов
+-TryExec=tazweb
+-Exec=sh -c 'tazweb root:$$@127.0.0.1:82/user/pkgs.cgi'
++TryExec=tazweb-legacy
++Exec=sh -c 'tazweb-legacy root:$$@127.0.0.1:82/user/pkgs.cgi'
+ Icon=system-software-installer
+ Categories=Settings;PackageManager;

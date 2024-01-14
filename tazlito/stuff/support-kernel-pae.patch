@@ -1,0 +1,13 @@
+--- a/tazlito
++++ b/tazlito
+@@ -654,6 +654,10 @@
+ 		rm -f ${1:-.}/bzImage64 2> /dev/null
+ 		ln    ${1:-.}/vmlinuz*slitaz64 ${1:-.}/bzImage64
+ 	fi
++        if [   -e ${1:-.}/vmlinuz*slitaz*pae ]; then
++                rm -f ${1:-.}/bzImage 2> /dev/null
++                ln    ${1:-.}/vmlinuz*slitaz*pae ${1:-.}/bzImage
++        fi
+ }
+ 
+ 

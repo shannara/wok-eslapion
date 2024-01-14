@@ -1,7 +1,7 @@
 # SliTaz package receipt.
 
 PACKAGE="linux"
-VERSION="4.19.294"
+VERSION="4.19.298"
 CATEGORY="base-system"
 SHORT_DESC="The Linux kernel and modules."
 MAINTAINER="devel@slitaz.org"
@@ -243,6 +243,10 @@ EOT
 	#patch -p1 < $stuff/linux-fix-format-overflow-gcc8.patch
 	#patch -p1 < $stuff/linux-fix-noreturn-attributes-gcc8.patch
 
+	# Patch for Picasso AMDGPU, until switch to 5.x
+	# see https://bugs.gentoo.org/696164
+	patch -p1 < $stuff/picasso-amdgpu.patch
+
 	# Mrproper
 	echo "Make kernel proper..."
 	make mrproper
@@ -359,7 +363,59 @@ EOT
 		cp .config config-modules
         else                                                                                                                                                             
                 echo "* Skipping: x86 Kernel..."                                                                                                                      
-        fi 
+        fi
+
+	#
+	# Linux Arch i386 - GCC arch i486 - PAE
+	#
+	if [ ! "$nopae" ]; then
+                echo "Compiling: PAE Kernel..."
+
+                # Build PAE bzImage without modules first
+                if [ ! "$nonomods" ]; then
+                	 [ -d $DESTDIR/linux-pae ] || mkdir -p $DESTDIR/linux-pae ||
+                	         return 1
+                        cp -f $stuff/$PACKAGE-slitaz-pae.config .config
+                        sed -i 's/CONFIG_MODULES=y/# CONFIG_MODULES is not set/' .config
+                        echo -e "\n* Configure bzImage PAE without modules...\n"
+                        yes '' | make ARCH=i386 oldconfig
+                        echo -e "\n* Building bzImage PAE without modules...\n"
+                        make ARCH=i386 bzImage || exit 1
+                        mv arch/x86/boot/bzImage $DESTDIR/linux-pae
+                        mv System.map System.map-without-modules-pae
+                        mv vmlinux vmlinux-without-modules-pae
+                        mv .config config-without-modules-pae
+                fi
+
+                # Build PAE bzImage with modules
+                cp -f $stuff/$PACKAGE-slitaz-pae.config .config
+                echo -e "\n* Configure bzImage PAE with modules...\n"
+                yes '' | make ARCH=i386 oldconfig
+                echo -e "\n* Building bzImage PAE with modules...\n"
+                make ARCH=i386 bzImage &&
+                make ARCH=i386 modules &&
+                make ARCH=i386 INSTALL_MOD_PATH=$DESTDIR/linux-pae modules_install &&
+                make ARCH=i386 INSTALL_HDR_PATH=$DESTDIR/linux-pae/usr headers_install &&
+                ln .config $WOK/$PACKAGE/source/slitaz/configpae
+                [ -s arch/x86/boot/bzImage ] || return 1
+                mkdir -p $DESTDIR/linux-pae/boot 2> /dev/null
+                mv arch/x86/boot/bzImage $DESTDIR/linux-pae/boot/vmlinuz-$VERSION-slitaz-pae
+                KVERSION=$VERSION-slitaz-pae
+                install_module_headers $DESTDIR/linux-pae
+
+                # Compress all modules.
+                if [ -d "$DESTDIR/linux-pae/lib/modules/$VERSION-slitaz-pae" ]; then
+                        $stuff/gztazmod.sh $DESTDIR/linux-pae/lib/modules/$VERSION-slitaz-pae
+                else
+                        return 1
+                fi
+                ln System.map System.map-modules-pae
+                ln vmlinux vmlinux-modules-pae
+                ln Module.symvers Module.symvers-modules-pae
+                cp .config config-modules-pae
+	else
+                echo "* Skipping: x86 PAE Kernel..."
+	fi
 }
 
 # Rules to gen a SliTaz package suitable for Tazpkg.

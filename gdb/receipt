@@ -13,8 +13,8 @@ TARBALL="$PACKAGE-$VERSION.tar.xz"
 WGET_URL="$GNU_MIRROR/$PACKAGE/$TARBALL"
 
 SUGGESTED="gdb-lang"
-DEPENDS="expat gcc83-lib-base glibc-dev gmp ncurses"
-BUILD_DEPENDS="gcc83 gmp-dev ncurses-dev readline-dev"
+DEPENDS="expat gcc-lib-base glibc-dev gmp ncurses"
+BUILD_DEPENDS="gcc gmp-dev ncurses-dev readline-dev"
 
 HOST_ARCH="i486 arm"
 
@@ -30,8 +30,6 @@ current_version()
 compile_rules()
 {
 	./configure			\
-		CC=gcc-83		\
-		CXX=g++-83		\
 		--with-python=no	\
 		--disable-werror	\
 		$CONFIGURE_ARGS &&

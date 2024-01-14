@@ -11,8 +11,8 @@ WEB_SITE="https://www.theora.org/"
 WGET_URL="https://downloads.xiph.org/releases/theora/$TARBALL"
 HOST_ARCH="i486 arm"
 
-DEPENDS="libogg libvorbis"
-BUILD_DEPENDS="libogg-dev libvorbis-dev"
+DEPENDS="libogg libvorbis libpng"
+BUILD_DEPENDS="libogg-dev libvorbis-dev libpng-dev"
 
 # What is the latest version available today?
 current_version()
@@ -25,6 +25,11 @@ current_version()
 compile_rules()
 {
 	cd $src
+
+	# Patch to use with new libpng
+	# Thanks community, and Pat :)
+	patch -p1 < $stuff/libtheora-1.1.1-libpng16.patch
+
 	./configure \
 		--prefix=/usr \
 		--mandir=/usr/share/man \

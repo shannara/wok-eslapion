@@ -39,6 +39,12 @@ compile_rules()
 
 	# Patch to build with gcc >= 6
 	patch -p1 < $stuff/build_with_gcc6.patch
+	# Patch to build with gcc >= 8
+	# see https://aur.archlinux.org/packages/gcc49
+	# see https://patchwork.ozlabs.org/project/gcc/patch/alpine.DEB.2.20.1706271356170.15648@digraph.polyomino.org.uk
+	patch -p1 < $stuff/build_with_gcc8.patch
+	patch -p1 < $stuff/build_with_gcc8-1.patch
+	patch -p1 < $stuff/build_with_glibc-2.28.patch
 
 	mkdir -p ../gcc-build && cd ../gcc-build
 

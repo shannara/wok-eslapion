@@ -11,11 +11,13 @@ WEB_SITE="https://github.com/magnush/mhwaveedit/"
 TARBALL="$PACKAGE-$VERSION.tar.gz"
 WGET_URL="${WEB_SITE}archive/v$VERSION/$TARBALL"
 
-DEPENDS="alsa-lib libxml2 expat gtk+ xorg-libX11 xorg-libXau \
-	xorg-libXcomposite xorg-libXcursor xorg-libXdmcp xorg-libXext \
-	xorg-libXfixes xorg-libXinerama xorg-libXrandr xorg-libXrender \
+DEPENDS="alsa-lib lame libxml2 expat gtk+ xorg-libX11 \
+	xorg-libXau xorg-libXcomposite xorg-libXcursor \
+	xorg-libXdmcp xorg-libXext xorg-libXfixes \
+	xorg-libXinerama xorg-libXrandr xorg-libXrender \
 	xorg-libXdamage"
-BUILD_DEPENDS="alsa-lib-dev libxml2-dev xorg-libX11-dev gtk+-dev"
+BUILD_DEPENDS="alsa-lib-dev lame-dev libxml2-dev \
+xorg-libX11-dev gtk+-dev"
 
 HOST_ARCH="i486 arm"
 
@@ -50,4 +52,24 @@ genpkg_rules()
 	cp -a $install/usr/bin	$fs/usr
 	cp -a $stuff/skel	$fs/etc
 	chown -R 0.0 $fs
+}
+
+post_install()
+{
+	for i in $(ls "$1/home" 2> /dev/null); do
+	    if grep -E '\$HOME|/home/user_name' $1/home/$i/.mhwaveedit/config 2>&1 > /dev/null; then
+	        echo
+	        echo -n "Fix configuration files for $i ..."
+		sed -i -e "s|\$HOME|/home/$i|" -e "s|user_name|$i|" \
+		$1/home/$i/.mhwaveedit/config
+	    fi
+	done
+	status
+}
+ 
+post_remove()
+{
+	echo -n "Removing configuration files..."
+ 	rm -rf /home/*/.mhwaveedit
+	status
 }

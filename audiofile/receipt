@@ -25,6 +25,10 @@ current_version()
 # Rules to configure and make the package.
 compile_rules()
 {
+	# Fix build with recent gcc
+	# thanks Pat, see on SlakBuild
+	CXXFLAGS="$CXXFLAGS -fpermissive"
+
 	./configure \
 		$CONFIGURE_ARGS &&
 	make &&

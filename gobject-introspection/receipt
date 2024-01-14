@@ -1,7 +1,7 @@
 # SliTaz package receipt.
 
 PACKAGE="gobject-introspection"
-VERSION="1.43.3"
+VERSION="1.70.0"
 CATEGORY="development"
 SHORT_DESC="Introspection system for GObject-based libraries"
 MAINTAINER="pankso@slitaz.org"
@@ -12,8 +12,8 @@ WGET_URL="$GNOME_MIRROR/$PACKAGE/${VERSION%.*}/$TARBALL"
 #HOST_ARCH="i486 arm"
 
 DEPENDS="libgio dbus"
-BUILD_DEPENDS="flex bison glib-dev python-dev libgio-dev libffi-dev \
-cairo-dev dbus-dev"
+BUILD_DEPENDS="flex bison glib-dev python3-dev libgio-dev libffi-dev \
+cairo-dev dbus-dev meson"
 
 # Handle cross compilation
 case "$ARCH" in
@@ -33,10 +33,18 @@ current_version()
 # Rules to configure and make the package.
 compile_rules()
 {
-	./configure \
-		--disable-static \
-		$CONFIGURE_ARGS &&
-	make && make install
+	# Patch for issue with new meson
+	# see https://bugs.gentoo.org/831427
+	patch -p1 < $stuff/gobject-introspection-1.70.0-meson-0.61.patch
+
+	meson build \
+	    --prefix=/usr \
+	    --libdir=lib \
+	    --bindir=/usr/bin \
+	    --sbindir=/usr/sbin \
+	    --buildtype=release &&
+	ninja -C build &&
+	ninja -C build install
 }
 
 # Rules to gen a SliTaz package suitable for Tazpkg.

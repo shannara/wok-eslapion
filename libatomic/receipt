@@ -1,7 +1,7 @@
 # Slitaz package receipt.
 
 PACKAGE="libatomic"
-VERSION="6.3.0"
+VERSION="8.3.0"
 CATEGORY="development"
 SHORT_DESC="GCC libatomic (required for firefox)."
 WEB_SITE="https://gcc.gnu.org/"

@@ -1,0 +1,46 @@
+--- a/tazdev/tazdev
++++ b/tazdev/tazdev
+@@ -60,7 +62,7 @@
+ }
+ 
+ get_version() {
+-	# Stable, undigest or custom.
++	# Stable, current, undigest or custom.
+ 	if [ "$2" ] && [ ! $(echo $2 | grep "\--*") ]; then
+ 		version=$2
+ 		slitaz=$SLITAZ_HOME/$2
+@@ -91,9 +93,18 @@
+ 	elif [ "$2" = "undigest" ] || [ "$3" = "undigest" ]; then
+ 		remote=$MIRROR_PKGS/undigest/
+ 		local=$SLITAZ_HOME/undigest/packages/
++	elif [ "$2" = "current" ] || [ "$3" = "current" ]; then
++		remote=$MIRROR_PKGS/current/
++		local=$SLITAZ_HOME/current/packages/
+ 	elif [ "$2" = "rpi" ] || [ "$3" = "rpi" ]; then
+ 		remote=$MIRROR_PKGS/cross/rpi/
+ 		local=$SLITAZ_HOME/cooking/arm/packages/
++	elif [ "$2" = "next" ] || [ "$3" = "next" ]; then
++		remote=$MIRROR_PKGS/next/
++		local=$SLITAZ_HOME/next/packages/
++	elif [ "$2" = "next64" ] || [ "$3" = "next64" ]; then
++		remote=$MIRROR_PKGS/next64/
++		local=$SLITAZ_HOME/next64/packages/
+ 	else
+ 		remote=$MIRROR_PKGS/cooking/
+ 		local=$SLITAZ_HOME/cooking/packages/
+@@ -164,6 +175,7 @@
+ 	# We my gen cooking chroot from a stable version or invers
+ 	case "$version" in
+ 		cooking|undigest) url="http://$MIRROR/packages/cooking/" ;;
++		current) url="http://$MIRROR/packages/current/" ;;
+ 		stable*|4.0*|backports) url="http://$MIRROR/packages/stable/" ;;
+ 	esac
+ 	# --mirror=
+@@ -182,6 +194,7 @@
+ 		tazpkg -gi $pkg --root=$rootfs 2>/dev/null 1>/dev/null
+ 		status
+ 	done
++	mkdir $rootfs/etc
+ 	echo -n "Creating resolv.conf..."
+ 	cat /etc/resolv.conf > $rootfs/etc/resolv.conf
+ 	status

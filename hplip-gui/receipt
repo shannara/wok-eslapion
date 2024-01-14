@@ -1,0 +1,29 @@
+# SliTaz package receipt.
+
+PACKAGE="hplip-gui"
+VERSION="3.20.5"
+CATEGORY="system-tools"
+TAGS="printer driver printing"
+SHORT_DESC="HPLIP GUI."
+MAINTAINER="shann@slitaz.org"
+LICENSE="GPL2"
+WANTED="hplip"
+WEB_SITE="https://hplipopensource.com/"
+
+DEPENDS="pygobject3 Py3Qt-x11-gpl"
+
+# Rules to gen a SliTaz package suitable for Tazpkg.                                                             
+genpkg_rules()                                                                            
+{
+        mkdir -p $fs/usr/bin
+        mkdir -p $fs/usr/share/hplip
+
+	# Copy desktop files
+	cp -a $install/usr/share/applications $fs/usr/share
+
+	# Copy hplip ui apps
+	for file in $(cat $stuff/wanted-files.list)                      
+        do                                                        
+        	cp -a ${install}$file ${fs}$file                     
+        done
+}

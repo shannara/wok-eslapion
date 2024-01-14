@@ -1,7 +1,7 @@
 # SliTaz package receipt.
 
 PACKAGE="gtk+"
-VERSION="2.24.32"
+VERSION="2.24.33"
 CATEGORY="x-window"
 SHORT_DESC="The GIMP Toolkit."
 MAINTAINER="pankso@slitaz.org"
@@ -36,8 +36,8 @@ current_version()
 case "$ARCH" in
 	i?86)
 		# Remove cups-dev (avoid loop)
-		BUILD_DEPENDS="$BUILD_DEPENDS bash gobject-introspection-dev \
-		perl pkg-config" ;;
+		BUILD_DEPENDS="$BUILD_DEPENDS bash cups-dev gobject-introspection-dev \
+		perl pkg-config tiff-dev shared-mime-info-dev" ;;
 	arm*)
 		ARCH_ARGS="--enable-introspection=no --disable-glibtest --disable-cups \
 		--disable-papi --with-gdktarget=x11 --with-xinput gio_can_sniff=yes"

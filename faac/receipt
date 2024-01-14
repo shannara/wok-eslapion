@@ -12,8 +12,7 @@ WEB_SITE="https://github.com/knik0/faac"
 TARBALL="$PACKAGE-$VERSION.tar.gz"
 WGET_URL="$SF_MIRROR/faac/$PACKAGE-${VERSION/./_}.tar.gz"
 
-DEPENDS="gcc83-lib-base"
-BUILD_DEPENDS="autoconf automake gcc83 libtool"
+BUILD_DEPENDS="autoconf automake libtool"
 
 # What is the latest version available today?
 current_version()
@@ -27,8 +26,6 @@ compile_rules()
 {
 	./bootstrap &&
 	./configure				\
-		CC=gcc-83			\
-		CXX=g++-83			\
 		--prefix=/usr			\
 		--infodir=/usr/share/info	\
 		--mandir=/usr/share/man		\

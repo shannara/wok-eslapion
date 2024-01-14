@@ -1,7 +1,7 @@
 # SliTaz package receipt.
 
 PACKAGE="gst-plugins-base-1.0-dev"
-VERSION="1.10.3"
+VERSION="1.18.5"
 SERIES="1.0"
 CATEGORY="development"
 SHORT_DESC="gst-plugins-base development files."

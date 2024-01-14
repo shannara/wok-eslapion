@@ -1,7 +1,7 @@
 # Slitaz package receipt.
 
 PACKAGE="gcr-base"
-VERSION="3.28.1"
+VERSION="3.40.0"
 CATEGORY="security"
 SHORT_DESC="Displaying certificates and access key stores base file"
 MAINTAINER="devel@slitaz.org"

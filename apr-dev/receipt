@@ -1,7 +1,7 @@
 # SliTaz package receipt.
 
 PACKAGE="apr-dev"
-VERSION="1.7.0"
+VERSION="1.7.2"
 CATEGORY="development"
 SHORT_DESC="Apache Portable Runtime Library - development files."
 MAINTAINER="lehswe@gmail.com"

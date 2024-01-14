@@ -15,11 +15,12 @@ DEPENDS="gtk+ enchant libxslt expat gtk+ jpeg libpng libxml2 sqlite \
 xorg-libICE xorg-libSM xorg-libX11 xorg-libXau xorg-libXcomposite \
 xorg-libXcursor xorg-libXdmcp xorg-libXext xorg-libXfixes xorg-libXinerama \
 xorg-libXrandr xorg-libXrender xorg-libXt acl xorg-libXdamage libsoup \
-gcc-lib-base libtasn1 util-linux-uuid glib-networking"
+gcc-lib-base libtasn1 util-linux-uuid glib-networking harfbuzz-icu \
+libegl-mesa libwebp libsecret gstreamer-1.0 gst-plugins-base-1.0 libatomic"
 BUILD_DEPENDS="autoconf automake115 gtk+-dev enchant-dev libxslt-dev jpeg-dev libpng-dev \
 glib-dev sqlite-dev gnutls-dev xorg-libXdamage-dev acl-dev libsoup-dev \
 libxml2-dev libxcb-dev xcb-util-dev util-linux-uuid-dev zlib-dev \
-libtasn1-dev glib-networking-dev ruby-dev icu-dev harfbuzz-icu-dev mesa-dev \
+libtasn1-dev glib-networking ruby-dev icu-dev harfbuzz-icu-dev mesa-dev \
 libglu-mesa-dev libglw-mesa-dev libegl-mesa libwebp-dev libsecret-dev \
 gstreamer-1.0-dev gst-plugins-base-1.0-dev"
 
@@ -53,19 +54,28 @@ compile_rules()
 	patch -p1 < $stuff/webkitgtk-fix-abs.patch
 	# Fix toRenderBox see https://bugs.gentoo.org/579350
 	patch -p1 < $stuff/webkitgtk-fix-renderbox.patch
+	# Patch with new glib / enchant-2
+	# see https://aur.archlinux.org/cgit/aur.git/tree/?h=webkitgtk
+	patch -p1 < $stuff/webkitgtk-fix-enchant2.patch
+	patch -p1 < $stuff/webkitgtk-fix-glib-2.68.0.patch	
+
+	# Build fix
+	patch -p1 < $stuff/webkitgtk-fix-glib-min.patch
 
 	# Build fix with newer bison 3
 	sed -i 's|%pure_parser|%define api.pure|' Source/WebCore/css/CSSGrammar.y.in
 	patch -p1 < $stuff/webkitgtk-fix-grammar.patch
 
 	# Silence harmless warnings
-	export CFLAGS="$CFLAGS -Wno-unused-local-typedefs"
-	export CXXFLAGS="$CXXFLAGS -Wno-unused-local-typedefs"
+	export CFLAGS="$CFLAGS -Wno-error=deprecated-declarations \
+	-Wno-error=format-security -Wno-unused-local-typedefs"
+	export CXXFLAGS="$CXXFLAGS -Wno-unused-local-typedefs \
+	-Wno-error=deprecated-declarations -Wno-error=format-security"
 
 	# Build
 	./configure \
 		--enable-introspection=no \
-		--enable-video=no \
+		--enable-video=yes \
 		--enable-jit=yes \
 		--enable-webgl \
 		--disable-geolocation \

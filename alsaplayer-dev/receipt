@@ -21,5 +21,7 @@ genpkg_rules()
 	cp -a $install/usr/lib/alsaplayer $fs/usr/lib
 	# Remove shared libs.
 	rm $fs/usr/lib/alsaplayer/*/*.so
-}
 
+        # Ensure remove .la files
+        find $fs -name "*.la" -delete
+}

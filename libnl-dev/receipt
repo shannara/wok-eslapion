@@ -23,4 +23,7 @@ genpkg_rules()
 	cp -a $install/usr/lib/pkgconfig	$fs/usr/lib
 
 	find $fs/usr/lib -type f -name "*.so" -exec rm -f {} \;
+
+        # Ensure remove .la files
+        find $fs -name "*.la" -delete
 }

@@ -1,17 +1,18 @@
 # SliTaz package receipt.
 
 PACKAGE="atkmm"
-VERSION="2.22.6"
+VERSION="2.28.2"
 CATEGORY="x-window"
 SHORT_DESC="C++ interface for the popular Accessibility toolkit."
 MAINTAINER="slaxemulator@gmail.com"
 LICENSE="LGPL2.1"
 BUILD_DEPENDS="atk-dev glib-dev glibmm-dev libgiomm-dev pkg-config"
-TARBALL="$PACKAGE-$VERSION.tar.bz2"
+TARBALL="$PACKAGE-$VERSION.tar.xz"
 WEB_SITE="https://www.gnome.org/"
 WGET_URL="$GNOME_MIRROR/$PACKAGE/${VERSION%.*}/$TARBALL"
 
 DEPENDS="atk libsigc++"
+BUILD_DEPENDS="atk-dev glibmm-dev libsigc++-dev meson"
 
 current_version()
 {
@@ -22,9 +23,14 @@ current_version()
 # Rules to configure and make the package.
 compile_rules()
 {
-	cd $src
-	./configure $CONFIGURE_ARGS && 
-	make && make install
+        meson build \
+            --prefix=/usr \
+            --libdir=lib \
+            --bindir=/usr/bin \
+            --sbindir=/usr/sbin \
+            --buildtype=release &&
+        ninja -C build &&
+        ninja -C build install
 }
 
 # Rules to gen a SliTaz package suitable for Tazpkg.

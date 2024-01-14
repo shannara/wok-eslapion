@@ -1,7 +1,7 @@
 # SliTaz package receipt.
 
 PACKAGE="sane-backends"
-VERSION="1.0.24"
+VERSION="1.0.32"
 CATEGORY="system-tools"
 SHORT_DESC="Scanner Access Now Easy."
 MAINTAINER="pankso@slitaz.org"
@@ -9,11 +9,11 @@ LICENSE="GPL2"
 WEB_SITE="http://www.sane-project.org/"
 
 TARBALL="$PACKAGE-$VERSION.tar.gz"
-WGET_URL="https://gitlab.com/sane-project/backends/-/archive/RELEASE_${VERSION//./_}/backends-RELEASE_${VERSION//./_}.tar.gz"
+WGET_URL="https://anduin.linuxfromscratch.org/BLFS/sane/$TARBALL"
 
 DEPENDS="jpeg libgphoto2 libltdl libusb-compat libv4l tiff zlib"
 BUILD_DEPENDS="jpeg-dev libgphoto2-dev libtool libusb-compat-dev 
-	libv4l-dev tiff-dev zlib-dev"
+	libv4l-dev tiff-dev zlib-dev automake"
 SUGGESTED="gocr imagemagick sane-backends-lang tesseract-ocr"
 
 current_version()

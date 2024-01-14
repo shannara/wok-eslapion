@@ -1,7 +1,7 @@
 # SliTaz package receipt.
 
 PACKAGE="xine-lib-dev"
-VERSION="1.2.10"
+VERSION="1.2.11"
 CATEGORY="development"
 SHORT_DESC="Xine video library - development files."
 MAINTAINER="pankso@slitaz.org"
@@ -22,7 +22,7 @@ genpkg_rules()
 	cp -a $install/usr/bin			$fs/usr
 	chmod 755				$fs/usr/bin/*
 	cp -a $install/usr/include		$fs/usr
-	cp -a $install/usr/lib/*.*a		$fs/usr/lib
+	#cp -a $install/usr/lib/*.*a		$fs/usr/lib
 	cp -a $install/usr/lib/pkgconfig	$fs/usr/lib
 	cp -a $install/usr/share/aclocal	$fs/usr/share
 }

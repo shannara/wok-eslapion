@@ -12,7 +12,8 @@ WANTED="samba"
 # Rules to gen a SliTaz package suitable for Tazpkg.
 genpkg_rules()
 {
-	mkdir -p $fs/usr
+	mkdir -p $fs/usr/share/pkgconfig
 	cp -a $install/usr/include $fs/usr
+	# Workaround for smbclient.pc files
+	cp -a $src/source3/pkgconfig/smbclient.pc $fs/usr/share/pkgconfig/
 }
-

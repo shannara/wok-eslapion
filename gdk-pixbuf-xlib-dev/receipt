@@ -1,0 +1,22 @@
+# SliTaz package receipt.
+
+PACKAGE="gdk-pixbuf-xlib-dev"
+VERSION="2.40.2"
+CATEGORY="development"
+SHORT_DESC="Development files for gdk-pixbuf-xlib."
+MAINTAINER="maintainer@slitaz.org"
+LICENSE="GPL2"
+WEB_SITE="https://www.gtk.org/"
+
+DEPENDS="gdk-pixbuf-xlib"
+WANTED="gdk-pixbuf-xlib"
+
+HOST_ARCH="i486 arm"
+
+# Rules to gen a SliTaz package suitable for Tazpkg.
+genpkg_rules()
+{
+	mkdir -p $fs/usr/lib
+	cp -a $install/usr/include		$fs/usr
+	cp -a $install/usr/lib/pkgconfig	$fs/usr/lib
+}

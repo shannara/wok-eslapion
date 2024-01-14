@@ -1,0 +1,30 @@
+# SliTaz package receipt.
+
+PACKAGE="libsoup248-dev"
+VERSION="2.48.0"
+CATEGORY="x-window"
+SHORT_DESC="GNOME Soup Library (devel files)."
+MAINTAINER="pankso@slitaz.org"
+LICENSE="LGPL2"
+WANTED="libsoup248"
+WEB_SITE="http://live.gnome.org/LibSoup/"
+HOST_ARCH="i486 arm"
+
+DEPENDS="libsoup248 libsoup248-gnome libxml2-dev gnutls-dev glib-dev pkg-config"
+
+# Rules to gen a SliTaz package suitable for Tazpkg.
+genpkg_rules()
+{
+	mkdir -p $fs/usr/lib/libsoup248 $fs/usr/share
+
+	cp -a $install/usr/lib/libsoup248/*.*a $fs/usr/lib/libsoup248
+	cp -a $install/usr/lib/libsoup248/pkgconfig $fs/usr/lib/libsoup248
+
+	if [ -d "$install/usr/share/gir-1.0" ]; then
+		cp -a $install/usr/share/gir-1.0 $fs/usr/share
+		cp -a $install/usr/lib/libsoup248/girepository-1.0 \
+		    $fs/usr/lib/libsoup248
+	fi
+
+	cp -a $install/usr/lib/libsoup248/include $fs/usr/lib/libsoup248
+}

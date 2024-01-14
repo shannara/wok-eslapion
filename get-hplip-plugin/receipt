@@ -1,0 +1,17 @@
+# SliTaz package receipt.
+
+PACKAGE="get-hplip-plugin"
+VERSION="1.00"
+CATEGORY="non-free"
+SHORT_DESC="Get Binary plugin for HPs hplip printer driver library."
+MAINTAINER="shann@slitaz.org"
+LICENSE="BSD"
+WEB_SITE="https://hplipopensource.com/"
+
+# Rules to gen a SliTaz package suitable for Tazpkg.
+genpkg_rules()
+{
+	mkdir -p $fs/usr/bin
+	install -o root -g root -m755 \
+		stuff/get-hplip-plugin   $fs/usr/bin
+}

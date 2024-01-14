@@ -1,7 +1,7 @@
 # SliTaz package receipt.
 
 PACKAGE="gtk+-dev"
-VERSION="2.24.32"
+VERSION="2.24.33"
 CATEGORY="development"
 SHORT_DESC="The GIMP Toolkit - development files."
 MAINTAINER="pankso@slitaz.org"
@@ -28,4 +28,7 @@ genpkg_rules()
 	cp -a $install/usr/include		$fs/usr
 	cp -a $install/usr/share/gir-1.0	$fs/usr/share
 	cp -a $install/usr/share/aclocal	$fs/usr/share
+
+        # Ensure remove .la files
+        find $fs -name "*.la" -delete
 }

@@ -1,7 +1,8 @@
 # SliTaz package receipt.
 
 PACKAGE="xorg-randrproto"
-VERSION="1.5.0"
+VERSION="1.6.0"
+RVERSION="1.5.0"
 CATEGORY="development"
 SHORT_DESC="Randr extension headers."
 MAINTAINER="pankso@slitaz.org"
@@ -9,7 +10,7 @@ LICENSE="other"
 WEB_SITE="https://www.x.org/wiki/"
 
 SOURCE="randrproto"
-TARBALL="$SOURCE-$VERSION.tar.bz2"
+TARBALL="$SOURCE-$RVERSION.tar.bz2"
 WGET_URL="$XORG_MIRROR/proto/$TARBALL"
 
 DEPENDS="pkg-config xorg-renderproto"
@@ -26,6 +27,10 @@ current_version()
 # Rules to configure and make the package.
 compile_rules()
 {
+	# Patch to bump 1.6.0
+	# see https://build.opensuse.org/package/show/openSUSE:Leap:15.4/randrproto
+	patch -p1 < $stuff/randrproto-2018.4.patch
+	
 	./configure			\
 		--sysconfdir=/etc	\
 		--localstatedir=/var	\

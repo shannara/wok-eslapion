@@ -1,0 +1,24 @@
+# SliTaz package receipt.
+
+PACKAGE="libhandy-dev"
+VERSION="1.6.4"
+CATEGORY="development"
+SHORT_DESC="Library with GTK widgets for mobile phones - development files."
+MAINTAINER="maintainer@slitaz.org"
+LICENSE="LGPL2.1"
+WEB_SITE="https://gitlab.gnome.org/GNOME/libhandy"
+
+DEPENDS="libhandy"
+WANTED="libhandy"
+
+# Rules to gen a SliTaz package suitable for Tazpkg.
+genpkg_rules()
+{
+        mkdir -p $fs/usr/lib
+        mkdir -p $fs/usr/share
+
+        cp -a $install/usr/lib/pkgconfig        $fs/usr/lib
+        cp -a $install/usr/lib/girepository-1.0 $fs/usr/lib
+        cp -a $install/usr/share/gir-1.0        $fs/usr/share
+        cp -a $install/usr/include              $fs/usr
+}

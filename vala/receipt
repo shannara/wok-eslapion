@@ -1,7 +1,7 @@
 # SliTaz package receipt.
 
 PACKAGE="vala"
-VERSION="0.36.4"
+VERSION="0.54.6"
 CATEGORY="development"
 SHORT_DESC="Compiler for the GObject type system"
 MAINTAINER="mimas@slitaz.org"
@@ -13,7 +13,8 @@ TAGS="compiler"
 HOST_ARCH="i486 arm"
 
 DEPENDS="glib"
-BUILD_DEPENDS="flex bison glib-dev pkg-config"
+BUILD_DEPENDS="automake autoconf libtool flex bison \
+glib-dev pkg-config"
 
 current_version()
 {
@@ -24,7 +25,23 @@ current_version()
 # Rules to configure and make the package.
 compile_rules()
 {
-	./configure $CONFIGURE_ARGS &&
+	# Patch to avoid graphviz dep
+	# See vala.SlackBuild
+	# thanks openembedded team and Pat :)
+	patch -p1 < $stuff/disable-graphviz.patch
+	patch -p1 < $stuff//no.gvc-compat.c.diff
+
+	autoreconf -vif 
+
+	# Hack to build vala himself
+	# Thanks Pat again ;)
+	PATH=$(pwd)/compiler:$PATH
+
+	./configure \
+	    --prefix=/usr \
+	    --libdir=/usr/lib \
+	    --disable-graphviz \
+	$CONFIGURE_ARGS &&
 	make && make install
 }
 
@@ -34,8 +51,12 @@ genpkg_rules()
 	mkdir -p $fs/usr/lib $fs/usr/share
 	cp -a $install/usr/bin $fs/usr
 	cp -a $install/usr/lib/*.so* $fs/usr/lib
+	cp -a $install/usr/lib/vala* $fs/usr/lib
 	cp -a $install/usr/lib/pkgconfig $fs/usr/lib
 	cp -a $install/usr/include $fs/usr
 	cp -a $install/usr/share/vala* $fs/usr/share
 	cp -a $install/usr/share/aclocal $fs/usr/share
+
+        # Ensure remove .la files
+        find $fs -name "*.la" -delete
 }

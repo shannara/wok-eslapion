@@ -33,11 +33,11 @@ compile_rules()
 
 	case "$ARCH" in
 		(i?86)
-			export LDFLAGS="$LDFLAGS -Wl,--copy-dt-needed-entries -lpng12"
+			export LDFLAGS="$LDFLAGS -Wl,--copy-dt-needed-entries"
 			./configure		\
 				--cpu=$ARCH	\
 				--prefix=/usr	\
-				intl nogif nojp2
+				intl nogif nojp2 gtk2
 			;;
 		(arm*)
 			# we need: arm-slitaz-linux-gnueabi-pkg-config

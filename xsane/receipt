@@ -22,6 +22,14 @@ current_version()
 # Rules to configure and make the package.
 compile_rules()
 {
+	# Patch from archlinux
+	# see https://gitlab.archlinux.org/archlinux/packaging/packages/xsane
+	patch -p1 < $stuff/xsane-0.995-xdg-open.patch
+	sed -i -e 's:png_ptr->jmpbuf:png_jmpbuf(png_ptr):' src/xsane-save.c
+	patch -p1 < $stuff/0165-xsane-0.999-lcms2.patch
+	patch -p1 < $stuff/0001-lcms2_configure.patch
+	patch -Np1 < $stuff/xsane-preview-selection.patch
+
 	./configure \
 		--prefix=/usr \
 		--mandir=/usr/share/man \

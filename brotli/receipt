@@ -23,15 +23,19 @@ current_version()
 # Rules to configure and make the package.
 compile_rules()
 {
-	cmake .
-	make
+	mkdir build && cd build
+	cmake \
+	    -DCMAKE_BUILD_TYPE=Release \
+	    -DCMAKE_INSTALL_PREFIX=/usr \
+	.. &&
+	make && make install
 }
 
 # Rules to gen a SliTaz package suitable for Tazpkg.
 genpkg_rules()
 {
 	mkdir -p $fs/usr/bin $fs/usr/lib
-	cp -a $src/brotli $fs/usr/bin/
+	cp -a $install/usr/bin/brotli $fs/usr/bin/
 	ln -s brotli $fs/usr/bin/bro
-	cp -a $src/*.so* $fs/usr/lib
+	cp -a $install/usr/lib/*.so* $fs/usr/lib
 }

@@ -30,6 +30,10 @@ compile_rules()
 	sed -i 's|dir/po/\*\.po|& 2>/dev/null|' configure
 	patch -p1 -i $stuff/icon.patch
 
+	# Fix build with new stack 
+	# see https://aur.archlinux.org/cgit/aur.git/tree/PKGBUILD?h=beaver
+	CFLAGS="$CFLAGS -fgnu89-inline -fcommon"
+
 	./configure $CONFIGURE_ARGS && make && make install
 }
 

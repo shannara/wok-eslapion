@@ -1,7 +1,7 @@
 # SliTaz package receipt.
 
 PACKAGE="xxhash-lib"
-VERSION="0.8.0"
+VERSION="0.8.1"
 CATEGORY="libs"
 SHORT_DESC="Extremely fast non-cryptographic hash algorithm, library files."
 MAINTAINER="pascal.bellard@slitaz.org"

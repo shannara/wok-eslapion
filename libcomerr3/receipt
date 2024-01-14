@@ -1,7 +1,7 @@
 # SliTaz package receipt.
 
 PACKAGE="libcomerr3"
-VERSION="1.18"
+VERSION="1.19.4"
 CATEGORY="security"
 SHORT_DESC="The libcomerr v3 library files."
 MAINTAINER="erjo@slitaz.org"
@@ -10,7 +10,6 @@ WEB_SITE="https://web.mit.edu/kerberos/"
 WANTED="krb5"
 
 DEPENDS="libkrb5support"
-PROVIDE="libcomerr"
 
 # Rules to gen a SliTaz package suitable for Tazpkg.
 genpkg_rules()

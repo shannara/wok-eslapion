@@ -35,6 +35,10 @@ current_version()
 #
 genpkg_rules()
 {
+	cd $src
+	# Thanks Rantanplan, fix mhwaveedit tempdir path
+	patch -p1 < $stuff/fix-mhwaveedit-tempdir-path.patch
+
 	cp -a $src/etc $fs
 	cp -a $src/usr $fs
 	cp -a $src/init $fs

@@ -1,0 +1,22 @@
+--- a/Makefile
++++ b/Makefile
+@@ -12,13 +12,17 @@
+ 
+ all:
+ 	$(CC) src/tazweb.c -o $(PACKAGE) $(CFLAGS) \
+-		`pkg-config --cflags --libs gtk+-2.0 webkit-1.0`
++		`pkg-config --cflags --libs gtk+-2.0 webkit-1.0w` \
++	-I/usr/lib/libsoup248/include/libsoup-2.4 \
++	-L/usr/lib/libsoup248 -lsoup-2.4
+ 	@du -sh $(PACKAGE)
+ 
+ # Next generation
+ ng:
+ 	$(CC) src/tazweb-ng.c -o $(PACKAGE)-ng $(CFLAGS) \
+-		`pkg-config --cflags --libs gtk+-2.0 webkit-1.0`
++		`pkg-config --cflags --libs gtk+-2.0 webkit-1.0w` \
++	-I/usr/lib/libsoup248/include/libsoup-2.4 \        
++	-L/usr/lib/libsoup248 -lsoup-2.4
+ 	@du -sh $(PACKAGE)-ng
+ 	
+ qt:

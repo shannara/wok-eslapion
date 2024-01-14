@@ -1,7 +1,7 @@
 # SliTaz package receipt.
 
 PACKAGE="pycairo-dev"
-VERSION="1.18.2"
+VERSION="1.20.1"
 CATEGORY="development"
 SHORT_DESC="Python bindings for the cairo graphics library - development files."
 MAINTAINER="erjo@slitaz.org"

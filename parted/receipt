@@ -26,6 +26,9 @@ current_version()
 # Rules to configure and make the package.
 compile_rules()
 {
+	# Patch to be build with glibc 2.28
+	patch -p1 < $stuff/build_with_glibc-2.28.patch
+
 	patch -p1 < $stuff/device_mapper.u
 	grep -qs 'define u8' libparted/arch/linux.c ||
 	sed -i 's|#include <scsi/scsi.h>|#define u8 __u8\n&|' \

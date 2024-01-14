@@ -38,4 +38,7 @@ genpkg_rules()
 	cp -a $install/usr/lib $fs/usr
 	cp -a $install/usr/bin $fs/usr
 	cp -a $install/usr/include $fs/usr
+
+        # Ensure remove .la files
+        find $fs -name "*.la" -delete
 }

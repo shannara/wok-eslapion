@@ -1,7 +1,7 @@
 # SliTaz package receipt.
 
 PACKAGE="libsecret"
-VERSION="0.18.5"
+VERSION="0.20.4"
 SERIES="${VERSION%.*}"	# first two numbers from version
 SHORT_DESC="GObject based library for accessing the Secret Service API"
 MAINTAINER="devl547@gmail.com"
@@ -25,6 +25,7 @@ current_version()
 compile_rules()
 {
 	./configure \
+		--enable-introspection \
 		--disable-manpages \
 		$CONFIGURE_ARGS &&
 	make && make install

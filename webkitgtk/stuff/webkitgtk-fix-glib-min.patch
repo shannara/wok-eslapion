@@ -1,0 +1,10 @@
+--- a/Source/WTF/wtf/Platform.h
++++ b/Source/WTF/wtf/Platform.h
+@@ -479,6 +479,7 @@
+ #define WTF_USE_HARFBUZZ 1
+ #define WTF_USE_SOUP 1
+ #define WTF_USE_WEBP 1
++#define GLIB_VERSION_MIN_REQUIRED GLIB_VERSION_2_36
+ #define ENABLE_GLOBAL_FASTMALLOC_NEW 0
+ #endif
+ 

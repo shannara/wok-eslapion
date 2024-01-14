@@ -1,0 +1,16 @@
+# Slitaz package receipt.
+
+PACKAGE="gcr-ui"
+VERSION="3.40.0"
+CATEGORY="security"
+SHORT_DESC="Displaying certificates and access key stores UI file"
+MAINTAINER="devel@slitaz.org"
+LICENSE="GPL2"
+WEB_SITE="https://developer.gnome.org/gcr/"
+WANTED="gcr"
+
+genpkg_rules()
+{
+	mkdir -p $fs/usr/lib
+	cp -a $install/usr/lib/libgcr-ui*.so* $fs/usr/lib
+}

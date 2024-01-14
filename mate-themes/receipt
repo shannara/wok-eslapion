@@ -1,7 +1,7 @@
 # SliTaz package receipt.
 
 PACKAGE="mate-themes"
-VERSION="1.9.0"
+VERSION="3.22.24"
 CATEGORY="customization"
 LICENSE="GPL"
 SHORT_DESC="MATE's default themes."

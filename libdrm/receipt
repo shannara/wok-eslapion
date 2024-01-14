@@ -1,19 +1,19 @@
 # SliTaz package receipt.
 
 PACKAGE="libdrm"
-VERSION="2.4.100"
+VERSION="2.4.109"
 CATEGORY="x-window"
 SHORT_DESC="Freedesktop DRM Library."
 MAINTAINER="pankso@slitaz.org"
 LICENSE="MIT"
 WEB_SITE="https://dri.freedesktop.org/"
 
-TARBALL="$PACKAGE-$VERSION.tar.bz2"
+TARBALL="$PACKAGE-$VERSION.tar.xz"
 WGET_URL="$WEB_SITE/$PACKAGE/$TARBALL"
 
 DEPENDS="glibc-base linux-drm udev xorg-libpciaccess"
 BUILD_DEPENDS="gc-dev libpthread-stubs-dev pkg-config \
-	udev-dev xorg-libpciaccess-dev"
+	udev-dev xorg-libpciaccess-dev meson"
 	#xorg-dev xorg-dev-proto
 
 HOST_ARCH="i486 arm"
@@ -27,15 +27,19 @@ current_version()
 # Rules to configure and make the package.
 compile_rules()
 {
-	./configure					\
-		--enable-intel				\
-		--enable-nouveau-experimental-api	\
-		--enable-radeon				\
-		--enable-udev				\
-		--enable-vmwgfx-experimental-api	\
-		$CONFIGURE_ARGS &&
-	make -j 1 &&
-	make install
+
+        mkdir mbuild && cd mbuild
+        meson setup \
+            --prefix=/usr \
+            --libdir=lib \
+            --bindir=/usr/bin \
+            --sbindir=/usr/sbin \
+            --buildtype=release \
+	-Dudev=true \
+        ..
+
+        ninja build
+        DESTDIR=$install ninja install
 }
 
 # Rules to gen a SliTaz package suitable for Tazpkg.

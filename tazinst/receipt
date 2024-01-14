@@ -26,6 +26,9 @@ current_version()
 # Rules to configure and make the package.
 compile_rules()
 {
+        # Thanks Rantanplan, fix mhwaveedit tempdir path
+        patch -p1 < $stuff/fix-mhwaveedit-tempdir-path.patch
+
 	make &&
 	make DESTDIR=$DESTDIR VERSION=$VERSION install
 }

@@ -1,7 +1,7 @@
 # SliTaz package receipt.
 
 PACKAGE="harfbuzz-dev"
-VERSION="2.8.1"
+VERSION="3.2.0"
 CATEGORY="development"
 SHORT_DESC="Harfbuzz development files."
 MAINTAINER="pankso@slitaz.org"
@@ -17,5 +17,7 @@ HOST_ARCH="i486 arm"
 # Rules to gen a SliTaz package suitable for Tazpkg.
 genpkg_rules()
 {
+	mkdir -p $fs/usr/share
 	cook_copy_files *.h *.pc
+	cp -a $install/usr/share/gir-1.0 $fs/usr/share
 }

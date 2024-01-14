@@ -1,7 +1,7 @@
 # SliTaz package receipt.
 
 PACKAGE="cups-filters"
-VERSION="1.0.71"
+VERSION="1.28.17"
 CATEGORY="system-tools"
 SHORT_DESC="OpenPrinting CUPS Filters"
 MAINTAINER="mojo@slitaz.org"
@@ -9,13 +9,13 @@ LICENSE="GPL"
 WEB_SITE="https://wiki.linuxfoundation.org/openprinting/cups-filters"
 
 TARBALL="$PACKAGE-$VERSION.tar.xz"
-WGET_URL="https://www.openprinting.org/download/cups-filters/$TARBALL"
+WGET_URL="https://github.com/OpenPrinting/$PACKAGE/releases/download/$VERSION/$TARBALL"
 EXTRA_SOURCE_FILES="$PACKAGE-7371.u"
 WGET_URL2="https://mirror.slitaz.org/sources/packages-cooking/c/cups-filters-7371.u"
 
-DEPENDS="lcms poppler qpdf ghostscript gutenprint glib"
-BUILD_DEPENDS="ijs-dev libpng-dev lcms-dev poppler-dev qpdf-dev dbus-dev \
-cups-dev gmp-dev zlib-dev jpeg-dev tiff-dev freetype-dev fontconfig-dev"
+DEPENDS="lcms poppler qpdf ghostscript gutenprint glib libexif"
+BUILD_DEPENDS="ijs-dev libpng-dev lcms-dev poppler-dev qpdf-dev dbus-dev libexif-dev \
+cups-dev gmp-dev zlib-dev jpeg-dev tiff-dev freetype-dev fontconfig-dev liblouis-dev"
 
 # What is the latest version available today?
 current_version()
@@ -45,6 +45,8 @@ compile_rules()
 		LIBQPDF_CFLAGS="-D QPDF_NO_QPDF_STRING"	\
 		--prefix=/usr				\
 		--sysconfdir=/etc			\
+		--disable-avahi				\
+		--disable-mutool			\
 		$CONFIGURE_ARGS &&
 	make &&
 	make install

@@ -1,0 +1,11 @@
+--- a/tazpanel
++++ b/tazpanel
+@@ -88,7 +88,7 @@
+ 		echo "$url"
+ 
+ 		case "$BROWSER" in
+-			tazweb) tazweb --notoolbar "$url" & ;;
++			tazweb) tazweb-legacy --notoolbar "$url" & ;;
+ 			midori) midori "--app=$url" & ;;
+ 			*) $BROWSER "$url" & ;;
+ 		esac ;;

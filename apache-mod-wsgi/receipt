@@ -13,7 +13,8 @@ TARBALL="$PACKAGE-$VERSION.tar.gz"
 WGET_URL="$WEB_SITE/archive/$VERSION.tar.gz"
 
 DEPENDS="apache python"
-BUILD_DEPENDS="acl acl-dev apache apache-dev apr-dev apr-util-dev python-dev sed"
+BUILD_DEPENDS="acl acl-dev apache apache-dev apr-dev \
+apr-util-dev python-dev sed"
 
 current_version()
 {

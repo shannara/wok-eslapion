@@ -1,0 +1,47 @@
+# SliTaz package receipt.
+
+PACKAGE="sip3"
+VERSION="4.19.25"
+CATEGORY="development"
+SHORT_DESC="C/C++ Bindings Generator for Python v3."
+MAINTAINER="allan316@gmail.com"
+LICENSE="GPL2 GPL3"
+WEB_SITE="https://www.riverbankcomputing.com/software/sip/intro"
+REPOLOGY="python:sip"
+
+TARBALL="sip-$VERSION.tar.gz"
+#WGET_URL="$SF_MIRROR/pyqt/$TARBALL"
+WGET_URL="https://www.riverbankcomputing.com/static/Downloads/sip/$VERSION/$TARBALL"
+
+DEPENDS="gcc-lib-base python3"
+BUILD_DEPENDS="python3-dev"
+
+# What is the latest version available today?
+current_version()
+{
+	wget -O - $WEB_SITE 2>/dev/null | \
+	sed '/SIP/!d;/eleased/!d;s|.*SIP v||;s| .*||;q'
+}
+
+# Rules to configure and make the package.
+compile_rules()
+{
+	python3 configure.py &&
+	make &&
+	make install DESTDIR=$DESTDIR
+
+        # SIP module
+	make clean
+        python3 configure.py \
+          --sip-module PyQt4.sip \
+          --no-tools &&
+        make &&
+        make install DESTDIR=$DESTDIR
+}
+
+# Rules to gen a SliTaz package suitable for Tazpkg.
+genpkg_rules()
+{
+	cook_copy_folders	bin
+	cook_copy_folders	lib
+}

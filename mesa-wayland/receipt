@@ -1,77 +1,81 @@
 # SliTaz package receipt.
 
 PACKAGE="mesa-wayland"
-VERSION="9.2.5"
+VERSION="21.3.5"
 CATEGORY="x-window"
 SHORT_DESC="3D Graphics Library that is an open-source implementaton of OpenGL."
 MAINTAINER="pascal.bellard@slitaz.org"
 LICENSE="MIT"
+SOURCE="mesa"
+TARBALL="$SOURCE-$VERSION.tar.xz"
 WEB_SITE="https://www.mesa3d.org/"
+WGET_URL="https://archive.mesa3d.org/$TARBALL"
+PROVIDE="mesa"
 
-SOURCE="Mesa"
-TARBALL="${SOURCE}Lib-$VERSION.tar.bz2"
-WGET_URL="ftp://ftp.freedesktop.org/pub/mesa/older-versions/${VERSION%%.*}.x/$VERSION/$TARBALL"
+DEPENDS="expat libdrm xorg-libXdamage xorg-libXxf86vm xorg-libXt \
+xorg-libxshmfence udev libvdpau wayland" #libpthread-stubs
 
-# Have Wayland support by default ?
-PROVIDE="libegl-mesa libgl libglw-mesa"
-
-SUGGESTED="nvidia"
-DEPENDS="expat libdrm udev wayland xorg-libXdamage xorg-libXt xorg-libXxf86vm"
-BUILD_DEPENDS="expat-dev lesstif-dev libdrm-dev libxml2-python pkg-config 
-	udev-dev wayland-dev xorg-dri2proto xorg-glproto \
-	xorg-libXdamage-dev xorg-libXt-dev xorg-libXxf86vm-dev xorg-server-dev"
-
-#HOST_ARCH="arm i486"
-
-# Use some build system tools
-case "$ARCH" in
-	i?86) 
-		BUILD_DEPENDS="$BUILD_DEPENDS autoconf automake file libdrm-nouveau 
-		libpthread-stubs-dev libtool llvm talloc xorg-imake xorg-makedepend" ;;
-esac
+BUILD_DEPENDS="expat-dev libdrm-dev xorg-libXdamage-dev pkg-config \
+xorg-libXxf86vm-dev xorg-libXt-dev xorg-libXvMC-dev xorg-libXv-dev \
+xorg-dri2proto xorg-glproto talloc xorg-makedepend lesstif-dev \
+libxml2-python xorg-imake xorg-libxshmfence-dev udev-dev file \
+xorg-libpciaccess-dev libtool llvm meson054 python3-mako libvdpau-dev \
+elfutils-dev wayland-dev wayland-protocols"
+# libpthread-stubs-dev llvm  xorg-dri3proto xorg-presentproto
+# --with-gallium-drivers= \
 
 # What is the latest version available today?
 current_version()
 {
-	wget -O - 'https://gitlab.freedesktop.org/mesa/mesa/-/tags?sort=updated_desc' 2>/dev/null | \
+	wget -O - 'https://gitlab.freedesktop.org/mesa/mesa/-/tags?sort=updated_desc&search=mesa-7' 2>/dev/null | \
 	sed '/item-title/!d;/-rc/d;s|.*">[a-z-]*||;s|<.*||;q'
 }
 
 # Rules to configure and make the package.
 compile_rules()
 {
-	find . -name 'nouveau*.h' | \
-		xargs sed -i 's|libdrm/nouveau.h|libdrm/nouveau/nouveau.h|'
+	DRI_DRIVERS="i915,i965,r100,r200,nouveau"
+	GALLIUM_DRIVERS="nouveau,r300,r600,svga,radeonsi,swrast"
 
-	./autogen.sh						\
-		--prefix=/usr					\
-		--sysconfdir=/etc/X11/${PACKAGE}		\
-		--enable-gles2					\
-		--disable-gallium-egl				\
-		--with-egl-platforms=x11,wayland,drm		\
-		--enable-gbm					\
-		--enable-shared-glapi				\
-		--with-gallium-drivers=r300,r600,swrast,nouveau	\
-		$CONFIGURE_ARGS &&
-	make $MAKEFLAGS &&
-	make install
+
+	# Use meson 0.54, issue with meson 0.62
+	# see https://gitlab.freedesktop.org/mesa/mesa/-/issues/5576
+
+	# Disable vulkan drivers, seem issue with i486
+	# see https://bugs.freedesktop.org/show_bug.cgi?id=93089
+	VULKAN_DRIVERS=""
+
+	meson _build \
+            --prefix=/usr \
+            --libdir=lib \
+            --bindir=/usr/bin \
+            --sbindir=/usr/sbin \
+            --buildtype=release \
+	-Dplatforms=x11,wayland \
+	-Ddri-drivers=$DRI_DRIVERS \
+	-Dgallium-drivers=$GALLIUM_DRIVERS \
+	-Dvulkan-drivers=$VULKAN_DRIVERS \
+	-Dvulkan-layers=device-select \
+	-Dglvnd=false \
+	-Dllvm=enabled \
+	-Dshared-llvm=enabled \
+	-Dshared-glapi=enabled \
+	-Degl=enabled \
+	-Dgles1=enabled \
+	-Dgles2=enabled \
+	-Dopengl=true \
+	-Dglx=dri \
+	-Dstrip=true
+
+	ninja -C _build
+	DESTDIR=$install ninja -C _build install
 }
-
+        
 # Rules to gen a SliTaz package suitable for Tazpkg.
 genpkg_rules()
 {
-	mkdir -p $fs/usr/lib/dri
-
-	cp -a $install/etc			$fs
-	cp -a $install/usr/lib/*.so*		$fs/usr/lib
-	cp -a $install/usr/lib/dri/*.so*	$fs/usr/lib/dri
-
-	# libGLU is included in the package libglu-mesa
-	#rm -r -f $fs/usr/lib/libGLU*
-
-	#libGLw is included in the package libglw-mesa
-	#rm -r -f $fs/usr/lib/libGLw*
-
-	#libEGL is included in the package libegl-mesa
-	#rm -r -f $fs/usr/lib/libEGL*
+        mkdir -p $fs/usr/lib
+        cp -a $install/usr/lib/*.so*    $fs/usr/lib
+        cp -a $install/usr/include              $fs/usr
+        cp -a $install/usr/lib/pkgconfig        $fs/usr/lib
 }

@@ -10,11 +10,11 @@ TARBALL="$PACKAGE-$VERSION.tar.bz2"
 WEB_SITE="http://www.pygtk.org/"
 WGET_URL="$GNOME_MIRROR/$PACKAGE/${VERSION%.*}/$TARBALL"
 
-DEPENDS="python pycairo pygobject expat gtk+ libglade libxml2 xorg-libX11 \
+DEPENDS="python pycairo118 pygobject expat gtk+ libglade libxml2 xorg-libX11 \
 xorg-libXau xorg-libXcomposite xorg-libXcursor xorg-libXdmcp xorg-libXext \
 xorg-libXfixes xorg-libXinerama xorg-libXrandr xorg-libXrender \
 xorg-libXdamage libffi python-numpy"
-BUILD_DEPENDS="python-dev pycairo-dev pygobject-dev expat-dev gtk+-dev \
+BUILD_DEPENDS="python-dev pycairo118-dev pygobject-dev expat-dev gtk+-dev \
 libglade-dev libxml2-dev libffi-dev python-numpy"
 
 current_version()
@@ -28,6 +28,9 @@ compile_rules()
 {
 	#https://bugzilla.gnome.org/show_bug.cgi?id=623965
 	patch -Np1 -i $stuff/python27.patch
+	# Thanks Pat, fix build with recent pango
+	patch -p1 < $stuff/pygtk-fix-pango-object-leaks.patch
+	patch -p1 < $stuff/pygtk-Drop-the-PangoFont-find_shaper-virtual-method.patch
 	./configure --disable-docs $CONFIGURE_ARGS &&
 	make $MAKEFLAGS && make install
 }
@@ -38,4 +41,7 @@ genpkg_rules()
 	PYTHON_LIB=python$(grep ^VERSION= $WOK/python/receipt | sed 's/.*"\(...\).*/\1/')
 	mkdir -p $fs/usr/lib
 	cp -a $install/usr/lib/$PYTHON_LIB $fs/usr/lib
+
+	# Ensure remove .la files
+	find $fs -name "*.la" -delete
 }

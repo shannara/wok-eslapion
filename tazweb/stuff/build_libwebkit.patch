@@ -1,0 +1,23 @@
+--- Makefile.orig
++++ Makefile
+@@ -12,13 +12,18 @@
+ 
+ all:
+ 	$(CC) src/tazweb.c -o $(PACKAGE) $(CFLAGS) \
+-		`pkg-config --cflags --libs gtk+-2.0 webkit-1.0`
++		`pkg-config --cflags --libs gtk+-2.0` \
++	-I/usr/include/webkitgtk-1.0 \
++	-L/usr/lib -lwebkitgtk-1.0
+ 	@du -sh $(PACKAGE)
+ 
+ # Next generation
+ ng:
+ 	$(CC) src/tazweb-ng.c -o $(PACKAGE)-ng $(CFLAGS) \
+-		`pkg-config --cflags --libs gtk+-2.0 webkit-1.0`
++		`pkg-config --cflags --libs gtk+-2.0` \
++	-I/usr/include/webkitgtk-1.0 \
++	-L/usr/lib -lwebkitgtk-1.0
++
+ 	@du -sh $(PACKAGE)-ng
+ 	
+ qt:

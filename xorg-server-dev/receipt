@@ -1,7 +1,7 @@
 # SliTaz package receipt.
 
 PACKAGE="xorg-server-dev"
-VERSION="1.12.4"
+VERSION="1.20.14"
 CATEGORY="development"
 SHORT_DESC="Xorg server devel files needed to build drivers."
 MAINTAINER="pankso@slitaz.org"
@@ -16,7 +16,7 @@ xorg-dri2proto xorg-xextproto xorg-xproto xorg-fontsproto xorg-inputproto \
 xorg-kbproto xorg-randrproto xorg-renderproto xorg-videoproto \
 xorg-compositeproto xorg-recordproto xorg-scrnsaverproto xorg-xf86dgaproto \
 xorg-fontcacheproto xorg-printproto xorg-resourceproto xorg-xineramaproto \
-xorg-xf86bigfontproto xorg-xf86miscproto xorg-trapproto"
+xorg-xf86bigfontproto xorg-xf86miscproto xorg-trapproto xorg-presentproto"
 
 # Use devel files from ARCH default Xserver
 case "$ARCH" in

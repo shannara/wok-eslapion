@@ -1,7 +1,7 @@
 # SliTaz package receipt.
 
 PACKAGE="ffmpeg"
-VERSION="4.2.2"
+VERSION="4.4.1"
 CATEGORY="multimedia"
 TAGS="audio video convert stream"
 SHORT_DESC="Record, convert and stream audio and video."
@@ -13,7 +13,7 @@ TARBALL="$PACKAGE-$VERSION.tar.bz2"
 WGET_URL="${WEB_SITE}releases/$TARBALL"
 
 SUGGESTED="ffplay"
-DEPENDS="alsa-lib bzip2 gnutls harfbuzz lame libsdl2 libtasn1 libvorbis \
+DEPENDS="alsa-lib bzip2 libgnutls harfbuzz lame libsdl2 libtasn1 libvorbis \
 	libvpx nettle opus pcre rtmpdump x264 x265 xorg-libXau \
 	xorg-libXdmcp zlib"
 BUILD_DEPENDS="bzip2-dev coreutils-file-format coreutils-file-special \
@@ -66,6 +66,7 @@ compile_rules()
 		--enable-libx265	\
 		--enable-avresample	\
 		--enable-gnutls		\
+		--extra-libs="-latomic " \
 		${ARCH_ARGS} &&
 	make &&
 	make install

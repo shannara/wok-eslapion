@@ -1,7 +1,7 @@
 # SliTaz package receipt.
 
 PACKAGE="glibmm"
-VERSION="2.40.0"
+VERSION="2.64.5"
 CATEGORY="x-window"
 SHORT_DESC="C++ interface for the popular GUI library GTK+."
 MAINTAINER="pankso@slitaz.org"
@@ -11,7 +11,7 @@ WEB_SITE="https://www.gtkmm.org/"
 WGET_URL="$GNOME_MIRROR/$PACKAGE/${VERSION%.*}/$TARBALL"
 
 DEPENDS="glib libsigc++ gcc-lib-base glibc-base libffi pcre"
-BUILD_DEPENDS="glib-dev libsigc++-dev"
+BUILD_DEPENDS="glib-dev libsigc++-dev meson"
 
 current_version()
 {
@@ -21,10 +21,18 @@ current_version()
 # Rules to configure and make the package.
 compile_rules()
 {
-	find . -name '*.[ch]*' | xargs sed -i 's|<glib/.*h|<glib.h|'
-	sed 's/return gobject_;/return \&gobject_;/' -i glib/glibmm/threads.h
-	./configure $CONFIGURE_ARGS && 
-	make && make install
+	#find . -name '*.[ch]*' | xargs sed -i 's|<glib/.*h|<glib.h|'
+	#sed 's/return gobject_;/return \&gobject_;/' -i glib/glibmm/threads.h
+
+        meson build \
+            --prefix=/usr \
+            --libdir=lib \
+            --bindir=/usr/bin \
+            --sbindir=/usr/sbin \
+	    --datadir=/usr/share \
+            --buildtype=release &&                                                         
+        ninja -C build &&
+        ninja -C build install
 }
 
 # Rules to gen a SliTaz package suitable for Tazpkg.

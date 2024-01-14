@@ -45,7 +45,7 @@ compile_rules()
 # Rules to gen a SliTaz package suitable for Tazpkg.
 genpkg_rules()
 {
-	mkdir -p $fs/usr/share
+	mkdir -p $fs/usr/share/pixmaps
 	mkdir -p $fs/var/www/cgi-bin
 	mkdir -p $fs/usr/share/doc/xarchiver/html
 
@@ -53,6 +53,7 @@ genpkg_rules()
 	cp -a $install/usr/lib			$fs/usr
 	cp -a $install/usr/share/applications	$fs/usr/share
 	cp -a $install/usr/share/icons		$fs/usr/share
+	cp -a $install/usr/share/pixmaps/*	$fs/usr/share/pixmaps
 
 	rm -rf					$fs/usr/share/icons/hicolor/scalable
 

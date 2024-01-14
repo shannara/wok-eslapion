@@ -12,8 +12,9 @@ WEB_SITE="http://www.slitaz.org/"
 TARBALL="$PACKAGE-$VERSION.tar.gz"
 WGET_URL="http://hg.slitaz.org/$PACKAGE/archive/$VERSION.tar.gz"
 
-DEPENDS="webkitgtk"
-BUILD_DEPENDS="glib-dev gtk+-dev libsoup-dev webkitgtk-dev libxslt-dev"
+DEPENDS="webkitgtk libsoup"
+BUILD_DEPENDS="glib-dev gtk+-dev libsoup-dev webkitgtk-dev \
+libidn-dev libxslt-dev"
 HOST_ARCH="i486 arm"
 
 current_version()
@@ -26,6 +27,7 @@ current_version()
 # Rules to configure and make the package.
 compile_rules()
 {
+	patch -p1 < $stuff/build_libwebkit.patch
 	make -j 1 &&
 	make DESTDIR=$install install
 }

@@ -40,6 +40,13 @@ compile_rules()
 {
 	# Patch for build with gcc 6
 	patch -p1 < $stuff/gcc6_build_fix.patch
+
+	# Patch for build with gcc 8
+	patch -p1 < $stuff/gcc8_build_fix.patch
+	
+	# Patch for build with glibc >= 2.25
+	patch -p1 < $stuff/glibc2.25_build_fix.patch
+
 	# Patch for build with openssl 1.1.x, thanks FreeBSD / Arch Linux
 	# see https://bugs.freebsd.org/bugzilla/show_bug.cgi?id=214691
 	# and https://aur.archlinux.org/cgit/aur.git/tree/?h=qt4

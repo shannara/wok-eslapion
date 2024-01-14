@@ -1,7 +1,7 @@
 # SliTaz package receipt.
 
 PACKAGE="xorg-libXfont2"
-VERSION="2.0.4"
+VERSION="2.0.5"
 CATEGORY="x-window"
 SHORT_DESC="X font Library."
 MAINTAINER="maintainer@slitaz.org"

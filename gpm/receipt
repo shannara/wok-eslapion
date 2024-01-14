@@ -30,6 +30,10 @@ current_version()
 compile_rules()
 {
 	cd $src
+
+	# Patch for new gcc
+	patch -p1 < $stuff/gpm.gcc7.diff
+
 	./autogen.sh
 	ln -s headers/gpm.h src		# ???
 	./configure \

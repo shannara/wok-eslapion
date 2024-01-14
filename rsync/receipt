@@ -1,7 +1,7 @@
 # SliTaz package receipt.
 
 PACKAGE="rsync"
-VERSION="3.2.4"
+VERSION="3.2.7"
 CATEGORY="network"
 TAGS="sync copy secure"
 SHORT_DESC="Utility that provides fast incremental file transfer."

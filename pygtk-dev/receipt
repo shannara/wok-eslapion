@@ -21,5 +21,7 @@ genpkg_rules()
 	cp -a $install/usr/bin $fs/usr
 	cp -a $install/usr/share/pygtk $fs/usr/share
 	chmod +x $fs/usr/bin/*
-}
 
+        # Ensure remove .la files
+        find $fs -name "*.la" -delete
+}

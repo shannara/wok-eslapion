@@ -1,7 +1,7 @@
 # SliTaz package receipt.
 
 PACKAGE="python3"
-VERSION="3.8.3"
+VERSION="3.9.10"
 CATEGORY="development"
 SHORT_DESC="The Python 3 programming language."
 MAINTAINER="shann@slitaz.org"
@@ -78,7 +78,7 @@ EOT
                 --without-ensurepip \
                 --build=${HOST_SYSTEM} \
                 --host=${HOST_SYSTEM} &&
-                make &&    make DESTDIR=$DESTDIR install ;;
+                make && make DESTDIR=$DESTDIR install ;;
     esac
 
 #    chmod 755 $install/usr/lib/libpython${VERSION%.*}m.so
@@ -101,7 +101,7 @@ genpkg_rules()
     rm -f $fs/usr/bin/*-config
     # Split IDLE with TK dep
     rm -f $fs/usr/bin/idle*
-    rm -rf $fs/usr/lib/python3.8/idlelib
+    rm -rf $fs/usr/lib/python3.9/idlelib
 }
 
 # Post install commands for Tazpkg.       

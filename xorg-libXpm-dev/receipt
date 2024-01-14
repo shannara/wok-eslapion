@@ -1,7 +1,7 @@
 # SliTaz package receipt.
 
 PACKAGE="xorg-libXpm-dev"
-VERSION="3.5.13"
+VERSION="3.5.17"
 CATEGORY="development"
 SHORT_DESC="Development files for libXpm."
 MAINTAINER="pankso@slitaz.org"

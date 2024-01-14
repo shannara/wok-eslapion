@@ -1,7 +1,7 @@
 # SliTaz PACKAGE receipt.
 
 PACKAGE="qupzilla"
-VERSION="1.8.5"
+VERSION="1.8.9"
 CATEGORY="network"
 SHORT_DESC="QupZilla - QtWebKit browser"
 MAINTAINER="claudinei@slitaz.org"
@@ -26,6 +26,10 @@ current_version()
 # Rules to configure and make the PACKAGE.
 compile_rules()
 {
+	# Patch to support openssl 1.1.x                       
+	# see https://github.com/QupZilla/qupzilla/pull/2325
+	patch -p1 < $stuff/openssl-1.1-support.patch
+
 	qmake QupZilla.pro &&
 	make &&
 	make INSTALL_ROOT=$install install

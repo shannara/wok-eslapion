@@ -47,6 +47,8 @@ compile_rules()
 	grep -qs 'define u8' hald/linux/probing/linux_dvd_rw_utils.c ||
 	sed -i 's|#include <scsi/scsi.h>|#define u8 __u8\n&|' \
 		hald/linux/probing/linux_dvd_rw_utils.c
+	# Patch to be build with glibc 2.28
+	patch -p1 < $stuff/glibc-2.28-build.patch
 	./configure \
 		--prefix=/usr \
 		--libexecdir=/usr/lib/hal \

@@ -13,8 +13,8 @@ TARBALL="$SOURCE-$VERSION.tar.xz"
 WGET_URL="$GNU_MIRROR/$SOURCE/$TARBALL"
 PROVIDE="gdb"
 SUGGESTED="gdb-lang"
-DEPENDS="expat gcc83-lib-base glibc-dev gmp ncurses python"
-BUILD_DEPENDS="gcc83 gmp-dev ncurses-dev python-dev"
+DEPENDS="expat gcc-lib-base glibc-dev gmp ncurses python"
+BUILD_DEPENDS="gcc gmp-dev ncurses-dev python-dev"
 
 # What is the latest version available today?
 current_version()
@@ -27,8 +27,6 @@ current_version()
 compile_rules()
 {
 	./configure			\
-		CC=gcc-83		\
-		CXX=g++-83		\
 		--disable-werror	\
 		$CONFIGURE_ARGS &&
 	make $MAKEFLAGS &&

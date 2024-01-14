@@ -1,15 +1,15 @@
 # SliTaz package receipt.
 
 PACKAGE="libxml2"
-VERSION="2.9.12"
+VERSION="2.9.14"
 CATEGORY="system-tools"
 SHORT_DESC="XML C parser and toolkit."
 MAINTAINER="pankso@slitaz.org"
 LICENSE="MIT"
 WEB_SITE="http://xmlsoft.org/"
 
-TARBALL="$PACKAGE-$VERSION.tar.gz"
-WGET_URL="ftp://xmlsoft.org/libxml2/$TARBALL"
+TARBALL="$PACKAGE-$VERSION.tar.xz"
+WGET_URL="$GNOME_MIRROR/libxml2/${VERSION%.*}/$TARBALL"
 
 DEPENDS="zlib"
 BUILD_DEPENDS="autoconf automake libtool python-dev zlib-dev"

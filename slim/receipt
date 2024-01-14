@@ -60,7 +60,8 @@ compile_rules()
 		-D CMAKE_INSTALL_PREFIX=/usr		\
 		-D X11_Xmu_LIB="$LIBS/libXmu.so"	\
 		-D X11_Xft_INCLUDE_PATH=${INCL}		\
-		-D X11_Xmu_INCLUDE_PATH=${INCL} &&
+		-D X11_Xmu_INCLUDE_PATH=${INCL}		\
+	-Wno-dev &&
 	make &&
 	make install DESTDIR=$DESTDIR
 }

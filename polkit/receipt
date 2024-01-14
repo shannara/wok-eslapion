@@ -32,6 +32,7 @@ compile_rules()
 		--libexecdir=/usr/lib/polkit-1 \
 		--disable-man-pages \
 		--disable-gtk-doc \
+		--enable-introspection \
 		--with-authfw=shadow \
 		$CONFIGURE_ARGS &&
 	make && make install

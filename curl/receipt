@@ -1,7 +1,7 @@
 # SliTaz package receipt.
 
 PACKAGE="curl"
-VERSION="7.81.0"
+VERSION="8.4.0"
 CATEGORY="network"
 SHORT_DESC="Tool and libraries for transfering files with URL syntax."
 MAINTAINER="pankso@slitaz.org"

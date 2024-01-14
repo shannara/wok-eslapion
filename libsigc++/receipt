@@ -1,17 +1,17 @@
 # SliTaz package receipt.
 
 PACKAGE="libsigc++"
-VERSION="2.2.10"
+VERSION="2.10.7"
 CATEGORY="system-tools"
 SHORT_DESC="Callback Framework for C++"
 MAINTAINER="pankso@slitaz.org"
 LICENSE="LGPL2.1"
-TARBALL="$PACKAGE-$VERSION.tar.bz2"
+TARBALL="$PACKAGE-$VERSION.tar.xz"
 WEB_SITE="https://developer.gnome.org/libsigc++/"
 WGET_URL="$GNOME_MIRROR/$PACKAGE/${VERSION%.*}/$TARBALL"
 HOST_ARCH="i486 arm"
 
-BUILD_DEPENDS="m4"
+BUILD_DEPENDS="m4 meson"
 
 current_version()
 {
@@ -23,9 +23,15 @@ current_version()
 # Rules to configure and make the package.
 compile_rules()
 {
-	./configure \
-		$CONFIGURE_ARGS &&
-	make && make install
+        meson build \
+            --prefix=/usr \
+            --libdir=lib \
+            --bindir=/usr/bin \
+            --sbindir=/usr/sbin \
+            --buildtype=release \
+            -Dmaintainer-mode=false &&                                                         
+        ninja -C build &&
+        ninja -C build install
 }
 
 # Rules to gen a SliTaz package suitable for Tazpkg.

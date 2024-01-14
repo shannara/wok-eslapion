@@ -6,9 +6,9 @@ CATEGORY="system-tools"
 SHORT_DESC="A tool to get hardware informations and perform benchmarks."
 MAINTAINER="pankso@slitaz.org"
 LICENSE="GPL2"
-TARBALL="$PACKAGE-$VERSION.tar.bz2"
+TARBALL="$PACKAGE-$VERSION.tar.gz"
 WEB_SITE="https://github.com/lpereira/hardinfo"
-WGET_URL="http://download.berlios.de/hardinfo/$TARBALL"
+WGET_URL="https://github.com/lpereira/hardinfo/archive/refs/tags/release-0.5.1.tar.gz"
 
 DEPENDS="gtk+ pciutils xorg-libXdamage"
 BUILD_DEPENDS="gtk+ gtk+-dev"
@@ -23,6 +23,12 @@ current_version()
 # Rules to configure and make the package.
 compile_rules()
 {
+	cd $src/hardinfo2
+
+	# Patch to be build with new stack
+	# See https://slackbuilds.org/slackbuilds/15.0/system/hardinfo
+	patch -p1 < $stuff/makefile.patch
+
 	while read file; do
 		[ -f done.$file ] && continue
 		patch -p0 < $stuff/$file || return 1
@@ -42,12 +48,11 @@ EOT
 # Rules to gen a SliTaz package suitable for Tazpkg.
 genpkg_rules()
 {
-	mkdir -p $fs/usr/lib/$PACKAGE/modules $fs/usr/share/pixmaps
+	mkdir -p $fs/usr/lib/$PACKAGE $fs/usr/share/pixmaps
 	cp -a $install/usr/bin $fs/usr
-	cp -a $src/*.so $fs/usr/lib/$PACKAGE/modules
+	cp -a $install/usr/lib/$PACKAGE/modules $fs/usr/lib/$PACKAGE
 	cp -a $install/usr/share/$PACKAGE $fs/usr/share
 	cd $fs/usr/share/pixmaps
 	rm ../$PACKAGE/pixmaps/logo.xcf
 	ln -s ../$PACKAGE/pixmaps/logo.png hardinfo.png
 }
-

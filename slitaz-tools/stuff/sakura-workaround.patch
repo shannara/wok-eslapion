@@ -1,0 +1,25 @@
+--- a/tinyutils/terminal
++++ b/tinyutils/terminal
+@@ -33,8 +33,8 @@
+ 
+ case $TERMINAL in
+ 	sakura)
+-		(grep -q 'Unloading fbdev' /var/log/Xorg.0.log) || TERMINAL="sakura --sync"
+-		OPT_TITLE='-t'; OPT_GEOM='--geometry'; OPT_HELP='-?'; OPT_HOLD='-h';;
++		(grep -q 'Unloading fbdev' /var/log/Xorg.0.log) || TERMINAL="sakura"
++		OPT_TITLE='-t'; OPT_GEOM=''; OPT_HELP='-?'; OPT_HOLD='-h';;
+ 	xterm|*)
+ 		OPT_TITLE='-T'; OPT_GEOM='-geometry'; OPT_HELP='-help'; OPT_HOLD='-hold';;
+ esac
+@@ -51,6 +51,11 @@
+ 		*)						shift; PARAMS="$PARAMS $PARAM";;
+ 	esac
+ done
++
++# Sakura 3.x don't support --geometry / --sync, set workaround
++if [[ $TERMINAL == "sakura" && $GEOMETRY ]];then
++   GEOMETRY="-c ${GEOMETRY%x*} -r ${GEOMETRY#*x}"
++fi
+ 
+ $TERMINAL $PARAMS $OPT_GEOM $GEOMETRY $OPT_TITLE "$TITLE" $COMMAND &
+ 

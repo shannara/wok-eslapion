@@ -2,7 +2,7 @@
 
 PACKAGE="perl-thread"
 SOURCE="perl"
-VERSION="5.24.4"
+VERSION="5.34.0"
 CATEGORY="development"
 SHORT_DESC="Full Perl interpreter and modules."
 MAINTAINER="pankso@slitaz.org"
