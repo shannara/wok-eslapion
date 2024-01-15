@@ -1,0 +1,30 @@
+#!/bin/sh
+# /etc/init.d/fake-hwclock: Manage time on system without RTC on SliTaz,
+# at boot time or with the command line. Daemons options are configured
+# with /etc/daemons.conf
+#
+. /etc/init.d/rc.functions
+. /etc/daemons.conf
+
+NAME=fake-hwclock
+DAEMON=/usr/sbin/fake-hwclock
+
+case "$1" in
+  start)
+    action 'Restore time from file: %s...' $NAME
+    $DAEMON load
+    status
+    ;;
+  stop)
+    action 'Save time in file for next boot: %s...' $NAME
+    $DAEMON save
+    status
+    ;;
+  *)
+    emsg "<n><b>$(_ 'Usage:')</b> $0 [start|stop]"
+    newline
+    exit 1
+    ;;
+esac
+
+exit 0
