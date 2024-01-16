@@ -49,7 +49,7 @@ cp /usr/share/examples/lilo/lilo.conf /etc/lilo.conf
 # To modify default configuration, edit
 /etc/lilo.conf
 
-# To install lilo to MBR on device sda enter:                             
-lilo                                            
-EOT 
+# To install lilo to MBR on device sda enter:
+lilo
+EOT
 }
