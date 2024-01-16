@@ -34,5 +34,22 @@ compile_rules()
 # Rules to gen a SliTaz package suitable for Tazpkg.
 genpkg_rules()
 {
+	mkdir -p $fs/usr/share/examples/lilo
 	cp -a $install/sbin $fs
+	cp $stuff/lilo.conf $fs/usr/share/examples/lilo
+}
+
+post_install()
+{
+        cat <<EOT
+
+# Copy example configuration file to /etc:
+cp /usr/share/examples/lilo/lilo.conf /etc/lilo.conf
+
+# To modify default configuration, edit
+/etc/lilo.conf
+
+# To install lilo to MBR on device sda enter:                             
+lilo                                            
+EOT 
 }
