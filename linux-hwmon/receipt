@@ -1,7 +1,7 @@
 # SliTaz package receipt.
 
 PACKAGE="linux-hwmon"
-VERSION="4.19.298"
+VERSION="4.19.305"
 CATEGORY="base-system"
 SHORT_DESC="The Linux kernel hwmon modules."
 MAINTAINER="devel@slitaz.org"

@@ -1,7 +1,7 @@
 # SliTaz package receipt.
 
 PACKAGE="linux64-input-tablet"
-VERSION="4.19.298"
+VERSION="4.19.305"
 CATEGORY="base-system"
 SHORT_DESC="The Linux kernel tablet input drivers."
 MAINTAINER="rcx@zoominternet.net"
