@@ -12,7 +12,7 @@ WGET_URL="https://docs.broadcom.com/docs-and-downloads/docs/linux_sta/$TARBALL"
 TAGS="wireless wifi driver"
 PROVIDE="broadcom-wl:linux64"
 
-DEPENDS="linux"
+DEPENDS="linux64"
 BUILD_DEPENDS="linux64-module-headers xz"
 
 # Rules to configure and make the package.
