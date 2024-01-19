@@ -44,7 +44,7 @@ pre_install()
 {
 	# Ensure we remove previous post_install step
 	sed -i -e '/inserted/,/END-efivar/!b' -e '/#END-efivar/!d;' \
-	-e 'd' /etc/init.d/local.sh
+	-e 'd' $1/etc/init.d/local.sh
 }
 
 post_install()
