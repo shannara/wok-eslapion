@@ -39,4 +39,3 @@ genpkg_rules()
 {
 	cook_copy_folders	sbin
 }
-

@@ -61,6 +61,8 @@ compile_rules()
 		--first-pass)
 			# Used by slitaz-toolchain when rebuilding the full toolchain.
 			echo "cook: configure GCC for: toolchain first pass"
+		        sed -i 's|\(add-gnu-debuglink.*\);|\1 2> /dev/null;|' \
+                		$src/libbacktrace/configure*
 			$src/configure \
 				--libexecdir=/usr/lib \
 				--disable-nls \
@@ -76,6 +78,8 @@ compile_rules()
 		*)
 			# Used by default to produce a full featured X86 GCC compiler.
 			echo "cook: configure GCC for: final/full build"
+			sed -i 's|\(add-gnu-debuglink.*\);|\1 2> /dev/null;|' \
+                		$src/libbacktrace/configure*
 			$src/configure \
 				--libexecdir=/usr/lib \
 				--enable-nls \
