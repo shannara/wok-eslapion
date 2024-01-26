@@ -11,7 +11,7 @@ WEB_SITE="https://aufs.sf.net/"
 TARBALL="$SOURCE-$VERSION.tar.bz2"
 WGET_URL="git|https://github.com/sfjro/aufs4-standalone.git"
 BRANCH="origin/${PACKAGE}4.19"
-PROVIDE="aufs:linux64"
+PROVIDE="linux-aufs:linux64"
 
 DEPENDS="linux64"
 BUILD_DEPENDS="linux64-module-headers git xz"
