@@ -12,7 +12,7 @@ WEB_SITE="https://webkitgtk.org"
 WGET_URL="$WEB_SITE/releases/$TARBALL"
 HOST_ARCH="i486 arm"
 
-DEPENDS="gtk+ enchant libxslt expat gtk+ jpeg libpng libxml2 sqlite \
+DEPENDS="gtk+3 enchant libxslt expat jpeg libpng libxml2 sqlite \
 xorg-libICE xorg-libSM xorg-libX11 xorg-libXau xorg-libXcomposite \
 xorg-libXcursor xorg-libXdmcp xorg-libXext xorg-libXfixes xorg-libXinerama \
 xorg-libXrandr xorg-libXrender xorg-libXt acl xorg-libXdamage libsoup \
