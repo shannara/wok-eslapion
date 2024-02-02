@@ -25,8 +25,13 @@ current_version()
 # Rules to configure and make the package.
 compile_rules()
 {
+	# Patch CVE-2024-22365
+	# see https://seclists.org/oss-sec/2024/q1/31
+	patch -p1 < $stuff/CVE-2024-22365.patch
+
 	sed -i 's|(uname -m)|(echo i686)|;s|`uname -m`|`echo i686`|' \
 		configure build-aux/config.guess
+
 	./configure --sysconfdir=/etc \
 		$CONFIGURE_ARGS &&
 	make && make install
