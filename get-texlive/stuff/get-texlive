@@ -9,7 +9,7 @@ DEPENDS="wget perl openssl"
 SOURCE="install-tl"
 TARBALL="$SOURCE-unx.tar.gz"
 WEB_SITE="http://www.tug.org/$PACKAGE/"
-WGET_URL="http://mirror.ctan.org/systems/$PACKAGE/tlnet/$TARBALL"
+WGET_URL="ftp://ftp.math.utah.edu/pub/tex/historic/systems/$PACKAGE/2008/tlnet/$TARBALL"
 ROOT="$1"
 
 # Check if we are root
@@ -51,7 +51,7 @@ if [ ! -f $TARBALL ]; then
 fi
 
 tar -xzf $TARBALL
-VERSION="$(ls -d $SOURCE*/ | sed 's|/*$||' | tr -cd '0-9')"
+VERSION="$(grep 'texlive-' $SOURCE*/release-texlive.txt | tr -cd '0-9')"
 
 # extracted pkg can be removed: Save RAM before packing
 rm -rf $TARBALL
@@ -74,6 +74,7 @@ TEXMFLOCAL $PREFIX/texmf-local
 TEXMFSYSCONFIG $PREFIX/$VERSION/texmf-config
 TEXMFSYSVAR $PREFIX/$VERSION/texmf-var
 collection-basic 1
+collection-latex 1
 option_doc 0
 option_fmt 1
 option_letter 0
@@ -83,7 +84,7 @@ EOT
 
 # some mirrors are too slow, if so, add this option:
 # 	-location ftp://ftp.inria.fr/pub/TeX/CTAN/systems/texlive/tlnet/2008/
-./install-tl -profile slitaz.profile
+./install-tl -profile slitaz.profile -location ftp://ftp.math.utah.edu/pub/tex/historic/systems/texlive/2008/tlnet/tlpkg/
 
 cd "$TMP/$SOURCE"
 
