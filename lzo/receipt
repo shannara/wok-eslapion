@@ -20,15 +20,16 @@ current_version()
 # Rules to configure and make the package.
 compile_rules()
 {
-	./configure \
-		--enable-shared \
+	./configure		\
+		--enable-shared	\
 		$CONFIGURE_ARGS &&
-	make &&	make install
+	make &&
+	make install
 }
 
 # Rules to gen a SliTaz package suitable for Tazpkg.
 genpkg_rules()
 {
 	mkdir -p $fs/usr/lib 
-	cp -a $install/usr/lib/*.so* $fs/usr/lib
+	cp -a $install/usr/lib/*.so*	$fs/usr/lib
 }
