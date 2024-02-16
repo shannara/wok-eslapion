@@ -84,7 +84,7 @@ EOT
 
 # some mirrors are too slow, if so, add this option:
 # 	-location ftp://ftp.inria.fr/pub/TeX/CTAN/systems/texlive/tlnet/2008/
-./install-tl -profile slitaz.profile -location ftp://ftp.math.utah.edu/pub/tex/historic/systems/texlive/2008/tlnet/tlpkg/
+setarch linux32 ./install-tl -profile slitaz.profile -location ftp://ftp.math.utah.edu/pub/tex/historic/systems/texlive/2008/tlnet/tlpkg/
 
 cd "$TMP/$SOURCE"
 
