@@ -11,7 +11,7 @@ WEB_SITE="https://www.gtk.org/"
 WGET_URL="$GNOME_MIRROR/$PACKAGE/${VERSION%.*}/$TARBALL"  
 HOST_ARCH="i486 arm"
 
-DEPENDS="pcre libffi libxml2 elfutils python3"
+DEPENDS="pcre libffi libxml2 elfutils"
 BUILD_DEPENDS="pcre-dev libffi-dev gettext zlib-dev perl python3-dev \
 elfutils-dev libxml2-dev libxml2-tools meson"
 
@@ -81,7 +81,7 @@ genpkg_rules()
 	rm $fs/usr/lib/libgio*
 	
 	# Python codegen, tester, Perl mkenums --> glib-dev
-	for bin in gdbus-codegen gtester* glib-mkenums
+	for bin in gdbus-codegen gtester* glib-mkenums glib-genmarshal
 	do
 		rm $fs/usr/bin/$bin
 	done

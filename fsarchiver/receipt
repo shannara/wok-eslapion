@@ -6,7 +6,7 @@ CATEGORY="utilities"
 TAGS="compression filesystem archive backup"
 MAINTAINER="jozee@slitaz.org"
 LICENSE="GPL2"
-SHORT_DESC="A safe and flexible file-system backup and deployment tool"
+SHORT_DESC="A safe and flexible file-system backup and deployment tool."
 WEB_SITE="https://www.fsarchiver.org/"
 
 TARBALL="$PACKAGE-$VERSION.tar.gz"
