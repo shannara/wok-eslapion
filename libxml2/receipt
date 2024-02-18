@@ -38,6 +38,9 @@ current_version()
 # and binaries are splited into libxml2-tools
 compile_rules()
 {
+	# CVE-2024-25062
+	patch -p1 < $stuff/CVE-2024-25062.patch
+
 	autoreconf -fi &&
 	./configure				\
 		--prefix=/usr			\
