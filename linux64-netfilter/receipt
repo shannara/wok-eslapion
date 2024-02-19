@@ -1,7 +1,7 @@
 # SliTaz package receipt.
 
 PACKAGE="linux64-netfilter"
-VERSION="4.19.305"
+VERSION="4.19.306"
 CATEGORY="base-system"
 SHORT_DESC="The Linux kernel netfilter modules."
 MAINTAINER="devel@slitaz.org"

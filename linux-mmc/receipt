@@ -1,7 +1,7 @@
 # SliTaz package receipt.
 
 PACKAGE="linux-mmc"
-VERSION="4.19.305"
+VERSION="4.19.306"
 CATEGORY="base-system"
 SHORT_DESC="The Linux kernel MMC modules."
 MAINTAINER="pascal.bellard@slitaz.org"
