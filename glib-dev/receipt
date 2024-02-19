@@ -36,11 +36,11 @@ genpkg_rules()
 	rm $fs/usr/lib/pkgconfig/gio*.pc
 
 	# exclude from files.list (for tazpkg-find-depends)
-	cd $fs/usr/share/gdb/auto-load
+	cd $fs/usr/share/gdb/auto-load/usr/lib
 	for i in $(ls *.py);do mv -f $i ${i//./-.-};done
 }
 post_install()
 {
-	cd "$1/usr/share/gdb/auto-load"
+	cd "$1/usr/share/gdb/auto-load/usr/lib"
 	for i in $(ls *.-py);do mv -f $i ${i//-.-/.};done
 }
