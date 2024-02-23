@@ -40,14 +40,15 @@ current_version()
 compile_rules()
 {
 	chmod +x install-sh
-	# Disable patch to avoid artefact with round corners
-	#patch -p1 < ${stuff}/openbox-rounded.patch || exit 1
+	# Disable patch to avoid artefact with round corners (Adwaita theme)
+	# Seem graphical perf issue if disable (report by Ceel)
+	patch -p1 < ${stuff}/openbox-rounded.patch || exit 1
 
 	# Patch from Arch
-	patch -p1 < $stuff/openbox-3.5.0-title-matching.patch
-	patch -p1 < $stuff/openbox-3.5.0-which-2.20.patch
-	patch -p1 < $stuff/debian-887908.patch
-	patch -p1 < $stuff/9ed6fdd71890c5cc43747f105382d5677e5d37e7.patch
+	#patch -p1 < $stuff/openbox-3.5.0-title-matching.patch
+	#patch -p1 < $stuff/openbox-3.5.0-which-2.20.patch
+	#patch -p1 < $stuff/debian-887908.patch
+	#patch -p1 < $stuff/9ed6fdd71890c5cc43747f105382d5677e5d37e7.patch
 
 	./configure \
 		--prefix=/usr \
