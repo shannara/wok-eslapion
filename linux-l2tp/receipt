@@ -1,7 +1,7 @@
 # SliTaz package receipt.
 
 PACKAGE="linux-l2tp"
-VERSION="4.19.306"
+VERSION="4.19.307"
 CATEGORY="base-system"
 SHORT_DESC="The Linux kernel l2tp module."
 MAINTAINER="devel@slitaz.org"

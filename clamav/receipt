@@ -15,7 +15,7 @@ WGET_URL="https://www.clamav.net/downloads/production/$TARBALL"
 DEPENDS="bzip2 gmp libcurl libjson-c libltdl libssl libxml2 ncurses 
 	pcre2 slitaz-base-files zlib"
 BUILD_DEPENDS="bzip2-dev check-dev cmake curl-dev gmp-dev libjson-c-dev
-	libxml2-dev ncurses-dev openssl-dev pcre2-dev py3k zlib-dev"
+	libxml2-dev ncurses-dev openssl-dev pcre2-dev python3-dev zlib-dev"
 
 # What is the latest version available today?
 current_version()
