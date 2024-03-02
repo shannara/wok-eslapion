@@ -35,7 +35,10 @@ current_version()
 # Rules to configure and make the package.
 compile_rules()
 {
-	cd $src/$PACKAGE 
+	# CVE-2023-52160
+	patch -p1 < $stuff/CVE-2023-52160.patch
+
+	cd $src/$PACKAGE
 	cp -a ./defconfig ./.config
 	# Main build configs
 	cat >> .config << EOT
