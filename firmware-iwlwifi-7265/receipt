@@ -1,7 +1,7 @@
 # SliTaz package receipt.
 
 PACKAGE="firmware-iwlwifi-7265"
-VERSION="20230919"
+VERSION="20240220"
 CATEGORY="non-free"
 SHORT_DESC="Firmware files for iwlwifi 7265"
 MAINTAINER="al.bobylev@gmail.com"
