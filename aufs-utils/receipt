@@ -1,7 +1,7 @@
 # SliTaz package receipt.
 
 PACKAGE="aufs-utils"
-VERSION="20200518"
+VERSION="20230814"
 CATEGORY="system-tools"
 SHORT_DESC="The aufs utils."
 MAINTAINER="pankso@slitaz.org"
@@ -9,7 +9,7 @@ LICENSE="GPL2"
 WEB_SITE="https://aufs.sourceforge.net/"
 TARBALL="$PACKAGE-$VERSION.tar.bz2"
 WGET_URL="git|git://aufs.git.sourceforge.net/gitroot/aufs/aufs-util.git"
-BRANCH="origin/aufs4.19"
+BRANCH="origin/aufs5.10"
 
 DEPENDS="aufs"
 BUILD_DEPENDS="git linux-module-headers aufs coreutils-multicall"

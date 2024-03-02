@@ -1,7 +1,7 @@
 # SliTaz package receipt.
 
 PACKAGE="linux"
-VERSION="4.19.307"
+VERSION="5.10.210"
 CATEGORY="base-system"
 SHORT_DESC="The Linux kernel and modules."
 MAINTAINER="devel@slitaz.org"
@@ -12,9 +12,9 @@ WGET_URL="https://cdn.kernel.org/pub/linux/kernel/v${VERSION%%.*}.x/$TARBALL"
 HOST_ARCH="i486 arm x86_64"
 
 DEPENDS="kmod"
-BUILD_DEPENDS="bash perl git xz lzma patch kmod bc \
-sysfsutils-dev libtool glib-dev libwrap libwrap-dev openssl-dev udev-dev \
-autoconf automake"
+BUILD_DEPENDS="bash perl git xz lzma patch kmod bc findutils diffutils \
+sysfsutils-dev elfutils-dev libtool glib-dev libwrap-dev openssl-dev \
+udev-dev autoconf automake"
 
 #
 # The Linux receipt handle cross compilation. For x86_64 we actually use
@@ -24,8 +24,9 @@ autoconf automake"
 #
 # The receipt also handle some cook options for faster build: 
 # --nox32    : skip the x86 compilation
-# --nox64    : Skip the x86_64 cross compilation
-# --nonomods : Skip bzImage without modules build
+# --nox64    : skip the x86_64 cross compilation
+# --nopae    : skip the PAE compilation
+# --nonomods : skip bzImage without modules build
 #
 
 # Aufs enable chroot
@@ -201,7 +202,7 @@ compile_rules()
 	cp -a $AUFSDIR/Documentation $AUFSDIR/fs $AUFSDIR/include $src
 
 	# Use fixed patchs from stuff
-	cp -a $AUFSDIR/aufs4-*.patch $stuff
+	cp -a $AUFSDIR/aufs5-*.patch $stuff
 
 	# SliTaz db stuff
 	[ -d $WOK/$PACKAGE/source/slitaz ] && rm -rf $WOK/$PACKAGE/source/slitaz
@@ -222,9 +223,9 @@ compile_rules()
 		patch -p1 < $WOK/$PACKAGE/source/slitaz/$patch_file || return 1
 		touch done.$patch_file
 	done <<EOT
-aufs4-base.patch
-aufs4-standalone.patch
-aufs4-mmap.patch
+aufs5-base.patch
+aufs5-standalone.patch
+aufs5-mmap.patch
 EOT
 
 # Patch for 3.16.55, need tweak for 4.x
@@ -245,7 +246,7 @@ EOT
 
 	# Patch for Picasso AMDGPU, until switch to 5.x
 	# see https://bugs.gentoo.org/696164
-	patch -p1 < $stuff/picasso-amdgpu.patch
+	#patch -p1 < $stuff/picasso-amdgpu.patch
 
 	# Mrproper
 	echo "Make kernel proper..."

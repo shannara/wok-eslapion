@@ -1,7 +1,7 @@
 # SliTaz package receipt.
 
 PACKAGE="linux64-bluetooth"
-VERSION="4.19.307"
+VERSION="5.10.210"
 CATEGORY="base-system"
 SHORT_DESC="The Linux kernel bluetooth modules."
 MAINTAINER="devel@slitaz.org"

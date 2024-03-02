@@ -2,19 +2,20 @@
 
 PACKAGE="linux64-aufs"
 SOURCE="aufs"
-VERSION="20200622"
+VERSION="20220912"
 CATEGORY="base-system"
-SHORT_DESC="aufs3 kernel module"
+SHORT_DESC="aufs5 kernel module"
 MAINTAINER="godane@slitaz.org"
 LICENSE="GPL2"
 WEB_SITE="https://aufs.sf.net/"
 TARBALL="$SOURCE-$VERSION.tar.bz2"
-WGET_URL="git|https://github.com/sfjro/aufs4-standalone.git"
-BRANCH="origin/${PACKAGE}4.19"
+WGET_URL="git|https://github.com/sfjro/aufs-standalone.git"
+BRANCH="origin/${SOURCE}5.10.140"
 PROVIDE="linux-aufs:linux64"
 
 DEPENDS="linux64"
-BUILD_DEPENDS="linux64-module-headers git xz"
+BUILD_DEPENDS="git xz sysfsutils-dev findutils diffutils \
+libtool kmod bc elfutils-dev openssl-dev"
 
 # Use cross toolchain instead uclibc
 
@@ -60,7 +61,19 @@ compile_rules()
 	# Use cross toolchain x86_64                           
 	export PATH=$PATH:/cross/x86_64/tools/bin
 
-	make ARCH=x86_64 CROSS_COMPILE=x86_64-slitaz-linux- KDIR=/usr/src/linux
+	# linux64-module-headers seem not enought for aufs build at least for kernel 5.x / aufs5
+	# Use linux kernel source and modules_prepare
+	tar xf $SRC/linux-$kvers.tar.xz
+	cd linux-$kvers
+	patch -p1 < ../aufs5-base.patch
+	patch -p1 < ../aufs5-mmap.patch
+	patch -p1 < ../aufs5-standalone.patch
+	cp $WOK/linux/stuff/linux-slitaz.config64 .config
+	make ARCH=x86_64 CROSS_COMPILE=x86_64-slitaz-linux- modules_prepare
+	cp $WOK/linux/install/linux64/usr/src/linux-$kvers-slitaz64/Module.symvers .
+	cd -
+
+	make ARCH=x86_64 CROSS_COMPILE=x86_64-slitaz-linux- KDIR=./linux-$kvers
 	xz -f fs/aufs/aufs.ko
 }
 

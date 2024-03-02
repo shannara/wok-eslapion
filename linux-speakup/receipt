@@ -1,7 +1,7 @@
 # SliTaz package receipt.
 
 PACKAGE="linux-speakup"
-VERSION="4.19.307"
+VERSION="5.10.210"
 CATEGORY="base-system"
 SHORT_DESC="The Linux kernel Speakup modules."
 MAINTAINER="erjo@slitaz.org"
@@ -17,7 +17,7 @@ genpkg_rules()
     path=lib/modules/$VERSION-slitaz/kernel
     mkdir -p $fs/$path
     export src install
-    $wanted_stuff/list_modules.sh drivers/staging/speakup | while read module; do
+    $wanted_stuff/list_modules.sh drivers/accessibility/speakup | while read module; do
     	dir=$path/$(dirname $module)
     	[ -d $fs/$dir ] || mkdir -p $fs/$dir
         cp -a $install/$path/$module $fs/$dir

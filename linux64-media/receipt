@@ -1,12 +1,12 @@
 # SliTaz package receipt.
 
 PACKAGE="linux64-media"
-VERSION="4.19.307"
+VERSION="5.10.210"
 CATEGORY="base-system"
 SHORT_DESC="The Linux kernel media modules."
 MAINTAINER="slaxemulator@gmail.com"
 LICENSE="GPL2"
-DEPENDS="linux64"
+DEPENDS="linux64-radio"
 WANTED="linux"
 PROVIDE="linux-media:linux64"
 WEB_SITE="https://kernel.org/"

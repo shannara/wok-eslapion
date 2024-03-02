@@ -1,9 +1,9 @@
 # SliTaz package receipt.
 
 PACKAGE="aufs"
-VERSION="20200622"
+VERSION="20220912"
 CATEGORY="base-system"
-SHORT_DESC="aufs4 kernel module"
+SHORT_DESC="aufs5 kernel module"
 MAINTAINER="godane@slitaz.org"
 LICENSE="GPL2"
 WEB_SITE="https://aufs.sf.net/"

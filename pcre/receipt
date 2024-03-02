@@ -11,6 +11,8 @@ WEB_SITE="https://www.pcre.org/"
 TARBALL="$PACKAGE-$VERSION.tar.bz2"
 WGET_URL="$SF_MIRROR/$PACKAGE/$TARBALL"
 
+DEPENDS="gcc-lib-base"
+
 HOST_ARCH="i486 arm"
 
 current_version()
