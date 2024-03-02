@@ -28,7 +28,8 @@ genpkg_rules()
     done
 	mkdir $fs/lib/firmware
 	for i in ess korg sun yamaha; do
-		cp -a $install/lib/firmware/$i $fs/lib/firmware
+		cp -a $WOK/firmware/install/lib/firmware/$i \
+			$fs/lib/firmware
 	done
 
     for i in $(cat $wanted_stuff/modules.list); do
