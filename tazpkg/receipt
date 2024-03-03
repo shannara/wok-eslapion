@@ -43,6 +43,10 @@ compile_rules()
 	# Thanks Rantanplan, fix miss translate in tazpkg.fr.html
 	patch -p1 < $stuff/tazpkg-doc-fr.patch
 
+	# Patch for upgrade core system package first
+	patch -p1 < $stuff/upgrade-core-pkg.patch
+	rm modules/upgrade.orig
+	
 	sed -i 's|\. receipt|. ./receipt|' */*
 	make && make DESTDIR=$DESTDIR VERSION=$VERSION install
 }

@@ -1,0 +1,17 @@
+--- a/modules/upgrade
++++ b/modules/upgrade
+@@ -84,6 +84,14 @@
+ '{printf "%-24s %-11s %-10s %s\n", $1, $4, $2, $5}';;
+ esac
+ sed -i /^$/d "$UP_LIST"
++# Ensure core system package upgrade first
++# glibc / gcc-lib-base
++if [[ "$(grep -F 'gcc-lib-base' $UP_LIST)" != '' ]]; then
++	sed -i -e '/gcc-lib-base/d' -e '1i gcc-lib-base' $UP_LIST
++fi
++if [[ "$(grep -F 'glibc-base' $UP_LIST)" != '' ]]; then
++	sed -i -e '/glibc-base/d' -e '1i glibc-base' $UP_LIST
++fi
+ upnb=$(wc -l < "$UP_LIST")
+ pkgs=$(wc -l < "$PKGS_DB/installed.info")
+ time=$(($(date +%s) - $time))
