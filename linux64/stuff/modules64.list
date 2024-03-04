@@ -84,6 +84,7 @@ drivers/net/ethernet/atheros/atlx/atl2.ko.xz
 drivers/net/ethernet/sun/cassini.ko.xz
 drivers/net/ethernet/dlink/dl2k.ko.xz
 drivers/net/ethernet/intel/e1000/e1000.ko.xz
+drivers/net/ethernet/intel/e1000e/e1000e.ko.xz
 drivers/net/ethernet/fealnx.ko.xz
 drivers/net/ethernet/tehuti/tehuti.ko.xz
 drivers/net/ethernet/neterion/s2io.ko.xz
