@@ -13,7 +13,8 @@ TAGS="wireless wifi driver"
 PROVIDE="broadcom-wl:linux64"
 
 DEPENDS="linux64"
-BUILD_DEPENDS="linux64-module-headers xz"
+BUILD_DEPENDS="git xz sysfsutils-dev findutils diffutils \
+libtool kmod bc elfutils-dev openssl-dev"
 
 # Rules to configure and make the package.
 compile_rules()
@@ -37,13 +38,24 @@ compile_rules()
 008-linux415.patch
 009-fix_mac_profile_discrepancy.patch
 014-linux414.patch
+017-linux56.patch
+018-linux59.patch
 EOT
 
     # Use cross toolchain x86_64
     export PATH=$PATH:/cross/x86_64/tools/bin
 
+    # linux64-module-headers seem not enought for build module
+    # Use linux kernel source and modules_prepare
+    tar xf $SRC/linux-$kvers.tar.xz
+    cd linux-$kvers
+    cp $WOK/linux/stuff/linux-slitaz.config64 .config
+    make ARCH=x86_64 CROSS_COMPILE=x86_64-slitaz-linux- modules_prepare
+    cp $WOK/linux/install/linux64/usr/src/linux-$kvers-slitaz64/Module.symvers .
+    cd -
+
     KBUILD_NOPEDANTIC=1 make ARCH=x86_64 CROSS_COMPILE=x86_64-slitaz-linux- \
-        -C /usr/src/linux M=`pwd`
+        -C ./linux-$kvers M=`pwd`
     xz wl.ko
 }
 

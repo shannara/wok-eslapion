@@ -36,6 +36,9 @@ compile_rules()
 008-linux415.patch
 009-fix_mac_profile_discrepancy.patch
 014-linux414.patch
+016-linux51.patch
+017-linux56.patch
+018-linux59.patch
 EOT
 
     KBUILD_NOPEDANTIC=1 make -C /usr/src/linux M=`pwd`

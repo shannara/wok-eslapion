@@ -35,7 +35,7 @@ current_version()
 compile_rules()
 {
 	DRI_DRIVERS="i915,i965,r100,r200,nouveau"
-	GALLIUM_DRIVERS="nouveau,r300,r600,svga,radeonsi,swrast"
+	GALLIUM_DRIVERS="nouveau,r300,r600,svga,radeonsi,swrast,virgl,iris,crocus"
 
 
 	# Use meson 0.54, issue with meson 0.62
