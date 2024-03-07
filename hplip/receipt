@@ -70,7 +70,6 @@ compile_rules()
 		--with-cupsfilterdir=/usr/lib/cups/filter   \
 		--sysconfdir=/etc			    \
 		--disable-doc-build			    \
-		--disable-network-build			    \
 		--enable-qt4				    \
 		$CONFIGURE_ARGS &&
 	make &&
