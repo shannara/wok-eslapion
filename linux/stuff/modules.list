@@ -115,6 +115,7 @@ drivers/net/ethernet/tehuti/tehuti.ko.xz
 drivers/net/ethernet/neterion/s2io.ko.xz
 drivers/net/sb1000.ko.xz
 drivers/net/mdio.ko.xz
+drivers/net/phy/realtek.ko.xz
 drivers/net/phy/mdio_devres.ko.xz
 drivers/net/ethernet/sun/niu.ko.xz
 drivers/net/ifb.ko.xz

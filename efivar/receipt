@@ -43,8 +43,10 @@ genpkg_rules()
 pre_install()
 {
 	# Ensure we remove previous post_install step
-	sed -i -e '/inserted/,/END-efivar/!b' -e '/#END-efivar/!d;' \
-	-e 'd' $1/etc/init.d/local.sh
+	if [ -f $1/etc/init.d/local.sh ]; then
+		sed -i -e '/inserted/,/END-efivar/!b' -e '/#END-efivar/!d;' \
+		-e 'd' $1/etc/init.d/local.sh
+	fi
 }
 
 post_install()
@@ -56,6 +58,7 @@ post_install()
 	fi
 	# and after reboot:
 	# insert mount into /etc/init.d/local.sh
+	if [ -f /etc/init.d/local.sh ]; then
 	grep -qs efivarfs $1/etc/init.d/local.sh ||
 	echo -e "#inserted by post_install of evifar up to END-efivar:
 if [ -d /sys/firmware/efi/efivars ]; then
@@ -63,4 +66,5 @@ if [ -d /sys/firmware/efi/efivars ]; then
  mount -t efivarfs none /sys/firmware/efi/efivars
 fi
 #END-efivar" >>$1/etc/init.d/local.sh
+fi
 }
