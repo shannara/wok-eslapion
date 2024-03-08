@@ -33,6 +33,10 @@ compile_rules()
 	# force it to use system-libs
 	rm -rf jpeg libpng zlib jasper expat
 
+	# Patch for CVE-2023-36664
+	patch -p1 < $stuff/CVE-2023-36664-1.patch
+	patch -p1 < $stuff/CVE-2023-36664-2.patch
+
 	# --disable-compile-inits is needed for linking with system-zlib
 	./configure								\
 		--prefix=/usr							\
