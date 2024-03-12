@@ -37,6 +37,9 @@ current_version()
 # Rules to configure and make the package.
 compile_rules()
 {
+	# CVE-2023-48795
+	patch -p1 < $stuff/CVE-2023-48795.patch
+
 	local i
 	local DROPBEARS
 	DROPBEARS="dropbearkey dropbearconvert dbclient scp"
@@ -44,6 +47,7 @@ compile_rules()
 #define SFTPSERVER_PATH "/usr/sbin/sftp-server"
 #define DROPBEAR_X11FWD 1
 EOT
+	sed -i 's|"SSH-2.0-dropbear_" DROPBEAR_VERSION|"SSH-2.0-dropbear"|' sysoptions.h
 	sed -i 's|DROPBEAR_CHANNEL_PRIO_INTERACTIVE|DROPBEAR_PRIO_LOWDELAY|' svr-x11fwd.c
 	sed -i 's|shell arch|shell uname -m|' libtommath/makefile_include.mk
 	./configure --prefix=/usr --without-pam $CONFIGURE_ARGS $CROSS_ARGS &&

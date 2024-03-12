@@ -1,0 +1,24 @@
+# SliTaz package receipt.
+
+PACKAGE="libcrypto11-dev"
+VERSION="1.1.1w"
+CATEGORY="development"
+SHORT_DESC="General purpose cryptographic shared library devel files (1.1.1 series)."
+MAINTAINER="pascal.bellard@slitaz.org"
+LICENSE="BSD"
+WEB_SITE="https://www.openssl.org/"
+HOST_ARCH="i486 arm"
+
+WANTED="openssl11"
+DEPENDS="pkg-config"
+
+# Rules to gen a SliTaz package suitable for Tazpkg.
+genpkg_rules()
+{
+	mkdir -p $fs/usr/lib/openssl-1.1/pkgconfig
+	cp -a $install/usr/lib/openssl-1.1/libcrypto.a $fs/usr/lib/openssl-1.1
+	cp -a $install/usr/lib/openssl-1.1/pkgconfig/libcrypto* \
+		$fs/usr/lib/openssl-1.1/pkgconfig
+        sed -e 's|/include$|/include/openssl-1.1|' \
+                -i $fs/usr/lib/openssl-1.1/pkgconfig/*.pc
+}

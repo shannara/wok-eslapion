@@ -1,7 +1,7 @@
 # SliTaz package receipt.
 
 PACKAGE="openssl"
-VERSION="1.1.1w"
+VERSION="3.0.13"
 CATEGORY="security"
 SHORT_DESC="Open source Secure Sockets Layer."
 MAINTAINER="pascal.bellard@slitaz.org"
@@ -13,8 +13,8 @@ HOST_ARCH="i486 arm"
 TARBALL="$PACKAGE-$VERSION.tar.gz"
 WGET_URL="https://www.openssl.org/source/$TARBALL"
 
-DEPENDS="libcrypto libssl"
-BUILD_DEPENDS="perl zlib-dev"
+DEPENDS="libcrypto libssl libatomic"
+BUILD_DEPENDS="perl zlib-dev libatomic"
 SPLIT="libcrypto libcrypto-dev libssl openssl-dev"
 
 current_version()
@@ -34,6 +34,8 @@ compile_rules()
 	# MAKEFLAGS make openssl build fail.
 	unset MAKEFLAGS
 
+	export LDFLAGS="$LDFLAGS -latomic"
+
 	# Add -Wa,--noexecstack here so that libcrypto's assembler modules will be
 	# marked as not requiring an executable stack (compatibility improvement).
 	case "$ARCH" in
@@ -48,8 +50,7 @@ compile_rules()
 				AR="${HOST_SYSTEM}-ar r" \
 				RANLIB=${HOST_SYSTEM}-ranlib ;;
 		i486)
-			MACHINE=i686 \
-			./config --prefix=/usr --openssldir=/etc/ssl \
+			./config linux-generic32 --prefix=/usr --openssldir=/etc/ssl \
 				shared zlib zlib-dynamic enable-md2 \
 				no-ssl3-method -Wa,--noexecstack &&
 			make depend ;;
@@ -63,6 +64,8 @@ compile_rules()
 genpkg_rules()
 {
 	cook_copy_folders etc bin engines
+	# Remove .dist file
+	rm $fs/etc/ssl/*.dist
 }
 
 testsuite()
