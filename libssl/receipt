@@ -11,8 +11,7 @@ HOST_ARCH="i486 arm"
 
 WANTED="openssl"
 
-# We add libssl-compat to ensure smooth upgrade between versions
-DEPENDS="libcrypto libssl-compat"
+DEPENDS="libcrypto"
 
 # Rules to gen a SliTaz package suitable for Tazpkg.
 genpkg_rules()
