@@ -1,0 +1,48 @@
+#!/bin/sh
+
+export LC_ALL=C
+size=0
+result=0
+unit="Mo"
+
+size_package()
+{
+    lpkg=${1//-/\-}
+    sizepkg=$(grep "^$lpkg$(printf '\t')" /var/lib/tazpkg/packages.info | awk -F "\t" '{print $7}' | awk -F' ' '{print $1}')
+    sizedisk=$(grep "^$lpkg$(printf '\t')" /var/lib/tazpkg/packages.info | awk -F "\t" '{print $7}' | awk -F' ' '{print $2}')
+
+    # Need both packed / unpacked size
+    for tmpsize in $sizepkg $sizedisk; do
+        if [ "$tmpsize" != "${tmpsize%K}" ]; then
+            size=$(awk "BEGIN {print ${tmpsize%K} / 1024; exit}")
+        elif [ "$tmpsize" != "${tmpsize%G}" ]; then
+            size=$(awk "BEGIN {print ${tmpsize%G} * 1024; exit}")
+        else
+            size=${tmpsize%M}
+        fi
+        result=$(awk "BEGIN {print $result + $size; exit}")
+    done
+}
+
+check_space()
+{
+for pkg in $(cat "$UP_LIST"); do
+    size_package $pkg
+
+    # Check size of deps if not installed to avoid issue
+    deps=$(grep "^$pkg$(printf '\t')" /var/lib/tazpkg/packages.info | awk -F "\t" '{print $8}')
+    for dep in $deps; do
+        if [ ! -d /var/lib/tazpkg/installed/$dep ]; then
+            size_package $dep
+        fi
+    done
+done
+
+# Adjust unit for Go
+if $(echo $result | awk '{print ($1 > 1024) ? "true" : "false" }'); then
+    result=$(awk "BEGIN {print $result / 1024; exit}")
+    unit="Go"
+fi
+
+echo "$(printf '%0.2f' $result) $unit"
+}

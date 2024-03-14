@@ -1,0 +1,16 @@
+--- a/modules/upgrade
++++ b/modules/upgrade
+@@ -147,6 +147,13 @@
+ 	fi
+ 	case "$answer" in
+ 		0)
++			# Fetch all pkgs upgrade
++			_ 'Fetch all updates...'
++			cd $SAVE_CACHE_DIR/$SLITAZ_RELEASE/packages
++			for pkg in $(cat "$UP_LIST"); do
++			tazpkg get $pkg
++			done
++			cd - > /dev/null
+ 			for pkg in $(cat "$UP_LIST"); do
+ 				echo 'y' | tazpkg -gi "$pkg" --forced		#--reason="upgrade"
+ 			done

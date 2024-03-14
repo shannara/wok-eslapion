@@ -1,0 +1,31 @@
+--- a/modules/upgrade
++++ b/modules/upgrade
+@@ -16,6 +16,9 @@
+ # Get TazPkg working environment
+ . @@MODULES@@/getenv
+
++# Get TazPkg checkspace module
++. @@MODULES@@/checkspace
++
+ time="$(date +%s)"
+
+ # Recharge packages databases (if necessary) (respects already exported "root" value)
+@@ -114,6 +122,7 @@
+ 	install="n"
+ 	_ 'System is up-to-date...'
+ else
++	spaceneed=$(check_space)
+ 	blocked_count=$(wc -m < "$blocked_counter")
+
+ 	blocked=$(_p \
+@@ -131,6 +139,10 @@
+ 	'%s installed packages scanned in %ds' "$pkgs" \
+ 	"<c 32>$pkgs</c>" "$time")"
+
++emsg "$(_p \
++       'You need %s free space' \
++       'You need %s free space' "$spaceneed" \
++       "<c 32>$spaceneed</c>")"
+
+ # Clean
+ rm "$blocked_counter" "$tmp_up_list"
