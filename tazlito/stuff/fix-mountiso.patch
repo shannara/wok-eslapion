@@ -1,0 +1,11 @@
+--- a/tazlito
++++ b/tazlito
+@@ -711,7 +711,7 @@
+ 	dd if=/dev/zero bs=2k count=16 >> $1 2> /dev/null
+ 
+ 	mkdir /tmp/mnt$$
+-	mount -o loop,ro $1 /tmp/mnt$$
++	mount -t iso9660 -o loop,ro $1 /tmp/mnt$$
+ 	fixup_uefi_part $1 /tmp/mnt$$
+ 	for i in boot/isolinux/isolinux.bin boot/isolinux/boot.cat \
+ 		 ${uefi:+$efi_img} ; do
