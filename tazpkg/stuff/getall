@@ -3,7 +3,7 @@
 # Fetch all pkgs upgrade
 fetchall_pkgs()
 {
-mkdir -p $SAVE_CACHE_DIR/$SLTAZ_RELEASE/packages
+mkdir -p $SAVE_CACHE_DIR/$SLITAZ_RELEASE/packages
 cd $SAVE_CACHE_DIR/$SLITAZ_RELEASE/packages
 for pkg in $(cat "$UP_LIST"); do
     lpkg=${1//-/\-}
