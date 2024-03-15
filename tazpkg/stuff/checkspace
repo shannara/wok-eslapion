@@ -1,6 +1,5 @@
 #!/bin/sh
 
-export LC_ALL=C
 size=0
 result=0
 unit="Mo"
@@ -44,5 +43,5 @@ if $(echo $result | awk '{print ($1 > 1024) ? "true" : "false" }'); then
     unit="Go"
 fi
 
-echo "$(printf '%0.2f' $result) $unit"
+echo "$(LC_ALL=C printf '%0.2f' $result) $unit"
 }

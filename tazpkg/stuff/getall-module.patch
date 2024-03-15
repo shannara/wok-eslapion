@@ -1,0 +1,50 @@
+--- a/modules/upgrade
++++ b/modules/upgrade
+@@ -16,6 +16,9 @@
+ # Get TazPkg working environment
+ . @@MODULES@@/getenv
+
++# Get TazPkg getall module
++. @@MODULES@@/getall
++
+ time="$(date +%s)"
+
+ # Recharge packages databases (if necessary) (respects already exported "root" value)
+--- a/modules/upgrade
++++ b/modules/upgrade
+@@ -147,6 +147,9 @@
+ 	fi
+ 	case "$answer" in
+ 		0)
++			# Fetch all pkgs upgrade
++			_ 'Fetch all updates :'
++			fetchall_pkgs
+ 			for pkg in $(cat "$UP_LIST"); do
+ 				echo 'y' | tazpkg -gi "$pkg" --forced		#--reason="upgrade"
+ 			done
+--- a/po/fr.po
++++ b/po/fr.po
+@@ -1329,6 +1329,10 @@
+ msgid "Do you wish to install them now? (y/N)"
+ msgstr "Voulez-vous les installer maintenant ? (o/N)"
+ 
++#: modules/upgrade:151
++msgid "Fetch all updates :"
++msgstr "Téléchargment des mises à jour :"
++
+ #: modules/upgrade:157
+ msgid "Leaving without any upgrades installed."
+ msgstr "Sortie sans avoir installé de mise à jour."
+--- a/po/tazpkg.pot
++++ b/po/tazpkg.pot
+@@ -1314,6 +1314,10 @@
+ msgid "Do you wish to install them now? (y/N)"
+ msgstr ""
+ 
++#: modules/upgrade:151
++msgid "Fetch all updates :"
++msgstr ""
++
+ #: modules/upgrade:157
+ msgid "Leaving without any upgrades installed."
+ msgstr ""

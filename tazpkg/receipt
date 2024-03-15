@@ -46,11 +46,10 @@ compile_rules()
 	# Patch for upgrade core system package first
 	patch -p1 < $stuff/upgrade-core-pkg.patch
 
-	# Add fetchall, checkspace feature
-	cp -a $stuff/checkspace modules/
+	# Add getall, checkspace feature
+	cp -a $stuff/checkspace $stuff/getall modules/
 	patch -p1 < $stuff/checkspace-module.patch
-	patch -p1 < $stuff/upgrade-fetch-all.patch
-	patch -p1 < $stuff/translation-fetchall.patch
+	patch -p1 < $stuff/getall-module.patch
 	rm modules/upgrade.orig
 
 	sed -i 's|\. receipt|. ./receipt|' */*

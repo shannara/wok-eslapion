@@ -23,9 +23,35 @@
  	"<c 32>$pkgs</c>" "$time")"
 
 +emsg "$(_p \
-+       'You need %s free space' \
-+       'You need %s free space' "$spaceneed" \
++       'You need %s free space.' \
++       'You need %s free space.' "$spaceneed" \
 +       "<c 32>$spaceneed</c>")"
 
  # Clean
  rm "$blocked_counter" "$tmp_up_list"
+--- a/po/fr.po
++++ b/po/fr.po
+@@ -1329,6 +1329,10 @@
+ msgid "Do you wish to install them now? (y/N)"
+ msgstr "Voulez-vous les installer maintenant ? (o/N)"
+ 
++#: modules/upgrade:147
++msgid "You need %s free space."
++msgstr "Vous avez besoin de %s d'espace libre."
++
+ #: modules/upgrade:157
+ msgid "Leaving without any upgrades installed."
+ msgstr "Sortie sans avoir installé de mise à jour."
+--- a/po/tazpkg.pot
++++ b/po/tazpkg.pot
+@@ -1314,6 +1314,10 @@
+ msgid "Do you wish to install them now? (y/N)"
+ msgstr ""
+ 
++#: modules/upgrade:147
++msgid "You need %s free space."
++msgstr ""
++
+ #: modules/upgrade:157
+ msgid "Leaving without any upgrades installed."
+ msgstr ""
