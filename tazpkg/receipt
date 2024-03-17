@@ -50,6 +50,9 @@ compile_rules()
 	cp -a $stuff/checkspace $stuff/getall modules/
 	patch -p1 < $stuff/checkspace-module.patch
 	patch -p1 < $stuff/getall-module.patch
+
+	# Patch for upgrade tazpkg first
+	patch -p1 < $stuff/upgrade-tazpkg-first.patch
 	rm modules/upgrade.orig
 
 	sed -i 's|\. receipt|. ./receipt|' */*

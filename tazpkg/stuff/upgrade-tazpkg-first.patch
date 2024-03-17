@@ -1,0 +1,69 @@
+--- a/modules/upgrade
++++ b/modules/upgrade
+@@ -105,7 +105,11 @@
+ 			printf "<td>%s</td>", $2;
+ 			printf "<td>%s</td></tr>\n", $5;
+ 			}'
+-		echo '</tbody></table>' ;;
++		echo '</tbody></table>'
++		if [[ "$(grep -F 'tazpkg' $UP_LIST)" != '' ]]; then
++		emsg "<c 31><b>$(_ 'You need upgrade tazpkg first !')</c></b><n>"
++		emsg "<c 32>$(_ "Select tazpkg only to upgrade it then relaunch 'Upgrade'")</c>"
++		fi;;
+ 	*)
+ 		emsg "<n>$(_ 'Package')<i 26>$(_ 'Repository')<i 38>$(_ 'Version')<i 49>$(_ 'Status')<->"
+ 		sort -t$'\t' -k1,3 "$tmp_up_list" | awk -F$'\t' \
+@@ -162,8 +166,15 @@
+ 	if [ -n "$install" ]; then
+ 		answer=0
+ 	else
++		if [[ "$(grep -F 'tazpkg' $UP_LIST)" != '' ]]; then
++			answer=2
++			emsg "<n><c 31>$(_ 'You need upgrade tazpkg first !')</c><n>"
++			emsg "$(_ "run <c 32>tazpkg -gi tazpkg --forced</c> then relaunch <c 32>tazpkg up -r</c>")<n>"
++			newline
++		else
+ 		confirm "$(_ 'Do you wish to install them now? (y/N)')"
+ 		answer=$?
++		fi
+ 	fi
+ 	case "$answer" in
+ 		0)
+--- a/po/fr.po
++++ b/po/fr.po
+@@ -1303,6 +1303,18 @@
+ msgid "Status"
+ msgstr "Status"
+ 
++#: modules/upgrade:110 modules/upgrade:173
++msgid "You need upgrade tazpkg first !"
++msgstr "Vous devez d'abord mettre à jour tazpkg !"
++
++#: modules/upgrade:111
++msgid "Select tazpkg only to upgrade it then relaunch 'Upgrade'"
++msgstr "Séléctionner tazpkg seulement pour le mettre à jour et relancer la recherche de mise à jour"
++
++#: modules/upgrade:175
++msgid "run <c 32>tazpkg -gi tazpkg --forced</c> then relaunch <c 32>tazpkg up -r</c>"
++msgstr "Lancer <c 32>tazpkg -gi tazpkg --forced</c> puis relancer <c 32>tazpkg up -r</c>"
++
+ #: modules/upgrade:115
+ msgid "System is up-to-date..."
+ msgstr "Le système est à jour..."
+--- a/po/tazpkg.pot
++++ b/po/tazpkg.pot
+@@ -1288,6 +1288,14 @@
+ msgid "Status"
+ msgstr ""
+ 
++#: modules/upgrade:110 modules/upgrade:173
++msgid "You need upgrade tazpkg first !"
++msgstr ""
++
++#: modules/upgrade:175
++msgid "run <c 32>tazpkg -gi tazpkg --forced</c> then relaunch <c 32>tazpkg up -r</c>"
++msgstr ""
++
+ #: modules/upgrade:115
+ msgid "System is up-to-date..."
+ msgstr ""
