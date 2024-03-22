@@ -1,7 +1,7 @@
 # SliTaz package receipt.
 
 PACKAGE="python3"
-VERSION="3.9.10"
+VERSION="3.9.19"
 CATEGORY="development"
 SHORT_DESC="The Python 3 programming language."
 MAINTAINER="shann@slitaz.org"
