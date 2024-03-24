@@ -1,7 +1,7 @@
 # SliTaz package receipt.
 
 PACKAGE="libpostgresqlclient"
-VERSION="9.2.3"
+VERSION="12.18"
 CATEGORY="misc"
 SHORT_DESC="SQL database system libraries."
 MAINTAINER="pascal.bellard@slitaz.org"

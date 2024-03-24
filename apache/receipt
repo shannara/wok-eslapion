@@ -99,7 +99,7 @@ pre_install()
 
 post_install()
 {
-	local lang=$(. $1/etc/locale.conf 2>/dev/null; echo ${LANG#*_})
+	local lang=$(. $1/etc/locale.conf 2>/dev/null; echo ${LANG#*_} | sed 's/.UTF-8//')
 	local tz=$(cat $1/etc/TZ 2>/dev/null)
 	local hostname=$(cat $1/etc/hostname 2>/dev/null)
 

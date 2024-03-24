@@ -10,8 +10,9 @@ WEB_SITE="https://www.php.net/"
 
 WANTED="php"
 
-DEPENDS="cyrus-sasl jpeg libcomerr3 libkrb5 libldap libmcrypt libmysqlclient 
-	libpng libpostgresqlclient libtool libunixODBC mhash net-snmp openssl php"
+DEPENDS="cyrus-sasl jpeg libcomerr3 libkrb5 libldap libmcrypt \
+libmysqlclient libpng libpostgresqlclient libtool libunixODBC \
+mhash net-snmp openssl11 php"
 
 # Rules to gen a SliTaz package suitable for Tazpkg.
 genpkg_rules()

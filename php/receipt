@@ -12,12 +12,12 @@ TARBALL="$PACKAGE-$VERSION.tar.bz2"
 WGET_URL="https://www.php.net/distributions/$TARBALL"
 
 PROVIDE="php:lighttpd"
-DEPENDS="libssl libzip libxml2 lighttpd php-common sqlite"
+DEPENDS="libssl11 libzip libxml2 lighttpd php-common sqlite"
 BUILD_DEPENDS="apache apache-dev apr-dev apr-util-dev c-client 
 	coreutils-conditions curl-dev cyrus-sasl-dev gettext 
 	jpeg-dev libldap libmcrypt-dev libmysqlclient libpng-dev 
 	libtool libunixODBC libvpx-dev libxml2-dev libzip-dev 
-	mhash-dev mysql-dev net-snmp-dev openldap-dev openssl-dev 
+	mhash-dev mysql-dev net-snmp-dev openldap-dev openssl11-dev 
 	perl pkg-config postgresql-dev re2c sed sqlite-dev 
 	unixODBC-dev"
 
@@ -40,22 +40,26 @@ case "$ARCH" in
 		# see https://forum.tinycorelinux.net/index.php/topic,22397.0.html
 		# seem also slackware 15.0 use this flag for php 7.4.x
 
+		# Adjust path for use OpenSSL 1.1
+		export PHP_OPENSSL_DIR="/usr/lib/openssl-1.1"
+		export PKG_CONFIG_PATH="$PKG_CONFIG_PATH:/usr/lib/openssl-1.1/pkgconfig"
+
 		ARCH_ARGS="						\
 			--prefix=/usr					\
 			--sysconfdir=/etc				\
 			--infodir=/usr/share/info			\
 			--mandir=/usr/share/man				\
 			--config-cache					\
-			 --enable-calendar				\
-			 --enable-dba=shared				\
-			 --enable-exif					\
-			 --enable-ftp					\
-			 --enable-gd=shared				\
-			 --enable-maintainer-zts			\
+			--enable-calendar				\
+			--enable-dba=shared				\
+			--enable-exif					\
+			--enable-ftp					\
+			--enable-gd=shared				\
+			--enable-maintainer-zts				\
 			--disable-mbregex				\
-			 --enable-mbstring				\
-			 --enable-soap=shared,/usr			\
-			 --enable-sockets				\
+			--enable-mbstring				\
+			--enable-soap=shared,/usr			\
+			--enable-sockets				\
 			--with-config-file-path=/etc			\
 			--with-curl=shared				\
 			--with-gettext					\
