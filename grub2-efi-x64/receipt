@@ -13,13 +13,12 @@ TARBALL="$SOURCE-$VERSION.tar.xz"
 WGET_URL="http://ftp.gnu.org/gnu/grub/$TARBALL"
 
 DEPENDS="freetype grep libdevmapper libusb libusb-compat ncurses zlib"
-BUILD_DEPENDS="bison flex freetype-dev fuse2-dev libdevmapper-dev 
-	libusb-compat-dev libusb-dev ncurses-dev 
-	uclibc-cross-compiler-x86_64 xz-dev zlib-dev"
+BUILD_DEPENDS="bison flex freetype-dev fuse2-dev libdevmapper-dev \
+libusb-compat-dev libusb-dev ncurses-dev xz-dev zlib-dev"
 
 CONFIG_FILES="/etc/default/grub /etc/grub.d/40_custom"
 
-AUFS_NOT_RAMFS="uclibc-cross-compiler-x86_64 is not compatible with aufs+tmpfs 8("
+#AUFS_NOT_RAMFS="uclibc-cross-compiler-x86_64 is not compatible with aufs+tmpfs 8("
 
 # What is the latest version available today?
 current_version()
@@ -51,19 +50,22 @@ compile_rules()
 	sed -i 's|.*add fixup entry for R_X86_64_32|// &|' \
 		util/grub-mkimage*.c*
 
-	./configure					\
-		BUILD_CC=gcc				\
-		CFLAGS="${CFLAGS/-march=i486/-g0}"	\
-		TARGET_CC=uclibc-x86_64-gcc		\
-		TARGET_OBJCOPY=uclibc-x86_64-objcopy	\
-		TARGET_NM=uclibc-x86_64-nm		\
-		TARGET_STRIP=uclibc-x86_64-strip	\
-		TARGET_RANLIB='uclibc-x86_64-ranlib'	\
-		--prefix=/usr				\
-		--sysconfdir=/etc			\
-		--with-platform=efi			\
-		--target=${EFI_ARCH}			\
-		--program-prefix=""			\
+	# Use cross toolchain x86_64
+	export PATH=$PATH:/cross/x86_64/tools/bin
+
+	./configure						\
+		BUILD_CC=gcc					\
+		CFLAGS="${CFLAGS/-march=i486/-g0}"		\
+		TARGET_CC=x86_64-slitaz-linux-gcc		\
+		TARGET_OBJCOPY=x86_64-slitaz-linux-objcopy	\
+		TARGET_NM=x86_64-slitaz-linux-nm		\
+		TARGET_STRIP=x86_64-slitaz-linux-strip		\
+		TARGET_RANLIB='x86_64-slitaz-linux-ranlib'	\
+		--prefix=/usr					\
+		--sysconfdir=/etc				\
+		--with-platform=efi				\
+		--target=${EFI_ARCH}				\
+		--program-prefix=""				\
 		--mandir=/usr/share/man $CONFIGURE_ARGS &&
 
 	sed -i 's| -Werror||;s|-Wl,--copy-dt-needed-entries||' \
@@ -80,6 +82,17 @@ compile_rules()
 		loadbios loadenv lvm minix minix2 reiserfs memrw mmap msdospart \
 		scsi loopback normal configfile gzio all_video efi_gop efi_uga \
 		gfxterm gettext echo boot chain
+
+	# Build grub bootloader for livecd
+        ../grub-mkimage -d . -o ../bootx64-live.efi -O x86_64-efi -p /boot/grub \
+                -c $stuff/grub-embed.cfg \
+                lsefisystab lssal lsefimmap lsacpi ls \
+                ntfs hfs appleldr boot cat efi_gop efi_uga elf fat hfsplus \
+                iso9660 linux keylayouts memdisk minicmd part_apple ext2 extcmd \
+                xfs xnu part_bsd part_gpt search search_fs_file chain btrfs \
+                loadbios loadenv lvm minix minix2 reiserfs memrw mmap msdospart \
+                scsi loopback normal configfile gzio all_video efi_gop efi_uga \
+                gfxterm gettext echo boot chain
 }
 
 # Rules to gen a SliTaz package suitable for Tazpkg.

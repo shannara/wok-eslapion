@@ -28,6 +28,7 @@ compile_rules()
 	autoreconf -i &&
 	./configure			\
 		--prefix=/usr		\
+		--sbindir=/sbin		\
 		$CONFIGURE_ARGS &&
 	make &&
 	make DESTDIR=$DESTDIR install
@@ -40,7 +41,7 @@ genpkg_rules()
 	mkdir -p $fs/usr/sbin
 
 	cp -a $install/sbin		$fs
-	cp -a $install/usr/bin/smbinfo	$fs/usr
+	cp -a $install/usr/bin/smbinfo	$fs/usr/bin
 	ln -s ../../sbin/mount.cifs	$fs/usr/sbin/mount.cifs
 	ln $fs/usr/sbin/mount.cifs	$fs/usr/sbin/umount.cifs
 }
