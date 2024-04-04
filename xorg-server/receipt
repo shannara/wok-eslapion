@@ -76,6 +76,13 @@ compile_rules()
 	patch -p1 < $stuff/CVE-2024-21886-1.patch
 	patch -p1 < $stuff/CVE-2024-21886-2.patch
 
+	# Patch xorg CVEs April 2024
+	# see https://lists.x.org/archives/xorg-announce/2024-April/003497.html
+	patch -p1 < $stuff/CVE-2024-31080.patch
+	patch -p1 < $stuff/CVE-2024-31081.patch
+	patch -p1 < $stuff/CVE-2024-31082.patch
+	patch -p1 < $stuff/CVE-2024-31083.patch
+
 	# Xephyr make possible to use Xorg in a chroot.
 	./configure \
 		--prefix=/usr \

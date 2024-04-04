@@ -214,6 +214,7 @@ drivers/misc/altera-stapl/altera-stapl.ko.xz
 drivers/hid/hid-speedlink.ko.xz
 drivers/hid/hid-holtekff.ko.xz
 drivers/hid/hid-primax.ko.xz
+drivers/hid/i2c-hid/i2c-hid.ko.xz
 net/llc/llc.ko.xz
 net/rfkill/rfkill.ko.xz
 net/sunrpc/auth_gss/rpcsec_gss_krb5.ko.xz

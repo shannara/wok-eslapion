@@ -1,7 +1,7 @@
 # SliTaz package receipt.
 
 PACKAGE="linux64-minix"
-VERSION="5.10.210"
+VERSION="5.10.214"
 CATEGORY="base-system"
 SHORT_DESC="The Linux kernel minix module."
 MAINTAINER="devel@slitaz.org"
