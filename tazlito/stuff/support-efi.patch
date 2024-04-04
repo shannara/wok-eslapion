@@ -1,0 +1,39 @@
+---a/tazlito
++++ b/tazlito
+@@ -509,21 +509,18 @@
+ 		if [ ! -s $basedir/EFI/boot/$efifile ] &&
+ 		   [ $(get $((0x82)) "$1") = $((0x4550)) ]; then
+ 			mkdir -p $basedir/EFI/boot 2> /dev/null
+-			ln "$1" "$basedir/EFI/boot/$efifile"
++			ln "$1" "$basedir/EFI/boot/vmlinuz"
++			## Add grub bootloader stuff
++			for i in "source/grub2-efi-x64-2.04/bootx64-live.efi,$efifile" "stuff/grub-live.cfg,grub.cfg"; do
++				ln "/home/slitaz/wok/grub2-efi-x64/${i%,*}" "$basedir/EFI/boot/${i#*,}" &&
++					stat -c "%s %n" "/home/slitaz/wok/grub2-efi-x64/${i%,*}"
++			done 2> /dev/null	
+ 			stat -c "%s %n" "$1"
+ 			for i in $basedir/boot/rootfs* ; do
+ 				ln "$i" $basedir/EFI/boot/ &&
+ 				stat -c "%s %n" "$i"
+ 			done 2> /dev/null
+-			if [ ! -s $basedir/EFI/boot/linux.cmdline ]; then
+-				sed 's|/|\\|g' > $basedir/EFI/boot/linux.cmdline <<EOT
+-rw root=0x100$(sed '/bzImage/!d;s|.*root=[^ ]*||;q' $basedir/boot/isolinux/isolinux.cfg)\
+-$( ( cd $basedir/EFI/boot ; ls -r rootfs*gz ) | while read f ; do \
+-echo -n " initrd=/EFI/boot/$f";done)
+-EOT
+-				stat -c "%s %n" $basedir/EFI/boot/linux.cmdline
+ 			fi
+-		fi
+ 		shift
+ 	done; } | sort | uniq | awk '{ n+=int(($1+2047)/2048) } END { print n }')
+ 	[ ${fclust:-0} -eq 0 ] && return
+@@ -666,7 +663,7 @@
+ 	deduplicate
+ 	sed -i "s|20[1-9][0-9]|$(date +%Y)|" $2/README $2/index.html
+ 
+-	[ $(ls $2/boot/grub* 2> /dev/null | wc -l) -lt 2 ] && rm -rf $2/boot/grub*
++#	[ $(ls $2/boot/grub* 2> /dev/null | wc -l) -lt 2 ] && rm -rf $2/boot/grub*
+ 	make_bzImage_hardlink $2/boot
+ 	alloc_uefi_part $(ls -r $2/boot/vmlinuz*slitaz*)
+ 

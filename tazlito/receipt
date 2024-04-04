@@ -33,6 +33,9 @@ compile_rules()
 	# Fix mount iso image bug
 	patch -p1 < $stuff/fix-mountiso.patch
 
+	# Patch for support efi livecd
+	patch -p1 < $stuff/support-efi.patch
+
 	sed -i "s/^VERSION=.*/VERSION=$VERSION/" tazlito
 	make DESTDIR=$DESTDIR VERSION=$VERSION install
 }
