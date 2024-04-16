@@ -1,7 +1,7 @@
 # SliTaz package receipt.
 
 PACKAGE="qemu"
-VERSION="2.0.2"
+VERSION="6.2.0"
 CATEGORY="misc"
 SHORT_DESC="General-purpose full virtualizer for x86 hardware."
 MAINTAINER="pascal.bellard@slitaz.org"
@@ -14,10 +14,11 @@ EXTRA_SOURCE_FILES="$UEFIZIP"
 TAGS="virtualization emulator"
 
 DEPENDS="alsa-lib gnutls libsdl bluez libtasn1 libsasl vde2 libcurl ncurses \
-attr util-linux-uuid libgio glib libusb zlib liblzma"
-BUILD_DEPENDS="gettext perl alsa-lib-dev gnutls-dev libsdl-dev bluez-dev \
+attr util-linux-uuid libgio glib libusb zlib liblzma pixman libsdl2"
+BUILD_DEPENDS="gettext perl alsa-lib-dev gnutls-dev libsdl2-dev bluez-dev \
 libtasn1-dev vde2-dev curl-dev attr-dev util-linux-uuid-dev libgio-dev \
-glib-dev autoconf automake libtool bison flex libusb-dev ncurses-dev xz-dev file"
+glib-dev autoconf automake libtool bison flex libusb-dev ncurses-dev xz-dev \
+file ninja meson pixman-dev libsdl2-dev"
 
 # What is the latest version available today?
 current_version()
@@ -38,32 +39,35 @@ compile_rules()
 		  $DESTDIR/usr/share/qemu/$(echo $i | sed 's|OVMF-\(.*\)-.*|\1|;y|AIX|aix|')
 	done
 
-	patch -p0 < $stuff/cloop.u
+	#patch -p0 < $stuff/cloop.u
 
 	TARGET="i386-softmmu, x86_64-softmmu, \
 	arm-softmmu, ppc-softmmu, mips-softmmu, mipsel-softmmu"
 
 	export LDFLAGS="$LDFLAGS -Wl,--copy-dt-needed-entries"
 	#--cross-prefix= --host-cc=
-	./configure \
+
+	mkdir build && cd build
+	../configure \
 		--prefix=/usr \
 		--sysconfdir=/etc \
+		--enable-kvm \
+		--enable-vde \
 		--enable-sdl \
 		--enable-curses \
 		--disable-attr \
-		--audio-drv-list=alsa,oss \
+		--audio-drv-list=sdl,alsa,oss \
 		--target-list="$TARGET" \
-		--cc=$BUILD_SYSTEM-gcc &&
-	make && make DESTDIR=$DESTDIR install
+		--cc=$BUILD_SYSTEM-gcc
+
+	ninja &&
+	DESTDIR=$DESTDIR ninja install
 }
 
 # Rules to gen a SliTaz package suitable for Tazpkg.
 genpkg_rules()
 {
-	mkdir -p $fs/usr/bin $fs/usr/share
-
-	# /etc/qemu is for x86_64
-	#cp -a $install/etc $fs
+	mkdir -p $fs/usr/bin $fs/usr/share $fs/etc/udev/rules.d
 
 	cp -a $install/usr/bin/qemu-*-i386 $fs/usr/bin
 	cp -a $install/usr/bin/qemu-ga $fs/usr/bin
@@ -80,4 +84,23 @@ genpkg_rules()
 
 	# Create qemu symlink
 	cd $fs/usr/bin && ln -s qemu-system-i386 $PACKAGE
+
+	# Add udev rule for kvm access
+	cp $stuff/65-kvm.rules $fs/etc/udev/rules.d
+}
+
+pre_remove()
+{
+	chroot "$1/" delgroup kvm
+}
+
+post_install()
+{
+	grep -qs kvm "$1/etc/group" || chroot "$1/" addgroup -S kvm
+	echo ''
+	echo "add yourself to kvm group if you want to use kvm acceleration"
+	echo "su -c \"addgroup <username> kvm\" or \"subox \$USER kvm\""
+
+	# Ask udev to reload rules
+	udevadm trigger
 }

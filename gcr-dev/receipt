@@ -6,7 +6,7 @@ CATEGORY="security"
 SHORT_DESC="Development files for gcr"
 MAINTAINER="devel@slitaz.org"
 LICENSE="GPL2"
-WEB_SITE="https://developer.gnome.org/gcr/"
+WEB_SITE="https://gitlab.gnome.org/GNOME/gcr/"
 WANTED="gcr"
 
 DEPENDS="gcr"

@@ -7,7 +7,7 @@ SHORT_DESC="Devel files for enchant."
 MAINTAINER="pankso@slitaz.org"
 LICENSE="LGPL2.1"
 WANTED="enchant"
-WEB_SITE="http://www.abisource.com/projects/enchant/"
+WEB_SITE="https://abiword.github.io/enchant/"
 HOST_ARCH="i486 arm"
 
 DEPENDS="enchant pkg-config"

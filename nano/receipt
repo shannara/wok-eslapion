@@ -7,7 +7,7 @@ TAGS="text-editor"
 SHORT_DESC="Nano Text Editor."
 MAINTAINER="pankso@slitaz.org"
 LICENSE="GPL3"
-WEB_SITE="https://nano-editor.org/"
+WEB_SITE="https://www.nano-editor.org/"
 
 TARBALL="$PACKAGE-$VERSION.tar.gz"
 WGET_URL="${WEB_SITE}dist/v${VERSION%.*}/$TARBALL"

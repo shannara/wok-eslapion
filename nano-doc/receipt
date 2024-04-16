@@ -6,7 +6,7 @@ CATEGORY="doc"
 SHORT_DESC="Nano Text Editor, documentation and man pages."
 MAINTAINER="al.bobylev@gmail.com"
 LICENSE="GPL3"
-WEB_SITE="https://nano-editor.org/"
+WEB_SITE="https://www.nano-editor.org/"
 
 WANTED="nano"
 

@@ -6,7 +6,7 @@ CATEGORY="x-window"
 SHORT_DESC="Pixel-manipulation library for X and Cairo."
 MAINTAINER="pankso@slitaz.org"
 LICENSE="MIT"
-WEB_SITE="http://pixman.org/"
+WEB_SITE="https://pixman.org/"
 
 TARBALL="$PACKAGE-$VERSION.tar.gz"
 WGET_URL="https://cairographics.org/releases/$TARBALL"

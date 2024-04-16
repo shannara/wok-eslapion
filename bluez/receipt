@@ -7,7 +7,7 @@ TAGS="bluetooth"
 SHORT_DESC="Bluetooth protocol stack."
 MAINTAINER="pankso@slitaz.org"
 LICENSE="GPL2"
-WEB_SITE="http://www.bluez.org/"
+WEB_SITE="https://www.bluez.org/"
 
 TARBALL="$PACKAGE-$VERSION.tar.gz"
 WGET_URL="https://www.kernel.org/pub/linux/bluetooth/$TARBALL"

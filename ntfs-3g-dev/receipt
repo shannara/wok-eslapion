@@ -6,7 +6,7 @@ CATEGORY="development"
 SHORT_DESC="The free ntfs driver development files."
 MAINTAINER="pankso@slitaz.org"
 LICENSE="GPL2"
-WEB_SITE="https://www.tuxera.com/community/open-source-ntfs-3g/"
+WEB_SITE="https://www.tuxera.com/company/open-source/"
 
 DEPENDS="fuse-dev pkg-config"
 WANTED="ntfs-3g"

@@ -215,6 +215,7 @@ drivers/hid/hid-speedlink.ko.xz
 drivers/hid/hid-holtekff.ko.xz
 drivers/hid/hid-primax.ko.xz
 drivers/hid/i2c-hid/i2c-hid.ko.xz
+drivers/hid/usbhid/usbhid.ko.xz
 net/llc/llc.ko.xz
 net/rfkill/rfkill.ko.xz
 net/sunrpc/auth_gss/rpcsec_gss_krb5.ko.xz
@@ -222,9 +223,7 @@ net/netfilter/nf_conntrack.ko.xz
 net/batman-adv/batman-adv.ko.xz
 net/sctp/sctp.ko.xz
 drivers/input/gameport/gameport.ko.xz
-drivers/i2c/i2c-core.ko.xz
 drivers/i2c/busses/i2c-designware-pci.ko.xz
-drivers/i2c/busses/i2c-designware-core.ko.xz
 drivers/regulator/gpio-regulator.ko.xz
 drivers/misc/ti-st/st_drv.ko.xz
 sound/soundcore.ko.xz
@@ -263,3 +262,16 @@ drivers/ata/sata_inic162x.ko.xz
 drivers/isdn/capi/kernelcapi.ko.xz
 drivers/media/rc/rc-core.ko.xz
 net/ipv6/netfilter/nf_defrag_ipv6.ko.xz
+drivers/pinctrl/intel/pinctrl-tigerlake.ko.xz
+drivers/pinctrl/intel/pinctrl-cannonlake.ko.xz
+drivers/pinctrl/intel/pinctrl-icelake.ko.xz
+drivers/pinctrl/intel/pinctrl-lynxpoint.ko.xz
+drivers/pinctrl/intel/pinctrl-denverton.ko.xz
+drivers/pinctrl/intel/pinctrl-jasperlake.ko.xz
+drivers/pinctrl/intel/pinctrl-geminilake.ko.xz
+drivers/pinctrl/intel/pinctrl-broxton.ko.xz
+drivers/pinctrl/intel/pinctrl-emmitsburg.ko.xz
+drivers/pinctrl/intel/pinctrl-lewisburg.ko.xz
+drivers/pinctrl/intel/pinctrl-cedarfork.ko.xz
+drivers/pinctrl/intel/pinctrl-cherryview.ko.xz
+drivers/pinctrl/intel/pinctrl-sunrisepoint.ko.xz

@@ -1,7 +1,7 @@
 # SliTaz package receipt.
 
 PACKAGE="qemu-x86_64"
-VERSION="2.0.2"
+VERSION="6.2.0"
 CATEGORY="misc"
 SHORT_DESC="General-purpose full virtualizer for X86_64 CPU."
 MAINTAINER="erjo@slitaz.org"
@@ -18,7 +18,7 @@ DEPENDS="qemu"
 genpkg_rules()
 {
 	mkdir -p $fs/usr/bin $fs/usr/share/qemu/x64 $fs/etc
-	cp -a $install/etc/qemu $fs/etc
+	#cp -a $install/etc/qemu $fs/etc
 	cp -a $install/usr/bin/qemu-*${PACKAGE#qemu-} $fs/usr/bin
 	cd $fs/usr/bin && ln -s qemu-system-${PACKAGE#qemu-} $PACKAGE
 	[ -s $SOURCES_REPOSITORY/$UEFIZIP ] || wget -P $SOURCES_REPOSITORY \

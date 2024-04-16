@@ -8,7 +8,7 @@ MAINTAINER="pankso@slitaz.org"
 LICENSE="MIT GPL"
 TARBALL="$PACKAGE-$VERSION.tar.gz"
 WEB_SITE="https://github.com/ivmai/bdwgc"
-WGET_URL="http://www.hboehm.info/gc/gc_source/$TARBALL"
+WGET_URL="https://www.hboehm.info/gc/gc_source/$TARBALL"
 HOST_ARCH="i486 arm"
 
 # What is the latest version available today?

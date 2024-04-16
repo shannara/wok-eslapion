@@ -52,7 +52,6 @@ drivers/usb/host/xhci-plat-hcd.ko.xz
 drivers/usb/image/microtek.ko.xz
 drivers/usb/image/mdc800.ko.xz
 drivers/usb/class/cdc-wdm.ko.xz
-drivers/usb/gadget/udc/fusb300_udc.ko.xz
 drivers/usb/gadget/udc/net2272.ko.xz
 drivers/usb/gadget/udc/pch_udc.ko.xz
 drivers/usb/gadget/udc/r8a66597-udc.ko.xz
@@ -87,7 +86,6 @@ drivers/net/ethernet/realtek/atp.ko.xz
 drivers/net/ethernet/realtek/8139cp.ko.xz
 drivers/net/ethernet/realtek/r8169.ko.xz
 drivers/net/ethernet/cisco/enic/enic.ko.xz
-drivers/net/ethernet/qlogic/qlge/qlge.ko.xz
 drivers/net/ethernet/qlogic/netxen/netxen_nic.ko.xz
 drivers/net/ethernet/broadcom/bnx2x/bnx2x.ko.xz
 drivers/net/ethernet/broadcom/bnx2.ko.xz
@@ -304,4 +302,3 @@ drivers/ata/pata_serverworks.ko.xz
 drivers/ata/pata_cmd64x.ko.xz
 drivers/ata/pata_ns87415.ko.xz
 drivers/ata/pata_cs5530.ko.xz
-drivers/block/sx8.ko.xz
