@@ -14,7 +14,8 @@ TARBALL="$SOURCE-$VERSION.tgz"
 WGET_URL="https://tuxera.com/opensource/$TARBALL"
 
 DEPENDS="attr fuse"
-BUILD_DEPENDS="attr-dev fuse-dev libtool util-linux-uuid-dev"
+BUILD_DEPENDS="attr-dev fuse-dev libtool util-linux-uuid-dev \
+libgcrypt-dev autoconf"
 
 CONFIG_FILES="/etc/filesystems"
 
@@ -28,6 +29,7 @@ current_version()
 compile_rules()
 {
 	mkdir -p $DESTDIR/lib
+	./autogen.sh
 	./configure			\
 		--prefix=/usr		\
 		--disable-static	\
