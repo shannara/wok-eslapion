@@ -73,7 +73,6 @@
 /usr/lib/libm.so
 /usr/lib/librt.so
 /usr/lib/libresolv.so
-/usr/lib/libnsl.so
 /usr/lib/libutil.so
 /usr/lib/libanl.so
 /usr/lib/libthread_db.so
