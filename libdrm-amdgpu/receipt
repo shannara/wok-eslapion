@@ -14,6 +14,7 @@ WANTED="libdrm"
 # Rules to gen a SliTaz package suitable for Tazpkg.
 genpkg_rules()
 {
-	mkdir -p $fs/usr/lib
+	mkdir -p $fs/usr/lib $fs/usr/share/libdrm
 	cp -a $install/usr/lib/libdrm_amd*.so*	$fs/usr/lib
+	cp -a $install/usr/share/libdrm/amdgpu* $fs/usr/share/libdrm
 }
