@@ -216,6 +216,8 @@ drivers/hid/hid-holtekff.ko.xz
 drivers/hid/hid-primax.ko.xz
 drivers/hid/i2c-hid/i2c-hid.ko.xz
 drivers/hid/usbhid/usbhid.ko.xz
+drivers/input/mouse/elan_i2c.ko.xz
+drivers/input/mouse/synaptics_i2c.ko.xz
 net/llc/llc.ko.xz
 net/rfkill/rfkill.ko.xz
 net/sunrpc/auth_gss/rpcsec_gss_krb5.ko.xz
@@ -234,6 +236,9 @@ lib/crc8.ko.xz
 lib/ts_bm.ko.xz
 lib/ts_fsm.ko.xz
 lib/ts_kmp.ko.xz
+drivers/net/macvlan.ko.xz
+drivers/net/veth.ko.xz
+drivers/net/macvtap.ko.xz
 drivers/ata/acard-ahci.ko.xz
 drivers/ata/ahci_platform.ko.xz
 drivers/ata/pata_cmd64x.ko.xz
@@ -275,3 +280,8 @@ drivers/pinctrl/intel/pinctrl-lewisburg.ko.xz
 drivers/pinctrl/intel/pinctrl-cedarfork.ko.xz
 drivers/pinctrl/intel/pinctrl-cherryview.ko.xz
 drivers/pinctrl/intel/pinctrl-sunrisepoint.ko.xz
+drivers/hid/intel-ish-hid/intel-ishtp-hid.ko.xz
+drivers/hid/intel-ish-hid/intel-ishtp.ko.xz
+drivers/hid/intel-ish-hid/intel-ish-ipc.ko.xz
+drivers/i2c/i2c-smbus.ko.xz
+drivers/i2c/busses/i2c-i801.ko.xz

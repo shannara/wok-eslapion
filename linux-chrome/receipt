@@ -1,7 +1,7 @@
 # SliTaz package receipt.
 
 PACKAGE="linux-chrome"
-VERSION="5.10.215"
+VERSION="5.10.217"
 CATEGORY="base-system"
 SHORT_DESC="The Linux kernel chromebook modules."
 MAINTAINER="devel@slitaz.org"

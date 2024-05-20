@@ -1,7 +1,7 @@
 # SliTaz package receipt.
 
 PACKAGE="gdk-pixbuf"
-VERSION="2.42.6"
+VERSION="2.42.12"
 CATEGORY="x-window"
 SHORT_DESC="An image loading library for gtk2."
 MAINTAINER="slaxemulator@gmail.com"

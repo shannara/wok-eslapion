@@ -1,7 +1,7 @@
 # SliTaz package receipt.
 
 PACKAGE="linux64-usbdsl"
-VERSION="5.10.215"
+VERSION="5.10.217"
 CATEGORY="base-system"
 SHORT_DESC="The Linux kernel usb dsl modem modules."
 MAINTAINER="devel@slitaz.org"
