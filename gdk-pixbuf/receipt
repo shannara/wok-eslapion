@@ -47,6 +47,7 @@ compile_rules()
             --bindir=/usr/bin \
             --sbindir=/usr/sbin \
             --buildtype=release \
+	-Dman=false \
 	-Dinstalled_tests=false	&&
         ninja -C build &&
         ninja -C build install
