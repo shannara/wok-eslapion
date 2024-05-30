@@ -18,4 +18,6 @@ genpkg_rules()
 
 	cp $src/grub-core/*.mod	$fs/boot/grub/x86_64-efi
 	cp $src/grub-core/*.lst	$fs/boot/grub/x86_64-efi
+	cp $src/grub-core/kernel.img $fs/boot/grub/x86_64-efi
+	cp $src/grub-core/modinfo.sh $fs/boot/grub/x86_64-efi
 }
