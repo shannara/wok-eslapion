@@ -1,7 +1,7 @@
 # SliTaz package receipt.
 
 PACKAGE="gdk-pixbuf"
-VERSION="2.42.12"
+VERSION="2.42.6"
 CATEGORY="x-window"
 SHORT_DESC="An image loading library for gtk2."
 MAINTAINER="slaxemulator@gmail.com"
@@ -40,6 +40,11 @@ compile_rules()
 	case "$ARCH" in
 		(arm) echo "gio_can_sniff=yes" > arm.cache ;;
 	esac
+
+	# Backport patch for CVE-2022-48622
+	# see https://gitlab.gnome.org/GNOME/gdk-pixbuf/-/commit/4d7c94ca
+	# mtpaint segfault with 2.42.12 (thank Ceel for report)
+	patch -p1 < $stuff/CVE-2022-48622.patch
 
         meson build \
             --prefix=/usr \
