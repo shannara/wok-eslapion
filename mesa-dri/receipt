@@ -17,7 +17,8 @@ WANTED="mesa"
 genpkg_rules()
 {
 	mkdir -p $fs/usr/lib/dri
-	cp $install/usr/lib/dri/swrast_dri.so	$fs/usr/lib/dri
+	cp $install/usr/lib/dri/kms_swrast_dri.so	$fs/usr/lib/dri
+	ln -s kms_swrast_dri.so $fs/usr/lib/dri/swrast_dri.so
 
 	mkdir -p $fs/etc/X11/xorg.conf.d
 	cp -a $stuff/*.conf			$fs/etc/X11/xorg.conf.d

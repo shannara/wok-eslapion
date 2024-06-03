@@ -16,5 +16,12 @@ WANTED="mesa"
 genpkg_rules()
 {
 	mkdir -p $fs/usr/lib/dri
-	cp $install/usr/lib/dri/r[0-9a]*_dri.so	$fs/usr/lib/dri
+
+	for drv in "r200" "radeon"; do
+		ln -s i830_dri.so $fs/usr/lib/dri/"$drv"_dri.so
+	done
+
+        for drv in "r300" "r600" "radeonsi"; do
+        	ln -s kms_swrast_dri.so $fs/usr/lib/dri/"$drv"_dri.so
+        done
 }

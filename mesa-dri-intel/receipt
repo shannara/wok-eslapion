@@ -15,5 +15,8 @@ WANTED="mesa"
 genpkg_rules()
 {
 	mkdir -p $fs/usr/lib/dri
-	cp $install/usr/lib/dri/i[0-9]*_dri.so $fs/usr/lib/dri
+	cp $install/usr/lib/dri/i830_dri.so $fs/usr/lib/dri
+	for drv in "i915" "i965"; do
+		ln -s i830_dri.so $fs/usr/lib/dri/"$drv"_dri.so
+	done
 }
