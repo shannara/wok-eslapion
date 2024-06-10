@@ -1,0 +1,37 @@
+# SliTaz package receipt.
+
+PACKAGE="libva"
+VERSION="2.13.0"
+CATEGORY="x-window"
+SHORT_DESC="VA (Video Acceleration API) library"
+MAINTAINER="maintainer@slitaz.org"
+LICENSE="MIT"
+WEB_SITE="https://github.com/intel/libva"
+TARBALL="$PACKAGE-$VERSION.tar.gz"
+WGET_URL="https://github.com/intel/libva/archive/refs/tags/$VERSION.tar.gz"
+
+BUILD_DEPENDS="xorg-libX11-dev xorg-libXext-dev \
+xorg-dev-proto libdrm-dev meson"
+
+# Rules to configure and make the package.
+compile_rules()
+{
+	mkdir mbuild && cd mbuild
+        meson setup \
+            --prefix=/usr \
+            --libdir=lib \
+            --bindir=/usr/bin \
+            --sbindir=/usr/sbin \
+            --buildtype=release \
+	..
+
+	ninja build
+	DESTDIR=$install ninja install
+}
+
+# Rules to gen a SliTaz package suitable for Tazpkg.
+genpkg_rules()
+{
+        mkdir -p $fs/usr/lib
+        cp -a $install/usr/lib/*.so*    $fs/usr/lib
+}

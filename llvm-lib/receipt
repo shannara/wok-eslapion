@@ -9,6 +9,8 @@ LICENSE="MIT"
 WEB_SITE="https://llvm.org/"
 WANTED="llvm"
 
+DEPENDS="libatomic libffi libtinfo libxml2"
+
 # Rules to gen a SliTaz package suitable for Tazpkg.
 genpkg_rules()
 {

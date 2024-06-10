@@ -1,0 +1,27 @@
+# SliTaz package receipt.
+
+PACKAGE="mesa-vdpau"
+VERSION="21.3.5"
+CATEGORY="x-window"
+SHORT_DESC="Mesa VDPAU drivers."
+MAINTAINER="maintainer@slitaz.org"
+LICENSE="MIT"
+WEB_SITE="https://www.mesa3d.org/"
+
+DEPENDS="llvm-lib libdrm-nouveau libdrm-amdgpu"
+WANTED="mesa"
+
+# Rules to gen a SliTaz package suitable for Tazpkg.
+genpkg_rules()
+{
+        mkdir -p $fs/usr/lib/vdpau
+
+        cp -a $install/usr/lib/vdpau/libvdpau_nouveau.so.1.0.0 \
+	    $fs/usr/lib/vdpau/libvdpau_drv.so
+
+        for drv in "nouveau" "r300" "r600" "radeonsi"; do
+            ln -s libvdpau_drv.so $fs/usr/lib/vdpau/"$drv"_drv_video.so.1.0.0
+	    ln -s libvdpau_drv.so $fs/usr/lib/vdpau/"$drv"_drv_video.so.1.0
+	    ln -s libvdpau_drv.so $fs/usr/lib/vdpau/"$drv"_drv_video.so
+        done
+}

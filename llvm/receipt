@@ -32,6 +32,7 @@ compile_rules()
 	cmake \
 	    -DCMAKE_INSTALL_PREFIX=/usr \
 	    -DLLVM_ENABLE_FFI=ON \
+	    -DLLVM_ENABLE_RTTI=ON \
 	    -DCMAKE_BUILD_TYPE=MinSizeRel \
 	    -DLLVM_BUILD_LLVM_DYLIB=ON \
 	    -DLLVM_LINK_LLVM_DYLIB=ON \

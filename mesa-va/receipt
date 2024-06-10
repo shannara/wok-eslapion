@@ -1,0 +1,23 @@
+# SliTaz package receipt.
+
+PACKAGE="mesa-va"
+VERSION="21.3.5"
+CATEGORY="x-window"
+SHORT_DESC="Mesa VA-API drivers."
+MAINTAINER="maintainer@slitaz.org"
+LICENSE="MIT"
+WEB_SITE="https://www.mesa3d.org/"
+
+DEPENDS="llvm-lib libdrm-radeon libdrm-nouveau libdrm-amdgpu"
+WANTED="mesa"
+
+# Rules to gen a SliTaz package suitable for Tazpkg.
+genpkg_rules()
+{
+        mkdir -p $fs/usr/lib/dri
+	cp -a $install/usr/lib/dri/nouveau_drv_video.so $fs/usr/lib/dri/va_drv_video.so
+
+	for drv in "nouveau" "r300" "r600" "radeonsi"; do
+	    ln -s va_drv_video.so $fs/usr/lib/dri/"$drv"_drv_video.so 
+	done
+}

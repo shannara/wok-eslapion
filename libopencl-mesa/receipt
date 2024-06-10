@@ -1,0 +1,21 @@
+# SliTaz package receipt.
+
+PACKAGE="libopencl-mesa"
+VERSION="21.3.5"
+CATEGORY="x-window"
+SHORT_DESC="Mesa OpenCL ICD library."
+MAINTAINER="maintainer@slitaz.org"
+LICENSE="MIT"
+WEB_SITE="https://www.mesa3d.org/"
+
+DEPENDS="libdrm"
+WANTED="mesa"
+
+# Rules to gen a SliTaz package suitable for Tazpkg.
+genpkg_rules()
+{
+        mkdir -p $fs/usr/lib
+	cp -a $install/etc $fs
+	cp -a $install/usr/lib/gallium-pipe $fs/usr/lib
+        cp -a $install/usr/lib/lib*OpenCL*.so* $fs/usr/lib
+}

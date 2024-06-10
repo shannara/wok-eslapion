@@ -1,0 +1,41 @@
+# SliTaz package receipt.
+
+PACKAGE="directx-headers"
+VERSION="1.600.10"
+CATEGORY="development"
+SHORT_DESC="Direct3D 12 headers"
+MAINTAINER="maintainer@slitaz.org"
+LICENSE="MIT"
+TARBALL="$PACKAGE-$VERSION.tar.bz2"
+WEB_SITE="https://github.com/microsoft/DirectX-Headers"
+WGET_URL="git|https://github.com/microsoft/DirectX-Headers.git"
+BRANCH="v$VERSION"
+
+DEPENDS=""
+BUILD_DEPENDS="git meson"
+
+# Rules to configure and make the package.
+compile_rules()
+{
+        mkdir mbuild && cd mbuild
+        meson setup \
+            --prefix=/usr \
+            --libdir=lib \
+            --bindir=/usr/bin \
+            --sbindir=/usr/sbin \
+            --buildtype=release \
+	-D build-test=false \
+        ..
+
+        ninja build
+        DESTDIR=$install ninja install
+}
+
+# Rules to gen a SliTaz package suitable for Tazpkg.
+genpkg_rules()
+{
+	mkdir -p $fs/usr/lib
+	cp -a $install/usr/lib/lib* $fs/usr/lib
+	cp -a $install/usr/include $fs/usr
+	cp -a $install/usr/lib/pkgconfig $fs/usr/lib
+}

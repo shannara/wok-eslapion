@@ -9,7 +9,7 @@ LICENSE="MIT"
 WEB_SITE="https://www.mesa3d.org/"
 
 #PROVIDE="xorg-xf86-video-ati"
-DEPENDS="libdrm-radeon mesa mesa-dri"
+DEPENDS="libdrm-radeon mesa-dri"
 WANTED="mesa"
 
 # Rules to gen a SliTaz package suitable for Tazpkg.
