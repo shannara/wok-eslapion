@@ -13,7 +13,7 @@ WGET_URL="https://fossies.org/linux/misc/$TARBALL"
 TAGS="word doc office"
 LOCALES="cs da de es fr hu id it pt ru sl sv zh"
 
-DEPENDS="librsvg wv libwmf"
+DEPENDS="librsvg wv fribidi libxslt"
 BUILD_DEPENDS="gtk+-dev enchant-dev libxslt-dev fribidi-dev wv-dev \
 libgsf-dev librsvg-dev libboost-dev libwmf-dev"
 SUGGESTED="abiword-plugins"
