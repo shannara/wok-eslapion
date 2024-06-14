@@ -1,7 +1,7 @@
 # SliTaz package receipt.
 
 PACKAGE="libwmf-dev"
-VERSION="0.2.8.4"
+VERSION="0.2.13"
 CATEGORY="development"
 SHORT_DESC="library for converting WMF files"
 MAINTAINER="monghitri@aruba.it"

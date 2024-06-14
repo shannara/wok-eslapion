@@ -7,7 +7,7 @@ SHORT_DESC="WV (MS doc lib) devel files."
 MAINTAINER="pankso@slitaz.org"
 LICENSE="GPL2"
 WANTED="wv"
-WEB_SITE="http://www.abisource.com/projects/"
+WEB_SITE="https://gitlab.gnome.org/World/AbiWord"
 
 DEPENDS="pkg-config"
 

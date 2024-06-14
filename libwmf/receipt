@@ -1,14 +1,15 @@
 # SliTaz package receipt.
 
 PACKAGE="libwmf"
-VERSION="0.2.8.4"
+VERSION="0.2.13"
 CATEGORY="misc"
 SHORT_DESC="library for converting WMF files"
 MAINTAINER="monghitri@aruba.it"
 LICENSE="GPL2"
 TARBALL="$PACKAGE-$VERSION.tar.gz"
 WEB_SITE="https://wvware.sourceforge.net/libwmf.html"
-WGET_URL="https://sourceforge.net/projects/wvware/files/$PACKAGE/$VERSION/$TARBALL"
+#WGET_URL="https://sourceforge.net/projects/wvware/files/$PACKAGE/$VERSION/$TARBALL"
+WGET_URL="https://github.com/caolanm/$PACKAGE/archive/refs/tags/v$VERSION.tar.gz"
 
 DEPENDS="libpng jpeg libgd gdk-pixbuf expat"
 BUILD_DEPENDS="libpng-dev jpeg-dev libgd-dev gdk-pixbuf-dev expat-dev"

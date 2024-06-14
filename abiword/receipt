@@ -1,24 +1,21 @@
 # SliTaz package receipt.
 
 PACKAGE="abiword"
-VERSION="2.8.6"
+VERSION="3.0.5"
 CATEGORY="office"
 SHORT_DESC="Light and speed word processing application."
 MAINTAINER="pankso@slitaz.org"
 LICENSE="GPL2"
 SUGGESTED="abiword-plugins"
 TARBALL="$PACKAGE-$VERSION.tar.gz"
-WEB_SITE="http://www.abisource.com/"
-WGET_URL="http://www.abisource.com/downloads/abiword/$VERSION/source/$TARBALL"
+WEB_SITE="https://gitlab.gnome.org/World/AbiWord/"
+WGET_URL="https://fossies.org/linux/misc/$TARBALL"
 TAGS="word doc office"
 LOCALES="cs da de es fr hu id it pt ru sl sv zh"
 
-DEPENDS="gtk+ libgnomeprint libgnomeprintui libgnomecanvas fribidi libglade \
-popt libxml2 libart_lgpl libgsf libgio enchant wv xorg-libXdamage gcc-lib-base \
-librsvg goffice glibc-locale libffi"
-BUILD_DEPENDS="$DEPENDS gtk+-dev libgnomeprint-dev libgnomeprintui-dev \
-fribidi-dev libglade-dev popt-dev libxml2-dev libart_lgpl-dev libgsf-dev \
-enchant-dev wv-dev libgnomecanvas-dev libcroco-dev libboost-dev librsvg-dev"
+DEPENDS="librsvg wv libwmf"
+BUILD_DEPENDS="gtk+-dev enchant-dev libxslt-dev fribidi-dev wv-dev \
+libgsf-dev librsvg-dev libboost-dev libwmf-dev"
 SUGGESTED="abiword-plugins"
 
 # What is the latest version available today?
@@ -38,15 +35,21 @@ compile_rules()
 	sed -i 's|--no-undefined||' src/Makefile*
 	sed -i 's|cat \$(BUILTIN_STAMP)|& 2> /dev/null|' src/plugins/Makefile*
 	sed -i 's|TRUE|boolean(TRUE)|' src/af/util/xp/ut_jpeg.cpp
+
+	# Fix build with recent gcc
+	export CXXFLAGS="$CXXFLAGS -fpermissive"
+
 	./configure \
 		--prefix=/usr \
+		--with-gtk2 \
 		--infodir=/usr/share/info \
 		--mandir=/usr/share/man \
 		--enable-plugins \
 		--enable-clipart \
 		--enable-templates \
 		--disable-collab-backend-sugar \
-		$CONFIGURE_ARGS &&
+		$CONFIGURE_ARGS
+
 	make $MAKEFLAGS &&
 	make DESTDIR=$DESTDIR install
 	
@@ -57,19 +60,17 @@ compile_rules()
 # Rules to gen a SliTaz package suitable for Tazpkg.
 genpkg_rules()
 {
-	mkdir -p $fs/usr/share/pixmaps $fs/usr/lib/abiword-2.8/plugins $fs/usr/share/icons
+	mkdir -p $fs/usr/share/pixmaps $fs/usr/lib/abiword-2.8/plugins
 
 	cp -a $install/usr/bin $fs/usr
 	cp -a $install/usr/lib/*.so $fs/usr/lib
 
 	cp -a $install/usr/share/abiword-* $fs/usr/share
 
+	cp -a $install/usr/share/icons $fs/usr/share
 	# Non standard pixmap
-	cp $install/usr/share/icons/abiword_48.png \
+	cp $install/usr/share/icons/hicolor/48x48/apps/abiword.png \
 		$fs/usr/share/pixmaps/abiword.png
-
-	# fix error when abiword is run in command line
-	ln -sf /usr/share/pixmaps/abiword.png $fs/usr/share/icons/abiword_48.png
 
 	# Non-standard locale use: get all official SliTaz locales
 	rm $fs/usr/share/abiword-*/strings/*
