@@ -68,8 +68,8 @@ compile_rules()
 
 	# Silence harmless warnings
 	export CFLAGS="$CFLAGS -Wno-error=deprecated-declarations \
-	-Wno-error=format-security -Wno-unused-local-typedefs"
-	export CXXFLAGS="$CXXFLAGS -Wno-unused-local-typedefs \
+	-Wno-error=format-security -Wno-unused-local-typedefs -Wno-expansion-to-defined"
+	export CXXFLAGS="$CXXFLAGS -Wno-unused-local-typedefs -Wno-expansion-to-defined \
 	-Wno-error=deprecated-declarations -Wno-error=format-security"
 
 	# Build
