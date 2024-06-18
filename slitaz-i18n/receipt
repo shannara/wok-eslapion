@@ -12,12 +12,11 @@ HOST_ARCH="i486 arm"
 # Bdeps ensure packages are built so we can get generated po files.
 BUILD_DEPENDS="acl alsaplayer alsa-utils asunder atk attr dialog e2fsprogs \
 elfutils epdfview galculator gdk-pixbuf glib glibc-base glib-networking \
-gparted gpicview gtk+ gvfs kbd-base leafpad libfm libgnutls libgpg-error \
-libidn liblzma libwebkit webkitgtk lxappearance lxinput lxpanel lxrandr \
-lxsession lxsession-edit lxtask mhwaveedit mtpaint nano obconf openbox \
-parted pcmanfm polkit popt sakura-gtk2 shared-mime-info udisks2 \
-util-linux-blkid vorbis-tools vte-gtk2 xorg-xkeyboard-config \
-yad-gtk2 tzdata"
+gnumeric gparted gpicview gtk+ gvfs kbd-base leafpad libfm libgnutls \
+libgpg-error libidn liblzma libwebkit webkitgtk lxappearance lxinput lxpanel \
+lxrandr lxsession lxsession-edit lxtask mhwaveedit mtpaint nano obconf openbox \
+parted pcmanfm polkit popt sakura-gtk2 shared-mime-info udisks2 util-linux-blkid \
+vorbis-tools vte-gtk2 xorg-xkeyboard-config yad-gtk2 tzdata"
 # exclude obconf openbox to avoid loop with slitaz-configs
 # exclude midori, don't rebuild at time
 
