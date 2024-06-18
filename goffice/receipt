@@ -1,7 +1,7 @@
 # SliTaz package receipt.
 
 PACKAGE="goffice"
-VERSION="0.10.53"
+VERSION="0.10.57"
 CATEGORY="libs"
 SHORT_DESC="A library of document-centric objects and utilities."
 MAINTAINER="pankso@slitaz.org"

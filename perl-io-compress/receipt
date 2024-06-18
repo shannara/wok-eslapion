@@ -1,7 +1,7 @@
 # SliTaz package receipt.
 
 PACKAGE="perl-io-compress"
-VERSION="2.102"
+VERSION="2.212"
 CATEGORY="development"
 SHORT_DESC="PERL interface to zlib compression library."
 MAINTAINER="erjo@slitaz.org"
