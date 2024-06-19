@@ -53,6 +53,9 @@ genpkg_rules()
 			cp -a $src/rootfs/etc/skel $fs/etc
 			cp -a $src/rootfs/etc/polkit-1 $fs/etc ;;
 	esac
+
+        # Add default gtk3 settings to have nice GTK3 apps
+	cp $stuff/gtk3-settings.ini $fs/etc/skel/.config/gtk-3.0/settings.ini
 	
 	for i in images pixmaps themes webhome; do
 		cp -r $src/rootfs/usr/share/$i $fs/usr/share

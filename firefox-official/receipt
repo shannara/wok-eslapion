@@ -14,7 +14,7 @@ WGET_URL="http://ftp.mozilla.org/pub/firefox/releases/$VERSION/linux-i686/en-US/
 
 PROVIDE="browser-html5"
 SUGGESTED="vlc"
-DEPENDS="alsa-lib dbus-glib gtk+ gtk+3 libatomic xorg-libXt libwrap"
+DEPENDS="adwaita-icon-theme alsa-lib dbus-glib gtk+ gtk+3 libatomic xorg-libXt libwrap"
 
 CONFIG_FILES="/opt/mozilla/firefox/distribution/policies.json"
 
