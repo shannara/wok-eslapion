@@ -1,7 +1,7 @@
 # SliTaz package receipt.
 
 PACKAGE="smplayer"
-VERSION="22.7.0"
+VERSION="24.5.0"
 CATEGORY="multimedia"
 TAGS="player audio video movie"
 SHORT_DESC="QT-based front-end for MPlayer or mpv."

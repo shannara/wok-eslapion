@@ -22,7 +22,7 @@ DEPENDS="alsa-lib bzlib ffmpeg glib glibc-base gmp lame lcms libdrm \
 	xorg-libXrandr xorg-libXrender xorg-libXv zlib"
 BUILD_DEPENDS="alsa-lib-dev bzlib cacerts ffmpeg-compat-dev ffmpeg-dev \
 	file glib-dev glibc-dev gmp-dev jpeg-dev lame-dev lcms2-dev \
-	libdrm-dev libegl-mesa libguess liblzma-dev libpng-dev \
+	libdrm-dev libegl-mesa liblzma-dev libpng-dev \
 	libsdl-dev libtasn1-dev libtinfo libv4l-dev libxcb-dev \
 	libxml2-dev mesa-dev nettle-dev openssl pcre-dev pkg-config \
 	udev-dev xorg-libX11-dev xorg-libXau-dev xorg-libXdamage-dev \

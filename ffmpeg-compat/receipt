@@ -1,7 +1,7 @@
 # SliTaz package receipt.
 
 PACKAGE="ffmpeg-compat"
-VERSION="0.10.12"	# to build libvalhalla, and then enna
+VERSION="2.3.6"	# to build libvalhalla, and then enna
 CATEGORY="multimedia"
 SHORT_DESC="Record, convert and stream audio and video (compatible libs version)."
 MAINTAINER="pascal.bellard@slitaz.org"
