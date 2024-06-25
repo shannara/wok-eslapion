@@ -15,7 +15,7 @@ WGET_URL="https://ftp.fr.openbsd.org/pub/OpenBSD/OpenSSH/portable/$TARBALL"
 PROVIDE="ssh"
 SUGGESTED="gtk+"
 DEPENDS="libcrypto sftp-server zlib"
-BUILD_DEPENDS="gtk+-dev libcrypto-dev openssl-dev zlib-dev"
+BUILD_DEPENDS="gtk+-dev glib-dev libcrypto-dev openssl-dev zlib-dev"
 SPLIT="sftp-server"
 TAZPANEL_DAEMON="man::sshd|edit::/etc/ssh/sshd_config|options|web::$WEB_SITE"
 

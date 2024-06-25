@@ -18,8 +18,8 @@ DEPENDS="atk cairo expat fontconfig freetype gcc-lib-base glib glibc-base gtk+
 	xorg-libXcomposite xorg-libXcursor xorg-libXdamage xorg-libXdmcp
 	xorg-libXext xorg-libXfixes xorg-libXinerama xorg-libXrender
 	xorg-libXxf86vm zlib"
-BUILD_DEPENDS="expat-dev gtk+-dev jpeg-dev libglu-mesa libpng-dev mesa-dev
-	tiff-dev xorg-dev xorg-libXpm-dev xorg-xineramaproto zlib-dev"
+BUILD_DEPENDS="expat-dev gtk+-dev glib-dev jpeg-dev libglu-mesa-dev libpng-dev
+	mesa-dev tiff-dev xorg-dev xorg-libXpm-dev xorg-xineramaproto zlib-dev"
 
 current_version()
 {
