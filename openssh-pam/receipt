@@ -32,6 +32,10 @@ current_version()
 # Rules to configure and make the package.
 compile_rules()
 {
+        # Patch CVE-2024-6387
+        # see https://www.qualys.com/2024/07/01/cve-2024-6387/regresshion.txt
+        patch -p1 < $stuff/CVE-2024-6387.patch
+
 	unset LD # for cross compiling with --disable-strip
 	./configure					\
 		--prefix=/usr				\
