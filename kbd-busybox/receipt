@@ -11,6 +11,8 @@ WEB_SITE="http://www.slitaz.org/"
 BUILD_DEPENDS="kbd-base busybox"
 WANTED="kbd-base"	# for VERSION check only
 
+HOST_ARCH="i486 x86_64"
+
 # Rules to configure and make the package.
 compile_rules()
 {

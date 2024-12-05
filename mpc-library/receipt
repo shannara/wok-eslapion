@@ -15,7 +15,7 @@ WGET_URL="$GNU_MIRROR/$SOURCE/$TARBALL"
 DEPENDS="gmp mpfr"
 BUILD_DEPENDS="gmp-dev mpfr-dev"
 
-HOST_ARCH="i486 arm"
+HOST_ARCH="i486 arm x86_64"
 
 # What is the latest version available today?
 current_version()

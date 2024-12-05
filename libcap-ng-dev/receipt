@@ -8,6 +8,8 @@ MAINTAINER="erjo@slitaz.org"
 LICENSE="GPL2 LGPL2.1"
 WEB_SITE="https://people.redhat.com/sgrubb/libcap-ng/"
 
+HOST_ARCH="i486 x86_64"
+
 PROVIDE="libcap-dev"
 SUGGESTED="libcap-ng"
 DEPENDS="libcap pkg-config"

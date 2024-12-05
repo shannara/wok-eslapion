@@ -12,11 +12,26 @@ DEPENDS="gcc-lib-base glibc-base util-linux-blkid util-linux-smartcols \
 util-linux-uuid" #udev (remove udev dep)
 WANTED="util-linux"
 
-HOST_ARCH="i486 arm"
+HOST_ARCH="i486 arm x86_64"
 
 # Rules to gen a SliTaz package suitable for Tazpkg.
 genpkg_rules()
 {
 	cook_copy_files findmnt mount libmount.so* mountpoint umount
 	rm -r	$fs/usr/share
+}
+
+# Overlap busybox
+pre_install()                        
+{
+        rm -f	"$1/bin/mount"
+	rm -f	"$1/bin/mountpoint"
+        rm -f   "$1/bin/umount"
+}
+
+post_remove()
+{
+	ln -s busybox "$1/bin/mount"
+	ln -s busybox "$1/bin/mountpoint"
+	ln -s busybox "$1/bin/unmount"
 }

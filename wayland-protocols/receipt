@@ -14,7 +14,7 @@ WGET_URL="https://wayland.freedesktop.org/releases/$TARBALL"
 DEPENDS="wayland"
 BUILD_DEPENDS="wayland-dev meson"
 
-HOST_ARCH="i486 arm"
+HOST_ARCH="i486 arm x86_64"
 
 # What is the latest version available today?
 current_version()

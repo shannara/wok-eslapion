@@ -10,7 +10,7 @@ SOURCE="Linux-PAM"
 TARBALL="$SOURCE-$VERSION.tar.xz"
 WEB_SITE="http://www.linux-pam.org/"
 WGET_URL="https://github.com/linux-pam/linux-pam/releases/download/v$VERSION/$TARBALL"
-HOST_ARCH="i486 arm"
+HOST_ARCH="i486 arm x86_64"
 
 DEPENDS="glibc-base libdb"
 BUILD_DEPENDS="flex db-dev libdb"
@@ -33,6 +33,7 @@ compile_rules()
 		configure build-aux/config.guess
 
 	./configure --sysconfdir=/etc \
+		--libdir=/lib \
 		$CONFIGURE_ARGS &&
 	make && make install
 }

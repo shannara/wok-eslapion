@@ -10,7 +10,7 @@ TARBALL="lzma$(echo $VERSION | sed 's/\.//').tar.bz2"
 WEB_SITE="https://sourceforge.net/projects/sevenzip/"
 WGET_URL="$SF_MIRROR/sevenzip/$TARBALL"
 TAGS="compression archive"
-HOST_ARCH="i486 arm"
+HOST_ARCH="i486 arm x86_64"
 
 DEPENDS="lzlib zlib gcc-lib-base"
 
@@ -36,6 +36,9 @@ compile_rules()
 		arm)
 			sed -i s'/g++/arm-slitaz-linux-gnueabi-c++/' makefile.gcc
 			sed -i s'/gcc/arm-slitaz-linux-gnueabi-gcc/' makefile.gcc ;;
+		*)
+			sed -i s'/g++/g++ -fPIC/' makefile.gcc
+			sed -i s'/gcc/gcc -fPIC/' makefile.gcc ;;
 	esac
 
 	# Remove copyright message.

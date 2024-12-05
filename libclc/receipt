@@ -12,6 +12,8 @@ WGET_URL="https://github.com/llvm/llvm-project/releases/download/llvmorg-$VERSIO
 
 BUILD_DEPENDS="clang spirv-llvm-translator cmake"
 
+HOST_ARCH="i486 x86_64"
+
 # Rules to configure and make the package.
 compile_rules()
 {

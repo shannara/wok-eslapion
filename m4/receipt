@@ -15,7 +15,7 @@ SUGGESTED="m4-lang"
 DEPENDS="glibc-base"
 BUILD_DEPENDS=""
 
-HOST_ARCH="i486 arm"
+HOST_ARCH="i486 arm x86_64"
 
 # What is the latest version available today?
 current_version()

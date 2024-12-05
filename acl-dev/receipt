@@ -11,7 +11,7 @@ WEB_SITE="http://savannah.nongnu.org/projects/acl/"
 WANTED="acl"
 DEPENDS="acl attr-dev"
 
-HOST_ARCH="i486 arm"
+HOST_ARCH="i486 arm x86_64"
 
 # Rules to gen a SliTaz package suitable for Tazpkg.
 genpkg_rules()

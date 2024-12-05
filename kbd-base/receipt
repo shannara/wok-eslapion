@@ -10,7 +10,7 @@ WEB_SITE="https://kbd-project.org/"
 
 WANTED="kbd"
 
-HOST_ARCH="i486 arm"
+HOST_ARCH="i486 arm x86_64"
 
 # Make sure it will run on host or no keyboard support...
 testsuite()

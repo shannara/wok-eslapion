@@ -10,7 +10,7 @@ TARBALL="$PACKAGE-$VERSION.tar.gz"
 WEB_SITE="https://www.lirc.org/html/install.html"
 WGET_URL="https://www.lirc.org/software/snapshots/$TARBALL"
 CONFIG_FILES="/etc/irman.conf"
-HOST_ARCH="i486 arm"
+HOST_ARCH="i486 x86_64 arm"
 
 # What is the latest version available today?
 current_version()

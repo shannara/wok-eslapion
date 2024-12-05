@@ -13,7 +13,7 @@ WGET_URL="https://launchpad.net/$PACKAGE/trunk/$VERSION/+download/$TARBALL"
 
 DEPENDS="perl perl-xml-parser gettext"
 BUILD_DEPENDS="perl perl-xml-parser"
-HOST_ARCH="i486 arm"
+HOST_ARCH="i486 arm x86_64"
 
 # What is the latest version available today?
 current_version()

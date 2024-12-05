@@ -14,6 +14,8 @@ WGET_URL="$GNOME_MIRROR/$PACKAGE/${VERSION%.*}/$TARBALL"
 DEPENDS="atk libsigc++"
 BUILD_DEPENDS="atk-dev glibmm-dev libsigc++-dev meson"
 
+HOST_ARCH="i486 x86_64"
+
 current_version()
 {
 	wget -O - https://gitlab.gnome.org/GNOME/atkmm/-/tags 2>/dev/null | \

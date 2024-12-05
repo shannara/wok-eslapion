@@ -14,7 +14,7 @@ WGET_URL="https://download.osgeo.org/libtiff/$TARBALL"
 DEPENDS="gcc-lib-base jpeg zlib"
 BUILD_DEPENDS="jbigkit jpeg-dev zlib-dev"
 
-HOST_ARCH="i486 arm"
+HOST_ARCH="i486 arm x86_64"
 
 current_version()
 {

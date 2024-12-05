@@ -9,13 +9,13 @@ LICENSE="LGPL2"
 TARBALL="$PACKAGE-$VERSION.tar.xz"
 WEB_SITE="https://webkitgtk.org"
 WGET_URL="$WEB_SITE/releases/$TARBALL"
-HOST_ARCH="i486 arm"
+HOST_ARCH="i486 arm x86_64"
 
 DEPENDS="gtk+ enchant libxslt expat gtk+ jpeg libpng libxml2 sqlite \
 xorg-libICE xorg-libSM xorg-libX11 xorg-libXau xorg-libXcomposite \
 xorg-libXcursor xorg-libXdmcp xorg-libXext xorg-libXfixes xorg-libXinerama \
 xorg-libXrandr xorg-libXrender xorg-libXt acl xorg-libXdamage libsoup \
-gcc-lib-base libtasn1 util-linux-uuid glib-networking harfbuzz-icu \
+gcc-lib-base libtasn1 util-linux-uuid glib-networking harfbuzz-icu libglvnd \
 libegl-mesa libwebp libsecret gstreamer-1.0 gst-plugins-base-1.0 libatomic"
 BUILD_DEPENDS="autoconf automake115 gtk+-dev enchant-dev libxslt-dev jpeg-dev libpng-dev \
 glib-dev sqlite-dev gnutls-dev xorg-libXdamage-dev acl-dev libsoup-dev \
@@ -33,7 +33,7 @@ current_version()
 
 # Handle cross compilation.
 case "$ARCH" in
-	i?86) 
+	i?86|x86_64) 
 		BUILD_DEPENDS="$BUILD_DEPENDS tar gettext m4 bison flex gperf
 		autoconf automake115 gtk-doc libtool" ;;
 esac
@@ -41,9 +41,6 @@ esac
 # Rules to configure and make the package.
 compile_rules()
 {
-	# libwebkit does not like parallel builds.
-	export MAKEFLAGS=$(echo $MAKEFLAGS | sed 's/-j[0-9]*/-j1/')
-
 	# Patch with new icu
 	patch -p1 < $stuff/webkitgtk-JSStringRef-typedef.patch
 	patch -p1 < $stuff/webkitgtk-fix-platform-graphics.patch
@@ -88,8 +85,8 @@ compile_rules()
 	# https://bugzilla.gnome.org/show_bug.cgi?id=655517
 	sed -i 's| -shared | -Wl,-O1,--as-needed\0|g' libtool
 
-	make all stamp-po 2>&1 | grep -v Source/WebCore/dom/testing &&
-	make install 2>&1 | \
+	make $MAKEFLAGS all stamp-po 2>&1 | grep -v Source/WebCore/dom/testing &&
+	make $MAKEFLAGS install 2>&1 | \
 		grep -Ev '(/usr/share/gtk-doc/html|Documentation/webkitgtk/version.xml)' &&
 	cp -a $src/Programs/GtkLauncher $DESTDIR/usr/bin
 }

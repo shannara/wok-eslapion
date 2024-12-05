@@ -15,7 +15,7 @@ WGET_URL="$XORG_MIRROR/data/$TARBALL"
 DEPENDS="xorg-xkbcomp"
 BUILD_DEPENDS="intltool perl-xml-parser xorg-libX11-dev xorg-xkbcomp xorg-xproto"
 
-HOST_ARCH="i486 arm"
+HOST_ARCH="i486 arm x86_64"
 
 current_version()
 {

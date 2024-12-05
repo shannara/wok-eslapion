@@ -10,7 +10,7 @@ WEB_SITE="https://cihar.com/software/enca/"
 
 TARBALL="$PACKAGE-$VERSION.tar.xz"
 WGET_URL="https://dl.cihar.com/$PACKAGE/$TARBALL"
-#HOST_ARCH="i486 arm"
+HOST_ARCH="i486 x86_64 arm"
 
 # What is the latest version available today?
 current_version()

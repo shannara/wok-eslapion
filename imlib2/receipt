@@ -19,7 +19,7 @@ BUILD_DEPENDS="bzip2-dev freetype-dev giflib-dev jpeg-dev
 	util-linux-uuid-dev xorg-libXpm-dev xorg-xextproto
 	zlib-dev"
 
-HOST_ARCH="i486 arm"
+HOST_ARCH="i486 arm x86_64"
 # ARM: jpeg-dev must be installed in build chroot and libjpeg.la must
 # be modified manually
 

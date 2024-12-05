@@ -13,6 +13,8 @@ WGET_URL="https://www.cairographics.org/releases/$TARBALL"
 DEPENDS="pixman cairo libsigc++ xcb-util"
 BUILD_DEPENDS="pixman-dev cairo-dev libsigc++-dev xcb-util-dev libxml2-dev"
 
+HOST_ARCH="i486 x86_64"
+
 current_version()
 {
 	wget -O - https://www.cairographics.org/releases/ 2>/dev/null | \

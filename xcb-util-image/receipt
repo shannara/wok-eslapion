@@ -14,6 +14,8 @@ WGET_URL="https://xcb.freedesktop.org/dist/$TARBALL"
 DEPENDS="libxcb xcb-util"
 BUILD_DEPENDS="libxcb-dev xcb-util-dev xorg-util-macros"
 
+HOST_ARCH="i486 arm x86_64"
+
 # What is the latest version available today?
 current_version()
 {

@@ -14,7 +14,7 @@ WGET_URL="https://github.com/PortAudio/$PACKAGE/archive/refs/tags/v$VERSION.tar.
 DEPENDS="alsa-lib jack-audio-connection-kit"
 BUILD_DEPENDS="alsa-lib-dev jack-audio-connection-kit-dev"
 
-HOST_ARCH="i486 arm"
+HOST_ARCH="i486 arm x86_64"
 
 # What is the latest version available today?
 current_version()

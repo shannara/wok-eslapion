@@ -23,6 +23,8 @@ BUILD_DEPENDS="atkmm-dev cairomm-dev cmake gc-dev gettext glibmm-dev
 
 COOKOPTS="!svgz !fixdesktops"
 
+HOST_ARCH="i486 x86_64"
+
 # What is the latest version available today?
 current_version()
 {

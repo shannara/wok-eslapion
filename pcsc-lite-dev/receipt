@@ -11,6 +11,8 @@ WEB_SITE="https://pcsclite.apdu.fr/"
 DEPENDS="pcsc-lite pkg-config"
 WANTED="pcsc-lite"
 
+HOST_ARCH="i486 x86_64"
+
 # Rules to gen a SliTaz package suitable for Tazpkg.
 genpkg_rules()
 {

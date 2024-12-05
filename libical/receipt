@@ -14,6 +14,8 @@ WGET_URL="https://github.com/$PACKAGE/$PACKAGE/releases/download/v$VERSION/$TARB
 DEPENDS="libxml2"
 BUILD_DEPENDS="cmake libxml2-dev"
 
+HOST_ARCH="i486 x86_64"
+
 current_version()
 {
 	wget -O - ${WGET_URL%/down*} 2>/dev/null | \
@@ -25,8 +27,9 @@ compile_rules()
 {
 	mkdir	_build &&
 	cd	_build &&
-	cmake	..				\
-		-D ENABLE_GTK_DOC=OFF		\
+	cmake	..					\
+		-D ENABLE_GTK_DOC=OFF			\
+		-D CMAKE_INSTALL_LIBDIR=/usr/lib	\
 		-D CMAKE_INSTALL_PREFIX=/usr &&
 	make &&
 	make install DESTDIR=$DESTDIR

@@ -21,13 +21,13 @@ CONFIG_FILES="/etc/slim.conf"
 
 COOKOPTS="!pngquant op8"
 
-HOST_ARCH="i486 arm"
+HOST_ARCH="i486 arm x86_64"
 
 # @maintainer:	Please update also slim-pam and slim-theme-default
 
 # Handle cross compilation
 case "$ARCH" in
-	(i?86) 
+	(i?86|x86_64) 
 		BUILD_DEPENDS="$BUILD_DEPENDS cmake" 
 		INCL=/usr/include
 		LIBS=/usr/lib

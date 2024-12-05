@@ -15,6 +15,8 @@ WGET_URL="https://github.com/cyrusimap/cyrus-sasl/archive/$TARBALL"
 DEPENDS="db openssl"
 BUILD_DEPENDS="autoconf automake m4 libtool groff db-dev openssl-dev"
 
+HOST_ARCH="i486 x86_64"
+
 # What is the latest version available today?
 current_version()
 {

@@ -7,9 +7,17 @@ SHORT_DESC="aufs5 kernel module"
 MAINTAINER="godane@slitaz.org"
 LICENSE="GPL2"
 WEB_SITE="https://aufs.sf.net/"
-WANTED="linux-aufs"
 
-DEPENDS="linux-aufs"
+case $SLITAZ_ARCH in
+	i?86)
+		WANTED="linux-aufs"
+		DEPENDS="linux-aufs" ;;
+	x86_64)
+		WANTED="linux64-aufs"
+		DEPENDS="linux64-aufs" ;;
+esac
+
+HOST_ARCH="i486 x86_64"
 
 # Rules to gen a SliTaz package suitable for Tazpkg.
 genpkg_rules()

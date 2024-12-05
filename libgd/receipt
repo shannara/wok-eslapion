@@ -12,7 +12,7 @@ REPOLOGY="gd"
 TARBALL="$PACKAGE-$VERSION.tar.xz"
 WGET_URL="https://github.com/$PACKAGE/$PACKAGE/releases/download/gd-$VERSION/$TARBALL"
 
-HOST_ARCH="i486 arm"
+HOST_ARCH="i486 arm x86_64"
 
 DEPENDS="expat fontconfig freetype libjpeg libpng libxml2 xorg-libX11
 	xorg-libXau xorg-libXdmcp xorg-libXpm zlib"

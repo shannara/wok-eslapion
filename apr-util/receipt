@@ -16,6 +16,8 @@ BUILD_DEPENDS="apr-dev expat-dev gawk libmysqlclient
 	libpostgresqlclient libtool mysql-dev postgresql-dev 
 	sqlite-dev unixODBC-dev util-linux-uuid-dev"
 
+HOST_ARCH="i486 x86_64"
+
 # What is the latest version available today?
 current_version()
 {

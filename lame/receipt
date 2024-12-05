@@ -14,7 +14,7 @@ WGET_URL="$SF_MIRROR/$PACKAGE/$TARBALL"
 
 DEPENDS="ncurses"
 BUILD_DEPENDS="gtk+-dev ncurses-dev libtinfo"
-HOST_ARCH="i486 arm"
+HOST_ARCH="i486 arm x86_64"
 
 case "$ARCH" in
 	arm) BUILD_DEPENDS="ncurses-dev libtinfo" ;;
@@ -31,7 +31,13 @@ current_version()
 # Rules to configure and make the package.
 compile_rules()
 {
-	sed -i 's|uname -m|echo i486|' Makefile.unix
+	case $ARCH in
+		i?86)
+			sed -i 's|uname -m|echo i486|' Makefile.unix ;;
+		x86_64)
+			sed -i 's|uname -m|echo $ARCH|' Makefile.unix ;;
+	esac
+
 	export LDFLAGS="$LDFLAGS -ltinfo"
 
 	./configure				\

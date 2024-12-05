@@ -11,7 +11,7 @@ WEB_SITE="https://www.cl.cam.ac.uk/~mgk25/jbigkit/"
 TARBALL="$PACKAGE-$VERSION.tar.gz"
 WGET_URL="${WEB_SITE}download/$TARBALL"
 
-HOST_ARCH="i486 arm"
+HOST_ARCH="i486 arm x86_64"
 
 # What is the latest version available today?
 current_version()
@@ -23,7 +23,13 @@ current_version()
 # Rules to configure and make the package.
 compile_rules()
 {
-	make CC=${HOST_SYSTEM}-gcc
+	# For x86_64, need ensure build with -fPIC
+	case $ARCH in
+		x86_64)
+			CFLAGS="$CFLAGS -fPIC" ;;
+	esac
+
+	make CC=${HOST_SYSTEM}-gcc CFLAGS="$CFLAGS"
 }
 
 # Rules to gen a SliTaz package suitable for Tazpkg.

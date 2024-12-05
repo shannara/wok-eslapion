@@ -9,7 +9,7 @@ LICENSE="GPL2"
 TARBALL="$PACKAGE-$VERSION.tar.bz2"
 WEB_SITE="https://clearlooks.sourceforge.net/"
 WGET_URL="$SF_MIRROR/$PACKAGE/$TARBALL"
-HOST_ARCH="i486 arm"
+HOST_ARCH="i486 arm x86_64"
 
 DEPENDS="gtk+ xorg-libXdamage"
 BUILD_DEPENDS="pkg-config file gtk+-dev"

@@ -11,6 +11,8 @@ WEB_SITE="https://libmpeg2.sourceforge.net/"
 
 DEPENDS="libmpeg2 pkg-config"
 
+HOST_ARCH="i486 x86_64"
+
 # Rules to gen a SliTaz package suitable for Tazpkg.
 genpkg_rules()
 {

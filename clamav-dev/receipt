@@ -12,6 +12,8 @@ WEB_SITE="https://github.com/Cisco-Talos/clamav"
 DEPENDS="clamav pkg-config"
 WANTED="clamav"
 
+HOST_ARCH="i486 x86_64"
+
 # Rules to gen a SliTaz package suitable for Tazpkg.
 genpkg_rules()
 {

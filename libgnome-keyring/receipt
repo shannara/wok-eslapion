@@ -14,7 +14,7 @@ WGET_URL="http://ftp.gnome.org/pub/gnome/sources/$PACKAGE/${VERSION%.*}/$TARBALL
 DEPENDS="dbus glib libgcrypt"
 BUILD_DEPENDS="dbus-dev glib-dev intltool libgcrypt-dev"
 
-HOST_ARCH="i486 arm"
+HOST_ARCH="i486 arm x86_64"
 
 current_version()
 {

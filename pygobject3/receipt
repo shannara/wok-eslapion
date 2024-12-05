@@ -14,8 +14,10 @@ WGET_URL="$GNOME_MIRROR/$SOURCE/${VERSION%.*}/$TARBALL"
 PROVIDE="python-gi"
 DEPENDS="python3 pycairo glib libffi libgio gtk-girepository"
 BUILD_DEPENDS="$DEPENDS python3-pip python3-dev python3-setuptools \
-pkg-config glib-dev libgio-dev pycairo-dev cairo-dev \
-libffi-dev gobject-introspection-dev"
+pkg-config glib-dev libgio-dev pycairo-dev cairo-dev libffi-dev \
+gobject-introspection-dev meson"
+
+HOST_ARCH="i486 x86_64"
 
 current_version()
 {
@@ -26,7 +28,14 @@ current_version()
 # Rules to configure and make the package.
 compile_rules()
 {
-	pip3 install --no-compile --root=$install PyGObject==$VERSION
+        meson build \
+            --prefix=/usr \
+            --libdir=lib \
+            --bindir=/usr/bin \
+            --sbindir=/usr/sbin \
+            --buildtype=release &&
+        ninja -C build &&
+        ninja -C build install
 }
 
 # Rules to gen a SliTaz package suitable for Tazpkg.

@@ -21,6 +21,8 @@ BUILD_DEPENDS="bison cairo-dev expat-dev fontconfig-dev
 	pixman-dev pkg-config tiff-dev util-linux-uuid-dev xorg-dev 
 	zlib-dev"
 
+HOST_ARCH="i486 x86_64"
+
 # Build documentation at http://mono-project.com/Compiling_Mono
 # and http://mono-project.com/Release_Notes_Mono_2.4#Installing_Mono_2.4
 

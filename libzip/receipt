@@ -14,7 +14,7 @@ WGET_URL="${WEB_SITE}download/$TARBALL"
 DEPENDS="zlib"
 BUILD_DEPENDS="cmake zlib-dev"
 
-HOST_ARCH="i486 arm"
+HOST_ARCH="i486 arm x86_64"
 
 current_version()
 {

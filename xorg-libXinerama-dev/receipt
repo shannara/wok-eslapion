@@ -13,7 +13,7 @@ SOURCE="libXinerama"
 DEPENDS="pkg-config xorg-libXext-dev xorg-libXinerama xorg-xineramaproto"
 WANTED="xorg-libXinerama"
 
-HOST_ARCH="i486 arm"
+HOST_ARCH="i486 arm x86_64"
 
 # Rules to gen a SliTaz package suitable for Tazpkg.
 genpkg_rules()

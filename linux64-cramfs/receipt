@@ -1,7 +1,7 @@
 # SliTaz package receipt.
 
 PACKAGE="linux64-cramfs"
-VERSION="5.10.217"
+VERSION="5.10.221"
 CATEGORY="base-system"
 SHORT_DESC="The Linux kernel cramfs module."
 MAINTAINER="devel@slitaz.org"
@@ -12,6 +12,7 @@ PROVIDE="linux-cramfs:linux64"
 WEB_SITE="https://www.kernel.org/"
 CONFIG_FILES="/etc/filesystems"
 
+HOST_ARCH="i486 x86_64"
 # Rules to gen a SliTaz package suitable for Tazpkg.
 genpkg_rules()
 {

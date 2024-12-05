@@ -13,7 +13,7 @@ WGET_URL="$WEB_SITE/archive/$VERSION/$TARBALL"
 
 BUILD_DEPENDS="autoconf automake libpng-dev libtool"
 
-HOST_ARCH="i486 arm"
+HOST_ARCH="i486 arm x86_64"
 
 current_version()
 {

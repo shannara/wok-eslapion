@@ -14,6 +14,8 @@ WGET_URL="https://github.com/webmproject/$PACKAGE/archive/v$VERSION.tar.gz"
 DEPENDS="glibc-base"
 BUILD_DEPENDS="coreutils-file-format diffutils gcc yasm"
 
+HOST_ARCH="i486 x86_64"
+
 current_version()
 {
 	wget -O - ${WGET_URL%/arch*}/tags 2>/dev/null | \

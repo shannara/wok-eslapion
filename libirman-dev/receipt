@@ -7,7 +7,7 @@ SHORT_DESC="libirman devel files."
 MAINTAINER="rcx@zoominternet.net"
 LICENSE="GPL2"
 WEB_SITE="https://www.lirc.org/html/install.html"
-HOST_ARCH="i486 arm"
+HOST_ARCH="i486 x86_64 arm"
 
 WANTED="libirman"
 

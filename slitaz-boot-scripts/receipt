@@ -9,7 +9,7 @@ LICENSE="GPL3"
 TARBALL="$PACKAGE-$VERSION.tar.gz"
 WEB_SITE="http://www.slitaz.org/"
 WGET_URL="http://hg.slitaz.org/$PACKAGE/archive/$VERSION.tar.gz"
-HOST_ARCH="i486 arm"
+HOST_ARCH="i486 arm x86_64"
 
 CONFIG_FILES="
 /etc/inittab
@@ -39,6 +39,10 @@ genpkg_rules()
 	# Thanks Rantanplan, fix mhwaveedit tempdir path
 	patch -p1 < $stuff/fix-mhwaveedit-tempdir-path.patch
 
+	# Patch for x86_64
+	# /init need to call /lib/ld-linux-x86-64.so.2 instead /lib/ld-linux.so.2
+	patch -p1 < $stuff/fix-x86_64.patch
+
 	cp -a $src/etc $fs
 	cp -a $src/usr $fs
 	cp -a $src/init $fs
@@ -65,7 +69,7 @@ genpkg_rules()
 post_install()
 {
 	case "$SLITAZ_ARCH" in
-		i?86)
+		i?86|x86_64)
 			echo
 			chroot "$1/" /usr/bin/rcSconf up ;;
 		arm)

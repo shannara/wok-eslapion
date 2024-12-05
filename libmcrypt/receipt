@@ -12,6 +12,8 @@ WGET_URL="$SF_MIRROR/project/mcrypt/Libmcrypt/$VERSION/$TARBALL"
 
 DEPENDS=""
 
+HOST_ARCH="i486 x86_64"
+
 # What is the latest version available today?
 current_version()
 {

@@ -9,7 +9,7 @@ LICENSE="LGPL2"
 TARBALL="$PACKAGE-$VERSION.tar.gz"
 WEB_SITE="https://freedesktop.org/software/startup-notification/releases/"
 WGET_URL="${WEB_SITE}$TARBALL"
-HOST_ARCH="i486 arm"
+HOST_ARCH="i486 arm x86_64"
 
 DEPENDS="xcb-util xorg-libSM xorg-libX11"
 BUILD_DEPENDS="util-linux-uuid-dev libxcb-dev xcb-util-dev"

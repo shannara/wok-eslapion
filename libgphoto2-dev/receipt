@@ -11,6 +11,8 @@ WEB_SITE="http://www.gphoto.org"
 DEPENDS="libexif-dev libgphoto2 libusb-dev pkg-config"
 WANTED="libgphoto2"
 
+HOST_ARCH="i486 x86_64"
+
 # Rules to gen a SliTaz package suitable for Tazpkg.
 genpkg_rules()
 {

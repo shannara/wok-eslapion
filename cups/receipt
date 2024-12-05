@@ -23,6 +23,8 @@ BUILD_DEPENDS="acl-dev dbus-dev gnutls-dev jpeg-dev libgcrypt-dev \
 # and gutenprint/ghostscript.
 # Rebuild it with cups-filters / poppler-apps deps
 
+HOST_ARCH="i486 x86_64"
+
 current_version()
 {
 	wget -O - ${WGET_URL%/down*} 2>/dev/null | \
@@ -77,7 +79,7 @@ genpkg_rules()
 	cp -a $install/etc/cups		$fs/etc
 	cp -a $install/etc/dbus*	$fs/etc
 	cp -a $install/usr/bin		$fs/usr
-	cp -a $install/usr/lib/*.so*	$fs/usr/lib
+	cp -a $install/usr/lib*/*.so*	$fs/usr/lib
 	cp -a $install/usr/lib/cups	$fs/usr/lib
 	cp -a $install/usr/sbin		$fs/usr
 	cp -a $install/usr/share/cups	$fs/usr/share

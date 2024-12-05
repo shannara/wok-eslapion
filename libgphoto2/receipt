@@ -17,6 +17,8 @@ DEPENDS="hal jpeg libexif libltdl libusb libusb-compat"
 BUILD_DEPENDS="jpeg jpeg-dev libexif libexif-dev libltdl libtool
 	libusb libusb-compat-dev libusb-dev pkg-config"
 
+HOST_ARCH="i486 x86_64"
+
 # What is the latest version available today?
 current_version()
 {

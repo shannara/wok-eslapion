@@ -13,7 +13,7 @@ WGET_URL="https://gstreamer.freedesktop.org/src/$PACKAGE/$TARBALL"
 
 BUILD_DEPENDS="meson"
 
-HOST_ARCH="i486 arm"
+HOST_ARCH="i486 arm x86_64"
 
 current_version()
 {

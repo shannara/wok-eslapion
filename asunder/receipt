@@ -21,6 +21,8 @@ BUILD_DEPENDS="alsa-lib-dev cdparanoia-III-dev gtk+-dev libcddb-dev
 GENERIC_PIXMAPS="no"
 COOKOPTS="!pixmaps"
 
+HOST_ARCH="i486 x86_64"
+
 current_version()
 {
 	wget -O - ${WEB_SITE}downloads.php 2>/dev/null | \

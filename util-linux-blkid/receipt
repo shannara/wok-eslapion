@@ -12,13 +12,19 @@ DEPENDS="gcc-lib-base glibc-base util-linux-mount util-linux-uuid"
 #udev (remove udev dep)
 WANTED="util-linux"
 
-HOST_ARCH="i486 arm"
+HOST_ARCH="i486 arm x86_64"
 
 # Rules to gen a SliTaz package suitable for Tazpkg.
 genpkg_rules()
 {
 	cook_copy_files lsblk blkid libblkid.so*
 	rm -r	$fs/usr/share
+}
+
+# Overlap busybox
+pre_install()
+{
+        rm -f   "$1/sbin/blkid"
 }
 
 post_remove()

@@ -16,6 +16,8 @@ BUILD_DEPENDS="glib-dev meson pkg-config"
 
 SPLIT="desktop-file-utils-extra"
 
+HOST_ARCH="i486 x86_64"
+
 current_version()
 {
 	wget -O - $(dirname $WGET_URL) 2>/dev/null | \

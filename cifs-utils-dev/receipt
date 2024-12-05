@@ -11,6 +11,8 @@ WEB_SITE="https://wiki.samba.org/index.php/LinuxCIFS_utils"
 DEPENDS="cifs-utils"
 WANTED="cifs-utils"
 
+HOST_ARCH="i486 x86_64"
+
 # Rules to gen a SliTaz package suitable for Tazpkg.
 genpkg_rules()
 {

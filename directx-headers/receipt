@@ -14,6 +14,8 @@ BRANCH="v$VERSION"
 DEPENDS=""
 BUILD_DEPENDS="git meson"
 
+HOST_ARCH="i486 x86_64"
+
 # Rules to configure and make the package.
 compile_rules()
 {

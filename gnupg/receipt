@@ -17,6 +17,8 @@ BUILD_DEPENDS="curl-dev gnutls-dev libassuan-dev libgcrypt-dev libgnutls
 	libgpg-error-dev libksba-dev libusb-compat-dev libusb-dev 
 	npth-dev openldap-dev pth-dev readline-dev sqlite-dev zlib-dev"
 
+HOST_ARCH="i486 x86_64"
+
 # What is the latest version available today?
 current_version()
 {

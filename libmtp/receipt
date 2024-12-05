@@ -14,6 +14,8 @@ WGET_URL="$SF_MIRROR/$PACKAGE/$TARBALL"
 DEPENDS="libusb udev"
 BUILD_DEPENDS="libusb-dev"
 
+HOST_ARCH="i486 x86_64"
+
 # @maintainer:	Please update also mtp-tools
 
 # What is the latest version available today?

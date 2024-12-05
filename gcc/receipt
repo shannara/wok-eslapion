@@ -10,7 +10,7 @@ TARBALL="$PACKAGE-$VERSION.tar.xz"
 WEB_SITE="http://gcc.gnu.org/"
 WGET_URL="ftp://gcc.gnu.org/pub/gcc/releases/gcc-$VERSION/$TARBALL"
 TAGS="compiler C"
-#HOST_ARCH="i486 arm"
+HOST_ARCH="i486 arm x86_64"
 
 DEPENDS="binutils libgomp libobjc gcc-lib-base mpc-library elfutils"
 BUILD_DEPENDS="mpc-library mpfr-dev gmp-dev elfutils-dev gc-dev"
@@ -21,6 +21,9 @@ case "$ARCH" in
 		ARCH_ARGS="--with-tune=$ARCH"
 		pkgversion="SliTaz"
 		languages="c,c++,objc,fortran" ;;
+	x86_64)
+		pkgversion="SliTaz64"
+		languages="c,c++,objc,fortran" ;; 
 	arm*)
 		pkgversion="SliTaz ARM"
 		languages="c,c++" ;;
@@ -73,6 +76,7 @@ compile_rules()
 				--enable-clocale=gnu \
 				--enable-threads=posix \
 				--disable-bootstrap \
+				--disable-multilib \
 				${CONFIGURE_ARGS} &&
 			make && make install ;;
 		*)
@@ -92,6 +96,7 @@ compile_rules()
 				--enable-lto \
 				--enable-threads=posix \
 				--disable-bootstrap \
+				--disable-multilib \
 				--with-pkgversion="$pkgversion" \
 				${CONFIGURE_ARGS} ${ARCH_ARGS} &&
 			make && make install ;;

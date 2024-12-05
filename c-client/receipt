@@ -15,6 +15,8 @@ TAGS="imap pop3 smtp"
 
 BUILD_DEPENDS="openssl-dev"
 
+HOST_ARCH="i486 x86_64"
+
 # What is the latest version available today?
 current_version()
 {
@@ -32,7 +34,7 @@ compile_rules()
 	patch -p1 -i $stuff/c-client-2007f-openssl-1.1.patch
 
 	sed \
-	-e "s:-g -fno-omit-frame-pointer -O6:\${CFLAGS}:" \
+	-e "s:-pipe -fno-omit-frame-pointer:${CFLAGS}:" \
 	-e "s:SSLDIR=/usr/local/ssl:SSLDIR=/usr:" \
 	-e "s:SSLCERTS=\$(SSLDIR)/certs:SSLCERTS=/etc/ssl/certs:" \
 	-i src/osdep/unix/Makefile

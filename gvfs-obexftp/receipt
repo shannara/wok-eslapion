@@ -13,6 +13,8 @@ WANTED="gvfs"
 DEPENDS="gvfs bluez dbus dbus-glib expat glib glibc-base libffi libgio pcre \
 zlib obex-data-server"
 
+HOST_ARCH="i486 x86_64"
+
 # Rules to gen a SliTaz package suitable for Tazpkg.
 genpkg_rules()
 {

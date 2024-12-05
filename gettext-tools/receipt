@@ -7,6 +7,7 @@ SHORT_DESC="GNU gettext tools to manage translations."
 MAINTAINER="al.bobylev@gmail.com"
 LICENSE="GPL3"
 WEB_SITE="https://www.gnu.org/software/gettext/"
+HOST_ARCH="i486 x86_64"
 
 DEPENDS="acl attr glib libgomp liblzma libxml2 pcre zlib" #libcroco (unmaintained)
 WANTED="gettext"

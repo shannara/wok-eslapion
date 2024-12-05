@@ -14,7 +14,7 @@ WGET_URL="https://github.com/xiph/$PACKAGE/archive/$VERSION.tar.gz"
 DEPENDS="alsa-lib glibc-base"
 BUILD_DEPENDS="alsa-lib-dev autoconf automake libtool"
 
-HOST_ARCH="i486 arm"
+HOST_ARCH="i486 arm x86_64"
 
 current_version()
 {

@@ -19,11 +19,11 @@ BUILD_DEPENDS="libcap-dev libtirpc-dev libwrap-dev util-linux-blkid
 
 CONFIG_FILES="/etc/exports"
 
-HOST_ARCH="i486 arm"
+HOST_ARCH="i486 arm x86_64"
 
 # Handle SliTaz arch.
 case "$SLITAZ_ARCH" in
-	i?86) DEPENDS="$DEPENDS linux-nfsd" ;;
+	i?86|x86_64) DEPENDS="$DEPENDS linux-nfsd" ;;
 esac
 
 # Handle cross compilation.

@@ -9,6 +9,7 @@ LICENSE="GPL2"
 TARBALL="$PACKAGE-$VERSION.tar.gz"
 WEB_SITE="http://www.gnu.org/software/libc/"
 WGET_URL="$GNU_MIRROR/$PACKAGE/$TARBALL"
+HOST_ARCH="i486 x86_64"
 
 DEPENDS="glibc-base glibc-locale glibc-dev"
 BUILD_DEPENDS="linux-api-headers autoconf bash advancecomp"
@@ -161,10 +162,12 @@ compile_rules()
 	case "$ARCH" in
 		i386|i486)
 			echo "CFLAGS += -O2 -march=i486 -mtune=i486" > configparms ;;
-		*)
+		x86_64)
+			echo "CFLAGS += -O2 -fPIC"> configparams ;;
+		arm*)
 			echo "CFLAGS += -O2 -march=$ARCH -mtune=$ARCH" > configparms ;;
 	esac
-	{ $src/configure \
+	{ libc_cv_slibdir=/lib $src/configure \
 		--disable-profile \
 		--enable-add-ons \
 		--enable-kernel=2.6.30 \

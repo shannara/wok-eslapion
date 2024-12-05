@@ -16,6 +16,8 @@ DEPENDS="libaio libdevmapper linux-md ncurses readline"
 BUILD_DEPENDS="coreutils-file-format libaio-dev ncurses-dev readline-dev 
 	udev-dev"
 
+HOST_ARCH="i486 x86_64"
+
 # @maintainer:	Please update also libdevmapper and libdevmapper-dev
 
 current_version()

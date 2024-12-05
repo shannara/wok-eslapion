@@ -20,6 +20,8 @@ xorg-libXdamage libgiomm cairomm"
 BUILD_DEPENDS="gtk+-dev libsigc++-dev glibmm-dev gtkmm-dev parted-dev \
 cairomm-dev pangomm-dev libgiomm-dev intltool util-linux-uuid-dev"
 
+HOST_ARCH="i486 x86_64"
+
 # What is the latest version available today?
 current_version()
 {

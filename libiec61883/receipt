@@ -13,6 +13,8 @@ WGET_URL="https://mirrors.edge.kernel.org/pub/linux/libs/ieee1394/$TARBALL"
 DEPENDS="libraw1394"
 BUILD_DEPENDS="libraw1394 libraw1394-dev"
 
+HOST_ARCH="i486 x86_64"
+
 # What is the latest version available today?
 current_version()
 {

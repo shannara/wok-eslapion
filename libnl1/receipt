@@ -13,6 +13,8 @@ WGET_URL="$WEB_SITE/files/$TARBALL"
 
 BUILD_DEPENDS="flex"
 
+HOST_ARCH="i486 x86_64"
+
 # What is the latest version available today?
 current_version()
 {

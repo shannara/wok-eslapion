@@ -9,7 +9,7 @@ LICENSE="GPL2"
 TARBALL="$PACKAGE-$VERSION.tar.bz2"
 WEB_SITE="https://sourceware.org/elfutils/"
 WGET_URL="https://sourceware.org/$PACKAGE/ftp/$VERSION/$TARBALL"
-HOST_ARCH="i486 arm"
+HOST_ARCH="i486 arm x86_64"
 
 DEPENDS="glibc-base"
 BUILD_DEPENDS="bzip2-dev liblzma-dev zstd-dev"
@@ -17,6 +17,7 @@ BUILD_DEPENDS="bzip2-dev liblzma-dev zstd-dev"
 # Handle multiarch compilation
 case "$ARCH" in
 	arm) BUILD_DEPENDS="bzip2-dev xz-dev" ;;
+	#x86_64) BUILD_DEPENDS="bzip2-dev liblzma-dev xz-dev" ;;
 esac
 
 current_version()

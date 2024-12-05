@@ -12,6 +12,8 @@ WANTED="samba"
 DEPENDS="libldap libssl cyrus-sasl readline ncurses popt libcap \
 libcomerr libkrb5 attr talloc"
 
+HOST_ARCH="i486 x86_64"
+
 # Rules to gen a SliTaz package suitable for Tazpkg.
 genpkg_rules()
 {

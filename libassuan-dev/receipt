@@ -11,6 +11,8 @@ WEB_SITE="https://www.gnupg.org/related_software/libassuan/"
 DEPENDS="libassuan libgpg-error-dev"
 WANTED="libassuan"
 
+HOST_ARCH="i486 x86_64"
+
 # Rules to gen a SliTaz package suitable for Tazpkg.
 genpkg_rules()
 {

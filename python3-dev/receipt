@@ -9,6 +9,7 @@ LICENSE="GPL"
 WANTED="python3"
 SOURCE="Python"
 WEB_SITE="https://www.python.org/"
+HOST_ARCH="i486 x86_64"
 
 DEPENDS="python3"
 

@@ -15,6 +15,8 @@ DEPENDS="busybox gettext-base slitaz-base-files"
 BUILD_DEPENDS="gettext"
 SIBLINGS="tazbug-website"
 
+HOST_ARCH="i486 x86_64"
+
 current_version()
 {
 	wget -O - http://hg.slitaz.org/$PACKAGE/ 2>/dev/null | \

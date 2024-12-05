@@ -11,6 +11,8 @@ WEB_SITE="http://www.gnu.org/software/grub/"
 DEPENDS="grub2-efi-x64"
 WANTED="grub2-efi-x64"
 
+HOST_ARCH="i486 x86_64"
+
 # Rules to gen a SliTaz package suitable for Tazpkg.
 genpkg_rules()
 {

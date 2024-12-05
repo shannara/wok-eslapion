@@ -14,6 +14,8 @@ WGET_URL="https://www.intra2net.com/en/developer/libftdi/download/$TARBALL"
 DEPENDS="glibc-base libusb libusb-compat"
 BUILD_DEPENDS="libusb libusb-compat libusb-dev slitaz-toolchain"
 
+HOST_ARCH="i486 x86_64"
+
 # What is the latest version available today?
 current_version()
 {

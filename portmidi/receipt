@@ -13,6 +13,8 @@ WGET_URL="$SF_MIRROR/portmedia/$PACKAGE/$VERSION/$TARBALL"
 DEPENDS="alsa-lib"
 BUILD_DEPENDS="alsa-lib-dev cmake unzip"
 
+HOST_ARCH="i486 x86_64"
+
 # What is the latest version available today?
 current_version()
 {

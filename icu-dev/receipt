@@ -11,6 +11,8 @@ WEB_SITE="https://icu.unicode.org/"
 DEPENDS="icu pkg-config"
 WANTED="icu"
 
+HOST_ARCH="i486 x86_64"
+
 # Rules to gen a SliTaz package suitable for Tazpkg.
 genpkg_rules()
 {

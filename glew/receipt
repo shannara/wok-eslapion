@@ -22,6 +22,8 @@ BUILD_DEPENDS="glibc-base libdrm xorg-libX11 xorg-libXau xorg-libXdamage \
 	xorg-libX11-dev xorg-libXdamage-dev xorg-libXfixes-dev xorg-libXt-dev \
 	xorg-libICE-dev xorg-libSM-dev xorg-xf86vidmodeproto xorg-libXxf86vm-dev"
 
+HOST_ARCH="i486 x86_64"
+
 # What is the latest version available today?
 current_version()
 {
@@ -32,7 +34,13 @@ current_version()
 # Rules to configure and make the package.
 compile_rules()
 {
-	sed -i 's|uname -m|echo i486|' config/Makefile*
+	case $ARCH in
+		i?86)
+			sed -i 's|uname -m|echo i486|' config/Makefile* ;;
+		x86_64)
+			sed -i 's|uname -m|echo $ARCH|' config/Makefile* ;; 
+	esac
+
 	make -j 1 &&
 	make GLEW_DEST=/usr install
 }

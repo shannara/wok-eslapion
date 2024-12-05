@@ -16,6 +16,8 @@ DEPENDS="libcomerr3 libdb libldap libsasl libsasl-modules openssl"
 BUILD_DEPENDS="automake autoconf m4 libtool groff db-dev \
 openldap-dev openssl-dev"
 
+HOST_ARCH="i486 x86_64"
+
 # What is the latest version available today?
 current_version()
 {

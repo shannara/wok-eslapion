@@ -16,7 +16,7 @@ DEPENDS="xorg-libX11 xorg-libXext xorg-libXrender"
 BUILD_DEPENDS="alsa-lib-dev mesa-dev xorg-libX11-dev xorg-libXext-dev \
 	xorg-libXrender-dev xorg-libXt-dev"
 
-HOST_ARCH="i486 arm"
+HOST_ARCH="i486 arm x86_64"
 
 # Handle cross compilation.
 case "$ARCH" in
@@ -38,6 +38,14 @@ compile_rules()
 #	patch -Np1 -i $stuff/sdl-$VERSION-fix-mouse-clicking.patch
 #	patch -Np1 -i $stuff/sdl-$VERSION-fix-disappearing-cursor.patch
 #	patch -Np1 -i $stuff/sdl-1.2.14-add-XGetRequest-symbol.patch
+
+	# Fix build issue with Xorg on x86_64
+	# see https://github.com/libsdl-org/SDL-1.2/issues/724
+	case $ARCH in
+		x86_64)
+			patch -p1 < $stuff/sdl-1.2.15-const_XData32.patch ;;
+	esac
+
 	./configure $CONFIGURE_ARGS &&
 	make -j 1 &&
 	make install

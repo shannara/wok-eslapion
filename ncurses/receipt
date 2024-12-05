@@ -16,7 +16,7 @@ BUILD_DEPENDS=""
 SPLIT="libform libmenu libpanel libtic libtinfo ncurses-common \
 	ncurses-dev ncurses-extra ncurses-man"
 
-HOST_ARCH="i486 arm"
+HOST_ARCH="i486 arm x86_64"
 
 # @maintainer: Please update also: libform libmenu libpanel libtic libtinfo
 

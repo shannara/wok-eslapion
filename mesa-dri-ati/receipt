@@ -12,10 +12,14 @@ WEB_SITE="https://www.mesa3d.org/"
 DEPENDS="libdrm-radeon mesa-dri"
 WANTED="mesa"
 
+HOST_ARCH="i486 x86_64"
+
 # Rules to gen a SliTaz package suitable for Tazpkg.
 genpkg_rules()
 {
 	mkdir -p $fs/usr/lib/dri
+
+	cp $install/usr/lib/dri/i830_dri.so $fs/usr/lib/dri
 
 	for drv in "r200" "radeon"; do
 		ln -s i830_dri.so $fs/usr/lib/dri/"$drv"_dri.so

@@ -12,7 +12,7 @@ SOURCE="libXxf86vm"
 DEPENDS="pkg-config xorg-libXext-dev xorg-libXxf86vm xorg-xf86vidmodeproto"
 WANTED="xorg-libXxf86vm"
 
-HOST_ARCH="i486 arm"
+HOST_ARCH="i486 arm x86_64"
 
 # Rules to gen a SliTaz package suitable for Tazpkg.
 genpkg_rules()

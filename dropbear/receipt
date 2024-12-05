@@ -14,7 +14,7 @@ SECRET_FILES="/etc/dropbear/*key"
 SUGGESTED="sftp-server"
 PROVIDE="ssh"
 TAGS="ssh"
-HOST_ARCH="i486 arm"
+HOST_ARCH="i486 arm x86_64"
 
 DEPENDS="zlib"
 BUILD_DEPENDS="zlib-dev pam pam-dev"
@@ -59,7 +59,7 @@ EOT
 	# No pam support in ARM
 	case "$ARCH" in
 		arm) echo "Skipping Dropbear PAM..." ;;
-		i?86)
+		i?86|x86_64)
 			cat >> localoptions.h <<EOT
 #define DROPBEAR_SVR_PASSWORD_AUTH 0
 #define DROPBEAR_SVR_PAM_AUTH 1

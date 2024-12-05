@@ -13,6 +13,8 @@ DEPENDS="cacerts gettext glib glib-dev gtk-doc libffi libffi-dev \
 	libtasn1-dev libxslt p11-kit pkg-config"
 WANTED="p11-kit"
 
+HOST_ARCH="i486 x86_64"
+
 # Rules to gen a SliTaz package suitable for Tazpkg.
 genpkg_rules()
 {

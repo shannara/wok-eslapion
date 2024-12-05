@@ -13,7 +13,16 @@ TARBALL="$PACKAGE-$VERSION.tar.bz2"
 WGET_URL="${WEB_SITE}files/$TARBALL"
 
 DEPENDS="linux-netfilter"
-BUILD_DEPENDS="libmnl-dev linux-module-headers"
+BUILD_DEPENDS="libmnl-dev"
+
+case $ARCH in
+	i?86)
+		BUILD_DEPENDS="$BUILD_DEPENDS linux-module-headers" ;;
+	x86_64)
+		BUILD_DEPENDS="$BUILD_DEPENDS linux64-module-headers" ;;
+esac
+
+HOST_ARCH="i486 x86_64"
 
 # What is the latest version available today?
 current_version()

@@ -13,7 +13,7 @@ WGET_URL="https://github.com/$PACKAGE/$PACKAGE/releases/download/v$VERSION/$TARB
 
 DEPENDS="glibc-base"
 
-HOST_ARCH="i486 arm"
+HOST_ARCH="i486 arm x86_64"
 
 current_version()
 {

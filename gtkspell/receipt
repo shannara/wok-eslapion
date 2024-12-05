@@ -15,7 +15,7 @@ DEPENDS="cairo enchant gtk+"
 BUILD_DEPENDS="automake libtool enchant-dev expat-dev gtk-doc \
 gtk+-dev libxslt-dev docbook-xsl python3-pygments pkg-config"
 
-HOST_ARCH="i486 arm"
+HOST_ARCH="i486 arm x86_64"
 
 # What is the latest version available today?
 current_version()

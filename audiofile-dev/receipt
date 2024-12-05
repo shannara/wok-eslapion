@@ -9,7 +9,7 @@ LICENSE="GPL2"
 WEB_SITE="https://www.68k.org/~michael/audiofile/"
 
 WANTED="audiofile"
-HOST_ARCH="i486 arm"
+HOST_ARCH="i486 arm x86_64"
 
 DEPENDS="audiofile pkg-config"
 

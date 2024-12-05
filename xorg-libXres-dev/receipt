@@ -12,6 +12,8 @@ DEPENDS="pkg-config xorg-libX11-dev xorg-libXext-dev \
 	xorg-libXres xorg-resourceproto xorg-util-macros"
 WANTED="xorg-libXres"
 
+HOST_ARCH="i486 x86_64"
+
 # Rules to gen a SliTaz package suitable for Tazpkg.
 genpkg_rules()
 {

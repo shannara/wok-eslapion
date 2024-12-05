@@ -16,6 +16,8 @@ SUGGESTED="perl"
 DEPENDS=""
 BUILD_DEPENDS="autoconf"
 
+HOST_ARCH="i486 x86_64"
+
 # What is the latest version available today?
 current_version()
 {

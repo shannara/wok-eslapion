@@ -7,7 +7,7 @@ SHORT_DESC="Notification library"
 MAINTAINER="fabrice.thiroux@free.fr"
 LICENSE="LGPL2.1"
 WEB_SITE="https://gitlab.gnome.org/GNOME/libnotify"
-HOST_ARCH="i486 arm"
+HOST_ARCH="i486 arm x86_64"
 
 WANTED="libnotify"
 DEPENDS="libnotify pkg-config gdk-pixbuf-dev glib-dev libgio-dev dbus-glib-dev"

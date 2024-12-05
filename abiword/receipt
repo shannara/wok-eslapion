@@ -18,6 +18,8 @@ BUILD_DEPENDS="gtk+-dev enchant-dev libxslt-dev fribidi-dev wv-dev \
 libgsf-dev librsvg-dev libboost-dev libwmf-dev"
 SUGGESTED="abiword-plugins"
 
+HOST_ARCH="i486 x86_64"
+
 # What is the latest version available today?
 current_version()
 {

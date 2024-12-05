@@ -7,6 +7,7 @@ SHORT_DESC="The GNU C libraries locale files and utilities (see also locale-*)."
 MAINTAINER="pankso@slitaz.org"
 LICENSE="GPL2"
 WEB_SITE="http://www.gnu.org/software/libc/"
+HOST_ARCH="i486 x86_64"
 
 DEPENDS="glibc-base"
 WANTED="glibc"

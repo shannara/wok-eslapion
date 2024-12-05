@@ -11,6 +11,8 @@ LFS="http://www.linuxfromscratch.org/blfs/view/svn/x/x7driver.html#libevdev"
 
 WANTED="libevdev"
 
+HOST_ARCH="i486 x86_64"
+
 # Rules to gen a SliTaz package suitable for Tazpkg.
 genpkg_rules()
 {

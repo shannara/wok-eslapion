@@ -11,6 +11,7 @@ TARBALL="$SOURCE-$VERSION-src.tar.gz"
 WEB_SITE="http://www.mingw.org/"
 WGET_URL="$SF_MIRROR/mingw/$TARBALL"
 MINGW32_ID="i586-pc-mingw32"
+HOST_ARCH="i486 x86_64"
 
 DEPENDS=""
 BUILD_DEPENDS="slitaz-toolchain mingw32-binutils \

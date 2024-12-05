@@ -14,6 +14,8 @@ WGET_URL="${WEB_SITE}files/stable/$TARBALL"
 DEPENDS="libunixODBC ncurses readline"
 BUILD_DEPENDS="readline-dev"
 
+HOST_ARCH="i486 x86_64"
+
 # What is the latest version available today?
 current_version()
 {

@@ -11,6 +11,8 @@ WEB_SITE="https://www.lua.org/"
 DEPENDS="pkg-config lua5.1"
 WANTED="lua5.1"
 
+HOST_ARCH="i486 x86_64"
+
 # Rules to gen a SliTaz package suitable for Tazpkg.
 genpkg_rules()
 {

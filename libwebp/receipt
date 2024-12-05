@@ -14,7 +14,7 @@ WGET_URL="${WEB_SITE}/archive/v$VERSION.tar.gz"
 DEPENDS=""
 BUILD_DEPENDS="autoconf automake jpeg-dev libtool"
 
-HOST_ARCH="i486 arm"
+HOST_ARCH="i486 arm x86_64"
 
 current_version()
 {

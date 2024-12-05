@@ -15,7 +15,7 @@ WGET_URL="https://invisible-mirror.net/archives/$PACKAGE/tarballs/$TARBALL"
 DEPENDS="libssl ncursesw zlib"
 BUILD_DEPENDS="libtirpc ncursesw-dev openssl-dev zlib-dev patch"
 
-HOST_ARCH="i486 arm"
+HOST_ARCH="i486 arm x86_64"
 
 # What is the latest version available today?
 current_version()

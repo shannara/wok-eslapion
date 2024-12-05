@@ -7,9 +7,9 @@ SHORT_DESC="A terminal based program for viewing text files."
 MAINTAINER="slaxemulator@gmail.com"
 LICENSE="GPL3"
 WEB_SITE="https://www.greenwoodsoftware.com/less"
-
 TARBALL="$PACKAGE-$VERSION.tar.gz"
 WGET_URL="$WEB_SITE/$TARBALL"
+HOST_ARCH="i486 x86_64"
 
 DEPENDS="ncurses pcre"
 BUILD_DEPENDS="ncurses-dev pcre-dev"

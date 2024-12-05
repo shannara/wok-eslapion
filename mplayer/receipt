@@ -12,14 +12,14 @@ SOURCE="MPlayer"
 TARBALL="$SOURCE-$VERSION.tar.xz"
 WGET_URL="http://www1.mplayerhq.hu/MPlayer/releases/$TARBALL"
 
-HOST_ARCH="i486 arm"
+HOST_ARCH="i486 x86_64 arm"
 
 # Dont forget to update all related pkgs
 RELATED="mplayer-codecs mencoder" 
-DEPENDS="alsa-lib audiofile enca esound ncurses cdparanoia-III ffmpeg gcc83-lib-base
+DEPENDS="alsa-lib audiofile enca esound ncurses cdparanoia-III ffmpeg
 	giflib gtk+ lame libdvdnav libdvdread libmad libmng libogg libtheora libvorbis
-	lirc x264 xorg-libXdamage xorg-libXss xorg-libXv xorg-libXxf86vm xvidcore zlib"
-BUILD_DEPENDS="alsa-lib-dev audiofile-dev esound-dev ffmpeg-dev gcc83 giflib-dev
+	x264 xorg-libXdamage xorg-libXss xorg-libXv xorg-libXxf86vm xvidcore zlib"
+BUILD_DEPENDS="alsa-lib-dev audiofile-dev esound-dev ffmpeg-dev giflib-dev
 	gtk+-dev lame-dev libdvdnav-dev libdvdread-dev libmad-dev libogg-dev
 	libtheora-dev libvorbis-dev ncurses-dev pkg-config xorg-libXdamage-dev
 	xorg-libXv-dev xorg-libXxf86vm-dev xorg-xextproto xvidcore-dev yasm zlib-dev"
@@ -36,7 +36,10 @@ case "$ARCH" in
 	i?86) 
 		ARCH_ARGS="--target=i386-linux --disable-sdl --enable-runtime-cpudetection" 
 		BUILD_DEPENDS="$BUILD_DEPENDS cdparanoia-III-dev x264-dev enca-dev \
-		libmng-dev lirc-dev" ;;
+		libmng-dev" ;;
+	x86_64)
+		BUILD_DEPENDS="$BUILD_DEPENDS cdparanoia-III-dev x264-dev enca-dev \
+		libmng-dev" ;;
 	arm*) 
 		export PATH=/cross/arm/tools/arm-slitaz-linux-gnueabi/bin:$PATH
 		BUILD_DEPENDS="$BUILD_DEPENDS libsdl-dev" 
@@ -53,8 +56,6 @@ current_version()
 # Rules to configure and make the package.
 compile_rules()
 {
-	export	CC=gcc-83
-	export	CXX=g++-83
 	./configure				\
 		--prefix=/usr			\
 		--confdir=/etc/mplayer		\

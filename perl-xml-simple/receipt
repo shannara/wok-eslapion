@@ -12,6 +12,8 @@ SOURCE="XML-Simple"
 TARBALL="$SOURCE-$VERSION.tar.gz"
 WGET_URL="https://www.cpan.org/modules/by-module/XML/$TARBALL"
 
+HOST_ARCH="i486 x86_64"
+
 DEPENDS="perl"
 BUILD_DEPENDS="perl"
 

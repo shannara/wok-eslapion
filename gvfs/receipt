@@ -19,6 +19,8 @@ libsoup-dev libxml2-dev libcdio-dev dbus-glib-dev bluez-dev expat-dev \
 libgphoto2-dev libmtp-dev gtk+3-dev glibc-dev sqlite-dev \
 libcdio-paranoia-dev libtool"
 
+HOST_ARCH="i486 x86_64"
+
 current_version()
 {
 	wget -O - $GNOME_MIRROR/$PACKAGE/$(wget -O - $GNOME_MIRROR/$PACKAGE 2>/dev/null | \

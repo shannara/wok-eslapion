@@ -12,6 +12,8 @@ WEB_SITE="https://github.com/facebook/zstd"
 TARBALL="$PACKAGE-$VERSION.tar.gz"
 WGET_URL="https://github.com/facebook/zstd/archive/v$VERSION.tar.gz"
 
+HOST_ARCH="i486 x86_64"
+
 DEPENDS="liblzma lz4-lib"
 BUILD_DEPENDS="grep liblzma-dev lz4-dev"
 

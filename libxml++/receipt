@@ -1,17 +1,19 @@
 # SliTaz package receipt.
 
 PACKAGE="libxml++"
-VERSION="2.34.2"
+VERSION="3.0.1"
 CATEGORY="system-tools"
 SHORT_DESC="C++ wrapper for the libxml XML parser library."
 MAINTAINER="pankso@slitaz.org"
 LICENSE="LGPL2.1"
-TARBALL="$PACKAGE-$VERSION.tar.bz2"
+TARBALL="$PACKAGE-$VERSION.tar.xz"
 WEB_SITE="https://sourceforge.net/projects/libxmlplusplus/"
 WGET_URL="$GNOME_MIRROR/$PACKAGE/${VERSION%.*}/$TARBALL"
 
 DEPENDS="glibmm libsigc++ libxml2 zlib gcc-lib-base"
 BUILD_DEPENDS="glibmm-dev libsigc++-dev libxml2-dev zlib-dev mm-common pkg-config"
+
+HOST_ARCH="i486 x86_64"
 
 # What is the latest version available today?
 current_version()
@@ -24,6 +26,11 @@ current_version()
 compile_rules()
 {
 	cd $src
+
+	# Allow build with gcc > 6.
+	# See https://svnweb.freebsd.org/ports?view=revision&revision=431411
+	#patch -p1 < $stuff/build_with_gcc6.patch
+
 	./configure --prefix=/usr \
 		--disable-documentation \
 		$CONFIGURE_ARGS &&

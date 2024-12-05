@@ -1,7 +1,7 @@
 # SliTaz package receipt.
 
 PACKAGE="nss"
-VERSION="3.17.4"
+VERSION="3.87"
 CATEGORY="utilities"
 SHORT_DESC="Mozilla Network Security Services (NSS)."
 MAINTAINER="rocky@slitaz.org"
@@ -13,6 +13,8 @@ WGET_URL="https://ftp.mozilla.org/pub/security/nss/releases/NSS_${VERSION//./_}_
 DEPENDS="nspr sqlite zlib"
 BUILD_DEPENDS="nspr-dev sqlite-dev zlib-dev perl pkg-config"
 
+HOST_ARCH="i486 x86_64"
+
 # What is the latest version available today?
 current_version()
 {
@@ -23,13 +25,23 @@ current_version()
 # Rules to configure and make the package.
 compile_rules()
 {
-	sed -i 's|uname -m|echo i686|' nss/coreconf/arch.mk nss/tests/run_niscc.sh
-	patch -Np1 -i $stuff/nss-3.17.4-standalone-1.patch &&
+	case $SLITAZ_ARCH in
+		i?86)
+			cpu="i686"
+			ARCH_ARGS="" ;;
+		x86_64)
+			cpu="$ARCH"
+			ARCH_ARGS="USE_64=1" ;;
+	esac
+
+	sed -i "s|uname -m|echo $cpu|" nss/coreconf/arch.mk nss/tests/run_niscc.sh
+	patch -Np1 -i $stuff/nss-$VERSION-standalone-1.patch &&
 	cd nss &&
 	make -j1 nss_build_all BUILD_OPT=1 \
 		NSPR_INCLUDE_DIR=/usr/include/nspr \
 		USE_SYSTEM_ZLIB=1 \
 		ZLIB_LIBS=-lz \
+		$ARCH_ARGS \
 		$([ -f /usr/include/sqlite3.h ] && echo NSS_USE_SYSTEM_SQLITE=1) &&
 	mkdir -p $install/usr/lib $install/usr/include/nss			&&
 	mkdir -p $install/usr/bin $install/usr/lib/pkgconfig		&&

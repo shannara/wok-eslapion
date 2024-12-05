@@ -15,7 +15,7 @@ WGET_URL="http://www.libsdl.org/projects/SDL_net/release/$TARBALL"
 DEPENDS="libsdl"
 BUILD_DEPENDS="libsdl-dev"
 
-HOST_ARCH="i486 arm"
+HOST_ARCH="i486 arm x86_64"
 
 # What is the latest version available today?
 current_version()

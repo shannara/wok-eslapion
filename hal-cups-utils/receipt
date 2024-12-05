@@ -14,8 +14,9 @@ TAGS=""
 DEPENDS="hal dbus dbus-glib cups"
 BUILD_DEPENDS="hal-dev dbus-dev dbus-glib-dev cups-dev wget"
 
-# Rules to configure and make the package.
+HOST_ARCH="i486 x86_64"
 
+# Rules to configure and make the package.
 compile_rules() {
 	cd $src
 	./configure \

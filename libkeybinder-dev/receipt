@@ -12,6 +12,8 @@ WANTED="libkeybinder"
 DEPENDS="libkeybinder gtk+-dev gobject-introspection-dev xorg-libXext-dev \
 python-dev pygtk-dev pygobject-dev pkg-config"
 
+HOST_ARCH="i486 x86_64"
+
 # Rules to gen a SliTaz package suitable for Tazpkg.
 genpkg_rules()
 {

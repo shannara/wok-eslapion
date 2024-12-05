@@ -13,6 +13,8 @@ WGET_URL="https://archive.mozilla.org/pub/opus/$TARBALL"
 DEPENDS="opus"
 BUILD_DEPENDS="opus-dev pkg-config"
 
+HOST_ARCH="i486 x86_64"
+
 # What is the latest version available today?
 current_version()
 {

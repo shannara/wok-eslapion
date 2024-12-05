@@ -22,7 +22,7 @@ TAZPANEL_DAEMON="man::sshd|edit::/etc/ssh/sshd_config|options|web::$WEB_SITE"
 CONFIG_FILES="/etc/ssh/*config /etc/ssh/moduli"
 SECRET_FILES="/etc/ssh/*key*"
 
-HOST_ARCH="i486 arm"
+HOST_ARCH="i486 arm x86_64"
 
 # @maintainer:	Please update also sftp-server
 

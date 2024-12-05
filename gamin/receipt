@@ -10,7 +10,7 @@ TARBALL="$PACKAGE-$VERSION.tar.gz"
 WEB_SITE="https://gitlab.gnome.org/Archive/gamin"
 WGET_URL="https://ftp.gnome.org/pub/GNOME/sources/gamin/${VERSION%.*}/$TARBALL"
 
-#HOST_ARCH="i486 arm"
+HOST_ARCH="i486 arm x86_64"
 CROSS_BUGS="error: cannot run test program while cross compiling"
 
 DEPENDS="glib"

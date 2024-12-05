@@ -15,6 +15,8 @@ WGET_URL="https://github.com/mesonbuild/$SOURCE/releases/download/$VERSION/$TARB
 DEPENDS="ninja python3-setuptools"
 BUILD_DEPENDS="python3-setuptools"
 
+HOST_ARCH="i486 x86_64"
+
 current_version()
 {
 	wget -O - ${WGET_URL%/rele*} 2>/dev/null | \

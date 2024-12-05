@@ -19,7 +19,7 @@ BUILD_DEPENDS="bzip2-dev openssl-dev pcre2-dev"
 
 CONFIG_FILES="/etc/lighttpd/vhosts.conf /etc/lighttpd/lighttpd.conf /etc/ssl/lighttpd"
 
-HOST_ARCH="i486 arm"
+HOST_ARCH="i486 arm x86_64"
 
 BASE_MODULES="
 access
@@ -31,7 +31,8 @@ indexfile
 staticfile
 rewrite
 status
-userdir"
+userdir
+openssl"
 
 # What is the latest version available today?
 current_version()
@@ -125,16 +126,20 @@ post_install()
 {
 	if [ ! -f "$1/etc/ssl/lighttpd/lighttpd.pem" ]
 	  then
+        local lang=$(. $1/etc/locale.conf 2>/dev/null; echo ${LANG#*_} | sed 's/.UTF-8//')
+        local tz=$(cat $1/etc/TZ 2>/dev/null)
+        local hostname=$(cat $1/etc/hostname 2>/dev/null)
+
 		openssl req -new -x509 \
 			-keyout "$1/etc/ssl/lighttpd/lighttpd.pem" \
 			-out "$1/etc/ssl/lighttpd/lighttpd.pem" \
 			-days 3650 -nodes <<EOT
-$(. "$1/etc/locale.conf" ; echo ${LANG#*_})
-$(cat "$1/etc/TZ")
-
-$(cat "$1/etc/hostname")
+${lang:-US}
+${tz:-Somewhere}
 
 
+
+${hostname:-slitaz}
 
 EOT
 	fi

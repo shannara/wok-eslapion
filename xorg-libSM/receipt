@@ -15,7 +15,7 @@ WGET_URL="$XORG_MIRROR/lib/$TARBALL"
 DEPENDS="util-linux-uuid xorg-libICE"
 BUILD_DEPENDS="util-linux-uuid-dev xorg-libICE-dev xorg-xtrans"
 
-HOST_ARCH="i486 arm"
+HOST_ARCH="i486 arm x86_64"
 
 current_version()
 {

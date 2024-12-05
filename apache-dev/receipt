@@ -1,7 +1,7 @@
 # SliTaz package receipt.
 
 PACKAGE="apache-dev"
-VERSION="2.4.59"
+VERSION="2.4.61"
 CATEGORY="development"
 SHORT_DESC="HTTP server - development files."
 MAINTAINER="pascal.bellard@slitaz.org"
@@ -10,6 +10,8 @@ WEB_SITE="https://www.apache.org/"
 
 SOURCE="httpd"
 WANTED="apache"
+
+HOST_ARCH="i486 x86_64"
 
 # Rules to gen a SliTaz package suitable for Tazpkg.
 genpkg_rules()

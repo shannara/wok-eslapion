@@ -14,6 +14,8 @@ DEPENDS="gnome-icon-theme libcanberra gtkmm libsigc++"
 BUILD_DEPENDS="intltool lynx libcanberra-dev gtkmm-dev libsigc++-dev \
 pulseaudio-dev libglade-dev libglademm-dev libltdl"
 
+HOST_ARCH="i486 x86_64"
+
 # What is the latest version available today?
 current_version()
 {

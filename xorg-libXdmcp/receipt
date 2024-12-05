@@ -15,7 +15,7 @@ WGET_URL="$XORG_MIRROR/lib/$TARBALL"
 DEPENDS="glibc-base"
 BUILD_DEPENDS="xorg-xproto"
 
-HOST_ARCH="i486 arm"
+HOST_ARCH="i486 arm x86_64"
 
 current_version()
 {

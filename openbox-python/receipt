@@ -8,6 +8,7 @@ MAINTAINER="pankso@slitaz.org"
 LICENSE="GPL2"
 WANTED="openbox"
 WEB_SITE="http://openbox.org/"
+HOST_ARCH="i486 x86_64"
 
 DEPENDS="openbox python python-xdg"
 

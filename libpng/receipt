@@ -9,7 +9,7 @@ LICENSE="zlib/libpng"
 TARBALL="$PACKAGE-$VERSION.tar.xz"
 WEB_SITE="http://libpng.org/pub/png/libpng.html"
 WGET_URL="$SF_MIRROR/$PACKAGE/$TARBALL"
-HOST_ARCH="i486 arm"
+HOST_ARCH="i486 arm x86_64"
 
 DEPENDS="zlib"
 BUILD_DEPENDS="pkg-config gawk zlib-dev"

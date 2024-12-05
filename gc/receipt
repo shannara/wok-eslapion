@@ -9,7 +9,7 @@ LICENSE="MIT GPL"
 TARBALL="$PACKAGE-$VERSION.tar.gz"
 WEB_SITE="https://github.com/ivmai/bdwgc"
 WGET_URL="https://www.hboehm.info/gc/gc_source/$TARBALL"
-HOST_ARCH="i486 arm"
+HOST_ARCH="i486 arm x86_64"
 
 # What is the latest version available today?
 current_version()

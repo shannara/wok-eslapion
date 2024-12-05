@@ -11,7 +11,7 @@ WEB_SITE="https://libexpat.github.io/"
 DEPENDS="expat pkg-config"
 WANTED="expat"
 
-HOST_ARCH="i486 arm"
+HOST_ARCH="i486 arm x86_64"
 
 # Rules to gen a SliTaz package suitable for Tazpkg.
 genpkg_rules()

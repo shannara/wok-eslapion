@@ -7,7 +7,7 @@ SHORT_DESC="Polish locale pack"
 MAINTAINER="al.bobylev@gmail.com"
 LICENSE="GPL3"
 WEB_SITE="http://www.slitaz.org/"
-HOST_ARCH="i486 arm"
+HOST_ARCH="i486 arm x86_64"
 
 WANTED="glibc slitaz-i18n xorg-libX11 flag-icons tzdata kbd"
 DEPENDS="glibc-base"

@@ -19,6 +19,8 @@ gcc-lib-base openssl readline"
 BUILD_DEPENDS="cmake openssl-dev zlib-dev ncurses-dev readline-dev \
 libtirpc-dev"
 
+HOST_ARCH="i486 x86_64"
+
 # What is the latest version available today?
 current_version()
 {

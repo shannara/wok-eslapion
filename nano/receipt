@@ -17,7 +17,7 @@ DEPENDS="ncursesw zlib"
 BUILD_DEPENDS="groff ncursesw-dev patch zlib-dev"
 SPLIT="nano-doc nano-lang"
 
-HOST_ARCH="i486 arm"
+HOST_ARCH="i486 arm x86_64"
 
 # Handle cross compilation
 case "$ARCH" in

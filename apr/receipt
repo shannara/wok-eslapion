@@ -14,6 +14,8 @@ WGET_URL="https://archive.apache.org/dist/$PACKAGE/$TARBALL"
 DEPENDS="util-linux-uuid"
 BUILD_DEPENDS="util-linux-uuid-dev"
 
+HOST_ARCH="i486 x86_64"
+
 CROSS="error: cannot check for file existence when cross compiling"
 
 # What is the latest version available today?

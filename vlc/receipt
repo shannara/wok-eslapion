@@ -12,19 +12,23 @@ WEB_SITE="https://www.videolan.org/vlc/"
 TARBALL="$PACKAGE-$VERSION.tar.xz"
 WGET_URL="https://download.videolan.org/pub/videolan/$PACKAGE/$VERSION/$TARBALL"
 
-DEPENDS="gcc83-lib-base libQtCore libQtGui libvlc"
+DEPENDS="libQt5Core libQt5Gui libQt5Svg libQt5Widgets libQt5X11Extras libQt5Xcb libvlc"
 BUILD_DEPENDS="alsa-lib-dev cairo-dev dbus-dev expat-dev ffmpeg-dev flac-dev 
-	fluidsynth-dev fribidi-dev gcc83 gcc83-lib-base gettext gmp-dev gnutls-dev 
+	fluidsynth-dev fribidi-dev gcc gettext gmp-dev gnutls-dev 
 	hicolor-icon-theme jack-audio-connection-kit-dev libarchive-dev 
-	libavc1394-dev libcaca-dev libcddb-dev libdvdread-dev libdvdnav-dev 
+	libavc1394-dev libcddb-dev libdvdread-dev libdvdnav-dev 
 	libegl-mesa libgnutls libmad-dev libmodplug-dev libmpeg2-dev libmtp-dev 
 	libraw1394-dev librsvg-dev libsamplerate-dev libsdl-image-dev libsecret-dev 
 	libtheora-dev libtheora-enc libupnp-dev libvorbis-dev libxml2-dev lua5.1-dev 
-	ncurses-dev opus-dev pango-dev protobuf-dev Qt4-dev speex-dev taglib-dev tar 
+	ncurses-dev opus-dev pango-dev protobuf-dev speex-dev taglib-dev tar 
 	util-linux-uuid-dev x264-dev x265-dev xcb-util-dev xcb-util-keysyms-dev yasm 
-	zvbi-dev"
+	zvbi-dev pulseaudio-dev Qt5-dev icu-dev"
+
+# libcaca-dev (unmaintened)
 
 COOKOPTS="!fixdesktops"
+
+HOST_ARCH="i486 x86_64"
 
 # @maintainer: Please update also: libvlc and libvlc-dev
 
@@ -42,11 +46,14 @@ compile_rules()
 	# export ncurses paths 
 	export NCURSES_CFLAGS="-I/usr/include"
 	export NCURSES_LIBS="-L/lib -lncurses -ltinfo"
-	export CC=gcc-83 CXX=g++-83 BUILDCC=gcc-83
+	export CC=gcc CXX=g++ BUILDCC=gcc
 
 	./configure			\
 		--prefix=/usr		\
-		--disable-pulse		\
+		--enable-pulse		\
+		--enable-dvdread	\
+		--enable-dvdnav		\
+		--enable-qt		\
 		--disable-a52		\
 		--disable-sout		\
 		--disable-libgcrypt	\

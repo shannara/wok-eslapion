@@ -11,6 +11,8 @@ WEB_SITE="http://www.slitaz.org/"
 WANTED="faenza-icon-theme"
 BUILD_DEPENDS="make-slitaz-icons"
 
+HOST_ARCH="i486 x86_64"
+
 # Rules to compile and makethe package.
 compile_rules() {
 	mksit.sh \

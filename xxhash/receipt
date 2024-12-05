@@ -9,6 +9,7 @@ LICENSE="BSD GPL2"
 TARBALL="$PACKAGE-$VERSION.tar.gz"
 WEB_SITE="http://cyan4973.github.io/xxHash/"
 WGET_URL="https://github.com/Cyan4973/xxHash/archive/refs/tags/v$VERSION.tar.gz"
+HOST_ARCH="i486 x86_64"
 
 DEPENDS="xxhash-lib"
 

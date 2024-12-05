@@ -10,7 +10,7 @@ SOURCE="xf86-video-fbdev"
 TARBALL="$SOURCE-$VERSION.tar.bz2"
 WEB_SITE="https://www.x.org/"
 WGET_URL="$XORG_MIRROR/driver/$TARBALL"
-HOST_ARCH="i486 arm"
+HOST_ARCH="i486 arm x86_64"
 
 # We can use xorg-server-light with evdev and fbdev driver.
 #DEPENDS="xorg-server"

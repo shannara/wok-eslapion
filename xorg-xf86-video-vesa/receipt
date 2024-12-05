@@ -10,6 +10,7 @@ SOURCE="xf86-video-vesa"
 TARBALL="$SOURCE-$VERSION.tar.bz2"
 WEB_SITE="https://www.x.org/"
 WGET_URL="$XORG_MIRROR/driver/$TARBALL"
+HOST_ARCH="i486 x86_64"
 
 # We can use xorg-server-light with evdev and vesa driver.
 #DEPENDS="xorg-server"

@@ -10,8 +10,14 @@ WEB_SITE="https://github.com/lz4/lz4"
 TARBALL="$PACKAGE-r$VERSION.tar.gz"
 WGET_URL="https://github.com/lz4/lz4/archive/v$VERSION.tar.gz"
 TAGS="compression"
+HOST_ARCH="i486 x86_64"
 
 BUILD_DEPENDS="wget"
+
+# bootstrap
+case "$ARCH" in
+        x86_64) BUILD_DEPENDS="" ;;
+esac
 
 current_version()
 {

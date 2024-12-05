@@ -11,6 +11,8 @@ WEB_SITE="https://github.com/libical/libical/"
 DEPENDS="libical pkg-config"
 WANTED="libical"
 
+HOST_ARCH="i486 x86_64"
+
 # Rules to gen a SliTaz package suitable for Tazpkg.
 genpkg_rules()
 {

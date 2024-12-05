@@ -13,6 +13,8 @@ TAGS="slitaz"
 
 DEPENDS="lzma"
 
+HOST_ARCH="i486 x86_64"
+
 current_version()
 {
 	wget -O - http://hg.slitaz.org/$PACKAGE/ 2>/dev/null | \
@@ -23,6 +25,12 @@ current_version()
 # Rules to configure and make the package.
 compile_rules()
 {
+	# Patch tazusb for current64, thanks Ceel for report issue
+	case $SLITAZ_ARCH in
+		x86_64)
+			patch -p1 < $stuff/tazusb-x86_64.patch ;;
+	esac
+
 	make DESTDIR=$DESTDIR VERSION=$VERSION install
 }
 

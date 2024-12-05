@@ -15,7 +15,7 @@ DEPENDS="glibc"
 # genpkg_rules expect some locale-* build tree
 BUILD_DEPENDS="glibc-dev"
 
-HOST_ARCH="i486 arm"
+HOST_ARCH="i486 arm x86_64"
 
 # What is the latest version available today?
 current_version()

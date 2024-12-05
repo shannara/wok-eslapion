@@ -19,6 +19,8 @@ BUILD_DEPENDS="curl-dev expat-dev openssl-dev perl python-dev zlib-dev"
 CROSS_BUGS="bug: can't run test and make package."
 #HOST_ARCH="i486 arm"
 
+HOST_ARCH="i486 x86_64"
+
 # What is the latest version available today?
 current_version()
 {

@@ -8,7 +8,7 @@ MAINTAINER="erjo@slitaz.org"
 LICENSE="LGPL2"
 WANTED="startup-notification"
 WEB_SITE="https://freedesktop.org/software/startup-notification/releases/"
-HOST_ARCH="i486 arm"
+HOST_ARCH="i486 arm x86_64"
 
 DEPENDS="startup-notification pkg-config"
 

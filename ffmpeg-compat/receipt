@@ -16,12 +16,14 @@ DEPENDS="alsa-lib bzip2 libsdl"
 BUILD_DEPENDS="bzip2-dev coreutils-file-format coreutils-file-special 
 	libsdl-dev yasm zlib-dev"
 
-HOST_ARCH="i486 arm"
+HOST_ARCH="i486 arm x86_64"
 
 # Handle cross compilation. Host coreutils-file-* are used
 case "$ARCH" in
 	i?86) 
 		ARCH_ARGS="--arch=$ARCH --cpu=$ARCH" ;;
+	x86_64)
+		ARCH_ARGS="--arch=nocona --cpu=x86-64" ;;
 	arm*) 
 		BUILD_DEPENDS="zlib-dev bzip2-dev yasm libsdl-dev" 
 		ARCH_ARGS="--enable-cross-compile --arch=armel --target-os=linux \

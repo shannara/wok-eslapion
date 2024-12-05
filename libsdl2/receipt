@@ -12,8 +12,10 @@ REPOLOGY="sdl2"
 TARBALL="SDL2-$VERSION.tar.gz"
 WGET_URL="${WEB_SITE}release/${TARBALL}"
 
-DEPENDS="alsa-lib dbus mesa"
+DEPENDS="alsa-lib dbus"
 BUILD_DEPENDS="alsa-lib-dev dbus-dev mesa-dev mesa-wayland-dev pulseaudio-dev"
+
+HOST_ARCH="i486 x86_64"
 
 # What is the latest version available today?
 current_version()

@@ -8,7 +8,7 @@ MAINTAINER="pankso@slitaz.org"
 LICENSE="BSD"
 WANTED="libtheora"
 WEB_SITE="https://www.theora.org/"
-HOST_ARCH="i486 arm"
+HOST_ARCH="i486 arm x86_64"
 
 DEPENDS="libtheora pkg-config"
 

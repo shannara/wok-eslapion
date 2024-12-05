@@ -17,6 +17,8 @@ DEPENDS="bzip2 gmp libcurl libjson-c libltdl libssl libxml2 ncurses
 BUILD_DEPENDS="bzip2-dev check-dev cmake curl-dev gmp-dev libjson-c-dev
 	libxml2-dev ncurses-dev openssl-dev pcre2-dev python3-dev zlib-dev"
 
+HOST_ARCH="i486 x86_64"
+
 # What is the latest version available today?
 current_version()
 {
@@ -44,6 +46,7 @@ compile_rules()
 	cd	_build &&
 	cmake	..					\
 		-D CMAKE_INSTALL_PREFIX=/usr		\
+		-D CMAKE_INSTALL_LIBDIR=/usr/lib	\
 		-D APP_CONFIG_DIRECTORY=/etc/clamav	\
 	 	-D DATABASE_DIRECTORY=/var/lib/clamav	\
 		-D ENABLE_MILTER=OFF			\

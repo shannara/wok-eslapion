@@ -2,16 +2,17 @@
 
 PACKAGE="openssl11"
 SOURCE="openssl"
-VERSION="1.1.1w"
+VERSION="1.1.1zb"
+_realver="1.1.1w"
 CATEGORY="security"
 SHORT_DESC="Open source Secure Sockets Layer (1.1.1 series)."
 MAINTAINER="pascal.bellard@slitaz.org"
 LICENSE="BSD"
 WEB_SITE="https://www.openssl.org/"
 TAGS="ssl security"
-HOST_ARCH="i486 arm"
+HOST_ARCH="i486 arm x86_64"
 
-TARBALL="$SOURCE-$VERSION.tar.gz"
+TARBALL="$SOURCE-$_realver.tar.gz"
 WGET_URL="https://www.openssl.org/source/$TARBALL"
 
 DEPENDS="libcrypto11 libssl11"
@@ -35,6 +36,17 @@ compile_rules()
 	# MAKEFLAGS make openssl build fail.
 	unset MAKEFLAGS
 
+	# Patches from slackware, big thanks to Pat, and Ken Zalewski
+
+	# Apply patches to fix CVEs that were fixed by the 1.1.1{x,y,za} releases that
+	# were only available to subscribers to OpenSSL's premium extended support.
+	# These patches were prepared by backporting commits from the OpenSSL-3.0 repo.
+	# Thanks to Ken Zalewski!
+	patch -p1 < $stuff/0001-openssl-1.1.1x_CVE-2023-5678_CVE-2024-0727.patch
+	patch -p1 < $stuff/0002-openssl-1.1.1y_CVE-2024-2511_CVE-2024-4741.patch
+	patch -p1 < $stuff/0003-openssl-1.1.1za_CVE-2024-5535.patch
+	patch -p1 < $stuff/0004-openssl-1.1.1zb_CVE_2024_9143.patch
+
 	# Add -Wa,--noexecstack here so that libcrypto's assembler modules will be
 	# marked as not requiring an executable stack (compatibility improvement).
 	case "$ARCH" in
@@ -55,6 +67,12 @@ compile_rules()
 				zlib-dynamic enable-md2 no-ssl3-method \
 				-Wa,--noexecstack &&
 			make depend ;;
+ 		x86_64)
+ 			./config --prefix=/usr --openssldir=/etc/ssl \
+ 				--libdir=lib/openssl-1.1 shared zlib \
+				zlib-dynamic enable-md2 no-ssl3-method \
+ 				-Wa,--noexecstack &&
+ 			make depend ;;
 	esac &&
 	# Install
 	make DESTDIR=$PWD/_pkg MANDIR=$PWD/_pkg/usr/share/man \

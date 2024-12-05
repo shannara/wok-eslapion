@@ -12,7 +12,7 @@ PROVIDE="udev-dev"
 DEPENDS="eudev pkg-config"
 WANTED="eudev"
 
-HOST_ARCH="i486 arm"
+HOST_ARCH="i486 x86_64 arm"
 
 # Rules to gen a SliTaz package suitable for Tazpkg.
 genpkg_rules()

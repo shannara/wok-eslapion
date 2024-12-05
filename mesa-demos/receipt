@@ -10,9 +10,11 @@ WEB_SITE="https://www.mesa3d.org/"
 TARBALL="$PACKAGE-$VERSION.tar.bz2"
 WGET_URL="ftp://ftp.freedesktop.org/pub/mesa/demos/$VERSION/$TARBALL"
 
-DEPENDS="glew"
+DEPENDS="glew freeglut"
 BUILD_DEPENDS="glew-dev mesa-dev talloc-dev libglu-mesa-dev \
-libglw-mesa-dev libegl-mesa pkg-config udev-dev"
+libglw-mesa-dev libegl-mesa pkg-config udev-dev freeglut-dev"
+
+HOST_ARCH="i486 x86_64"
 
 # What is the latest version available today?
 current_version()

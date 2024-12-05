@@ -11,6 +11,8 @@ WEB_SITE="https://wiki.gnome.org/Projects/PyGObject"
 DEPENDS="pygobject libffi-dev pkg-config"
 WANTED="pygobject"
 
+HOST_ARCH="i486 x86_64"
+
 # Rules to gen a SliTaz package suitable for Tazpkg.
 genpkg_rules()
 {

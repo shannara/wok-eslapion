@@ -14,7 +14,7 @@ WGET_URL="ftp://ftp.astron.com/pub/file/$TARBALL"
 DEPENDS="gcc-lib-base libmagic zlib"
 BUILD_DEPENDS="gcc python python-setuptools zlib-dev"
 
-HOST_ARCH="i486 arm"
+HOST_ARCH="i486 arm x86_64"
 
 # @maintainer: Please, update also: libmagic, libmagic-dev, python-magic.
 

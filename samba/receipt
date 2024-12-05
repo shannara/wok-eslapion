@@ -19,6 +19,8 @@ pkg-config libldap krb5"
 DEPENDS="libldap samba-common glibc-base ncursesw popt zlib cifs-utils acl \
 krb5 libcups"
 
+HOST_ARCH="i486 x86_64"
+
 # What is the latest version available today?
 current_version()
 {

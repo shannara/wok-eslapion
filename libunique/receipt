@@ -9,13 +9,13 @@ LICENSE="LGPL2.1"
 TARBALL="$PACKAGE-$VERSION.tar.bz2"
 WEB_SITE="https://wiki.gnome.org/Attic/LibUnique"
 WGET_URL="http://ftp.gnome.org/pub/GNOME/sources/$PACKAGE/${VERSION%.*}/$TARBALL"
-HOST_ARCH="i486 arm"
+HOST_ARCH="i486 arm x86_64"
 
 DEPENDS="cairo gtk+"
 BUILD_DEPENDS="cairo-dev gtk+-dev glib-dev expat-dev"
 
 case "$ARCH" in
-	i?86)
+	i?86|x86_64)
 		BUILD_DEPENDS="$BUILD_DEPENDS gobject-introspection-dev perl"
 		export CFLAGS="$CFLAGS -Wno-error=unused-but-set-variable"
 esac

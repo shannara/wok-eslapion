@@ -12,6 +12,8 @@ SOURCE="ELFkickers"
 TARBALL="$SOURCE-$VERSION.tar.gz"
 WGET_URL="https://www.muppetlabs.com/~breadbox/pub/software/$TARBALL"
 
+HOST_ARCH="i486 x86_64"
+
 # What is the latest version available today?
 current_version()
 {

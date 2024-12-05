@@ -12,6 +12,8 @@ WEB_SITE="https://www.gtkmm.org/"
 
 DEPENDS="atkmm-dev glibmm-dev gtkmm gtk+-dev libgiomm-dev pangomm-dev pkg-config"
 
+HOST_ARCH="i486 x86_64"
+
 # Rules to gen a SliTaz package suitable for Tazpkg.
 genpkg_rules()
 {

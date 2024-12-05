@@ -1,7 +1,7 @@
 # SliTaz package receipt.
 
 PACKAGE="linux64-wan"
-VERSION="5.10.217"
+VERSION="5.10.221"
 CATEGORY="base-system"
 SHORT_DESC="Wide Area Networks (WANs) kernel modules"
 MAINTAINER="slaxemulator@gmail.com"
@@ -11,6 +11,7 @@ PROVIDE="linux-wan:linux64"
 WEB_SITE="https://kernel.org/"
 DEPENDS="linux-wireless"
 
+HOST_ARCH="i486 x86_64"
 # Rules to gen a SliTaz package suitable for Tazpkg.
 genpkg_rules()
 {

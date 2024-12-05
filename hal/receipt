@@ -27,6 +27,8 @@ hald-probe-ieee1394-unit
 hald-probe-pc-floppy
 hald-probe-printer"
 
+HOST_ARCH="i486 x86_64"
+
 # What is the latest version available today?
 current_version()
 {

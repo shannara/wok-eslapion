@@ -13,6 +13,8 @@ TAGS="ps print convert"
 
 BUILD_DEPENDS="gperf"
 
+HOST_ARCH="i486 x86_64"
+
 # What is the latest version available today?
 current_version()
 {

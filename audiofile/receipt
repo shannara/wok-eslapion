@@ -10,7 +10,7 @@ WEB_SITE="https://www.68k.org/~michael/audiofile/"
 
 TARBALL="$PACKAGE-$VERSION.tar.gz"
 WGET_URL="https://audiofile.68k.org/$TARBALL"
-HOST_ARCH="i486 arm"
+HOST_ARCH="i486 arm x86_64"
 
 DEPENDS="alsa-lib"
 BUILD_DEPENDS="alsa-lib-dev"

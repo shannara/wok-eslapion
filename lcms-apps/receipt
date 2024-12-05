@@ -8,7 +8,7 @@ MAINTAINER="pankso@slitaz.org"
 LICENSE="MIT"
 WANTED="lcms"
 WEB_SITE="http://www.littlecms.com/"
-HOST_ARCH="i486 arm"
+HOST_ARCH="i486 arm x86_64"
 
 DEPENDS="lcms jpeg tiff zlib"
 

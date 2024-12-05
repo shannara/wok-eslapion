@@ -18,6 +18,8 @@ BUILD_DEPENDS="attr-dev bzip2-dev e2fsprogs-dev libgcrypt-dev liblzma-dev
 	lz4-dev lzo-dev pkg-config util-linux-blkid-dev util-linux-uuid-dev
 	zlib-dev zstd-dev"
 
+HOST_ARCH="i486 x86_64"
+
 current_version()
 {
 	wget -O - ${WGET_URL%/down*} 2>/dev/null | \

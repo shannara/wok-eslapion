@@ -15,7 +15,7 @@ WGET_URL="$XORG_MIRROR/lib/$TARBALL"
 DEPENDS="fontconfig xorg-libXrender"
 BUILD_DEPENDS="fontconfig-dev freetype-dev libxml2-dev xorg-libXrender-dev"
 
-HOST_ARCH="i486 arm"
+HOST_ARCH="i486 arm x86_64"
 
 current_version()
 {

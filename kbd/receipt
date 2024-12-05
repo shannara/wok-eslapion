@@ -16,7 +16,7 @@ SUGGESTED="kbd-lang"
 DEPENDS="gcc-lib-base kbd-base"
 BUILD_DEPENDS="advancecomp automake check-dev flex gcc pam-dev"
 
-HOST_ARCH="i486 arm"
+HOST_ARCH="i486 arm x86_64"
 
 # Handle cross compilation.
 case "$ARCH" in
@@ -49,7 +49,7 @@ compile_rules()
 				--disable-vlock			\
 				$CONFIGURE_ARGS
 			;;
-		(i486)
+		(i486|x86_64)
 			./configure				\
 				CC=gcc				\
 				CXX=g++				\

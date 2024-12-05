@@ -18,11 +18,13 @@ libopencl-mesa libos-mesa libxvmc-mesa libxatracker-mesa mesa-vulkan"
 
 BUILD_DEPENDS="expat-dev libdrm-dev xorg-libXdamage-dev pkg-config \
 xorg-libXxf86vm-dev xorg-libXt-dev xorg-libXvMC-dev xorg-libXv-dev \
-xorg-dri2proto xorg-glproto talloc xorg-makedepend lesstif-dev \
+xorgproto xorg-glproto talloc xorg-makedepend lesstif-dev \
 libxml2-python xorg-imake xorg-libxshmfence-dev udev-dev file \
 xorg-libpciaccess-dev libtool meson054 llvm python3-mako libvdpau-dev \
 elfutils-dev libglvnd-dev directx-headers libclc libva-dev clang polly cmake"
-# libpthread-stubs-dev xorg-dri3proto xorg-presentproto
+# libpthread-stubs-dev xorg-dri2proto xorg-dri3proto xorg-presentproto
+
+HOST_ARCH="i486 x86_64"
 
 # What is the latest version available today?
 current_version()
@@ -42,8 +44,11 @@ compile_rules()
 
 	# use CFLAGS with arch i586 instead i486
 	# see https://bugs.freedesktop.org/show_bug.cgi?id=93089
-	export CFLAGS="-march=i586 -Os -pipe -fomit-frame-pointer"
-	export CXXFLAGS="$CFLAGS"
+	case $ARCH in
+		i?86)
+			export CFLAGS="-march=i586 -Os -pipe -fomit-frame-pointer"
+			export CXXFLAGS="$CFLAGS"
+	esac
 	VULKAN_DRIVERS="amd,intel,swrast"
 
 	meson _build \

@@ -14,6 +14,8 @@ WGET_URL="https://dbus.freedesktop.org/releases/dbus-python/$TARBALL"
 DEPENDS="dbus dbus-glib glib libgio python3"
 BUILD_DEPENDS="dbus-dev dbus-glib-dev glib-dev libgio-dev python3-dev"
 
+HOST_ARCH="i486 x86_64"
+
 # What is the latest version available today?
 current_version()
 {

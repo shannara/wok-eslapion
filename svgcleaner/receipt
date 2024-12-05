@@ -13,6 +13,8 @@ WGET_URL="$WEB_SITE/archive/refs/tags/v$VERSION.tar.gz"
 
 BUILD_DEPENDS="rust-cargo cacerts"
 
+HOST_ARCH="i486 x86_64"
+
 current_version()
 {
 	wget -O - ${WGET_URL%/arch*}/releases 2>/dev/null | \
@@ -24,6 +26,8 @@ compile_rules()
 {
 	# to build from crates: no source needed, but no version control
 	#cargo install svgcleaner --root=$install/usr
+
+	patch -p1 < $stuff/fix-invalid-memory.patch
 
 	cargo build --release
 

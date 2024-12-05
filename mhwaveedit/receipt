@@ -19,7 +19,7 @@ DEPENDS="alsa-lib lame libxml2 expat gtk+ xorg-libX11 \
 BUILD_DEPENDS="alsa-lib-dev lame-dev libxml2-dev \
 xorg-libX11-dev gtk+-dev"
 
-HOST_ARCH="i486 arm"
+HOST_ARCH="i486 arm x86_64"
 
 current_version()
 {

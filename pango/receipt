@@ -10,7 +10,7 @@ TARBALL="$PACKAGE-$VERSION.tar.xz"
 WEB_SITE="https://www.pango.org/"
 WGET_URL="$GNOME_MIRROR/$PACKAGE/${VERSION%.*}/$TARBALL"
 CONFIG_FILES="/etc/pango/pango.modules"
-HOST_ARCH="i486 arm"
+HOST_ARCH="i486 arm x86_64"
 
 DEPENDS="cairo xorg-libXft slitaz-base-files gcc-lib-base \
 util-linux-uuid fribidi"
@@ -19,7 +19,7 @@ meson fribidi-dev harfbuzz-dev"
 
 # Handle cross compilation
 case "$ARCH" in
-	i?86)
+	i?86|x86_64)
 		BUILD_DEPENDS="$BUILD_DEPENDS gobject-introspection-dev" ;;
 	arm*)
 		export LIBTOOL=${HOST_SYSTEM}-libtool

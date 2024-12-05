@@ -1,7 +1,7 @@
 # SliTaz package receipt.
 
 PACKAGE="sudo"
-VERSION="1.9.5p2"
+VERSION="1.9.15p5"
 CATEGORY="security"
 SHORT_DESC="Allows command execution as root for specified users."
 MAINTAINER="erjo@slitaz.org"
@@ -10,6 +10,8 @@ WEB_SITE="https://www.sudo.ws/"
 
 TARBALL="$PACKAGE-$VERSION.tar.gz"
 WGET_URL="${WEB_SITE}dist/$TARBALL"
+
+HOST_ARCH="i486 x86_64"
 
 CONFIG_FILES="/etc/sudoers"
 

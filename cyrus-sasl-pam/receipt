@@ -17,6 +17,8 @@ DEPENDS="libcomerr3 libdb libkrb5 libldap openssl pam"
 BUILD_DEPENDS="automake autoconf m4 libtool groff \
 openldap-dev openssl-dev pam pam-dev"
 
+HOST_ARCH="i486 x86_64"
+
 # What is the latest version available today?
 current_version()
 {

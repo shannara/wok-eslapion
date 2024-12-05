@@ -12,6 +12,8 @@ WANTED="gvfs"
 DEPENDS="gvfs glib glibc-base libcdio libffi libgio libgudev pcre udev zlib \
 libcdio-paranoia"
 
+HOST_ARCH="i486 x86_64"
+
 # Rules to gen a SliTaz package suitable for Tazpkg.
 genpkg_rules()
 {

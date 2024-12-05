@@ -12,7 +12,7 @@ DEPENDS="bzip2-dev freetype-dev glib-dev harfbuzz libffi-dev
 	libpng-dev pcre-dev"
 WANTED="harfbuzz"
 
-HOST_ARCH="i486 arm"
+HOST_ARCH="i486 arm x86_64"
 
 # Rules to gen a SliTaz package suitable for Tazpkg.
 genpkg_rules()

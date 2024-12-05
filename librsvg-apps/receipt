@@ -7,15 +7,16 @@ SHORT_DESC="Tiny libRSVG utilities (rsvg-convert, rsvg-view-3)"
 MAINTAINER="erjo@slitaz.org"
 LICENSE="GPL2"
 WEB_SITE="https://wiki.gnome.org/LibRsvg"
-HOST_ARCH="i486 arm"
+HOST_ARCH="i486 arm x86_64"
 
 WANTED="librsvg"
 DEPENDS="librsvg at-spi2 at-spi2-atk atk bzlib cairo dbus fontconfig freetype \
-gdk-pixbuf glib glibc-base gtk+3 harfbuzz libcroco libffi libgio libpng libxcb \
+gdk-pixbuf glib glibc-base gtk+3 harfbuzz libffi libgio libpng libxcb \
 libxml2 pango pcre pixman util-linux-uuid xorg-libICE xorg-libSM xorg-libX11 \
 xorg-libXau xorg-libXcomposite xorg-libXcursor xorg-libXdamage xorg-libXdmcp \
 xorg-libXext xorg-libXfixes xorg-libXi xorg-libXinerama xorg-libXrandr \
 xorg-libXrender zlib"
+# libcroco (unmaintained)
 
 # Rules to gen a SliTaz package suitable for Tazpkg.
 genpkg_rules()

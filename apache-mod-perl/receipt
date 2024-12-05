@@ -17,6 +17,8 @@ WGET_URL="https://archive.apache.org/dist/perl/$TARBALL"
 DEPENDS="apache perl-thread"
 BUILD_DEPENDS="apache apache-dev apr-dev apr-util-dev gdbm-dev perl-thread"
 
+HOST_ARCH="i486 x86_64"
+
 current_version()
 {
 	wget -O - http://perl.apache.org/download/index.html 2>/dev/null | \

@@ -15,6 +15,8 @@ DEPENDS="flac GConf libid3tag libmtp"
 BUILD_DEPENDS="flac-dev GConf-dev gtk+-dev libid3tag-dev libmtp-dev 
 	libvorbis-dev"
 
+HOST_ARCH="i486 x86_64"
+
 # What is the latest version available today?
 current_version()
 {

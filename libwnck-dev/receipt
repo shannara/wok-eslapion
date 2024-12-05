@@ -11,6 +11,8 @@ WEB_SITE="https://gitlab.gnome.org/GNOME/libwnck"
 DEPENDS="gtk+-dev libwnck pkg-config startup-notification-dev"
 WANTED="libwnck"
 
+HOST_ARCH="i486 x86_64"
+
 # Rules to gen a SliTaz package suitable for Tazpkg.
 genpkg_rules()
 {

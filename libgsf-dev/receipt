@@ -11,6 +11,8 @@ WEB_SITE="https://gitlab.gnome.org/GNOME/libgsf"
 DEPENDS="glib-dev libgsf libxml2-dev pkg-config"
 WANTED="libgsf"
 
+HOST_ARCH="i486 x86_64"
+
 # Rules to gen a SliTaz package suitable for Tazpkg.
 genpkg_rules()
 {

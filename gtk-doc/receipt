@@ -14,6 +14,8 @@ WGET_URL="$GNOME_MIRROR/$PACKAGE/$VERSION/$TARBALL"
 DEPENDS="python3"
 BUILD_DEPENDS="docbook-xml docbook-xsl itstool libxslt perl python3"
 
+HOST_ARCH="i486 x86_64"
+
 current_version()
 {
 	wget -O - $(dirname $WGET_URL) 2>/dev/null | \

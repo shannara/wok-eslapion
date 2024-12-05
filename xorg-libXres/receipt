@@ -16,6 +16,8 @@ DEPENDS="xorg-libX11 xorg-libXext"
 BUILD_DEPENDS="pkg-config xorg-libX11-dev xorg-libXext-dev \
 	xorg-resourceproto xorg-util-macros"
 
+HOST_ARCH="i486 x86_64"
+
 current_version()
 {
 	wget -O - $(dirname $WGET_URL) 2>/dev/null | \

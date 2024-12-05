@@ -12,6 +12,8 @@ DEPENDS="expat gtk+-dev pkg-config wxWidgets xorg-libICE-dev
 	xorg-libSM-dev xorg-libXinerama-dev zlib"
 WANTED="wxWidgets"
 
+HOST_ARCH="i486 x86_64"
+
 # Rules to gen a SliTaz package suitable for Tazpkg.
 genpkg_rules()
 {

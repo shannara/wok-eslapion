@@ -14,6 +14,8 @@ WGET_URL="${WEB_SITE}ftp/sources/$TARBALL"
 BUILD_DEPENDS="dev86 libdevmapper"
 DEPENDS="libdevmapper"
 
+HOST_ARCH="i486 x86_64"
+
 # What is the latest version available today?
 current_version()
 {

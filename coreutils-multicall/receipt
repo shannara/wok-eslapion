@@ -16,6 +16,8 @@ SIBLINGS="coreutils"
 DEPENDS="acl attr glibc-base gmp libcap"
 BUILD_DEPENDS="automake gmp-dev libcap-dev xz"
 
+HOST_ARCH="i486 x86_64"
+
 # What is the latest version available today?
 current_version()
 {

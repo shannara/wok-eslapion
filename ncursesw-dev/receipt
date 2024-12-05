@@ -11,7 +11,7 @@ WEB_SITE="https://www.gnu.org/software/ncurses/ncurses.html"
 DEPENDS="ncursesw"
 WANTED="ncursesw"
 
-HOST_ARCH="i486 arm"
+HOST_ARCH="i486 arm x86_64"
 
 # Rules to gen a SliTaz package suitable for Tazpkg.
 genpkg_rules()
@@ -26,8 +26,8 @@ genpkg_rules()
 	cp -a $install/usr/include		$fs/usr
 	cp $install/usr/bin/ncursesw6-config	$fs/usr/bin
 	# seem race condition, cook put pkgconfig in /usr/share or /usr/lib
-	if [ -d $install/usr/lib/pkgconfig ]; then
-		cp -a $install/usr/lib/pkgconfig	$fs/usr/lib
+	if [ -d $install/usr/lib*/pkgconfig ]; then
+		cp -a $install/usr/lib*/pkgconfig	$fs/usr/lib
 	else
 		cp -a $install/usr/share/pkgconfig	$fs/usr/lib
 	fi

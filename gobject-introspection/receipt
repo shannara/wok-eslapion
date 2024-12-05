@@ -9,7 +9,7 @@ LICENSE="LGPL2 MIT"
 WEB_SITE="https://wiki.gnome.org/Projects/GObjectIntrospection"
 TARBALL="$PACKAGE-$VERSION.tar.xz"
 WGET_URL="$GNOME_MIRROR/$PACKAGE/${VERSION%.*}/$TARBALL"
-#HOST_ARCH="i486 arm"
+HOST_ARCH="i486 arm x86_64"
 
 DEPENDS="libgio dbus"
 BUILD_DEPENDS="flex bison glib-dev python3-dev libgio-dev libffi-dev \

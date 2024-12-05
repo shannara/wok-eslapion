@@ -13,6 +13,8 @@ firmware-rt2870 firmware-rt3070 firmware-rt3071 firmware-rt3090"
 
 DEPENDS="linux-wireless"
 
+HOST_ARCH="i486 x86_64"
+
 # Rules to gen a SliTaz package suitable for Tazpkg.
 genpkg_rules()
 {

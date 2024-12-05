@@ -14,11 +14,12 @@ WGET_URL="${WEB_SITE}download/$TARBALL"
 DEPENDS="alsa-lib audiofile libltdl"
 BUILD_DEPENDS="alsa-lib-dev audiofile-dev"
 
-HOST_ARCH="i486 arm"
+HOST_ARCH="i486 arm x86_64"
 
 # Arch optimisation
 case "$ARCH" in
 	(i486)	ARCH_ARGS="--with-cpu=i486" ;;
+	x86_64) ARCH_ARGS="--with-cpu=x86-64" ;;
 	(arm*)	ARCH_ARGS="--with-cpu=arm_nofpu" ;;
 esac
 

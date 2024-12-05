@@ -1,7 +1,7 @@
 # SliTaz package receipt.
 
 PACKAGE="linux"
-VERSION="5.10.217"
+VERSION="5.10.221"
 CATEGORY="base-system"
 SHORT_DESC="The Linux kernel and modules."
 MAINTAINER="devel@slitaz.org"
@@ -41,7 +41,7 @@ current_version()
 # Handle multiarch compilation. Less bdeps when cross-compiling for ARM
 case "$ARCH" in
 	arm) BUILD_DEPENDS="xz" ;;
-	x86_64) BUILD_DEPENDS="xz" ;;
+	#x86_64) BUILD_DEPENDS="xz" ;;
 esac
 
 # Handle multiarch installation. ARM use Busybox modutils, so avoid any
@@ -176,7 +176,7 @@ compile_rules()
 				$DESTDIR/boot/linux-$VERSION-slitaz-$ARCH
 			#$stuff/gztazmod.sh $DESTDIR/lib/modules/$VERSION-slitaz
 			return 0 ;;
-		x86_64)
+		x86_64_cross)
 			echo "TODO: Maybe use default ? But cross compile in x86_64 chroot"
 			echo "so we can remove the 64 build by uclibc-cross-compiler-x86_64"
 			return 0 ;;
@@ -248,6 +248,14 @@ EOT
 	# see https://bugs.gentoo.org/696164
 	#patch -p1 < $stuff/picasso-amdgpu.patch
 
+	# Patch for rtw88 until switch to >= 5.16
+	# thanks for realtek patch and mageia bugtracker to found commit/patch :)
+	# see https://bugs.mageia.org/show_bug.cgi?id=30199
+	# see https://patchwork.kernel.org/project/linux-wireless/patch/20210202055012.8296-4-pkshih@realtek.com/#23945151
+	patch -p1 < $stuff/net-wireless-rtw88-8821c-correct-CCK-RSSI.patch
+	patch -p1 < $stuff/net-wireless-rtw88-8821c-support-RFE-type2-wifi-NIC.patch
+	patch -p1 < $stuff/net-wireless-rtw88-8821c-support-RFE-type4-wifi-NIC.patch
+
 	# Mrproper
 	echo "Make kernel proper..."
 	make mrproper
@@ -261,6 +269,13 @@ EOT
 	make && make DESTDIR=$DESTDIR/usbip install || return 1
 
 	cd $src
+
+	# On x86_64, exclude 32 bits and pae builds
+	case $SLITAZ_ARCH in
+		x86_64)
+			nox32="yes"
+			nopae="yes" ;;
+	esac
 	
 	#
 	# Arch x86_64: TODO have a real cross environment
@@ -428,7 +443,7 @@ genpkg_rules()
 			cp -a $install/* $fs
 			rm -f $fs/lib/modules/*/build $fs/lib/modules/*/source
 			return 0 ;;
-		x86_64)
+		x86_64_cross)
 			echo "TODO: use default or custom x86_64 packing"
 			return 0 ;;
 	esac

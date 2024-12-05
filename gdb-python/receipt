@@ -16,6 +16,8 @@ SUGGESTED="gdb-lang"
 DEPENDS="expat gcc-lib-base glibc-dev gmp ncurses python"
 BUILD_DEPENDS="gcc gmp-dev ncurses-dev python-dev"
 
+HOST_ARCH="i486 x86_64"
+
 # What is the latest version available today?
 current_version()
 {

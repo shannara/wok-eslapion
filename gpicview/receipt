@@ -14,7 +14,7 @@ WGET_URL="$SF_MIRROR/lxde/$TARBALL"
 
 DEPENDS="gtk+ expat glib libgio libpng jpeg zlib"
 BUILD_DEPENDS="gtk+-dev expat-dev glib-dev libgio-dev libpng-dev jpeg-dev"
-HOST_ARCH="i486 arm"
+HOST_ARCH="i486 arm x86_64"
 
 current_version()
 {

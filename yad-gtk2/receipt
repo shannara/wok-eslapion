@@ -18,7 +18,7 @@ DEPENDS="atk cairo fontconfig freetype gdk-pixbuf glib glibc-base gtk+ \
 	libffi libgio pango pcre zlib"
 BUILD_DEPENDS="gtk+-dev"
 
-HOST_ARCH="i486 arm"
+HOST_ARCH="i486 arm x86_64"
 
 # What is the latest version available today?
 current_version()

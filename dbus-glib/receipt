@@ -14,7 +14,7 @@ WGET_URL="https://dbus.freedesktop.org/releases/dbus-glib/$TARBALL"
 DEPENDS="dbus expat libgio"
 BUILD_DEPENDS="dbus-dev expat-dev gettext glib-dev libgio-dev pkg-config"
 
-HOST_ARCH="i486 arm"
+HOST_ARCH="i486 arm x86_64"
 
 # Handle cross compilation. Host pkg-config/gettext are used
 case "$ARCH" in

@@ -15,7 +15,7 @@ DEPENDS="dbus gtk+"
 BUILD_DEPENDS="dbus-dev gtk+-dev libunique-dev polkit-dev"
 SUGGESTED="lxsession-lxpolkit"
 
-HOST_ARCH="i486 arm"
+HOST_ARCH="i486 arm x86_64"
 
 current_version()
 {

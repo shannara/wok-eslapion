@@ -16,6 +16,8 @@ DEPENDS="glib jack-audio-connection-kit ladspa libdb"
 BUILD_DEPENDS="cmake glib-dev jack-audio-connection-kit-dev ladspa-dev 
 	pkg-config"
 
+HOST_ARCH="i486 x86_64"
+
 current_version()
 {
 	wget -O - ${WGET_URL%/arch*}/releases 2>/dev/null | \

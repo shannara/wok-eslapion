@@ -1,7 +1,7 @@
 # SliTaz package receipt.
 
 PACKAGE="linux-scsi"
-VERSION="5.10.217"
+VERSION="5.10.221"
 CATEGORY="base-system"
 SHORT_DESC="The Linux kernel scsi modules."
 MAINTAINER="devel@slitaz.org"

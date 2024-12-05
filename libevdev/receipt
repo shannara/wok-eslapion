@@ -14,6 +14,8 @@ WGET_URL="https://www.freedesktop.org/software/libevdev/$TARBALL"
 
 BUILD_DEPENDS="check-dev python" # doxygen
 
+HOST_ARCH="i486 x86_64"
+
 current_version()
 {
 	wget -O - $(dirname $WGET_URL) 2>/dev/null | \

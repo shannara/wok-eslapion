@@ -9,7 +9,7 @@ LICENSE="LGPL2.1"
 TARBALL="$PACKAGE-$VERSION.tar.xz"
 WEB_SITE="https://developer.gnome.org/libsigc++/"
 WGET_URL="$GNOME_MIRROR/$PACKAGE/${VERSION%.*}/$TARBALL"
-HOST_ARCH="i486 arm"
+HOST_ARCH="i486 arm x86_64"
 
 BUILD_DEPENDS="m4 meson"
 

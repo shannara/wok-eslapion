@@ -14,16 +14,16 @@ WGET_URL="https://github.com/$PACKAGE/$PACKAGE/releases/download/$VERSION/$TARBA
 DEPENDS="alsa-lib libvorbis"
 BUILD_DEPENDS="alsa-lib-dev libvorbis-dev"
 
-HOST_ARCH="i486 arm"
+HOST_ARCH="i486 arm x86_64"
 
 # Handle slitaz arch
 case "$SLITAZ_ARCH" in
-	i?86) DEPENDS="$DEPENDS flac" ;;
+	i?86|x86_64) DEPENDS="$DEPENDS flac" ;;
 esac
 
 # Handle cross compilation.
 case "$ARCH" in
-	i?86) BUILD_DEPENDS="$BUILD_DEPENDS flac-dev" ;;
+	i?86|x86_64) BUILD_DEPENDS="$BUILD_DEPENDS flac-dev" ;;
 esac
 
 # What is the latest version available today?

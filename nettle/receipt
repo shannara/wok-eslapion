@@ -14,7 +14,7 @@ WGET_URL="$GNU_MIRROR/$PACKAGE/$TARBALL"
 DEPENDS="gcc-lib-base gmp"
 BUILD_DEPENDS="gcc gmp-dev"
 
-HOST_ARCH="i486 arm"
+HOST_ARCH="i486 arm x86_64"
 		
 # Handle cross compilation.
 case "$ARCH" in

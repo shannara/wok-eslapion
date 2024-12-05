@@ -16,6 +16,8 @@ DEPENDS="glib libgio gobject-introspection dbus dbus-glib expat pam"
 BUILD_DEPENDS="glib-dev libgio-dev gobject-introspection-dev dbus-dev \
 dbus-glib-dev expat-dev pam-dev"
 
+HOST_ARCH="i486 x86_64"
+
 # What is the latest version available today?
 current_version()
 {

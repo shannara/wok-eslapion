@@ -9,6 +9,8 @@ LICENSE="GPL2"
 WEB_SITE="https://linux-usb.sourceforge.net/"
 WANTED="usbutils"
 
+HOST_ARCH="i486 x86_64"
+
 DEPENDS="usbutils pkg-config"
 
 # Rules to gen a SliTaz package suitable for Tazpkg.

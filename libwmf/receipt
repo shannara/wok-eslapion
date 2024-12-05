@@ -14,6 +14,8 @@ WGET_URL="https://github.com/caolanm/$PACKAGE/archive/refs/tags/v$VERSION.tar.gz
 DEPENDS="libpng jpeg libgd gdk-pixbuf expat"
 BUILD_DEPENDS="libpng-dev jpeg-dev libgd-dev gdk-pixbuf-dev expat-dev"
 
+HOST_ARCH="i486 x86_64"
+
 # What is the latest version available today?
 current_version()
 {

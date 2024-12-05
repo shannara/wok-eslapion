@@ -9,7 +9,7 @@ LICENSE="MIT"
 TARBALL="$PACKAGE-$VERSION.tar.bz2"
 WEB_SITE="https://xcb.freedesktop.org"
 WGET_URL="$WEB_SITE/dist/$TARBALL"
-HOST_ARCH="i486 arm"
+HOST_ARCH="i486 arm x86_64"
 
 # What is the latest version available today?
 current_version()

@@ -16,7 +16,7 @@ DEPENDS="libxcb xorg-libXau xorg-libXdmcp"
 BUILD_DEPENDS="libxcb-dev xorg-inputproto xorg-kbproto xorg-libXau-dev 
 	xorg-libXdmcp-dev xorg-xextproto xorg-xf86bigfontproto xorg-xtrans"
 
-HOST_ARCH="i486 arm"
+HOST_ARCH="i486 arm x86_64"
 
 current_version()
 {

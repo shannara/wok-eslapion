@@ -10,6 +10,8 @@ WEB_SITE="https://web.archive.org/web/20220516194849/https://sourceforge.net/pro
 
 WANTED="freeglut"
 
+HOST_ARCH="i486 x86_64"
+
 # Rules to gen a SliTaz package suitable for Tazpkg.
 genpkg_rules()
 {

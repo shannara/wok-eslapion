@@ -8,8 +8,10 @@ MAINTAINER="maintainer@slitaz.org"
 LICENSE="GPL3 LGPL3"
 WEB_SITE="https://www.qt.io/"
 
-DEPENDS="gcc83-lib-base glib zlib"
+DEPENDS="glib zlib"
 WANTED="qt5"
+
+HOST_ARCH="i486 x86_64"
 
 # Rules to gen a SliTaz package suitable for Tazpkg.
 genpkg_rules()

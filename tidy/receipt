@@ -13,6 +13,8 @@ WGET_URL="https://anduin.linuxfromscratch.org/sources/BLFS/svn/t/$TARBALL"
 DEPENDS="glibc-base"
 BUILD_DEPENDS="file"
 
+HOST_ARCH="i486 x86_64"
+
 # What is the latest version available today?
 current_version()
 {

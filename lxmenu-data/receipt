@@ -11,9 +11,12 @@ WEB_SITE="https://www.lxde.org/"
 WGET_URL="$SF_MIRROR/lxde/$TARBALL"
 CONFIG_FILES="/etc/xdg/menus/lxde-applications.menu"
 TAGS="LXDE"
-HOST_ARCH="i486 arm"
+HOST_ARCH="i486 arm x86_64"
 
-[ "$ARCH" = "i486" ] && BUILD_DEPENDS="gettext intltool"
+case $ARCH in
+	i?86|x86_64)
+		BUILD_DEPENDS="gettext intltool" ;;
+esac
 
 current_version()
 {

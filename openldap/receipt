@@ -16,6 +16,8 @@ DATABASE_FILES="/var/openldap-*"
 DEPENDS="libdb openssl libcomerr3 util-linux-uuid libldap"
 BUILD_DEPENDS="db-dev libdb util-linux-uuid-dev openssl-dev util-linux-uuid"
 
+HOST_ARCH="i486 x86_64"
+
 # What is the latest version available today?
 current_version()
 {

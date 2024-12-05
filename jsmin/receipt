@@ -10,7 +10,7 @@ LICENSE="other"
 WEB_SITE="https://github.com/douglascrockford/JSMin"
 TARBALL="$PACKAGE-$VERSION.tar.gz"
 WGET_URL="$WEB_SITE/archive/$COMMIT.tar.gz"
-HOST_ARCH="i486 arm"
+HOST_ARCH="i486 arm x86_64"
 
 DEPENDS=""
 BUILD_DEPENDS=""

@@ -14,6 +14,8 @@ WGET_URL="https://www.gnupg.org/ftp/gcrypt/libksba/$TARBALL"
 DEPENDS="libgpg-error"
 BUILD_DEPENDS="libgpg-error-dev"
 
+HOST_ARCH="i486 x86_64"
+
 # What is the latest version available today?
 current_version()
 {

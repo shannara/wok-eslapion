@@ -13,6 +13,8 @@ WGET_URL="https://github.com/KhronosGroup/SPIRV-LLVM-Translator/archive/refs/tag
 DEPENDS="llvm"
 BUILD_DEPENDS="cmake llvm spirv-headers"
 
+HOST_ARCH="i486 x86_64"
+
 # What is the latest version available today?
 current_version()
 {

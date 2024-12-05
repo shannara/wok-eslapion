@@ -13,6 +13,8 @@ WGET_URL="https://download.kde.org/stable/$PACKAGE/$VERSION/$TARBALL"
 DEPENDS="cmake libQtCore gcc-lib-base"
 BUILD_DEPENDS="cmake qmake Qt4-dev"
 
+HOST_ARCH="i486 x86_64"
+
 # What is the latest version available today?
 current_version()
 {

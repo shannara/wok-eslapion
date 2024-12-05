@@ -9,7 +9,7 @@ LICENSE="BSD GPL3"
 TARBALL="$PACKAGE-$VERSION.tar.gz"
 WEB_SITE="http://www.slitaz.org/"
 WGET_URL="http://hg.slitaz.org/$PACKAGE/archive/$VERSION.tar.gz"
-HOST_ARCH="i486 arm"
+HOST_ARCH="i486 arm x86_64"
 
 DEPENDS="gettext-base"
 
@@ -49,6 +49,11 @@ current_version()
 compile_rules()
 {
 	make DESTDIR=$DESTDIR install
+
+	case $ARCH in
+		x86_64)     
+			sed -i 's|i486|x86_64|' $DESTDIR/etc/slitaz/slitaz.conf ;;
+	esac
 }
 
 # Rules to gen a SliTaz package suitable for Tazpkg.
@@ -126,6 +131,12 @@ pre_install()
 
 post_install()
 {
+	case $ARCH in
+		x86_64)
+			ln -sf lib $1/lib64
+			ln -sf lib $1/usr/lib64 ;;
+	esac
+
 	for i in passwd shadow group gshadow ; do
 		[ -s $1/etc/$i.orig ] || continue
 		while read line; do

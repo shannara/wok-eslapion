@@ -11,8 +11,13 @@ WEB_SITE="https://github.com/pupnp/pupnp"
 DEPENDS="libupnp pkg-config"
 WANTED="libupnp"
 
+HOST_ARCH="i486 x86_64"
+
 # Rules to gen a SliTaz package suitable for Tazpkg.
 genpkg_rules()
 {
 	get_dev_files
+
+        # Ensure remove .la files
+        find $fs -name "*.la" -delete
 }

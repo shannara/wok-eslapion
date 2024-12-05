@@ -13,6 +13,8 @@ WGET_URL="https://www.gnupg.org/ftp/gcrypt/$PACKAGE/$TARBALL"
 
 DEPENDS="glibc-base"
 
+HOST_ARCH="i486 x86_64"
+
 # What is the latest version available today?
 current_version()
 {

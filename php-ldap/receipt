@@ -11,6 +11,8 @@ WEB_SITE="https://www.php.net/"
 DEPENDS="cyrus-sasl libcomerr3 libkrb5 libldap openssl php"
 WANTED="php"
 
+HOST_ARCH="i486 x86_64"
+
 # Rules to gen a SliTaz package suitable for Tazpkg.
 genpkg_rules()
 {

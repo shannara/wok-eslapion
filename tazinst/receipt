@@ -16,6 +16,8 @@ DEPENDS="util-linux-blkid lzma parted efibootmgr"
 SUGGESTED="tazpanel"
 SIBLINGS="tazinst-gui"
 
+HOST_ARCH="i486 x86_64"
+
 current_version()
 {
 	wget -O - http://hg.slitaz.org/$PACKAGE/ 2>/dev/null | \
@@ -28,6 +30,9 @@ compile_rules()
 {
         # Thanks Rantanplan, fix mhwaveedit tempdir path
         patch -p1 < $stuff/fix-mhwaveedit-tempdir-path.patch
+
+	# Thanks Saipul, fix miss folder search for syslinux install
+	patch -p1 < $stuff/fix-syslinux-install.patch
 
 	make &&
 	make DESTDIR=$DESTDIR VERSION=$VERSION install

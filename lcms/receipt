@@ -9,7 +9,7 @@ LICENSE="MIT"
 TARBALL="$PACKAGE-${VERSION}.tar.gz"
 WEB_SITE="http://www.littlecms.com/"
 WGET_URL="$SF_MIRROR/$PACKAGE/$TARBALL"
-HOST_ARCH="i486 arm"
+HOST_ARCH="i486 arm x86_64"
 
 RELATED="lcms-dev lcms-apps"
 BUILD_DEPENDS="tiff-dev jpeg-dev zlib-dev"

@@ -11,6 +11,8 @@ WEB_SITE="https://www.freedesktop.org/wiki/Software/desktop-file-utils/"
 DEPENDS="glib glibc-base pcre"
 WANTED="desktop-file-utils"
 
+HOST_ARCH="i486 x86_64"
+
 # Rules to gen a SliTaz package suitable for Tazpkg.
 genpkg_rules()
 {

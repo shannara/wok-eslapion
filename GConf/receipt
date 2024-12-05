@@ -18,6 +18,8 @@ DEPENDS="atk cairo dbus dbus-glib expat fontconfig freetype glib glibc-base gtk+
 BUILD_DEPENDS="dbus-dev dbus-glib-dev gettext gobject-introspection-dev intltool 
 	libcomerr3 libcrypto libxml2-dev ORBit2-dev polkit-dev"
 
+HOST_ARCH="i486 x86_64"
+
 current_version()
 {
 	wget -O - $(dirname $WGET_URL) 2>/dev/null | sed '/LATEST/!d;s|.*IS-||;s|<.*||'

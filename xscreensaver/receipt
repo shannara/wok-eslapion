@@ -18,6 +18,8 @@ BUILD_DEPENDS="bc gdk-pixbuf-dev gdk-pixbuf-xlib-dev gtk+-dev
 	xorg-libXinerama-dev xorg-libXmu-dev xorg-libXpm-dev
 	xorg-libXrandr-dev xorg-libXt-dev xorg-libXxf86vm-dev"
 
+HOST_ARCH="i486 x86_64"
+
 # What is the latest version available today?
 current_version()
 {

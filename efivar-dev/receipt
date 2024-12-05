@@ -10,6 +10,8 @@ WEB_SITE="https://github.com/rhboot/efivar"
 
 WANTED="efivar"
 
+HOST_ARCH="i486 x86_64"
+
 # Rules to gen a SliTaz package suitable for Tazpkg.
 genpkg_rules()
 {

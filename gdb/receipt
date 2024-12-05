@@ -16,7 +16,7 @@ SUGGESTED="gdb-lang"
 DEPENDS="expat gcc-lib-base glibc-dev gmp ncurses"
 BUILD_DEPENDS="gcc gmp-dev ncurses-dev readline-dev"
 
-HOST_ARCH="i486 arm"
+HOST_ARCH="i486 arm x86_64"
 
 
 # What is the latest version available today?

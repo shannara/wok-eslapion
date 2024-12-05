@@ -18,7 +18,7 @@ PROVIDE="libbfd"
 DEPENDS="flex glibc zlib"
 BUILD_DEPENDS="glibc-dev texinfo zlib-dev"
 
-HOST_ARCH="i486 arm"
+HOST_ARCH="i486 arm x86_64"
 
 # Handle cross compilation.
 case "$ARCH" in
@@ -38,7 +38,7 @@ current_version()
 compile_rules()
 {
 	case "$ARCH" in
-		i?86) ARCH_ARGS="--disable-werror --enable-64-bit-bfd" ;;
+		i?86|x86_64) ARCH_ARGS="--disable-werror --enable-64-bit-bfd" ;;
 	esac
 
 	mkdir	../binutils-build &&

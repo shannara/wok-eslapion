@@ -11,7 +11,7 @@ WEB_SITE="http://www.tslib.org/"
 DEPENDS="pkg-config"
 WANTED="tslib"
 
-HOST_ARCH="i486 arm"
+HOST_ARCH="i486 x86_64 arm"
 
 # Rules to gen a SliTaz package suitable for Tazpkg.
 genpkg_rules()

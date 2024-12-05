@@ -15,7 +15,7 @@ WGET_URL="http://ftp.videolan.org/pub/videolan/x264/snapshots/$TARBALL"
 DEPENDS="glibc-base"
 BUILD_DEPENDS="nasm"
 
-#HOST_ARCH="i486 arm"
+HOST_ARCH="i486 x86_64"
 
 # What is the latest version available today?
 current_version()

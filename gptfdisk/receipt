@@ -14,6 +14,8 @@ WGET_URL="$SF_MIRROR/$PACKAGE/$VERSION/$TARBALL"
 DEPENDS="ncursesw popt util-linux-uuid"
 BUILD_DEPENDS="ncursesw-dev popt-dev util-linux-uuid-dev"
 
+HOST_ARCH="i486 x86_64"
+
 # What is the latest version available today?
 current_version()
 {
@@ -26,6 +28,7 @@ current_version()
 compile_rules()
 {
 	patch --input=$stuff/patches/gptcurses.cc-1.0.8
+	patch --input=$stuff/patches/guid.cc-1.0.8
 
 	make
 }

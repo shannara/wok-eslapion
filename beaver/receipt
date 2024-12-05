@@ -10,7 +10,7 @@ WEB_SITE="https://beaver-editor.sourceforge.net/"
 TARBALL="$PACKAGE-$VERSION.tar.bz2"
 WGET_URL="$SF_MIRROR/$PACKAGE-editor/$TARBALL"
 TAGS="text-editor"
-HOST_ARCH="i486 arm"
+HOST_ARCH="i486 arm x86_64"
 GENERIC_PIXMAPS="no"
 
 DEPENDS="gtk+ xorg-libXdamage"

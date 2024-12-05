@@ -12,6 +12,8 @@ WGET_URL="git|git://git.kernel.org/pub/scm/linux/kernel/git/firmware/linux-firmw
 BRANCH="$VERSION"
 BUILD_DEPENDS="git coreutils-multicall rdfind"
 
+HOST_ARCH="i486 x86_64"
+
 # What is the latest version available today?
 current_version()
 {

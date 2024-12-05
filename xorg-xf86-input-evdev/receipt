@@ -19,7 +19,7 @@ BUILD_DEPENDS="libevdev-dev mtdev-dev udev-dev xorg-server-dev"
 
 MODS='/usr/lib/X11/modules'
 
-HOST_ARCH="i486 arm"
+HOST_ARCH="i486 arm x86_64"
 
 current_version()
 {

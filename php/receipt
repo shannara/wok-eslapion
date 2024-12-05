@@ -21,7 +21,7 @@ BUILD_DEPENDS="apache apache-dev apr-dev apr-util-dev c-client
 	perl pkg-config postgresql-dev re2c sed sqlite-dev 
 	unixODBC-dev"
 
-#HOST_ARCH="i486 arm"
+HOST_ARCH="i486 arm x86_64"
 
 current_version()
 {
@@ -30,7 +30,7 @@ current_version()
 }
 
 case "$ARCH" in
-	i?86)
+	i?86|x86_64)
 		# 7.4.4 unrecognised:
 		# 	--enable-zip
 		#	--with-jpeg-dir=/usr

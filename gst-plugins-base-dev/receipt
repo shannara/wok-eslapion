@@ -14,6 +14,8 @@ DEPENDS="gstreamer-dev pango-dev gobject-introspection-dev alsa-lib-dev \
 libogg-dev libvorbis-dev libtheora-dev libtheora-enc udev-dev gst-plugins-base \
 xorg-dev xorg-libXv-dev xorg-libXvMC-dev cdparanoia-III-dev orc-dev pkg-config"
 
+HOST_ARCH="i486 x86_64"
+
 # Rules to gen a SliTaz package suitable for Tazpkg.
 genpkg_rules()
 {

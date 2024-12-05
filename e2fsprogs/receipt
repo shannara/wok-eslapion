@@ -15,7 +15,7 @@ DEPENDS="libcomerr util-linux-blkid util-linux-uuid"
 BUILD_DEPENDS="coreutils-operations texinfo util-linux-blkid-dev 
 	util-linux-uuid-dev"
 
-HOST_ARCH="i486 arm"
+HOST_ARCH="i486 arm x86_64"
 
 # Handle cross compilation.
 case "$ARCH" in

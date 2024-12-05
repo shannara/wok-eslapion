@@ -1,7 +1,7 @@
 # SliTaz package receipt.
 
 PACKAGE="linux64-aoe"
-VERSION="5.10.217"
+VERSION="5.10.221"
 CATEGORY="base-system"
 SHORT_DESC="The Linux kernel ATA over Ethernet modules."
 MAINTAINER="devel@slitaz.org"
@@ -11,6 +11,7 @@ WANTED="linux"
 PROVIDE="linux-aoe:linux64"
 WEB_SITE="https://www.kernel.org/"
 
+HOST_ARCH="i486 x86_64"
 # Rules to gen a SliTaz package suitable for Tazpkg.
 genpkg_rules()
 {

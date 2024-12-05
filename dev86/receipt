@@ -13,6 +13,8 @@ TAGS="compiler C assembler 8086"
 
 BUILD_DEPENDS="wget"
 
+HOST_ARCH="i486 x86_64"
+
 current_version()
 {
 	wget -O - ${WGET_URL%/arch*}/tags 2>/dev/null | \

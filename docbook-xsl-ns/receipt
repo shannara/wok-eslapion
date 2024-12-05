@@ -13,6 +13,8 @@ WGET_URL="https://sourceforge.net/projects/docbook/files/$PACKAGE/$VERSION/$TARB
 
 DEPENDS="libxml2-tools libxslt"
 
+HOST_ARCH="i486 x86_64"
+
 # What is the latest version available today?
 current_version()
 {

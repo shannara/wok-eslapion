@@ -16,7 +16,7 @@ DEPENDS="bzlib freetype xorg-libfontenc"
 BUILD_DEPENDS="bzip2-dev freetype-dev xorg-fontsproto 
 	xorg-libfontenc-dev xorg-xtrans zlib-dev"
 
-HOST_ARCH="i486 arm"
+HOST_ARCH="i486 arm x86_64"
 
 current_version()
 {
