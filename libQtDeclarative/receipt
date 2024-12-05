@@ -11,6 +11,8 @@ WANTED="qt4"
 
 DEPENDS="libQtCore libQtNetwork libQtGui libQtXml libQtSql libQtSvg libQtScript"
 
+HOST_ARCH="i486 x86_64"
+
 # Rules to gen a SliTaz package suitable for Tazpkg.
 genpkg_rules()
 {

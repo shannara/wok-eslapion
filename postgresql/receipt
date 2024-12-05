@@ -16,6 +16,8 @@ DEPENDS="postgresql-client slitaz-base-files"
 BUILD_DEPENDS="zlib-dev readline-dev ncurses-dev bison flex perl-dev \
 libxslt python-dev"
 
+HOST_ARCH="i486 x86_64"
+
 # What is the latest version available today?
 current_version()
 {

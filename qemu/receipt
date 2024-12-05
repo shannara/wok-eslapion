@@ -20,6 +20,8 @@ libtasn1-dev vde2-dev curl-dev attr-dev util-linux-uuid-dev libgio-dev \
 glib-dev autoconf automake libtool bison flex libusb-dev ncurses-dev xz-dev \
 file ninja meson pixman-dev libsdl2-dev"
 
+HOST_ARCH="i486 x86_64"
+
 # What is the latest version available today?
 current_version()
 {

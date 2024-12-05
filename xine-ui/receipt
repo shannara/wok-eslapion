@@ -16,6 +16,8 @@ xorg-libXft xorg-libXxf86vm xorg-libXss"
 BUILD_DEPENDS="xine-lib-dev xorg-dev xorg-libXv-dev xorg-libXxf86vm-dev \
 libpng-dev jpeg-dev xorg-libXss-dev"
 
+HOST_ARCH="i486 x86_64"
+
 # Use a custom .desktop file
 GENERIC_MENUS="no"
 

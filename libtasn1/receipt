@@ -14,7 +14,7 @@ WGET_URL="$GNU_MIRROR/$PACKAGE/$TARBALL"
 DEPENDS="gcc-lib-base"
 BUILD_DEPENDS="gcc"
 
-HOST_ARCH="i486 arm"
+HOST_ARCH="i486 arm x86_64"
 
 current_version()
 {

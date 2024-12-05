@@ -16,7 +16,7 @@ WGET_URL="$XORG_MIRROR/proto/$TARBALL"
 DEPENDS="pkg-config xorg-renderproto"
 BUILD_DEPENDS="xorg-util-macros"
 
-HOST_ARCH="i486 arm"
+HOST_ARCH="i486 arm x86_64"
 
 current_version()
 {

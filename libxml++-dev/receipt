@@ -1,7 +1,7 @@
 # SliTaz package receipt.
 
 PACKAGE="libxml++-dev"
-VERSION="2.34.2"
+VERSION="3.0.1"
 CATEGORY="development"
 SHORT_DESC="libxml++ C++ wrapper devel files."
 MAINTAINER="pankso@slitaz.org"
@@ -12,13 +12,14 @@ WEB_SITE="https://sourceforge.net/projects/libxmlplusplus/"
 DEPENDS="glib-dev glibmm-dev libsigc++-dev libxml2-dev libxml++ zlib-dev \
 gcc-lib-base pkg-config"
 
+HOST_ARCH="i486 x86_64"
+
 # Rules to gen a SliTaz package suitable for Tazpkg.
 genpkg_rules()
 {
 	mkdir -p $fs/usr/lib $fs/usr/share
-	cp -a $install/usr/lib/*.*a $fs/usr/lib
 	cp -a $install/usr/lib/pkgconfig $fs/usr/lib
-	cp -a $install/usr/lib/libxml++-2.6 $fs/usr/lib
+	cp -a $install/usr/lib/libxml++-3.0 $fs/usr/lib
 	cp -a $install/usr/include $fs/usr
 }
 

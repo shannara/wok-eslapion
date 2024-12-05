@@ -20,6 +20,8 @@ DEPENDS="adwaita-icon-theme at-spi2 at-spi2-atk atk bzlib cairo dbus
 	xorg-libXi xorg-libXinerama xorg-libXrandr xorg-libXrender zlib"
 BUILD_DEPENDS="bison goffice-dev gtk-doc gtk+3-dev itstool"
 
+HOST_ARCH="i486 x86_64"
+
 # What is the latest version available today?
 current_version()
 {

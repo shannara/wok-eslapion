@@ -8,7 +8,7 @@ MAINTAINER="pankso@slitaz.org"
 LICENSE="GPL2"
 WEB_SITE="https://lxde.org/"
 TAGS="LXDE window-manager desktop"
-HOST_ARCH="i486 arm"
+HOST_ARCH="i486 arm x86_64"
 
 SUGGESTED="lxterminal lxdm lxshortcut xarchiver"
 # hack DEPENDS with lxsession046 (lxsession needs consolekit)

@@ -13,6 +13,8 @@ WGET_URL="http://download.videolan.org/contrib/$TARBALL"
 DEPENDS="orc"
 BUILD_DEPENDS="orc-dev"
 
+HOST_ARCH="i486 x86_64"
+
 # What is the latest version available today?
 current_version()
 {

@@ -1,7 +1,7 @@
 # SliTaz package receipt.
 
 PACKAGE="qemu-arm"
-VERSION="2.0.2"
+VERSION="6.2.0"
 CATEGORY="misc"
 SHORT_DESC="General-purpose full virtualizer for ARM hardware."
 MAINTAINER="erjo@slitaz.org"
@@ -11,6 +11,8 @@ TAGS="virtualization"
 WANTED="qemu"
 
 DEPENDS="qemu"
+
+HOST_ARCH="i486 x86_64"
 
 # Rules to gen a SliTaz package suitable for Tazpkg.
 genpkg_rules()

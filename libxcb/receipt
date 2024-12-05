@@ -16,7 +16,7 @@ DEPENDS="glibc-base xorg-libXau xorg-libXdmcp"
 BUILD_DEPENDS="autoconf automake libtool libxslt-dev xcb-proto xorg-libXau-dev 
 	xorg-libXdmcp-dev"
 
-HOST_ARCH="i486 arm"
+HOST_ARCH="i486 arm x86_64"
 
 current_version()
 {

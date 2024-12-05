@@ -12,6 +12,8 @@ SOURCE="setuptools"
 TARBALL="$SOURCE-$VERSION.tar.gz"
 WGET_URL="https://github.com/pypa/$SOURCE/archive/v$VERSION.tar.gz"
 
+HOST_ARCH="i486 x86_64"
+
 DEPENDS="python"
 BUILD_DEPENDS="python python-dev"
 

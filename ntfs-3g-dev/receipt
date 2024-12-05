@@ -11,6 +11,8 @@ WEB_SITE="https://www.tuxera.com/company/open-source/"
 DEPENDS="fuse-dev pkg-config"
 WANTED="ntfs-3g"
 
+HOST_ARCH="i486 x86_64"
+
 # Rules to gen a SliTaz package suitable for Tazpkg.
 genpkg_rules()
 {

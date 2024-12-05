@@ -11,6 +11,8 @@ WEB_SITE="http://dvdnav.mplayerhq.hu/"
 DEPENDS="libdvdread pkg-config"
 WANTED="libdvdread"
 
+HOST_ARCH="i486 x86_64"
+
 genpkg_rules()
 {
 	cook_copy_folders	include

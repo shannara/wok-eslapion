@@ -13,6 +13,8 @@ WGET_URL="https://www.docbook.org/xml/$VERSION/$TARBALL"
 
 DEPENDS="libxml2-tools libxml2"
 
+HOST_ARCH="i486 x86_64"
+
 # What is the latest version available today?
 current_version()
 {

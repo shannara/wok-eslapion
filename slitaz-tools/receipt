@@ -9,7 +9,7 @@ LICENSE="GPL3"
 WEB_SITE="http://www.slitaz.org/"
 TARBALL="$PACKAGE-$VERSION.tar.bz2"
 WGET_URL="http://hg.slitaz.org/slitaz-tools/archive/$VERSION.tar.bz2"
-HOST_ARCH="i486 arm"
+HOST_ARCH="i486 arm x86_64"
 
 SUGGESTED="slitaz-tools-boxes"
 DEPENDS="slitaz-boot-scripts dialog gettext-base slitaz-configs-base"

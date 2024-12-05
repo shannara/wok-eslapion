@@ -11,6 +11,8 @@ WANTED="module-init-tools"
 
 DEPENDS="wget glibc-base gcc-lib-base zlib lzlib"
 
+HOST_ARCH="i486 x86_64"
+
 # Rules to gen a SliTaz package suitable for Tazpkg.
 genpkg_rules()
 {

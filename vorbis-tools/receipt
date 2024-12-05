@@ -16,7 +16,7 @@ DEPENDS="flac libao libcrypto libcurl libogg libvorbis speex"
 BUILD_DEPENDS="curl-dev flac-dev libao-dev libcrypto-dev libogg-dev
 	libvorbis-dev speex-dev"
 
-HOST_ARCH="i486 arm"
+HOST_ARCH="i486 arm x86_64"
 
 # What is the latest version available today?
 current_version()

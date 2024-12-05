@@ -19,6 +19,8 @@ SUGGESTED="$RECOMMENDED arj bzip2 binutils cpio lha lzop p7zip-full rar xarchive
 DEPENDS="gtk+ libxml2 $RECOMMENDED"
 BUILD_DEPENDS="gtk+-dev libxml2-dev"
 
+HOST_ARCH="i486 x86_64"
+
 GENERIC_PIXMAPS="no"
 GENERIC_MENUS="no"
 

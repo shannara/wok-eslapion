@@ -14,6 +14,8 @@ WGET_URL="https://github.com/Airblader/xcb-util-xrm/releases/download/v$VERSION/
 DEPENDS="libxcb xcb-util"
 BUILD_DEPENDS="libxcb-dev xcb-util-dev xorg-libX11-dev"
 
+HOST_ARCH="i486 arm x86_64"
+
 current_version()
 {
 	wget -O - ${WGET_URL%/down*} 2>/dev/null | \

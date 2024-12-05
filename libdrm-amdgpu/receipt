@@ -8,8 +8,10 @@ MAINTAINER="pankso@slitaz.org"
 LICENSE="MIT"
 WEB_SITE="https://dri.freedesktop.org/"
 
-DEPENDS="glibc-base libdrm udev"
+DEPENDS="glibc-base libdrm libgbm-mesa udev"
 WANTED="libdrm"
+
+HOST_ARCH="i486 x86_64"
 
 # Rules to gen a SliTaz package suitable for Tazpkg.
 genpkg_rules()

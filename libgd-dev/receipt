@@ -11,7 +11,7 @@ WEB_SITE="https://libgd.github.io/"
 DEPENDS="jpeg-dev libjpeg libpng-dev tiff libgd"
 WANTED="libgd"
 
-HOST_ARCH="i486 arm"
+HOST_ARCH="i486 arm x86_64"
 
 
 # Rules to gen a SliTaz package suitable for Tazpkg.

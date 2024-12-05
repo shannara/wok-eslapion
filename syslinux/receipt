@@ -13,6 +13,8 @@ LINLD="$WOK/linld/source"
 CONFIG_FILES="/boot/isolinux/*.cfg /boot/isolinux/kbd"
 TAGS="boot"
 
+HOST_ARCH="i486 x86_64"
+
 BUILD_DEPENDS="wget kbd-base perl nasm dev86 lzma mingw32-gcc upx posixovl \
 util-linux-uuid-dev advancecomp libidn linld e2fsprogs gcc49"
 
@@ -28,6 +30,12 @@ compile_rules()
 	# Patch to be build with glibc 2.28
 	# see https://github.com/buildroot/buildroot/commit/c91e7da5cf6ecf4690148751f72a4185da6243a0
 	patch -p1 < $stuff/build_with_glibc-2.28.patch
+
+	# don't like -fPIC for asm
+	case $ARCH in
+		x86_64)
+			export CFLAGS="-march=nocona -Os -pipe -fomit-frame-pointer" ;;
+	esac
 
 	rm -f $src/core/isolinux.bin
 	for i in loadhigh iso9660 readconfig keytab-lilo lzop-1.03-gcc6 fixes-4.07 ; do

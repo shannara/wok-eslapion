@@ -13,6 +13,8 @@ WGET_URL="https://hal.freedesktop.org/releases/$TARBALL"
 DEPENDS="hal hal-extra"
 BUILD_DEPENDS="hal-dev pkg-config"
 
+HOST_ARCH="i486 x86_64"
+
 # What is the latest version available today?
 current_version()
 {

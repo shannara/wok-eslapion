@@ -15,7 +15,7 @@ DEPENDS="libgcrypt libgpg-error libxml2 zlib"
 BUILD_DEPENDS="libgcrypt-dev libgpg-error-dev libxml2-dev \
 	python-dev zlib-dev"
 
-HOST_ARCH="i486 arm"
+HOST_ARCH="i486 arm x86_64"
 
 # Handle cross compilation
 case "$ARCH" in

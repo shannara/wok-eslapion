@@ -16,6 +16,8 @@ GENERIC_MENUS="no"
 DEPENDS="glib glibc-base libgio"
 BUILD_DEPENDS="gtk-doc"
 
+HOST_ARCH="i486 x86_64"
+
 current_version()
 {
 	wget -O - https://sourceforge.net/projects/pcmanfm/files/PCManFM%20%2B%20Libfm%20%28tarball%20release%29/LibFM/ 2>/dev/null | \

@@ -12,6 +12,8 @@ WEB_SITE="https://www.x.org/"
 
 DEPENDS="xorg-libXfont zlib pixman libgcrypt xorg-libXv"
 
+HOST_ARCH="i486 x86_64"
+
 # Rules to gen a SliTaz package suitable for Tazpkg.
 genpkg_rules()
 {

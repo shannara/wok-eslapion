@@ -4,7 +4,7 @@ get_locale()
 
 	case "$SLITAZ_ARCH" in
 		arm*) ;;
-		i?86)
+		i?86|x86_64)
 			# Get translated Openbox menu from SliTaz sub project slitaz-configs
 			obmenu="$WOK/slitaz-configs/install/etc/xdg/openbox/menu.$LOCALE.xml"
 			if [ -f "$obmenu" ]; then

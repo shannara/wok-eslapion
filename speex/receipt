@@ -15,7 +15,7 @@ OBSOLATED_BY="opus"
 DEPENDS="libogg"
 BUILD_DEPENDS="libogg-dev"
 
-HOST_ARCH="i486 arm"
+HOST_ARCH="i486 arm x86_64"
 
 current_version()
 {

@@ -11,7 +11,7 @@ WEB_SITE="https://jackaudio.org"
 DEPENDS="jack-audio-connection-kit pkg-config util-linux-uuid-dev"
 WANTED="jack-audio-connection-kit"
 
-HOST_ARCH="i486 arm"
+HOST_ARCH="i486 arm x86_64"
 
 # Rules to gen a SliTaz package suitable for Tazpkg.
 genpkg_rules()

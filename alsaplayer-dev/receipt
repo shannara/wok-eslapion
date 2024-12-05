@@ -8,7 +8,7 @@ MAINTAINER="pankso@slitaz.org"
 LICENSE="GPL3"
 WANTED="alsaplayer"
 WEB_SITE="https://alsaplayer.sourceforge.net/"
-HOST_ARCH="i486 arm"
+HOST_ARCH="i486 arm x86_64"
 
 DEPENDS="alsaplayer pkg-config"
 

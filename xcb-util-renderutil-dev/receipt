@@ -11,6 +11,8 @@ WEB_SITE="https://xcb.freedesktop.org"
 DEPENDS="pkg-config xcb-util-renderutil"
 WANTED="xcb-util-renderutil"
 
+HOST_ARCH="i486 arm x86_64"
+
 # Rules to gen a SliTaz package suitable for Tazpkg.
 genpkg_rules()
 {

@@ -12,6 +12,8 @@ PROVIDE="libsasl-without-ldap"
 WANTED="cyrus-sasl"
 DEPENDS="libcomerr3 libcrypto libdb libkrb5 libsasl"
 
+HOST_ARCH="i486 x86_64"
+
 # Rules to gen a SliTaz package suitable for Tazpkg.
 genpkg_rules()
 {

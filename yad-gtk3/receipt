@@ -18,6 +18,8 @@ DEPENDS="atk cairo gdk-pixbuf glib glibc-base gtk+3 libffi libgio pango pcre \
 	zlib"
 BUILD_DEPENDS="gtk+3-dev"
 
+HOST_ARCH="i486 x86_64"
+
 # What is the latest version available today?
 current_version()
 {

@@ -11,6 +11,8 @@ WEB_SITE="https://web.archive.org/web/20221220101611/http://liblouis.org/"
 DEPENDS="liblouis pkg-config"
 WANTED="liblouis"
 
+HOST_ARCH="i486 x86_64"
+
 # Rules to gen a SliTaz package suitable for Tazpkg.
 genpkg_rules()
 {

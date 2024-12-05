@@ -14,7 +14,7 @@ WGET_URL="https://ftp.gnu.org/gnu/mpfr/$TARBALL"
 DEPENDS="gmp"
 BUILD_DEPENDS="gmp-dev"
 
-HOST_ARCH="i486 arm"
+HOST_ARCH="i486 arm x86_64"
 
 # What is the latest version available today?
 current_version()

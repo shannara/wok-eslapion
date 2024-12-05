@@ -37,6 +37,8 @@ xorg-libXxf86vm
 xorg-xkbcomp
 xorg-xkeyboard-config"
 
+HOST_ARCH="i486 x86_64"
+
 # Rules to gen a SliTaz package suitable for Tazpkg.
 genpkg_rules()
 {

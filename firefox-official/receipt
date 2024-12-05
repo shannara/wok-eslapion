@@ -10,15 +10,21 @@ LICENSE="MPL2"
 WEB_SITE="https://www.mozilla.org/firefox"
 
 TARBALL="firefox-$VERSION.tar.bz2"
-WGET_URL="http://ftp.mozilla.org/pub/firefox/releases/$VERSION/linux-i686/en-US/$TARBALL"
+
+case $SLITAZ_ARCH in
+	i?86)
+		WGET_URL="http://ftp.mozilla.org/pub/firefox/releases/$VERSION/linux-i686/en-US/$TARBALL" ;;
+	x86_64)
+		WGET_URL="http://ftp.mozilla.org/pub/firefox/releases/$VERSION/linux-x86_64/en-US/$TARBALL" ;;		
+esac
 
 PROVIDE="browser-html5"
 SUGGESTED="vlc"
-DEPENDS="adwaita-icon-theme alsa-lib dbus-glib gtk+ gtk+3 libatomic xorg-libXt libwrap"
+DEPENDS="adwaita-icon-theme librsvg alsa-lib dbus-glib gtk+ gtk+3 libatomic xorg-libXt libwrap"
 
 CONFIG_FILES="/opt/mozilla/firefox/distribution/policies.json"
 
-HOST_ARCH="i486"
+HOST_ARCH="i486 x86_64"
 
 # What is the latest version available today?
 current_version()
@@ -56,9 +62,10 @@ compile_rules()
 	  done
 
 	# Allow user updates (save user's and our traffic)
-#	chmod -R a+w $install$fx
-	# Inhibit unprivileged user from updating,
-	# because 77.0 is the last version that works with glibc-2.14.1
+	case $SLITAZ_ARCH in
+		x86_64)
+			chmod -R a+w $install$fx ;;
+	esac
 
 	# Desktop shortcut
 	cp $stuff/firefox-official.desktop \
@@ -69,7 +76,10 @@ compile_rules()
 		$install/usr/share/applications
 
 	# Disable update
-	cp $stuff/policies.json	$install$fx/distribution
+	case $SLITAZ_ARCH in
+		i?86)
+			cp $stuff/policies.json	$install$fx/distribution ;;
+	esac
 }
 
 # Rules to gen a SliTaz package suitable for Tazpkg.

@@ -17,6 +17,8 @@ xorg-libXdamage libffi python-numpy"
 BUILD_DEPENDS="python-dev pycairo118-dev pygobject-dev expat-dev gtk+-dev \
 libglade-dev libxml2-dev libffi-dev python-numpy"
 
+HOST_ARCH="i486 x86_64"
+
 current_version()
 {
 	wget -O - $(dirname $WGET_URL) 2>/dev/null | \

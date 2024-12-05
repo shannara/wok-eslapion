@@ -8,7 +8,7 @@ MAINTAINER="pankso@slitaz.org"
 LICENSE="GPL2"
 WANTED="pango"
 WEB_SITE="https://www.pango.org/"
-HOST_ARCH="i486 arm"
+HOST_ARCH="i486 arm x86_64"
 
 DEPENDS="pango cairo-dev pkg-config fribidi-dev harfbuzz-dev"
 

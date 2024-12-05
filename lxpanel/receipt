@@ -20,11 +20,11 @@ BUILD_DEPENDS="alsa-lib-dev curl-dev gtk+-dev intltool libfm-dev libkeybinder-de
 
 CONFIG_FILES="/etc/lxpanel/default"
 
-HOST_ARCH="i486 arm"
+HOST_ARCH="i486 arm x86_64"
 
 # Handle cross compilation
 case "$ARCH" in
-	i?86) 
+	i?86|x86_64) 
 		BUILD_DEPENDS="$BUILD_DEPENDS libwnck-dev" 
 		pluglist="all" ;;
 	arm*)

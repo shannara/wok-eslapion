@@ -9,7 +9,7 @@ WANTED="libwebkit"
 MAINTAINER="mallory@sweetpeople.org"
 LICENSE="LGPL2"
 WEB_SITE="https://webkitgtk.org"
-HOST_ARCH="i486 arm"
+HOST_ARCH="i486 arm x86_64"
 
 DEPENDS="libwebkit libsoup248-dev enchant-dev libtasn1-dev sqlite-dev"
 
@@ -20,7 +20,7 @@ genpkg_rules()
 	#cp -a $install/usr/libwebkit/*.*a $fs/usr/libwebkit
 	# ARM: no pkg-config, include or gir files 
 	case "$ARCH" in
-	    i?86)
+	    i?86|x86_64)
 		cp -a $install/usr/lib/pkgconfig $fs/usr/lib
 		cp -a $install/usr/include $fs/usr
 		cp -a $install/usr/share/webkitgtk-1.0w $fs/usr/share

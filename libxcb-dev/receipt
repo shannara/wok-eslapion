@@ -12,7 +12,7 @@ WEB_SITE="https://xcb.freedesktop.org/"
 DEPENDS="pkg-config xorg-libXau-dev xorg-libXdmcp-dev"
 WANTED="libxcb"
 
-HOST_ARCH="i486 arm"
+HOST_ARCH="i486 arm x86_64"
 
 # Handle SliTaz arch
 case "$SLITAZ_ARCH" in

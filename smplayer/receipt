@@ -16,6 +16,8 @@ SUGGESTED="mpv smplayer-themes"
 DEPENDS="libQtCore libQtDBus libQtGui libQtScript libQtXml mplayer-cli"
 BUILD_DEPENDS="qmake Qt4-dev"
 
+HOST_ARCH="i486 x86_64"
+
 GENERIC_MENUS="no"
 
 # What is the latest version available today?

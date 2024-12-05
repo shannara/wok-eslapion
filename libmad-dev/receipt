@@ -8,7 +8,7 @@ MAINTAINER="pankso@slitaz.org"
 LICENSE="GPL2"
 WANTED="libmad"
 WEB_SITE="http://www.underbit.com/products/mad/"
-HOST_ARCH="i486 arm"
+HOST_ARCH="i486 arm x86_64"
 
 DEPENDS="libmad pkg-config"
 

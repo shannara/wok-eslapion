@@ -12,6 +12,8 @@ PROVIDE="php:cherokee"
 DEPENDS="cherokee libxml2 php-common zlib"
 WANTED="php"
 
+HOST_ARCH="i486 x86_64"
+
 # Rules to gen a SliTaz package suitable for Tazpkg.
 genpkg_rules()
 {

@@ -13,7 +13,7 @@ WGET_URL="https://github.com/westes/$PACKAGE/releases/download/v$VERSION/$TARBAL
 
 DEPENDS="bison"
 BUILD_DEPENDS="bison"
-HOST_ARCH="i486 arm"
+HOST_ARCH="i486 arm x86_64"
 
 current_version()
 {

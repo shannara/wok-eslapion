@@ -10,7 +10,7 @@ TARBALL="$PACKAGE-$VERSION.tar.xz"
 WEB_SITE="https://www.kernel.org/pub/linux/utils/kernel/kmod/"
 WGET_URL="$WEB_SITE$TARBALL"
 PROVIDE="modules-init-tools depmod"
-HOST_ARCH="i486 arm"
+HOST_ARCH="i486 arm x86_64"
 
 DEPENDS="zlib liblzma"
 BUILD_DEPENDS="wget zlib-dev liblzma-dev tar"

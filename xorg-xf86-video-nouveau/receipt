@@ -1,7 +1,7 @@
 # SliTaz package receipt.
 
 PACKAGE="xorg-xf86-video-nouveau"
-VERSION="1.0.12"
+VERSION="1.0.17"
 CATEGORY="x-window"
 SHORT_DESC="Xorg server nouveau (nvidia) driver."
 MAINTAINER="devl547@gmail.com"
@@ -17,6 +17,8 @@ DEPENDS="xorg-server libdrm-nouveau libpthread-stubs \
 BUILD_DEPENDS="xorg-server-dev libpthread-stubs-dev libdrm-dev"
 
 MODS='/usr/lib/X11/modules'
+
+HOST_ARCH="i486 x86_64"
 
 current_version()
 {

@@ -11,6 +11,8 @@ WEB_SITE="https://web.archive.org/web/20221002233314/https://ieee1394.wiki.kerne
 TARBALL="$PACKAGE-$VERSION.tar.gz"
 WGET_URL="https://www.kernel.org/pub/linux/libs/ieee1394/$TARBALL"
 
+HOST_ARCH="i486 x86_64"
+
 # What is the latest version available today?
 current_version()
 {

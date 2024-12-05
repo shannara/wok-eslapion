@@ -14,7 +14,7 @@ WGET_URL="https://web.archive.org/web/20230128134207if_/https://dianne.skoll.ca/
 
 BUILD_DEPENDS="ppp"
 
-HOST_ARCH="i486"
+HOST_ARCH="i486 x86_64"
 
 # What is the latest version available today?
 current_version()

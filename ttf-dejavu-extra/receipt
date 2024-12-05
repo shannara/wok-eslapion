@@ -12,6 +12,8 @@ WEB_SITE="https://dejavu-fonts.github.io/"
 DEPENDS="ttf-dejavu"
 WANTED="ttf-dejavu"
 
+HOST_ARCH="i486 x86_64"
+
 # Rules to gen a SliTaz package suitable for Tazpkg.
 genpkg_rules()
 {

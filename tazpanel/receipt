@@ -16,7 +16,7 @@ SUGGESTED="tazinst-gui tazinst"
 DEPENDS="busybox gettext-base libjpeg sundown tazweb-legacy"
 BUILD_DEPENDS="gettext jsmin tidy-html5"
 SIBLINGS="tazpanel-extra"
-HOST_ARCH="i486 arm"
+HOST_ARCH="i486 arm x86_64"
 
 current_version()
 {

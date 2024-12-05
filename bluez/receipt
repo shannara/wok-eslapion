@@ -15,9 +15,11 @@ WGET_URL="https://www.kernel.org/pub/linux/bluetooth/$TARBALL"
 
 DEPENDS="dbus dbus-python glib libical libusb-compat linux-bluetooth pygobject"
 BUILD_DEPENDS="dbus-dev glib-dev libical-dev libusb-compat libusb-dev 
-	pkg-config readline-dev python-docutils"
+	udev-dev pkg-config readline-dev python-docutils"
 
 CONFIG_FILES="/etc/bluetooth"
+
+HOST_ARCH="i486 x86_64"
 
 # What is the latest version available today?
 current_version()
@@ -45,6 +47,10 @@ compile_rules()
 
 	# Patch for CVE-2023-45866
 	patch -p1 < $stuff/CVE-2023-45866.patch
+
+	# Issue occured if pyc not generated 
+	# not understand what happen :(
+	python -m compileall
 
 	./configure			\
 		--prefix=/usr		\

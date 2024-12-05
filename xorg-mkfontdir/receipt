@@ -14,6 +14,8 @@ TAGS="utility xorg fonts"
 
 DEPENDS="xorg-mkfontscale"
 
+HOST_ARCH="i486 x86_64"
+
 current_version()
 {
 	wget -O - $(dirname $WGET_URL) 2>/dev/null | \

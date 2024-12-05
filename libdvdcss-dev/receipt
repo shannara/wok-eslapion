@@ -11,6 +11,8 @@ WEB_SITE="https://www.videolan.org/developers/libdvdcss.html"
 DEPENDS="libdvdcss pkg-config"
 WANTED="libdvdcss"
 
+HOST_ARCH="i486 x86_64"
+
 genpkg_rules()
 {
 	get_dev_files

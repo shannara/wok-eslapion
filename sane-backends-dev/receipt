@@ -11,6 +11,8 @@ WEB_SITE="http://www.sane-project.org/"
 WANTED="sane-backends"
 DEPENDS="sane-backends pkg-config"
 
+HOST_ARCH="i486 x86_64"
+
 # Rules to gen a SliTaz package suitable for Tazpkg.
 genpkg_rules()
 {

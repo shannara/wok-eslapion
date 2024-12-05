@@ -9,7 +9,7 @@ LICENSE="MIT"
 TARBALL="$PACKAGE-$VERSION.tar.gz"
 WEB_SITE="https://sourceforge.net/projects/giflib/"
 WGET_URL="$SF_MIRROR/$PACKAGE/$TARBALL"
-HOST_ARCH="i486 arm"
+HOST_ARCH="i486 arm x86_64"
 
 DEPENDS="glibc-base xorg-libSM xorg-libICE xorg-libX11 xorg-libXau \
 xorg-libXdmcp"
@@ -29,7 +29,7 @@ compile_rules()
 	sed -i 's|/local||' Makefile
 	make && make DESTDIR=$DESTDIR install
 	case "$ARCH" in
-		i?86)
+		i?86|x86_64)
 			# libungif compatibility - instructions taken from Redhat specfile
 			MAJOR=`echo $VERSION | sed 's/\([0-9]\+\)\..*/\1/'`
 			gcc -shared -Wl,-soname,libungif.so.${MAJOR} \

@@ -19,6 +19,8 @@ cairo-dev flac-dev jpeg-dev libpng-dev libshout-dev \
 libsoup-dev jack-audio-connection-kit-dev libcdio-dev \
 libdv-dev speex-dev taglib-dev wavpack-dev bzip2-dev util-linux-uuid-dev"
 
+HOST_ARCH="i486 x86_64"
+
 current_version()
 {
 	wget -O - https://gstreamer.freedesktop.org/src/$PACKAGE/ 2>/dev/null | \

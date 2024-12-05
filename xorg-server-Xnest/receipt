@@ -13,6 +13,8 @@ WEB_SITE="https://www.x.org/"
 DEPENDS="xorg-libXfont xorg-base-fonts xorg-libXext zlib pixman libgcrypt \
 xorg-xkeyboard-config"
 
+HOST_ARCH="i486 x86_64"
+
 # Rules to gen a SliTaz package suitable for Tazpkg.
 genpkg_rules()
 {

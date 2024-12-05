@@ -14,7 +14,7 @@ WANTED="libsdl"
 DEPENDS="xorg-libXext-dev xorg-libX11-dev xorg-libXrender-dev \
 mesa-dev libglu-mesa-dev libglw-mesa-dev libsdl pkg-config"
 
-HOST_ARCH="i486 arm"
+HOST_ARCH="i486 arm x86_64"
 
 # Rules to gen a SliTaz package suitable for Tazpkg.
 genpkg_rules()

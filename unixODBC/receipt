@@ -15,7 +15,7 @@ WGET_URL="${WEB_SITE}$TARBALL"
 DEPENDS="libunixODBC readline"
 BUILD_DEPENDS="readline-dev"
 
-HOST_ARCH="i486 arm"
+HOST_ARCH="i486 arm x86_64"
 
 # @maintainer:	Please update also libunixODBC
 

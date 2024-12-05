@@ -10,7 +10,7 @@ WEB_SITE="https://www.gnu.org/software/gdb/"
 DEPENDS="gdb pkg-config"
 WANTED="gdb"
 
-HOST_ARCH="i486 arm"
+HOST_ARCH="i486 arm x86_64"
 
 
 genpkg_rules()

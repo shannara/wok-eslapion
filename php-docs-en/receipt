@@ -11,6 +11,8 @@ WEB_SITE="https://www.php.net/docs.php"
 TARBALL="$PACKAGE-$VERSION.tar.gz"
 WGET_URL="https://www.php.net/distributions/manual/php_manual_en.tar.gz"
 
+HOST_ARCH="i486 x86_64"
+
 # Rules to gen a SliTaz package suitable for Tazpkg.
 genpkg_rules()
 {

@@ -11,7 +11,7 @@ WEB_SITE="https://www.x.org/wiki/"
 SOURCE="libXaw3d"
 WANTED="xorg-libXaw3d"
 
-HOST_ARCH="i486 arm"
+HOST_ARCH="i486 arm x86_64"
 
 DEPENDS="pkg-config xorg-libXaw3d xorg-libXmu-dev xorg-libXpm-dev"
 

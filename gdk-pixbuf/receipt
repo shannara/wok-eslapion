@@ -15,11 +15,11 @@ DEPENDS="glib jpeg libgio libjpeg libpng shared-mime-info tiff xorg-libX11 zlib"
 BUILD_DEPENDS="glib-dev jbigkit jpeg-dev libgio-dev libjpeg libpng-dev 
 	shared-mime-info-dev tiff-dev xorg-libX11-dev zlib-dev meson"
 
-HOST_ARCH="i486 arm"
+HOST_ARCH="i486 arm x86_64"
 
 # Handle cross compilation
 case "$ARCH" in
-	(i?86)
+	(i?86|x86_64)
 		BUILD_DEPENDS="$BUILD_DEPENDS gobject-introspection-dev"
 		;;
 	(arm)

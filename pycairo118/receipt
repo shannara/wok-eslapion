@@ -16,6 +16,8 @@ DEPENDS="cairo expat fontconfig freetype xorg-libX11 xorg-libXau \
 	xorg-libXdmcp xorg-libXrender xcb-util"
 BUILD_DEPENDS="cairo cairo-dev pkg-config python-dev xorg-xproto"
 
+HOST_ARCH="i486 x86_64"
+
 current_version()
 {
 	wget -O - ${WGET_URL%/arch*}/releases 2>/dev/null | \

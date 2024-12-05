@@ -7,7 +7,7 @@ SHORT_DESC="GNOME Soup Library."
 MAINTAINER="al.bobylev@gmail.com"
 LICENSE="LGPL2"
 WEB_SITE="https://live.gnome.org/LibSoup/"
-HOST_ARCH="i486 arm"
+HOST_ARCH="i486 arm x86_64"
 
 DEPENDS="libsoup libgnome-keyring libsqlite"
 WANTED="libsoup"

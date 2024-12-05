@@ -11,6 +11,8 @@ WEB_SITE="https://www.gnu.org/software/coreutils/coreutils.html"
 TARBALL="$PACKAGE-$VERSION.tar.xz"
 WGET_URL="https://ftp.gnu.org/gnu/$PACKAGE/$TARBALL"
 
+HOST_ARCH="i486 x86_64"
+
 SUGGESTED="coreutils-lang"
 SIBLINGS="coreutils-multicall"
 SPLIT="coreutils-character coreutils-command coreutils-conditions 

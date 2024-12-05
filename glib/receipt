@@ -9,7 +9,7 @@ LICENSE="GPL2"
 TARBALL="$PACKAGE-$VERSION.tar.xz"
 WEB_SITE="https://www.gtk.org/"
 WGET_URL="$GNOME_MIRROR/$PACKAGE/${VERSION%.*}/$TARBALL"  
-HOST_ARCH="i486 arm"
+HOST_ARCH="i486 arm x86_64"
 
 DEPENDS="pcre libffi libxml2 elfutils"
 BUILD_DEPENDS="pcre-dev libffi-dev gettext zlib-dev perl python3-dev \
@@ -34,7 +34,7 @@ compile_rules()
 	patch -p1 < $stuff/glib-webkitgtk-workaround.patch
 
 	case "$ARCH" in
-		i?86)
+		i?86|x86_64)
 			meson build \
 			    --prefix=/usr \
 			    --libdir=lib \

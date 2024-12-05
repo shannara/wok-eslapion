@@ -8,7 +8,7 @@ MAINTAINER="erjo@slitaz.org"
 LICENSE="GPL3"
 WANTED="gnutls"
 WEB_SITE="http://www.gnu.org/software/gnutls/"
-HOST_ARCH="i486 arm"
+HOST_ARCH="i486 arm x86_64"
 
 DEPENDS="nettle libtasn1 p11-kit libunistring"
 SUGGESTED="cacerts"

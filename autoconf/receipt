@@ -7,9 +7,9 @@ SHORT_DESC="A GNU tool for automatically configuring source code."
 MAINTAINER="pankso@slitaz.org"
 LICENSE="GPL2"
 WEB_SITE="https://www.gnu.org/software/autoconf/"
-
 TARBALL="$PACKAGE-$VERSION.tar.xz"
 WGET_URL="$GNU_MIRROR/$PACKAGE/$TARBALL"
+HOST_ARCH="i486 x86_64"
 
 DEPENDS="gettext-tools m4 perl xz"
 BUILD_DEPENDS="m4 perl"

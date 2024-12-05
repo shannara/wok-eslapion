@@ -10,7 +10,7 @@ WEB_SITE="http://www.slitaz.org/"
 TARBALL="$PACKAGE-$VERSION.tar.gz"
 WGET_URL="http://hg.slitaz.org/$PACKAGE/archive/$VERSION.tar.gz"
 TAGS="slitaz"
-HOST_ARCH="i486 arm"
+HOST_ARCH="i486 arm x86_64"
 CONFIG_FILES="/etc/slitaz/cook.site /etc/slitaz/cook.conf"
 
 DEPENDS="sdft"
@@ -36,10 +36,17 @@ compile_rules()
 	patch -p1 -i $stuff/avoid-hard-link-exist-error.patch
 	patch -p1 -i $stuff/rework-umount_aufs.patch
 	patch -p1 -i $stuff/current-version.patch
+	patch -p1 -i $stuff/cook-x86_64.patch
 	sed -i 's|preinit core-4in1|preinit core-4in1 core-5in1|' cookiso
 	mkdir -p $DESTDIR/usr/bin $DESTDIR/etc/slitaz
 	make DESTDIR=$DESTDIR install
 	sed -i 's|://mirror.switch.ch/ftp/mirror|s://ftp.gnu.org|' $DESTDIR/etc/slitaz/cook.conf
+
+	case $ARCH in
+	    x86_64)
+		sed -i 's|ARCH="i486"|ARCH="x86_64"|' $DESTDIR/etc/slitaz/cook.conf
+		sed -i 's|-march=nocona -Os -pipe|-march=nocona -Os -pipe -fomit-frame-pointer -fPIC|' $DESTDIR/etc/slitaz/cook.conf ;;
+	esac
 }
 
 # Rules to gen a SliTaz package suitable for Tazpkg.

@@ -20,6 +20,8 @@ CONFIG_FILES="/etc/default/grub /etc/grub.d/40_custom"
 
 SUGGESTED="os-prober"
 
+HOST_ARCH="i486 x86_64"
+
 # What is the latest version available today?
 current_version()
 {
@@ -30,17 +32,34 @@ current_version()
 # Rules to configure and make the package.
 compile_rules()
 {
-	sed -i 's|fprintf(...) |&(void)|'	grub-core/script/yylex.l
+	sed -i 's|fprintf(...) |&(void)|'       grub-core/script/yylex.l
 
 	# Avoid grub-mkimage error: decompressor is too big:
 	patch --strip=1 --input=$stuff/patches/gentpl.py-2.04
-	# see also: http://git.savannah.gnu.org/cgit/grub.git/commit/?id=6643507ce30f775008e093580f0c9499dfb2c485
+	# see also: http://git.savannah.gnu.org/cgit/grub.git/commit/?id=6643507ce
+
+	case $SLITAZ_ARCH in
+		x86_64)
+			sed -i 's|sys/types.h>|&\n#include <sys/sysmacros.h>|' util/getroot.c grub-core/kern/emu/hostdisk.c
+
+			# CVE-2015-8370
+			sed -i "s/'.b'/& \\&\\& cur_len/" grub-core/lib/crypto.c grub-core/normal/auth.c
+
+			# Fixes for flex 2.5.37
+			export CFLAGS="-Wno-error=sign-compare -Wno-error=unused-value"
+			sed -i 's/YY_FATAL_ERROR/REMOVED_&/' grub-core/script/yylex.l
+
+			sed -i 's/is_symbol_local /type == 2 || /' util/grub-module-verifier*.c*
+        		sed -i 's/.*unsupported relocation.*/continue;/' util/grub-module-verifier*.c*
+        		sed -i 's|.*add fixup entry for R_X86_64_32|// &|' util/grub-mkimage*.c* ;;
+	esac
 
 	./autogen.sh &&
 	./configure			\
 		--prefix=/usr		\
 		--sysconfdir=/etc	\
 		--mandir=/usr/share/man	\
+		--disable-werror	\
 		$CONFIGURE_ARGS &&
 	make $MAKEFLAGS &&
 	make install DESTDIR=$DESTDIR

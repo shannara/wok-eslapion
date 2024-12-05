@@ -1,0 +1,18 @@
+# SliTaz package receipt.
+
+PACKAGE="Qt4"
+VERSION="4.8.7"
+CATEGORY="meta"
+SHORT_DESC="qt x11 toolkit"
+MAINTAINER="allan316@gmail.com"
+LICENSE="GPL3 LGPL2.1"
+WEB_SITE="https://qt-project.org/"
+
+HOST_ARCH="i486 x86_64"
+
+# Rules to gen a SliTaz package suitable for Tazpkg.
+genpkg_rules()
+{
+	# dummy tree to avoid 'tazwok cmp --cook' building loop
+	mkdir $fs/etc
+}

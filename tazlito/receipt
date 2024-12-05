@@ -16,6 +16,8 @@ DEPENDS="lzma cdrkit"
 SUGGESTED="tazpanel"
 BUILD_DEPENDS="gettext"
 
+HOST_ARCH="i486 x86_64"
+
 # What is the latest version available today?
 current_version()
 {
@@ -35,6 +37,12 @@ compile_rules()
 
 	# Patch for support efi livecd
 	patch -p1 < $stuff/support-efi.patch
+
+	# patch for support x86_64
+	case $ARCH in
+		x86_64)
+		patch -p1 < $stuff/support-x86_64.patch ;;
+	esac
 
 	sed -i "s/^VERSION=.*/VERSION=$VERSION/" tazlito
 	make DESTDIR=$DESTDIR VERSION=$VERSION install

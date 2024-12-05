@@ -9,7 +9,7 @@ LICENSE="BSD"
 TARBALL="$PACKAGE-$VERSION.tar.gz"
 WEB_SITE="http://www.slitaz.org/"
 WGET_URL="http://hg.slitaz.org/tazpanel/archive/$VERSION.tar.gz"
-HOST_ARCH="i486"
+HOST_ARCH="i486 x86_64"
 
 DEPENDS="tazpanel"
 SIBLINGS="tazpanel"

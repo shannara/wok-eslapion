@@ -14,11 +14,11 @@ WGET_URL="$GNOME_MIRROR/$PACKAGE/${VERSION%.*}/$TARBALL"
 DEPENDS="gdk-pixbuf"
 BUILD_DEPENDS="gdk-pixbuf-dev meson"
 
-HOST_ARCH="i486 arm"
+HOST_ARCH="i486 arm x86_64"
 
 # Handle cross compilation
 case "$ARCH" in
-	(i?86)
+	(i?86|x86_64)
 		BUILD_DEPENDS="$BUILD_DEPENDS gobject-introspection-dev"
 		;;
 	(arm)

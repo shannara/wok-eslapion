@@ -1,0 +1,11 @@
+--- a/tazusb
++++ b/tazusb
+@@ -504,7 +504,7 @@
+ 		#	echo /dev/$dev >>/tmp/list
+ 		# done
+ 
+-		for dir in /bin /etc /init /sbin /var /dev /lib /root /usr /opt
++		for dir in /bin /etc /init /sbin /var /dev /lib /lib64 /root /usr /opt
+ 		do
+ 			[ -d $dir -o -f $dir ] && find $dir
+ 		done >/tmp/list

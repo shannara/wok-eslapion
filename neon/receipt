@@ -15,6 +15,8 @@ WGET_URL="https://notroj.github.io/$PACKAGE/$TARBALL"
 DEPENDS="expat libcomerr3 libkrb5 libssl zlib"
 BUILD_DEPENDS="expat-dev libxml2-dev openssl-dev xmlto zlib-dev"
 
+HOST_ARCH="i486 x86_64"
+
 # What is the latest version available today?
 current_version()
 {

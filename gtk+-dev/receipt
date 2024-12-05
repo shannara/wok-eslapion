@@ -12,7 +12,7 @@ DEPENDS="atk-dev cairo-dev gdk-pixbuf-dev glib-dev gtk+ jpeg-dev
 	libgio-dev libpng-dev libxml2-dev pango-dev pkg-config tiff-dev"
 WANTED="gtk+"
 
-HOST_ARCH="i486 arm"
+HOST_ARCH="i486 arm x86_64"
 
 # Rules to gen a SliTaz package suitable for Tazpkg.
 genpkg_rules()

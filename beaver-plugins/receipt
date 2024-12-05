@@ -8,7 +8,7 @@ MAINTAINER="al.bobylev@gmail.com"
 LICENSE="GPL2"
 WEB_SITE="https://beaver-editor.sourceforge.net/"
 GENERIC_PIXMAPS="no"
-HOST_ARCH="i486 arm"
+HOST_ARCH="i486 arm x86_64"
 
 WANTED="beaver"
 DEPENDS="beaver"

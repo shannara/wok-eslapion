@@ -17,6 +17,8 @@ DEPENDS="cups gmp gnutls gtk+ libtasn1 readline"
 BUILD_DEPENDS="cups-dev expat-dev foomatic-db-engine gmp-dev gnutls-dev
 	libgcrypt-dev liblzma-dev libtasn1-dev zlib-dev"
 
+HOST_ARCH="i486 x86_64"
+
 # What is the latest version available today?
 current_version()
 {

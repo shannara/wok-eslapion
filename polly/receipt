@@ -13,6 +13,8 @@ WGET_URL="https://github.com/llvm/llvm-project/releases/download/llvmorg-$VERSIO
 DEPENDS="llvm-lib"
 BUILD_DEPENDS="llvm ninja cmake"
 
+HOST_ARCH="i486 x86_64"
+
 # What is the latest version available today?
 current_version()
 {

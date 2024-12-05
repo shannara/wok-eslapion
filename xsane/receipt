@@ -13,6 +13,8 @@ WGET_URL="https://gitlab.com/sane-project/frontend/xsane/-/archive/$VERSION/$TAR
 DEPENDS="sane-backends gtk+ tiff xorg-libXdamage lcms libv4l libltdl"
 BUILD_DEPENDS="gtk+-dev sane-backends-dev lcms-dev "
 
+HOST_ARCH="i486 x86_64"
+
 current_version()
 {
 	wget -O - "${WGET_URL%/arch*}/tags?sort=updated_desc" 2>/dev/null | \

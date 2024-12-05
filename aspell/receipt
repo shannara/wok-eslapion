@@ -15,7 +15,7 @@ WGET_URL="https://ftp.gnu.org/gnu/aspell/$TARBALL"
 DEPENDS="ncursesw"
 BUILD_DEPENDS="libtinfo ncursesw-dev"
 
-HOST_ARCH="i486 arm"
+HOST_ARCH="i486 arm x86_64"
 
 # What is the latest version available today?
 current_version()

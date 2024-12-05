@@ -21,7 +21,7 @@ BUILD_DEPENDS="expat-dev fontconfig-dev freetype-dev glib-dev libpng-dev
 SPLIT="cairo-tools"
 SIBLINGS="cairo-gl"
 
-HOST_ARCH="i486 arm"
+HOST_ARCH="i486 arm x86_64"
 
 # Handle cross compilation
 case "$ARCH" in

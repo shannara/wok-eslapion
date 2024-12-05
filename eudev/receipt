@@ -13,8 +13,10 @@ WGET_URL="https://github.com/eudev-project/$PACKAGE/archive/refs/tags/v$VERSION.
 
 PROVIDE="udev"
 DEPENDS="acl dbus kmod pciids usbids util-linux-blkid eudev-lib"
-BUILD_DEPENDS="acl-dev automake dbus-dev gperf kmod-dev libtool libxslt
+BUILD_DEPENDS="acl-dev automake dbus-dev gperf kmod-dev libtool libxslt docbook-xsl
 	pcre-dev pkg-config util-linux-blkid-dev util-linux-uuid-dev"
+
+HOST_ARCH="i486 x86_64"
 
 # What is the latest version available today?
 current_version()

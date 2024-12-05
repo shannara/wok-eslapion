@@ -1,0 +1,47 @@
+--- a/modules/install
++++ b/modules/install
+@@ -587,8 +587,13 @@
+ 	SIZES=$(echo $PACKED_SIZE $UNPACKED_SIZE | sed 's|\.0||g')
+ 	# Remove newlines from some receipts
+ 	DEPENDS=$(echo $DEPENDS)
+-	PKG_SUM="$(fgrep " $PACKAGE-$VERSION$EXTRAVERSION.tazpkg" "$PKGS_DB/installed.$SUM" | cut -d' ' -f1)"
+ 	ii="$PKGS_DB/installed.info"
++	case $SLITAZ_ARCH in
++		i?86)
++			PKG_SUM="$(fgrep " $PACKAGE-$VERSION$EXTRAVERSION.tazpkg" "$PKGS_DB/installed.$SUM" | cut -d' ' -f1)" ;;
++		x86_64)
++			PKG_SUM="$(fgrep " $PACKAGE-$VERSION$EXTRAVERSION-x86_64.tazpkg" "$PKGS_DB/installed.$SUM" | cut -d' ' -f1)" ;;
++	esac
+ 	# Remove old entry
+ 	sed -i "/^$PACKAGE	/d" "$ii"
+ 	cat >> "$ii" <<EOT
+--- a/modules/get
++++ b/modules/get
+@@ -358,6 +358,11 @@
+ 	done
+ 	unset IFS
+ 
++	case $SLITAZ_ARCH in
++		x86_64)
++			namever="$namever-x86_64" ;;
++	esac
++
+ 	debug "  rep='$rep'\n  namever='$namever'\n  pkgsum='$pkgsum'"
+ 
+ 	if [ -z "$line" ]; then
+--- a/modules/getenv
++++ b/modules/getenv
+@@ -123,7 +123,12 @@
+ 				SIZES=$(echo $PACKED_SIZE $UNPACKED_SIZE | sed 's|\.0||g')
+ 				# remove newlines from some receipts
+ 				DEPENDS=$(echo $DEPENDS)
+-				MD5="$(fgrep " $PACKAGE-$VERSION$EXTRAVERSION.tazpkg" "$PKGS_DB/installed.md5" | awk '{print $1}')"
++				case $SLITAZ_ARCH in
++					i?86)
++						MD5="$(fgrep " $PACKAGE-$VERSION$EXTRAVERSION.tazpkg" "$PKGS_DB/installed.md5" | awk '{print $1}')" ;;
++					x86_64)
++						MD5="$(fgrep " $PACKAGE-$VERSION$EXTRAVERSION-x86_64.tazpkg" "$PKGS_DB/installed.md5" | awk '{print $1}')" ;;
++				esac
+ 				cat >> "$info_path" << EOT
+ $PACKAGE	$VERSION$EXTRAVERSION	$CATEGORY	$SHORT_DESC	$WEB_SITE	$TAGS	$SIZES	$DEPENDS	$MD5
+ EOT

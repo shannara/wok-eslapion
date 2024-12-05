@@ -13,6 +13,8 @@ WGET_URL="https://github.com/AbiWord/wv/archive/refs/tags/$TARBALL"
 DEPENDS="glib libgsf libpng libxml2 zlib"
 BUILD_DEPENDS="libgsf libgsf-dev glib-dev libxml2-dev libpng-dev"
 
+HOST_ARCH="i486 x86_64"
+
 # What is the latest version available today?
 current_version()
 {

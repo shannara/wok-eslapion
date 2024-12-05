@@ -8,7 +8,7 @@ MAINTAINER="pankso@slitaz.org"
 LICENSE="LGPL2"
 WANTED="libglade"
 WEB_SITE="https://glade.gnome.org/"
-HOST_ARCH="i486 arm"
+HOST_ARCH="i486 arm x86_64"
 
 DEPENDS="gtk+-dev libxml2-dev libglade pkg-config"
 

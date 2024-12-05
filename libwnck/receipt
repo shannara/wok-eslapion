@@ -17,6 +17,8 @@ DEPENDS="expat gtk+ startup-notification xorg-libICE xorg-libSM xorg-libX11 \
 BUILD_DEPENDS="gettext gobject-introspection-dev gtk+-dev intltool \
 	perl-xml-parser pkg-config xorg-dev"
 
+HOST_ARCH="i486 x86_64"
+
 current_version()
 {
 	wget -O - $GNOME_MIRROR/$PACKAGE/$(wget -O - $GNOME_MIRROR/$PACKAGE 2>/dev/null | \

@@ -8,7 +8,7 @@ MAINTAINER="pankso@slitaz.org"
 LICENSE="LGPL2.1"
 WANTED="enchant"
 WEB_SITE="https://abiword.github.io/enchant/"
-HOST_ARCH="i486 arm"
+HOST_ARCH="i486 arm x86_64"
 
 DEPENDS="enchant pkg-config"
 

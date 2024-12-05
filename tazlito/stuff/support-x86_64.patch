@@ -1,0 +1,33 @@
+--- a/tazlito
++++ b/tazlito
+@@ -2445,7 +2445,7 @@
+ 
+ 		flv_dir="$(extract_flavor "$flavor")"
+ 
+-		strip_versions "$flv_dir/$flavor.pkglist"
++		#strip_versions "$flv_dir/$flavor.pkglist"
+ 
+ 		action 'Updating %s...' "$flavor.desc"
+ 
+@@ -2792,10 +2792,19 @@
+ 		mkdir -p "$ROOTFS"
+ 		export root="$ROOTFS"
+ 		# pass current 'mirror' to the root
+-		mkdir -p $root/var/lib/tazpkg $root/etc
++		mkdir -p $root/var/lib/tazpkg $root/etc $root/usr
+ 		cp -f /var/lib/tazpkg/mirror $root/var/lib/tazpkg/mirror
+ 		cp -f /etc/slitaz-release    $root/etc/slitaz-release
+-		strip_versions "$LIST_NAME"
++
++		# Need to check but seem strip issue
++		#strip_versions "$LIST_NAME"
++
++		# Ensure we have symlink for lib64 folder
++		case $SLITAZ_ARCH in
++			x86_64)
++				ln -s lib $root/lib64
++				ln -s lib $root/usr/lib64 ;;
++		esac
+ 
+ 		if [ "$REPACK" = 'y' ]; then
+ 			# Determine full packages list with all dependencies

@@ -1,0 +1,8 @@
+--- a/Cargo.toml
++++ b/Cargo.toml
+@@ -54,4 +54,4 @@
+ # Also makes an executable ~30% smaller.
+ [profile.release]
+ opt-level = 3
+-lto = true
++lto = false

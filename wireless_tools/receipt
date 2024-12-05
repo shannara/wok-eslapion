@@ -10,7 +10,7 @@ SUGGESTED="linux-wireless"
 TARBALL="${PACKAGE}.${VERSION}.tar.gz"
 WEB_SITE="https://hewlettpackard.github.io/wireless-tools/Tools.html"
 WGET_URL="https://hewlettpackard.github.io/wireless-tools/$TARBALL"
-HOST_ARCH="i486 arm"
+HOST_ARCH="i486 arm x86_64"
 
 TAGS="wireless wifi network"
 DEPENDS=""

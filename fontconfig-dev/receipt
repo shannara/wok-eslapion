@@ -7,7 +7,7 @@ SHORT_DESC="Font configuration utilities and library devel files"
 MAINTAINER="pankso@slitaz.org"
 LICENSE="MIT"
 WEB_SITE="https://www.freedesktop.org/wiki/Software/fontconfig/"
-HOST_ARCH="i486 arm"
+HOST_ARCH="i486 arm x86_64"
 
 WANTED="fontconfig"
 DEPENDS="fontconfig pkg-config util-linux-uuid-dev"

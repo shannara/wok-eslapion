@@ -11,6 +11,8 @@ WEB_SITE="https://freedesktop.org/wiki/Software/DBusBindings/"
 DEPENDS="dbus-python pkg-config"
 WANTED="dbus-python"
 
+HOST_ARCH="i486 x86_64"
+
 # Rules to gen a SliTaz package suitable for Tazpkg.
 genpkg_rules()
 {

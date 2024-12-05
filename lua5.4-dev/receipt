@@ -1,0 +1,19 @@
+# SliTaz package receipt.
+
+PACKAGE="lua5.4-dev"
+VERSION="5.4.2"
+CATEGORY="development"
+SHORT_DESC="Lua devel files."
+WANTED="lua5.4"
+MAINTAINER="shann@slitaz.org"
+WEB_SITE="http://www.lua.org"
+HOST_ARCH="i486 x86_64"
+
+# Rules to gen a SliTaz package suitable for Tazpkg.
+genpkg_rules()
+{
+    mkdir -p $fs/usr/lib/pkgconfig $fs/usr
+    cp -a $install/usr/include $fs/usr
+    cp -a $install/usr/lib/liblua.a $fs/usr/lib
+    cp -a $stuff/lua.pc $fs/usr/lib/pkgconfig
+}

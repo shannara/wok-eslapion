@@ -15,7 +15,7 @@ WGET_URL="$XORG_MIRROR/lib/$TARBALL"
 DEPENDS="libxcb xorg-libX11 xorg-libXau xorg-libXdmcp"
 BUILD_DEPENDS="libxcb-dev xorg-libX11-dev xorg-libXau-dev xorg-libXdmcp-dev"
 
-HOST_ARCH="i486 arm"
+HOST_ARCH="i486 arm x86_64"
 
 current_version()
 {

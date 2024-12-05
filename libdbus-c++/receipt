@@ -1,0 +1,20 @@
+# SliTaz package receipt.
+
+PACKAGE="libdbus-c++"
+VERSION="0.9.0"
+CATEGORY="x-window"
+SHORT_DESC="A C++ API for D-BUS."
+MAINTAINER="maintainer@slitaz.org"
+LICENSE="LGPL2"
+WEB_SITE="https://sourceforge.net/projects/dbus-cplusplus/"
+WANTED="dbus-c++"
+DEPENDS="dbus glib"
+
+HOST_ARCH="i486 x86_64"
+
+# Rules to gen a SliTaz package suitable for Tazpkg.
+genpkg_rules()
+{
+	mkdir -p $fs/usr/lib
+	cp -a $install/usr/lib/*.so*	$fs/usr/lib
+}

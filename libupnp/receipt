@@ -14,6 +14,8 @@ WGET_URL="https://github.com/pupnp/pupnp/releases/download/release-$VERSION/$TAR
 DEPENDS="libxml2"
 BUILD_DEPENDS="libpthread-stubs libxml2-dev"
 
+HOST_ARCH="i486 x86_64"
+
 # What is the latest version available today?
 current_version()
 {

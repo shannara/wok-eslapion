@@ -15,7 +15,7 @@ DEPENDS="cairo freetype glib libffi pcre"
 BUILD_DEPENDS="cairo-dev fontconfig-dev freetype-dev glib-dev \
 gobject-introspection-dev python3-dev"
 
-HOST_ARCH="i486 arm"
+HOST_ARCH="i486 arm x86_64"
 
 current_version()
 {

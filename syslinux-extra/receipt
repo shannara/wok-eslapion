@@ -12,6 +12,8 @@ WEB_SITE="https://www.syslinux.org/"
 DEPENDS="syslinux posixovl"
 BUILD_DEPENDS="lzma"
 
+HOST_ARCH="i486 x86_64"
+
 # Rules to gen a SliTaz package suitable for Tazpkg.
 genpkg_rules()
 {

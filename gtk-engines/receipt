@@ -13,6 +13,8 @@ WGET_URL="$GNOME_MIRROR/$PACKAGE/${VERSION%.*}/$TARBALL"
 DEPENDS="gtk+ xorg-libXdamage"
 BUILD_DEPENDS="pkg-config file gtk+-dev"
 
+HOST_ARCH="i486 x86_64"
+
 current_version()
 {
 	wget -O - $(dirname $WGET_URL) 2>/dev/null | \

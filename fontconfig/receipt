@@ -9,7 +9,7 @@ LICENSE="MIT"
 WEB_SITE="https://www.freedesktop.org/wiki/Software/fontconfig/"
 TARBALL="$PACKAGE-$VERSION.tar.gz"
 WGET_URL="https://www.freedesktop.org/software/fontconfig/release/$TARBALL"
-HOST_ARCH="i486 arm"
+HOST_ARCH="i486 arm x86_64"
 
 DEPENDS="bzlib expat freetype libxml2"
 BUILD_DEPENDS="libxml2-dev freetype-dev liblzma-dev util-linux-uuid-dev gperf"

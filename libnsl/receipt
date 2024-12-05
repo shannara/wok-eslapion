@@ -11,6 +11,8 @@ WEB_SITE="https://github.com/thkukuk/libnsl/"
 TARBALL="$PACKAGE-$VERSION.tar.xz"
 WGET_URL="https://github.com/thkukuk/libnsl/releases/download/v$VERSION/$TARBALL"
 
+HOST_ARCH="i486 x86_64"
+
 # What is the latest version available today?
 current_version()
 {

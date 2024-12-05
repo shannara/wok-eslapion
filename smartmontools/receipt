@@ -11,6 +11,8 @@ WEB_SITE="https://github.com/smartmontools/smartmontools"
 TARBALL="$PACKAGE-$VERSION.tar.gz"
 WGET_URL="https://github.com/smartmontools/smartmontools/releases/download/RELEASE_${VERSION/./_}/$TARBALL"
 
+HOST_ARCH="i486 x86_64"
+
 # What is the latest version available today?
 current_version()
 {

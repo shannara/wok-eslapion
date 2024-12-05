@@ -16,6 +16,8 @@ BUILD_DEPENDS="jpeg-dev libgphoto2-dev libtool libusb-compat-dev
 	libv4l-dev tiff-dev zlib-dev automake"
 SUGGESTED="gocr imagemagick sane-backends-lang tesseract-ocr"
 
+HOST_ARCH="i486 x86_64"
+
 current_version()
 {
 	wget -O - ${WGET_URL%/arch*}/tags 2>/dev/null | \

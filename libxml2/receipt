@@ -14,7 +14,7 @@ WGET_URL="$GNOME_MIRROR/libxml2/${VERSION%.*}/$TARBALL"
 DEPENDS="zlib"
 BUILD_DEPENDS="autoconf automake libtool python-dev zlib-dev"
 
-HOST_ARCH="i486 arm"
+HOST_ARCH="i486 arm x86_64"
 
 # When cross compiling Python is installed in chroot and is used
 # by cross tools, cook dont need to install it in /usr/cross/arm
@@ -38,8 +38,10 @@ current_version()
 # and binaries are splited into libxml2-tools
 compile_rules()
 {
-	# CVE-2024-25062
+	# CVEs
 	patch -p1 < $stuff/CVE-2024-25062.patch
+	patch -p1 < $stuff/CVE-2024-34459.patch
+	#patch -p1 < $stuff/CVE-2024-40896.patch
 
 	autoreconf -fi &&
 	./configure				\

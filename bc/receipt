@@ -12,6 +12,8 @@ WEB_SITE="https://www.gnu.org/software/bc/"
 TARBALL="$PACKAGE-$VERSION.tar.gz"
 WGET_URL="https://ftp.gnu.org/gnu/$PACKAGE/$TARBALL"
 
+HOST_ARCH="i486 x86_64"
+
 DEPENDS="flex ncurses readline"
 BUILD_DEPENDS="ed flex readline-dev texinfo"
 

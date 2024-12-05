@@ -9,7 +9,7 @@ LICENSE="BSD GPL2"
 WANTED="pam"
 SOURCE="Linux-PAM"
 WEB_SITE="http://www.linux-pam.org/"
-HOST_ARCH="i486 arm"
+HOST_ARCH="i486 arm x86_64"
 
 DEPENDS="pam"
 

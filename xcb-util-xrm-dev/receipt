@@ -10,6 +10,8 @@ WEB_SITE="https://github.com/Airblader/xcb-util-xrm"
 
 WANTED="xcb-util-xrm"
 
+HOST_ARCH="i486 arm x86_64"
+
 # Rules to gen a SliTaz package suitable for Tazpkg.
 genpkg_rules()
 {

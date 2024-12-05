@@ -1,7 +1,7 @@
 # SliTaz package receipt.
 
 PACKAGE="usbip"
-VERSION="5.10.217"
+VERSION="5.10.221"
 CATEGORY="system-tools"
 SHORT_DESC="general USB device sharing system over IP network."
 MAINTAINER="pascal.bellard@slitaz.org"
@@ -11,6 +11,8 @@ WANTED="linux"
 TAGS="usb"
 
 DEPENDS="sysfsutils glib libwrap linux-usbip udev"
+
+HOST_ARCH="i486 x86_64"
 
 # Rules to gen a SliTaz package suitable for Tazpkg.
 genpkg_rules()

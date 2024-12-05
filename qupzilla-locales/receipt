@@ -1,7 +1,7 @@
 # SliTaz package receipt.
 
 PACKAGE="qupzilla-locales"
-VERSION="1.8.5"
+VERSION="1.8.9"
 CATEGORY="localization"
 SHORT_DESC="Translations for the QupZilla browser"
 MAINTAINER="claudinei@slitaz.org"
@@ -10,6 +10,8 @@ WEB_SITE="http://qupzilla.com"
 
 DEPENDS="qupzilla"
 WANTED="qupzilla"
+
+HOST_ARCH="i486 x86_64"
 
 # Rules to gen a SliTaz package suitable for Tazpkg.
 genpkg_rules()

@@ -13,8 +13,10 @@ TARBALL="$SOURCE-$VERSION.tar.bz2"
 WGET_URL="$XORG_MIRROR/app/$TARBALL"
 
 SUGGESTED="nvidia"
-DEPENDS="mesa xorg-libX11"
+DEPENDS="libglvnd xorg-libX11"
 BUILD_DEPENDS="mesa-dev xorg-libX11-dev"
+
+HOST_ARCH="i486 x86_64"
 
 current_version()
 {

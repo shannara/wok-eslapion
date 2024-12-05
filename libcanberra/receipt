@@ -14,6 +14,8 @@ DEPENDS="libvorbis libogg gstreamer alsa-lib gtk+"
 BUILD_DEPENDS="libvorbis-dev libogg-dev gstreamer-dev alsa-lib-dev \
 libtool gtk+-dev"
 
+HOST_ARCH="i486 x86_64"
+
 current_version()
 {
 	wget -O - http://git.0pointer.net/$PACKAGE.git/ 2>/dev/null | \

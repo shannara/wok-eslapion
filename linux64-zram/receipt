@@ -1,7 +1,7 @@
 # SliTaz package receipt.
 
 PACKAGE="linux64-zram"
-VERSION="5.10.217"
+VERSION="5.10.221"
 CATEGORY="base-system"
 SHORT_DESC="Compressed caching"
 MAINTAINER="devel@slitaz.org"
@@ -13,6 +13,7 @@ PROVIDE="compcache:linux64 linux-zram:linux64"
 
 DEPENDS="linux64 slitaz-boot-scripts"
 
+HOST_ARCH="i486 x86_64"
 # Rules to gen a SliTaz package suitable for Tazpkg.
 genpkg_rules()
 {

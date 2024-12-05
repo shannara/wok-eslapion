@@ -9,7 +9,7 @@ SHORT_DESC="A rewrite of NASM with multiple syntax (NASM, TASM, GAS, etc.)"
 WEB_SITE="https://github.com/yasm/yasm"
 TARBALL="$PACKAGE-$VERSION.tar.gz"
 WGET_URL="https://github.com/yasm/yasm/releases/download/v$VERSION/$TARBALL"
-HOST_ARCH="i486 arm"
+HOST_ARCH="i486 arm x86_64"
 
 DEPENDS=""
 

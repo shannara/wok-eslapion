@@ -13,6 +13,8 @@ WGET_URL="https://github.com/docbook/xslt10-stylesheets/releases/download/releas
 
 DEPENDS="docbook-xml libxml2-tools libxslt"
 
+HOST_ARCH="i486 x86_64"
+
 current_version()
 {
 	wget -O - ${WGET_URL%/down*} 2>/dev/null | \

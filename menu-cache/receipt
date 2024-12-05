@@ -10,7 +10,7 @@ WEB_SITE="https://github.com/lxde/menu-cache"
 TARBALL="$PACKAGE-$VERSION.tar.xz"
 WGET_URL="$SF_MIRROR/lxde/$TARBALL"
 TAGS="LXDE"
-HOST_ARCH="i486 arm"
+HOST_ARCH="i486 arm x86_64"
 
 DEPENDS="glib glibc-base libfm-extra libgio" # slitaz-menus ?
 BUILD_DEPENDS="gtk-doc libtool libfm-extra-dev"

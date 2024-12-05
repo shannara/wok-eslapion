@@ -10,7 +10,7 @@ WEB_SITE="https://www.cairographics.org/"
 
 WANTED="cairo"
 DEPENDS="cairo libbfd"
-HOST_ARCH="i486 arm"
+HOST_ARCH="i486 arm x86_64"
 
 # Rules to gen a SliTaz package suitable for Tazpkg.
 genpkg_rules()

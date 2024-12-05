@@ -11,6 +11,8 @@ WEB_SITE="https://www.netfilter.org/projects/$PACKAGE/index.html"
 TARBALL="$PACKAGE-$VERSION.tar.bz2"
 WGET_URL="https://www.netfilter.org/projects/$PACKAGE/files/$TARBALL"
 
+HOST_ARCH="i486 x86_64"
+
 # What is the latest version available today?
 current_version()
 {

@@ -19,7 +19,7 @@ libpng-dev libtool"
 # When harfbuzz build, rebuild freetype with harfbuzz as dep
 
 
-HOST_ARCH="i486 arm"
+HOST_ARCH="i486 arm x86_64"
 
 current_version()
 {

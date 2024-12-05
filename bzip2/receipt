@@ -15,7 +15,7 @@ WGET_URL="https://sourceware.org/pub/$PACKAGE/$TARBALL"
 DEPENDS="bzlib"
 BUILD_DEPENDS=""
 
-HOST_ARCH="i486 arm"
+HOST_ARCH="i486 arm x86_64"
 
 current_version()
 {

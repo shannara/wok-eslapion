@@ -16,7 +16,7 @@ BUILD_DEPENDS="autoconf automake flex gtk+-dev libtool sdft"
 
 GENERIC_PIXMAPS="no"; GENERIC_MENUS="no"
 
-HOST_ARCH="i486 arm"
+HOST_ARCH="i486 arm x86_64"
 
 current_version()
 {

@@ -12,6 +12,8 @@ WGET_URL="https://memtest.org/download/v$VERSION/mt86plus_${VERSION}.binaries.zi
 
 BUILD_DEPENDS="xz lz4 lzsa"
 
+HOST_ARCH="i486 x86_64"
+
 # What is the latest version available today?
 current_version()
 {

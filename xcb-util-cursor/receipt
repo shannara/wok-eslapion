@@ -17,6 +17,8 @@ TARBALL_SHA1="26562eb6d4151307f7b6a53453d360ecfc0563ac"
 DEPENDS="libxcb xcb-util-image xcb-util-renderutil"
 BUILD_DEPENDS="libxcb-dev xcb-util-dev xcb-util-image-dev xcb-util-renderutil-dev"
 
+HOST_ARCH="i486 arm x86_64"
+
 # What is the latest version available today?
 current_version()
 {

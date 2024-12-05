@@ -9,7 +9,7 @@ LICENSE="GPL2"
 TARBALL="$PACKAGE-$VERSION.tar.gz"
 WEB_SITE="https://pkg-config.freedesktop.org/wiki/"
 WGET_URL="https://pkg-config.freedesktop.org/releases/$TARBALL"
-HOST_ARCH="i486 arm"
+HOST_ARCH="i486 arm x86_64"
 
 DEPENDS="glibc-base"
 BUILD_DEPENDS="automake gcc libtool"
@@ -17,6 +17,7 @@ BUILD_DEPENDS="automake gcc libtool"
 # Handle cross compilation.
 case "$ARCH" in
 	arm) BUILD_DEPENDS="" ;;
+	#x86_64) BUILD_DEPENDS="" ;;
 esac
 
 # What is the latest version available today?
@@ -39,6 +40,7 @@ compile_rules()
 				--host=arm-slitaz-linux-gnueabi \
 				--cache-file=arm-linux.cache ;;
 		*)
+			# use --with-internal-lib when bootstrap x86_64
 			./configure \
 				--program-prefix=$TOOLPREFIX \
 				--build=$HOST_SYSTEM \

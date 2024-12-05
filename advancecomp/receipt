@@ -10,6 +10,7 @@ WEB_SITE="http://www.advancemame.it/comp-readme"
 TARBALL="$PACKAGE-$VERSION.tar.gz"
 WGET_URL="https://github.com/amadvance/advancecomp/archive/v$VERSION.tar.gz"
 TAGS="compression archive"
+HOST_ARCH="i486 x86_64"
 
 DEPENDS="gcc-lib-base zlib"
 BUILD_DEPENDS="automake zlib-dev"

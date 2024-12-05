@@ -15,7 +15,7 @@ WGET_URL="$XORG_MIRROR/lib/$TARBALL"
 DEPENDS="xorg-libXmu"
 BUILD_DEPENDS="util-linux-uuid-dev xorg-libXmu-dev"
 
-HOST_ARCH="i486 arm"
+HOST_ARCH="i486 arm x86_64"
 
 current_version()
 {

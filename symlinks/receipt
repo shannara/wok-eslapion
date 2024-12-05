@@ -13,6 +13,8 @@ WGET_URL="$WEB_SITE/archive/v$VERSION.tar.gz"
 DEPENDS="glibc-base"
 BUILD_DEPENDS="wget cacerts"
 
+HOST_ARCH="i486 x86_64"
+
 current_version()
 {
 	wget -O - ${WGET_URL%/arch*}/tags 2>/dev/null | \

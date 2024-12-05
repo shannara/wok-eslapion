@@ -14,6 +14,8 @@ WGET_URL="https://www.cmake.org/files/v${VERSION%.*}/$TARBALL"
 DEPENDS="libidn openssl"
 BUILD_DEPENDS="ncurses-dev openssl-dev"
 
+HOST_ARCH="i486 x86_64"
+
 # What is the latest version available today?
 current_version()
 {

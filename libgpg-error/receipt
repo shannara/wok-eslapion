@@ -14,7 +14,7 @@ WGET_URL="https://www.gnupg.org/ftp/gcrypt/$PACKAGE/$TARBALL"
 SUGGESTED="libgpg-error-lang"
 DEPENDS=""
 
-HOST_ARCH="i486 arm"
+HOST_ARCH="i486 arm x86_64"
 
 current_version()
 {

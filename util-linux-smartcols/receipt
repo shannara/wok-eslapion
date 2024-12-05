@@ -8,6 +8,8 @@ MAINTAINER="al.bobylev@gmail.com"
 LICENSE="GPL2"
 WEB_SITE="https://en.wikipedia.org/wiki/Util-linux"
 
+HOST_ARCH="i486 x86_64"
+
 DEPENDS="gcc-lib-base glibc-base"
 WANTED="util-linux"
 

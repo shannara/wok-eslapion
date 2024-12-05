@@ -12,7 +12,7 @@ WEB_SITE="https://gstreamer.freedesktop.org/"
 DEPENDS="glib-dev gstreamer-1.0 libgio-dev libxml2-dev pkg-config"
 WANTED="gstreamer-1.0"
 
-HOST_ARCH="i486 arm"
+HOST_ARCH="i486 arm x86_64"
 
 # Rules to gen a SliTaz package suitable for Tazpkg.
 genpkg_rules()

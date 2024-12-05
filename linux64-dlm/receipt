@@ -1,7 +1,7 @@
 # SliTaz package receipt.
 
 PACKAGE="linux64-dlm"
-VERSION="5.10.217"
+VERSION="5.10.221"
 CATEGORY="base-system"
 SHORT_DESC="The Linux kernel dlmfs module."
 MAINTAINER="devel@slitaz.org"
@@ -16,6 +16,7 @@ CONFIG_FILES="/etc/filesystems"
 MOD_PATH="lib/modules/$VERSION-slitaz64/kernel"
 MODULES="fs/dlm/dlm.ko.xz"
 
+HOST_ARCH="i486 x86_64"
 # Rules to gen a SliTaz package suitable for Tazpkg.
 genpkg_rules()
 {

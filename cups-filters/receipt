@@ -14,8 +14,11 @@ EXTRA_SOURCE_FILES="$PACKAGE-7371.u"
 WGET_URL2="https://mirror.slitaz.org/sources/packages-cooking/c/cups-filters-7371.u"
 
 DEPENDS="lcms poppler qpdf ghostscript gutenprint glib libexif"
-BUILD_DEPENDS="ijs-dev libpng-dev lcms-dev poppler-dev qpdf-dev dbus-dev libexif-dev \
-cups-dev gmp-dev zlib-dev jpeg-dev tiff-dev freetype-dev fontconfig-dev liblouis-dev"
+BUILD_DEPENDS="ijs-dev libpng-dev lcms-dev poppler-dev qpdf-dev \
+dbus-dev libexif-dev cups-dev gmp-dev zlib-dev jpeg-dev tiff-dev \
+freetype-dev fontconfig-dev liblouis-dev ghostscript-dev poppler-apps"
+
+HOST_ARCH="i486 x86_64"
 
 # What is the latest version available today?
 current_version()

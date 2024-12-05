@@ -11,7 +11,7 @@ WEB_SITE="https://github.com/ArtifexSoftware/jbig2dec"
 DEPENDS="jbig2dec"
 WANTED="jbig2dec"
 
-HOST_ARCH="i486 arm"
+HOST_ARCH="i486 arm x86_64"
 
 # Rules to gen a SliTaz package suitable for Tazpkg.
 genpkg_rules()

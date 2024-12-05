@@ -18,6 +18,8 @@ BUILD_DEPENDS="alsa-lib-dev autoconf automake bluez-dev glib-dev
 
 CONFIG_FILES="/usr/share/alsa/conf.d/20-bluealsa.conf"
 
+HOST_ARCH="i486 x86_64"
+
 current_version()
 {
 	wget -O - ${WGET_URL%/arch*}/tags 2>/dev/null | \

@@ -15,6 +15,8 @@ DEPENDS="libxcb xorg-xkeyboard-config"
 BUILD_DEPENDS="bison libxcb-dev xorg-util-macros \
 xorg-xkeyboard-config-dev meson"
 
+HOST_ARCH="i486 x86_64"
+
 # What is the latest version available today?
 current_version()
 {

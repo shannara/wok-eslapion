@@ -10,6 +10,7 @@ TARBALL="$PACKAGE-$VERSION.tar.gz"
 WEB_SITE="http://www.gnu.org/software/texinfo/"
 WGET_URL="$GNU_MIRROR/$PACKAGE/$TARBALL"
 TAGS="documentation"
+HOST_ARCH="i486 x86_64"
 
 DEPENDS="ncurses perl"
 BUILD_DEPENDS="ncurses-dev perl-dev"

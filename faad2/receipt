@@ -11,6 +11,8 @@ WEB_SITE="https://github.com/knik0/faad2"
 WGET_URL="$SF_MIRROR/faac/$TARBALL"
 TAGS="decoder mp4 mpeg"
 
+HOST_ARCH="i486 x86_64"
+
 # What is the latest version available today?
 current_version()
 {

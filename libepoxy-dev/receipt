@@ -11,6 +11,8 @@ WEB_SITE="https://github.com/anholt/libepoxy/"
 
 DEPENDS="libepoxy mesa-dev libegl-mesa"
 
+HOST_ARCH="i486 x86_64"
+
 # Rules to gen a SliTaz package suitable for Tazpkg.
 genpkg_rules()
 {

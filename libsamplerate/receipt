@@ -13,7 +13,7 @@ WGET_URL="https://github.com/libsndfile/libsamplerate/releases/download/$VERSION
 
 DEPENDS=""
 
-HOST_ARCH="i486 arm"
+HOST_ARCH="i486 arm x86_64"
 
 # What is the latest version available today?
 current_version()

@@ -8,7 +8,7 @@ WEB_SITE="https://sourceforge.net/projects/giflib/"
 MAINTAINER="rcx@zoominternet.net"
 LICENSE="MIT"
 WANTED="giflib"
-HOST_ARCH="i486 arm"
+HOST_ARCH="i486 arm x86_64"
 
 DEPENDS="giflib"
 

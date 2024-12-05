@@ -16,19 +16,21 @@ EXTRA_SOURCE_FILES="$WAFTOOL"
 
 DEPENDS="alsa-lib bzlib ffmpeg glib glibc-base gmp lame lcms libdrm \
 	libegl-mesa libjpeg liblzma libpng libsdl libtasn1 libtinfo \
-	libv4l libxcb libxml2 lua mesa nettle pcre udev xorg-libX11 \
+	libv4l libxcb libxml2 lua nettle pcre udev xorg-libX11 \
 	xorg-libXau xorg-libXdamage xorg-libXdmcp xorg-libXext \
 	xorg-libXxf86vm xorg-libXfixes xorg-libXinerama \
 	xorg-libXrandr xorg-libXrender xorg-libXv zlib"
 BUILD_DEPENDS="alsa-lib-dev bzlib cacerts ffmpeg-compat-dev ffmpeg-dev \
 	file glib-dev glibc-dev gmp-dev jpeg-dev lame-dev lcms2-dev \
-	libdrm-dev libegl-mesa liblzma-dev libpng-dev \
+	libdrm-dev libegl-mesa libgbm-mesa liblzma-dev libpng-dev \
 	libsdl-dev libtasn1-dev libtinfo libv4l-dev libxcb-dev \
 	libxml2-dev mesa-dev nettle-dev openssl pcre-dev pkg-config \
 	udev-dev xorg-libX11-dev xorg-libXau-dev xorg-libXdamage-dev \
 	xorg-libXdmcp-dev xorg-libXext-dev xorg-libXfixes-dev \
 	xorg-libXinerama-dev xorg-libXrandr-dev xorg-libXrender-dev \
 	xorg-libXv-dev xorg-libXxf86vm-dev yasm zlib-dev"
+
+HOST_ARCH="i486 x86_64"
 
 current_version()
 {

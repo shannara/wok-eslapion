@@ -13,6 +13,8 @@ WGET_URL="${WEB_SITE}$TARBALL"
 DEPENDS="glibc-base gcc-lib-base zlib lzlib depmod"
 BUILD_DEPENDS="wget zlib-dev lzlib-dev lzlib"
 
+HOST_ARCH="i486 x86_64"
+
 # What is the latest version available today?
 current_version()
 {

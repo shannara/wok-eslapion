@@ -10,7 +10,7 @@ WEB_SITE="http://www.slitaz.org/"
 TARBALL="$PACKAGE-$VERSION.tar.gz"
 WGET_URL="http://hg.slitaz.org/tazpkg/archive/$VERSION.tar.gz"
 TAGS="slitaz package-manager"
-HOST_ARCH="i486 arm"
+HOST_ARCH="i486 arm x86_64"
 
 DEPENDS="busybox gettext-base"
 SUGGESTED="tazpanel"
@@ -53,7 +53,12 @@ compile_rules()
 
 	# Patch for upgrade tazpkg first
 	patch -p1 < $stuff/upgrade-tazpkg-first.patch
-	rm modules/upgrade.orig
+
+	# Patch for x86_64 support
+	patch -p1 < $stuff/tazpkg-x86_64.patch
+
+	# Ensure we don't add Âorig / .rej
+	rm -rf modules/*.orig modules/*.rej
 
 	sed -i 's|\. receipt|. ./receipt|' */*
 	make && make DESTDIR=$DESTDIR VERSION=$VERSION install

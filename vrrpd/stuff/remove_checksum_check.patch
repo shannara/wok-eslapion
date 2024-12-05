@@ -1,0 +1,14 @@
+--- a/vrrpd.c
++++ b/vrrpd.c
+@@ -549,11 +549,6 @@
+ 			, ntohs(ip->tot_len)-ihl, sizeof(vrrp_pkt) );
+ 		return 1;
+ 	}
+-	/* WORK: MUST verify the VRRP checksum */
+-	if( in_csum( (u_short*)hd, vrrp_hd_len(vsrv), 0) ){
+-		vrrpd_log(LOG_WARNING,"Invalid vrrp checksum" );
+-		return 1;
+-	}
+ 	/* MUST perform authentication specified by Auth Type */
+ 	/* MUST verify that the VRID is valid on the receiving interface */
+ 	if( vsrv->vrid != hd->vrid ){

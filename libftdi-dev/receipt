@@ -11,6 +11,8 @@ WEB_SITE="https://www.intra2net.com/en/developer/libftdi/"
 DEPENDS="libftdi pkg-config"
 WANTED="libftdi"
 
+HOST_ARCH="i486 x86_64"
+
 # Rules to gen a SliTaz package suitable for Tazpkg.
 genpkg_rules()
 {

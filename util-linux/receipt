@@ -14,7 +14,8 @@ WGET_URL="https://mirrors.edge.kernel.org/pub/linux/utils/$PACKAGE/v$VERSION/$TA
 # To avoid loop between util-linux / udev, build first time util-linux without udev
 # and after build udev, rebuild util-linux with udev dep
 
-BUILD_DEPENDS="gcc libcap-ng-dev ncursesw-dev readline-dev python-dev udev-dev"
+BUILD_DEPENDS="gcc libcap-ng-dev ncursesw-dev readline-dev python-dev udev-dev" 
+# first build without udev
 SPLIT="util-linux-blkid
 	util-linux-blkid-dev
 	util-linux-blockdev
@@ -40,7 +41,7 @@ SPLIT="util-linux-blkid
 	util-linux-uuid-dev
 	util-linux-whereis"
 
-HOST_ARCH="i486 arm"
+HOST_ARCH="i486 arm x86_64"
 
 # What is the latest version available today?
 current_version()

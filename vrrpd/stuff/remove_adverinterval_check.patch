@@ -1,0 +1,17 @@
+--- a/vrrpd.c
++++ b/vrrpd.c
+@@ -598,14 +598,6 @@
+ 	** valid */
+ 	/* WORK: currently we don't */
+ 
+-	/* MUST verify that the Adver Interval in the packet is the same as
+-	** the locally configured for this virtual router */
+-	if( vsrv->adver_int/VRRP_TIMER_HZ != hd->adver_int ){
+-		vrrpd_log(LOG_WARNING,"VRRPD advertissement: same id %d but interval mismatch mine=%d rcved=%d"
+-			, vsrv->vrid, vsrv->adver_int/VRRP_TIMER_HZ, hd->adver_int );
+-//		return 1;
+-	}
+-
+ 	/* Scott added 9-4-02 */
+ 	master_ipaddr = ip->saddr;
+ 	return 0;

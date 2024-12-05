@@ -12,9 +12,11 @@ WEB_SITE="https://www.cups.org/"
 DEPENDS="libgnutls zlib"
 WANTED="cups"
 
+HOST_ARCH="i486 x86_64"
+
 # Rules to gen a SliTaz package suitable for Tazpkg.
 genpkg_rules()
 {
 	mkdir -p $fs/usr/lib
-	cp -a $install/usr/lib/libcups.so*	$fs/usr/lib
+	cp -a $install/usr/lib*/libcups.so*	$fs/usr/lib
 }

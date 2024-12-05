@@ -1,0 +1,11 @@
+--- a/tazinst
++++ b/tazinst
+@@ -1806,7 +1806,7 @@
+ 	log "$(_ 'Installing Syslinux')"
+ 	# needed tools
+ 	local dir disk="$(uuid2disk $ROOT_UUID)"
+-	for dir in /home/boot/extlinux /home/boot/syslinux /boot/syslinux /boot/isolinux; do
++	for dir in /home/boot/extlinux /home/boot/syslinux /boot/syslinux /boot/isolinux $SOURCE_ROOT/boot/isolinux; do
+ 		[ -d "$dir" ] && cp $dir/*.c32 $dir/*.sys "$TARGET_ROOT/boot/syslinux/"
+ 	done
+ 	cp /usr/share/boot/chain.c32 $TARGET_ROOT/boot/syslinux/chain.c32 2>> "$LOG"

@@ -8,6 +8,8 @@ MAINTAINER="pankso@slitaz.org"
 LICENSE="GPL2"
 WEB_SITE="http://www.slitaz.org/"
 
+HOST_ARCH="i486 x86_64"
+
 DEPENDS="binutils linux-api-headers glibc-dev gcc make elfkickers"
 
 # The goal here is to build and install SliTaz toolchain. We build the toolchain

@@ -13,6 +13,8 @@ WGET_URL="https://gitlab.freedesktop.org/vdpau/libvdpau/-/archive/$VERSION/$TARB
 BUILD_DEPENDS="xorg-libX11-dev xorg-libXext-dev \
 xorg-dev-proto meson"
 
+HOST_ARCH="i486 x86_64"
+
 # Rules to configure and make the package.
 compile_rules()
 {

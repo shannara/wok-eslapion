@@ -1,0 +1,24 @@
+# SliTaz package receipt.
+
+PACKAGE="libQt5Xcb"
+VERSION="5.14.2"
+CATEGORY="development"
+SHORT_DESC="Qt5 Xcb library."
+MAINTAINER="maintainer@slitaz.org"
+LICENSE="GPL3 LGPL3"
+WEB_SITE="https://www.qt.io/"
+
+DEPENDS="libQt5Gui libQt5DBus libxkbcommon"
+WANTED="qt5"
+
+HOST_ARCH="i486 x86_64"
+
+# Rules to gen a SliTaz package suitable for Tazpkg.
+genpkg_rules()
+{
+	mkdir -p $fs/usr/lib/qt5/plugins/platforms
+
+	cp -a $install/usr/lib/libQt5XcbQpa.so*		$fs/usr/lib
+	cp -a $install/usr/lib/qt5/plugins/platforms/libqxcb.so	\
+		$fs/usr/lib/qt5/plugins/platforms
+}

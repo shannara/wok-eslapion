@@ -14,7 +14,7 @@ WGET_URL="https://bitbucket.org/multicoreware/${PACKAGE}_git/downloads/$TARBALL"
 DEPENDS="glibc-base"
 BUILD_DEPENDS="cmake nasm"
 
-#HOST_ARCH="i486 arm"
+HOST_ARCH="i486 x86_64"
 
 # What is the latest version available today?
 current_version()

@@ -15,6 +15,8 @@ WGET_URL="https://github.com/alexandervdm/$PACKAGE/releases/download/$VERSION/$T
 DEPENDS="gtk+ gtksourceview gtkspell poppler"
 BUILD_DEPENDS="glib gtk+-dev gtksourceview-dev gtkspell-dev intltool poppler-dev"
 
+HOST_ARCH="i486 x86_64"
+
 current_version()
 {
 	wget -O - ${WGET_URL%/down*} 2>/dev/null | \

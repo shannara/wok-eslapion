@@ -11,7 +11,7 @@ WEB_SITE="http://libpng.org/pub/png/libpng.html"
 WANTED="libpng+apng"
 DEPENDS="libpng+apng pkg-config"
 
-HOST_ARCH="i486 arm"
+HOST_ARCH="i486 arm x86_64"
 
 # Rules to gen a SliTaz package suitable for Tazpkg.
 genpkg_rules()

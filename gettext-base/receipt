@@ -11,7 +11,7 @@ WEB_SITE="https://www.gnu.org/software/gettext/"
 DEPENDS="glibc-base"
 WANTED="gettext"
 
-HOST_ARCH="i486 arm"
+HOST_ARCH="i486 arm x86_64"
 
 # Just to be sure when cross compiling, gettext is part of base system.
 testsuite()

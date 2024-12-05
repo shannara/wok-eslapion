@@ -12,6 +12,8 @@ WANTED="php"
 
 CONFIG_FILES="/etc/php.ini"
 
+HOST_ARCH="i486 x86_64"
+
 # Rules to gen a SliTaz package suitable for Tazpkg.
 genpkg_rules()
 {

@@ -12,6 +12,8 @@ WANTED="gvfs"
 DEPENDS="gvfs acl attr bzlib glib glibc-base libarchive libffi libgio liblzma \
 libxml2 pcre zlib"
 
+HOST_ARCH="i486 x86_64"
+
 # Rules to gen a SliTaz package suitable for Tazpkg.
 genpkg_rules()
 {

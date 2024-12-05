@@ -11,6 +11,8 @@ WEB_SITE="https://www.lxde.org/"
 DEPENDS="gtk+ libfm"
 WANTED="libfm"
 
+HOST_ARCH="i486 x86_64"
+
 # Rules to gen a SliTaz package suitable for Tazpkg.
 genpkg_rules()
 {

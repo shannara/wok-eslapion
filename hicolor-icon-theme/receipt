@@ -11,7 +11,7 @@ WEB_SITE="https://www.freedesktop.org/wiki/Software/icon-theme/"
 TARBALL="$PACKAGE-$VERSION.tar.xz"
 WGET_URL="https://icon-theme.freedesktop.org/releases/$TARBALL"
 
-HOST_ARCH="i486 arm"
+HOST_ARCH="i486 arm x86_64"
 
 current_version()
 {

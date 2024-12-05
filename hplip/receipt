@@ -23,6 +23,8 @@ BUILD_DEPENDS="cups-dev dbus-dev dbus-python dbus-python-dev gawk
 # Take long long time for recompress, need check why
 COOKOPTS="!gz !menus"
 
+HOST_ARCH="i486 x86_64"
+
 BUGS="Unable to delete hplip.desktop from $fs.  Using hack in post_install."
 
 # What is the latest version available today?

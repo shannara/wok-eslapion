@@ -1,0 +1,93 @@
+--- a/cook
++++ b/cook
+@@ -562,7 +562,9 @@
+ 
+ 	# Handle cross-tools.
+ 	case "$ARCH" in
+-		arm*|x86_64)
++		x86_64)
++			arch="-$ARCH" ;;
++		arm*)
+ 			# CROSS_COMPILE is used by at least Busybox and the kernel to set
+ 			# the cross-tools prefix. Sysroot is the root of our target arch
+ 			sysroot="$CROSS_TREE/sysroot"
+@@ -978,7 +978,9 @@
+ 
+ install_package() {
+ 	case "$ARCH" in
+-		arm*|x86_64)
++		x86_64)
++			arch="-$ARCH" ;;
++		arm*)
+ 			arch="-$ARCH"
+ 			root="$CROSS_TREE/sysroot" ;;
+ 	esac
+@@ -1171,7 +1171,7 @@
+ 	action 'Getting standard devel files...'
+ 	mkdir -p $fs/usr/lib
+- 	cp -a $install/usr/lib/pkgconfig $fs/usr/lib
+-	cp -a $install/usr/lib/*a $fs/usr/lib
++	cp -a $install/usr/lib*/pkgconfig $fs/usr/lib
++	cp -a $install/usr/lib*/*a $fs/usr/lib
+ 	cp -a $install/usr/include $fs/usr
+ 	status
+ }
+@@ -1206,6 +1206,9 @@
+ 			copy $j $fs$(dirname ${j#.})
+ 		done
+ 	done
++	# Ensure always use lib instead lib64
++        [ -d $fs/lib64 ] && mv $fs/lib64 $fs/lib
++	[ -d $fs/usr/lib64 ] && mv $fs/usr/lib64 $fs/usr/lib
+ 	cd - >/dev/null
+ 	status
+ }
+@@ -1224,6 +1227,9 @@
+ 			copy $j $fs$(dirname ${j#.})
+ 		done
+ 	done
++        # Ensure always use lib instead lib64                                     
++        [ -d $fs/lib64 ] && mv $fs/lib64 $fs/lib                                  
++        [ -d $fs/usr/lib64 ] && mv $fs/usr/lib64 $fs/usr/lib
+ 	cd - >/dev/null
+ 	status
+ }
+@@ -1304,7 +1304,7 @@
+ 		# Use setup pkgs from cross.conf or cook.conf. When cross compiling
+ 		# ARCH-setup or 'cross check' should be used before: cook setup
+ 		case "$ARCH" in
+-			arm*|x86_64)
++			arm*)
+ 				if [ ! -x '/usr/bin/cross' ]; then
+ 					_ 'ERROR: %s is not installed' 'cross'
+ 					exit 1
+--- a/modules/pkgdb
++++ b/modules/pkgdb
+@@ -116,7 +116,12 @@
+ 		# and will substitute them all
+ 		SIZES=$(echo $PACKED_SIZE $UNPACKED_SIZE | sed 's|\.0||g')
+ 		DEPENDS=$(echo $DEPENDS) # remove newlines from some receipts
+-		MD5="$(fgrep " $PACKAGE-$VERSION$EXTRAVERSION.tazpkg" $PKGS/packages.md5 | awk '{print $1}')"
++		case $SLITAZ_ARCH in
++			i?86)
++				MD5="$(fgrep " $PACKAGE-$VERSION$EXTRAVERSION.tazpkg" $PKGS/packages.md5 | awk '{print $1}')" ;;
++			x86_64)
++				MD5="$(fgrep " $PACKAGE-$VERSION$EXTRAVERSION-$ARCH.tazpkg" $PKGS/packages.md5 | awk '{print $1}')" ;;
++		esac
+ 		cat >> $PKGS/packages.info <<EOT
+ $PACKAGE	$VERSION$EXTRAVERSION	$CATEGORY	$SHORT_DESC	$WEB_SITE	$TAGS	$SIZES	$DEPENDS	$MD5
+ EOT
+@@ -138,7 +143,12 @@
+ 			$PKGS/files.list
+ 
+ 		# list of unnecessary packages
+-		sed -i "/ $PACKAGE-$VERSION$EXTRAVERSION.tazpkg/d" $PKGS/packages.toremove
++		case $SLITAZ_ARCH in
++			i?86)
++				sed -i "/ $PACKAGE-$VERSION$EXTRAVERSION.tazpkg/d" $PKGS/packages.toremove ;;
++			x86_64)
++				sed -i "/ $PACKAGE-$VERSION$EXTRAVERSION-$ARCH.tazpkg/d" $PKGS/packages.toremove ;;
++		esac
+ 	else
+ 		# if receipt variable HOST_ARCH absent/empty or contains ARCH
+ 		if [ -z "$HOST_ARCH" -o "${HOST_ARCH/$ARCH/}" != "$HOST_ARCH" ]; then

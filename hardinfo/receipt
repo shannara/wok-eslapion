@@ -13,6 +13,8 @@ WGET_URL="https://github.com/lpereira/hardinfo/archive/refs/tags/release-0.5.1.t
 DEPENDS="gtk+ pciutils xorg-libXdamage"
 BUILD_DEPENDS="gtk+ gtk+-dev"
 
+HOST_ARCH="i486 x86_64"
+
 # What is the latest version available today?
 current_version()
 {

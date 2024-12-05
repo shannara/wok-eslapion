@@ -8,7 +8,7 @@ MAINTAINER="pankso@slitaz.org"
 LICENSE="LGPL2"
 WANTED="libsoup"
 WEB_SITE="http://live.gnome.org/LibSoup/"
-HOST_ARCH="i486 arm"
+HOST_ARCH="i486 arm x86_64"
 
 DEPENDS="libsoup libsoup-gnome libxml2-dev \
 gnutls-dev glib-dev libpsl-dev pkg-config"

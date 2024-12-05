@@ -15,7 +15,7 @@ DEPENDS="expat slitaz-base-files util-linux-uuid xorg-libICE
 	xorg-libSM xorg-libX11 xorg-libXau xorg-libXdmcp"
 BUILD_DEPENDS="expat-dev util-linux-uuid-dev xorg-libX11-dev"
 
-HOST_ARCH="i486 arm"
+HOST_ARCH="i486 arm x86_64"
 
 current_version()
 {

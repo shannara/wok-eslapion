@@ -18,6 +18,7 @@ BUILD_DEPENDS="git xz sysfsutils-dev findutils diffutils \
 libtool kmod bc elfutils-dev openssl-dev"
 
 # Use cross toolchain instead uclibc
+HOST_ARCH="i486 x86_64"
 
 current_version()
 {
@@ -57,6 +58,8 @@ compile_rules()
 	sed -i 's/d_u.d_child/d_child/' fs/aufs/dcsub.c fs/aufs/hnotify.c
 	sed -i 's/ d_alias/ d_u.d_alias/' fs/aufs/hnotify.c fs/aufs/export.c
 
+        # Patch for linux >= 5.10.220 vfs_rename change structure
+        patch -p1 < $stuff/fix_vfs_rename-5.10.220.patch
 
 	# Use cross toolchain x86_64                           
 	export PATH=$PATH:/cross/x86_64/tools/bin

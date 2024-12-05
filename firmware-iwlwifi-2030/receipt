@@ -12,6 +12,8 @@ PROVIDE="iwlwifi-2030"
 
 DEPENDS="linux-wireless"
 
+HOST_ARCH="i486 x86_64"
+
 # Rules to gen a SliTaz package suitable for Tazpkg.
 genpkg_rules()
 {

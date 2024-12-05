@@ -1,0 +1,22 @@
+# SliTaz package receipt.
+
+PACKAGE="ffado-tools"
+VERSION="2.4.8"
+CATEGORY="multimedia"
+SHORT_DESC="FFADO debugging and firmware tools."
+MAINTAINER="maintainer@slitaz.org"
+LICENSE="GPL2"
+WEB_SITE="https://www.ffado.org/"
+
+WANTED="libffado"
+DEPENDS="python3 libffado libdbus-c++"
+
+HOST_ARCH="i486 x86_64"
+
+# Rules to gen a SliTaz package suitable for Tazpkg.
+genpkg_rules()
+{
+	mkdir -p $fs/usr/bin $fs/usr/lib
+	cp -a $install/usr/bin/ffado* $fs/usr/bin
+	cp -a $install/usr/lib/libffado $fs/usr/lib
+}

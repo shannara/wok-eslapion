@@ -13,6 +13,8 @@ gst-plugins-good gst-ffmpeg libQtDeclarative qtwebkit "
 
 SUGGESTED="gst-plugins-bad gst-plugins-ugly"
 
+HOST_ARCH="i486 x86_64"
+
 #Rules to gen a SliTaz package suitable for Tazpkg.
 genpkg_rules()
 {

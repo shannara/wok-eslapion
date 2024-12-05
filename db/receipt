@@ -10,7 +10,7 @@ TARBALL="$PACKAGE-$VERSION.NC.tar.gz"
 WEB_SITE="https://www.oracle.com/database/berkeley-db/db.html"
 WGET_URL="https://download.oracle.com/berkeley-db/$TARBALL"
 TAGS="database"
-HOST_ARCH="i486 arm"
+HOST_ARCH="i486 arm x86_64"
 
 DEPENDS="glibc-base libdb"
 BUILD_DEPENDS=""

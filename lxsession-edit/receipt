@@ -10,7 +10,7 @@ WEB_SITE="https://www.lxde.org/"
 TARBALL="$PACKAGE-$VERSION.tar.gz"
 WGET_URL="$SF_MIRROR/lxde/$TARBALL"
 TAGS="LXDE"
-HOST_ARCH="i486 arm"
+HOST_ARCH="i486 arm x86_64"
 GENERIC_MENUS="no"
 
 DEPENDS="gtk+ lxsession"

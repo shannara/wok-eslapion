@@ -9,14 +9,14 @@ LICENSE="GPL2"
 TARBALL="$PACKAGE-$VERSION.tar.bz2"
 WEB_SITE="https://www.gnome.org/"
 WGET_URL="$GNOME_MIRROR/$PACKAGE/${VERSION%.*}/$TARBALL"
-HOST_ARCH="i486 arm"
+HOST_ARCH="i486 arm x86_64"
 
 DEPENDS="gtk+ ncurses xorg-libXdamage"
 BUILD_DEPENDS="gtk+-dev ncurses-dev"
 
 # Handle cross compilation.
 case "$ARCH" in
-	i?86) 
+	i?86|x86_64) 
 		BUILD_DEPENDS="pygtk-dev python-dev gobject-introspection-dev
 		perl perl-xml-parser ncurses-dev"
 		ARCH_ARGS="--enable-introspection=yes" ;;

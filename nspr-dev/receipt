@@ -1,7 +1,7 @@
 # SliTaz package receipt.
 
 PACKAGE="nspr-dev"
-VERSION="4.33"
+VERSION="4.35"
 CATEGORY="development"
 SHORT_DESC="Nspr development files."
 MAINTAINER="slaxemulator@gmail.com"
@@ -10,6 +10,8 @@ WEB_SITE="https://www-archive.mozilla.org/projects/nspr/"
 
 DEPENDS="nspr pkg-config"
 WANTED="nspr"
+
+HOST_ARCH="i486 x86_64"
 
 # Rules to gen a SliTaz package suitable for Tazpkg.
 genpkg_rules()

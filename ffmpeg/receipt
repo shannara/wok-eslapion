@@ -22,7 +22,7 @@ BUILD_DEPENDS="bzip2-dev coreutils-file-format coreutils-file-special \
 	rtmpdump-dev x264-dev x265-dev xorg-libXau-dev xorg-libXdmcp-dev \
 	yasm zlib-dev"
 
-HOST_ARCH="i486 arm"
+HOST_ARCH="i486 arm x86_64"
 
 case "$SLITAZ_ARCH" in
 	arm*) DEPENDS="alsa-lib bzip2 gnutls harfbuzz lame libsdl2 libvorbis \
@@ -34,6 +34,8 @@ esac
 case "$ARCH" in
 	i?86) 
 		ARCH_ARGS="--arch=$ARCH --cpu=$ARCH" ;;
+	x86_64)
+		ARCH_ARGS="--arch=nocona --cpu=x86-64" ;;
 	arm*) 
 		BUILD_DEPENDS="bzip2-dev yasm zlib-dev" 
 		ARCH_ARGS="--enable-cross-compile --arch=armel --target-os=linux \

@@ -16,7 +16,7 @@ WGET_URL="https://gitlab.freedesktop.org/$PACKAGE/$PACKAGE/-/releases/$VERSION/d
 DEPENDS="expat gcc-lib-base libffi"
 BUILD_DEPENDS="expat-dev gcc libffi-dev meson"
 
-HOST_ARCH="i486 arm"
+HOST_ARCH="i486 arm x86_64"
 
 # Handle cross compilation
 case "$ARCH" in

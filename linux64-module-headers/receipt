@@ -1,16 +1,18 @@
 # SliTaz package receipt.
 
 PACKAGE="linux64-module-headers"
-VERSION="5.10.217"
+VERSION="5.10.221"
 CATEGORY="development"
 SHORT_DESC="Header files and scripts for building modules for linux kernel."
 MAINTAINER="devel@slitaz.org"
 LICENSE="GPL2"
 DEPENDS="slitaz-toolchain"
 WANTED="linux"
+PROVIDE="linux-module-headers:linux64"
 WEB_SITE="https://kernel.org/"
 KVERSION=$VERSION-slitaz64
 
+HOST_ARCH="i486 x86_64"
 # Rules to gen a SliTaz package suitable for Tazpkg.
 genpkg_rules()
 {

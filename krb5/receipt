@@ -14,6 +14,8 @@ WGET_URL="${WEB_SITE}dist/$PACKAGE/${VERSION%.*}/$TARBALL"
 DEPENDS="libkrb5"
 BUILD_DEPENDS="bison openssl-dev perl"
 
+HOST_ARCH="i486 x86_64"
+
 CONFIG_FILES="/etc/krb5"
 
 # What is the latest version available today?
@@ -35,9 +37,6 @@ compile_rules()
 #		util/ac_check_krb5.m4
 	# in 1.18 replaced by:
 	# --with-kerberos5=/usr
-
-	CFLAGS="-march=$ARCH -O2 -pipe -fomit-frame-pointer"
-	CXXFLAGS="$CFLAGS"
 
 	./configure			\
 		--with-kerberos5=/usr	\

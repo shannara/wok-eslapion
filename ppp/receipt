@@ -11,7 +11,7 @@ WEB_SITE="https://ppp.samba.org/"
 WGET_URL="https://github.com/paulusmack/ppp/archive/$TARBALL"
 CONFIG_FILES="/etc/ppp/options"
 SECRET_FILES="/etc/ppp/*secrets"
-HOST_ARCH="i486 arm"
+HOST_ARCH="i486 arm x86_64"
 
 DEPENDS="libpcap libssl"
 BUILD_DEPENDS="wget openssl-dev libpcap-dev"

@@ -1,0 +1,11 @@
+--- a/init
++++ b/init
+@@ -313,7 +313,7 @@
+ 			dev)	cp -a /$i /mnt;;
+ 			*) mv /$i /mnt; ln -s /mnt/$i / 2> /dev/null ||
+ 			  LD_LIBRARY_PATH=/mnt/lib:/mnt/usr/lib:/lib:/usr/lib \
+-			  /mnt/lib/ld-linux.so.2 /mnt/bin/ln -s /mnt/$i /;;
++			  /mnt/lib/ld-linux*.so.2 /mnt/bin/ln -s /mnt/$i /;;
+ 		esac
+ 	done || fail 3mSkipped
+ quit

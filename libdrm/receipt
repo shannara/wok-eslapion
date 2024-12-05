@@ -11,12 +11,19 @@ WEB_SITE="https://dri.freedesktop.org/"
 TARBALL="$PACKAGE-$VERSION.tar.xz"
 WGET_URL="$WEB_SITE/$PACKAGE/$TARBALL"
 
-DEPENDS="glibc-base linux-drm udev xorg-libpciaccess"
+DEPENDS="glibc-base udev xorg-libpciaccess"
 BUILD_DEPENDS="gc-dev libpthread-stubs-dev pkg-config \
 	udev-dev xorg-libpciaccess-dev meson"
 	#xorg-dev xorg-dev-proto
 
-HOST_ARCH="i486 arm"
+case $SLITAZ_ARCH in
+        i?86)
+                DEPENDS="$DEPENDS linux-drm" ;;
+        x86_64)                                          
+                DEPENDS="$DEPENDS linux64-drm" ;;
+esac
+
+HOST_ARCH="i486 arm x86_64"
 
 current_version()
 {

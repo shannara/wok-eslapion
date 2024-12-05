@@ -11,6 +11,8 @@ WANTED="gcr"
 
 DEPENDS="gcr"
 
+HOST_ARCH="i486 x86_64"
+
 #
 genpkg_rules()
 {

@@ -15,7 +15,7 @@ WGET_URL="https://www.cpan.org/modules/by-module/XML/$TARBALL"
 DEPENDS="expat perl"
 BUILD_DEPENDS="expat-dev perl"
 
-HOST_ARCH="i486 arm"
+HOST_ARCH="i486 arm x86_64"
 
 current_version()
 {

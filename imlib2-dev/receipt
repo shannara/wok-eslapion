@@ -11,7 +11,7 @@ WEB_SITE="https://sourceforge.net/projects/enlightenment/"
 DEPENDS="imlib2 pkg-config"
 WANTED="imlib2"
 
-HOST_ARCH="i486 arm"
+HOST_ARCH="i486 arm x86_64"
 
 # Rules to gen a SliTaz package suitable for Tazpkg.
 genpkg_rules()

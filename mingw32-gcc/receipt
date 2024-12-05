@@ -15,6 +15,7 @@ MINGW32_URL="$SF_MIRROR/mingw"
 WGET_URL="$MINGW32_URL/$TARBALL"
 MINGW32_ID="i586-pc-mingw32"
 TAGS="compiler C C++ ada"
+HOST_ARCH="i486 x86_64"
 
 DEPENDS="glibc-base mingw32-binutils mingw32-w32api-headers \
 mingw32-runtime-headers mingw32-w32api mingw32-runtime"

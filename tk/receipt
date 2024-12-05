@@ -16,7 +16,7 @@ DEPENDS="expat fontconfig freetype tcl xorg-libX11 xorg-libXau xorg-libXdmcp \
 	xorg-libXft xorg-libXrender xorg-libXss zlib"
 BUILD_DEPENDS="tcl-dev xorg-libX11-dev"
 
-HOST_ARCH="i486 arm"
+HOST_ARCH="i486 arm x86_64"
 
 # What is the latest version available today?
 current_version()

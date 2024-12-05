@@ -15,7 +15,7 @@ WGET_URL="http://hg.slitaz.org/tazweb/archive/$VERSION.tar.gz"
 DEPENDS="libwebkit libsoup"
 BUILD_DEPENDS="glib-dev gtk+-dev libsoup248-dev libwebkit-dev \
 libidn-dev libxslt-dev"
-HOST_ARCH="i486 arm"
+HOST_ARCH="i486 arm x86_64"
 
 current_version()
 {

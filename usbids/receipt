@@ -13,7 +13,7 @@ WGET_URL="http://www.linux-usb.org/usb.ids.gz"
 
 BUILD_DEPENDS="advancecomp"
 
-HOST_ARCH="i486 arm"
+HOST_ARCH="i486 arm x86_64"
 
 # What is the latest version available today?
 current_version()

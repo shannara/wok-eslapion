@@ -11,8 +11,10 @@ WEB_SITE="https://github.com/protocolbuffers/protobuf"
 TARBALL="$PACKAGE-$VERSION.tar.gz"
 WGET_URL="$WEB_SITE/archive/refs/tags/v$VERSION.tar.gz"
 
-DEPENDS="gcc83-lib-base libatomic"
-BUILD_DEPENDS="automake gcc83 libtool"
+DEPENDS="libatomic"
+BUILD_DEPENDS="automake gcc libtool"
+
+HOST_ARCH="i486 x86_64"
 
 # What is the latest version available today?
 current_version()
@@ -26,8 +28,6 @@ compile_rules()
 {
 	./autogen.sh &&
 	./configure		\
-		CC=gcc-83	\
-		CXX=g++-83	\
 		--prefix=/usr	\
 		$CONFIGURE_ARGS &&
 	make &&

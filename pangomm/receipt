@@ -14,6 +14,8 @@ DEPENDS="pixman cairomm glibmm libgiomm pango gcc-lib-base"
 BUILD_DEPENDS="cairo-dev cairomm-dev glibmm-dev pango-dev \
 libxml2-dev meson"
 
+HOST_ARCH="i486 x86_64"
+
 current_version()
 {
 	wget -O - $GNOME_MIRROR/$PACKAGE/$(wget -O - $GNOME_MIRROR/$PACKAGE 2>/dev/null | \

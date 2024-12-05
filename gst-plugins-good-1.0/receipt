@@ -17,6 +17,8 @@ DEPENDS="alsa-lib gstreamer-1.0 jpeg mpg123 pango"
 BUILD_DEPENDS="gst-plugins-base-1.0-dev gstreamer-1.0-dev \
 jpeg-dev mpg123-dev meson"
 
+HOST_ARCH="i486 x86_64"
+
 current_version()
 {
 	wget -O - https://gstreamer.freedesktop.org/src/${PACKAGE%-1.0}/ 2>/dev/null | \

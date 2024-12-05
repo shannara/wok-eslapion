@@ -12,6 +12,8 @@ WEB_SITE="https://libjpeg-turbo.virtualgl.org/"
 DEPENDS="libjpeg-turbo"
 WANTED="jpeg-turbo"
 
+HOST_ARCH="i486 x86_64"
+
 # Rules to gen a SliTaz package suitable for Tazpkg.
 genpkg_rules()
 {

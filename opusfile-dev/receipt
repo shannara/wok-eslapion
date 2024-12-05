@@ -11,6 +11,8 @@ WEB_SITE="https://opus-codec.org/"
 DEPENDS="openssl-dev opus-dev opusfile pkg-config"
 WANTED="opusfile"
 
+HOST_ARCH="i486 x86_64"
+
 # Rules to gen a SliTaz package suitable for Tazpkg.
 genpkg_rules()
 {

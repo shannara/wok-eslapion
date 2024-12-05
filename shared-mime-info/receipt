@@ -15,7 +15,7 @@ SUGGESTED="shared-mime-info-lang"
 DEPENDS="glib"
 BUILD_DEPENDS="intltool itstool meson"
 
-HOST_ARCH="i486 arm"
+HOST_ARCH="i486 arm x86_64"
 
 # Handle cross compilation. Host perl/intltool are used
 case "$ARCH" in

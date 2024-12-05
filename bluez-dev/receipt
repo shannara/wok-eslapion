@@ -11,6 +11,8 @@ WEB_SITE="https://www.bluez.org/"
 DEPENDS="dbus-dev glib-dev libusb-dev pkg-config"
 WANTED="bluez"
 
+HOST_ARCH="i486 x86_64"
+
 # Rules to gen a SliTaz package suitable for Tazpkg.
 genpkg_rules()
 {

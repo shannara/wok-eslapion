@@ -16,6 +16,8 @@ DEPENDS="apache python"
 BUILD_DEPENDS="acl acl-dev apache apache-dev apr-dev \
 apr-util-dev python-dev sed"
 
+HOST_ARCH="i486 x86_64"
+
 current_version()
 {
 	wget -O - ${WGET_URL%/arch*}/releases 2>/dev/null | \

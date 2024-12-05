@@ -10,6 +10,8 @@ TARBALL="$PACKAGE-$VERSION.tar.gz"
 WEB_SITE="http://www.slitaz.org/"
 WGET_URL="http://hg.slitaz.org/$PACKAGE/archive/$VERSION.tar.gz"
 
+HOST_ARCH="i486 x86_64"
+
 current_version()
 {
 	wget -O - http://hg.slitaz.org/$PACKAGE/ 2>/dev/null | \

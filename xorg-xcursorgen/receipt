@@ -15,7 +15,7 @@ WGET_URL="$XORG_MIRROR/app/$TARBALL"
 DEPENDS="libpng xorg-libX11 xorg-libXcursor"
 BUILD_DEPENDS="libpng-dev xorg-libX11-dev xorg-libXcursor-dev"
 
-HOST_ARCH="i486 arm"
+HOST_ARCH="i486 arm x86_64"
 
 current_version()
 {

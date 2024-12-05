@@ -13,7 +13,7 @@ WGET_URL="${WEB_SITE}v2.2/pci.ids.gz"
 
 BUILD_DEPENDS="advancecomp"
 
-HOST_ARCH="i486 arm"
+HOST_ARCH="i486 arm x86_64"
 
 current_version()
 {

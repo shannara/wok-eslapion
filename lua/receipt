@@ -14,7 +14,7 @@ WGET_URL="https://www.lua.org/ftp/$TARBALL"
 DEPENDS="libtic ncurses readline"
 BUILD_DEPENDS="libtic ncurses-dev readline-dev"
 
-HOST_ARCH="i486 arm"
+HOST_ARCH="i486 arm x86_64"
 
 # What is the latest version available today?
 current_version()
@@ -33,6 +33,9 @@ compile_rules()
 			make CC=${HOST_SYSTEM}-gcc posix ;;
 		i486)
 			sed -i s"/-O2/-Os -march=$ARCH/" src/Makefile
+			make linux MYLIBS=/lib/libtic.so ;;
+		x86_64)
+			sed -i s"/-O2/-Os -march=nocona -fPIC/" src/Makefile
 			make linux MYLIBS=/lib/libtic.so ;;
 	esac &&
 

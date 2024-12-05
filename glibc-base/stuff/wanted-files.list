@@ -3,6 +3,7 @@
 /lib/libnsl-2.28.so
 /lib/libanl-2.28.so
 /lib/libm-2.28.so
+/lib/libmvec-2.28.so
 /lib/libpthread-2.28.so
 /lib/libthread_db-1.0.so
 /lib/libnss_compat-2.28.so
@@ -60,6 +61,7 @@
 /lib/libpthread.so.0
 /lib/libthread_db.so.1
 /lib/libm.so.6
+/lib/libmvec.so.1
 /lib/ld-linux.so.2
 /lib/libresolv.so.2
 /lib/libnsl.so.1
@@ -71,6 +73,7 @@
 /usr/lib/libnss_compat.so
 /usr/lib/libdl.so
 /usr/lib/libm.so
+/usr/lib/libmvec.so
 /usr/lib/librt.so
 /usr/lib/libresolv.so
 /usr/lib/libutil.so

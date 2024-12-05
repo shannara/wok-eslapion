@@ -14,6 +14,8 @@ TAGS="windows"
 DEPENDS="fuse ntfs-3g util-linux-uuid"
 BUILD_DEPENDS="fuse"
 
+HOST_ARCH="i486 x86_64"
+
 current_version()
 {
 	wget -O - https://sourceforge.net/projects/linux-ntfs/files/NTFS%20Tools%20and%20Library/ 2>/dev/null | \

@@ -9,7 +9,7 @@ LICENSE="GPL2"
 TARBALL="$PACKAGE-$VERSION.tar.bz2"
 WEB_SITE="https://busybox.net/"
 WGET_URL="https://busybox.net/downloads/$TARBALL"
-HOST_ARCH="i486 arm"
+HOST_ARCH="i486 arm x86_64"
 
 DEPENDS="slitaz-base-files glibc-base ncurses-common"
 BUILD_DEPENDS="bzip2 pam pam-dev uclibc-cross-compiler-i486 \
@@ -17,11 +17,16 @@ musl-libc-dev dietlibc gettext-tools"
 
 CONFIG_FILES="/etc/dnsd.conf /etc/inetd.conf /etc/udhcpd.conf \
 /etc/resolv.conf /etc/httpd.conf"
-AUFS_NOT_RAMFS="uclibc-cross-compiler-i486 is not compatible with aufs+tmpfs 8("
+
+case $ARCH in
+	i?86)
+		AUFS_NOT_RAMFS="uclibc-cross-compiler-i486 is not compatible with aufs+tmpfs 8(" ;;
+esac
 
 # Handle cross compilation
 case "$ARCH" in
 	arm*) BUILD_DEPENDS="bzip2" ;;
+	x86_64) BUILD_DEPENDS="bzip2 gettext-tools" ;;
 esac
 
 # What is the latest version available today?
@@ -71,7 +76,14 @@ compile_rules()
 			make oldconfig | sed 's|ERROR|error|' &&
 			make && make install || return 1
 			chmod 4755 $src/_install/bin/busybox ;;
-		x86_64) echo "TODO" ;;
+		x86_64)
+                        echo "=== Build busybox ==="                            
+                        sed -i 's|uname -m|echo x86_64|' Makefile                 
+                        apply_bb_patchs &&                                      
+                        make oldconfig | sed 's|ERROR|error|' &&                
+                        make && make install || return 1                        
+			mv docs/busybox.1 docs/busybox.base.1
+                    	chmod 4755 $src/_install/bin/busybox ;;                                    
 		i?86)
 			echo "=== Build busybox ==="
 			sed -i 's|uname -m|echo i486|' Makefile

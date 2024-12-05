@@ -13,6 +13,7 @@ SHORT_DESC="Free peer-reviewed portable C++ source libraries."
 MAINTAINER="chadi.elahmad@gmail.com"
 LICENSE="MIT"
 WEB_SITE="https://www.boost.org/"
+HOST_ARCH="i486 x86_64"
 
 # We have to do it this way because of the underscores
 # to get a package with the slitaz version numbering

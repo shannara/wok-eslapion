@@ -14,7 +14,7 @@ WGET_URL="$SF_MIRROR/$PACKAGE/$TARBALL"
 DEPENDS="libtirpc"
 BUILD_DEPENDS="libtirpc-dev"
 
-HOST_ARCH="i486 arm"
+HOST_ARCH="i486 arm x86_64"
 
 # Handle cross compilation.
 case "$ARCH" in

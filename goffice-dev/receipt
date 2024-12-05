@@ -12,6 +12,8 @@ DEPENDS="cairo-dev glib-dev goffice gtk+3-dev libgio-dev libgsf-dev
 	librsvg-dev libxml2-dev libxslt-dev pango-dev"
 WANTED="goffice"
 
+HOST_ARCH="i486 x86_64"
+
 # Rules to gen a SliTaz package suitable for Tazpkg.
 genpkg_rules()
 {

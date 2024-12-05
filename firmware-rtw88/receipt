@@ -1,0 +1,23 @@
+# SliTaz package receipt.
+
+PACKAGE="firmware-rtw88"
+VERSION="20240220"
+CATEGORY="non-free"
+SHORT_DESC="Firmware files for rtw88 modules."
+MAINTAINER="mojo@slitaz.org"
+LICENSE="other"
+WEB_SITE="https://git.kernel.org/cgit/linux/kernel/git/firmware/linux-firmware.git"
+WANTED="firmware"
+
+DEPENDS="linux-wireless"
+
+HOST_ARCH="i486 x86_64"
+
+# Rules to gen a SliTaz package suitable for Tazpkg.
+genpkg_rules()
+{
+  mkdir -p $fs/lib/firmware/rtw88 $fs/usr/share/licenses
+  cp -a $install/lib/firmware/rtw88/* $fs/lib/firmware/rtw88
+  cp -a $install/usr/share/licenses/LICENCE.rtlwifi_firmware.txt $fs/usr/share/licenses
+}
+

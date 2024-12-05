@@ -15,7 +15,7 @@ WGET_URL="$XORG_MIRROR/lib/$TARBALL"
 DEPENDS="xorg-libXfixes xorg-libXrender"
 BUILD_DEPENDS="xorg-libXfixes-dev xorg-libXrender-dev"
 
-HOST_ARCH="i486 arm"
+HOST_ARCH="i486 arm x86_64"
 
 current_version()
 {

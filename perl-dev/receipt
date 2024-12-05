@@ -13,6 +13,7 @@ BUILD_DEPENDS="db gdbm zlib less"
 WEB_SITE="https://www.perl.org/"
 WGET_URL="http://ftp.funet.fi/pub/CPAN/src/$TARBALL"
 PROVIDE="perl"
+HOST_ARCH="i486 x86_64"
 
 current_version()
 {

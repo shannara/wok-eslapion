@@ -12,9 +12,9 @@ TARBALL="$PACKAGE-$VERSION.tar.gz"
 WGET_URL="https://github.com/rpm-software-management/$PACKAGE/archive/refs/tags/$PACKAGE-$VERSION-release.tar.gz"
 
 SUGGESTED="popt-lang"
-BUILD_DEPENDS="automake libtool"
+BUILD_DEPENDS="automake libtool gettext"
 
-HOST_ARCH="i486 arm"
+HOST_ARCH="i486 arm x86_64"
 
 current_version()
 {

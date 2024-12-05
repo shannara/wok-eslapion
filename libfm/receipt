@@ -20,10 +20,10 @@ BUILD_DEPENDS="dbus-dev dbus-glib-dev expat-dev gtk-doc gtk+-dev
 
 GENERIC_MENUS="no"
 
-HOST_ARCH="i486 arm"
+HOST_ARCH="i486 arm x86_64"
 
 case "$ARCH" in
-	i?86) BUILD_DEPENDS="$BUILD_DEPENDS intltool vala"
+	i?86|x86_64) BUILD_DEPENDS="$BUILD_DEPENDS intltool vala"
 esac
 
 current_version()

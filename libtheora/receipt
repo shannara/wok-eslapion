@@ -9,7 +9,7 @@ LICENSE="BSD"
 TARBALL="$PACKAGE-$VERSION.tar.bz2"
 WEB_SITE="https://www.theora.org/"
 WGET_URL="https://downloads.xiph.org/releases/theora/$TARBALL"
-HOST_ARCH="i486 arm"
+HOST_ARCH="i486 arm x86_64"
 
 DEPENDS="libogg libvorbis libpng"
 BUILD_DEPENDS="libogg-dev libvorbis-dev libpng-dev"

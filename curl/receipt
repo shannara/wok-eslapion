@@ -14,7 +14,7 @@ WGET_URL="https://curl.haxx.se/download/$TARBALL"
 DEPENDS="libcurl libgnutls libidn libssl zlib"
 BUILD_DEPENDS="gnutls-dev libidn-dev openssl-dev"
 
-HOST_ARCH="i486 arm"
+HOST_ARCH="i486 arm x86_64"
 
 # @maintainer:	Please update also libcurl
 

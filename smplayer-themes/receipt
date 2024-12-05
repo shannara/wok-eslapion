@@ -14,6 +14,8 @@ WGET_URL="$SF_MIRROR/${PACKAGE/-themes/}/$TARBALL"
 DEPENDS="smplayer"
 BUILD_DEPENDS="qmake Qt4-dev"
 
+HOST_ARCH="i486 x86_64"
+
 # What is the latest version available today?
 current_version()
 {

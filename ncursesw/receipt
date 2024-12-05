@@ -15,7 +15,7 @@ WGET_URL="$GNU_MIRROR/$SOURCE/$TARBALL"
 DEPENDS="ncurses-common"
 BUILD_DEPENDS=""
 
-HOST_ARCH="i486 arm"
+HOST_ARCH="i486 arm x86_64"
 
 case "$ARCH" in
 	arm) BUILD_DEPENDS="" ;;

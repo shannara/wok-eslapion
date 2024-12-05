@@ -8,10 +8,20 @@ MAINTAINER="pascal.bellard@slitaz.org"
 LICENSE="MIT"
 WEB_SITE="https://www.mesa3d.org/"
 
-DEPENDS="expat libdrm linux-agp llvm-lib \
-linux-drm libdrm-amdgpu libdrm-radeon \
-libdrm-nouveau libdrm-intel libglapi-mesa"
+DEPENDS="expat libdrm llvm-lib \
+libdrm-amdgpu libdrm-radeon \
+libdrm-nouveau libdrm-intel \
+libglapi-mesa"
 WANTED="mesa"
+
+case $SLITAZ_ARCH in
+        i?86)
+                DEPENDS="$DEPENDS linux-agp linux-drm" ;;
+        x86_64)
+                DEPENDS="$DEPENDS linux64-agp linux64-drm" ;;
+esac
+
+HOST_ARCH="i486 x86_64"
 
 # Rules to gen a SliTaz package suitable for Tazpkg.
 genpkg_rules()

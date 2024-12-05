@@ -14,6 +14,8 @@ WGET_URL="https://files.itstool.org/$PACKAGE/$TARBALL"
 DEPENDS="libxml2-python python"
 BUILD_DEPENDS="libxml2-python"
 
+HOST_ARCH="i486 x86_64"
+
 # What is the latest version available today?
 current_version()
 {

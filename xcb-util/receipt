@@ -14,7 +14,7 @@ WGET_URL="https://xcb.freedesktop.org/dist/$TARBALL"
 DEPENDS="libxcb"
 BUILD_DEPENDS="gperf libxcb-dev"
 
-HOST_ARCH="i486 arm"
+HOST_ARCH="i486 arm x86_64"
 
 # Handle cross compilation
 case "$ARCH" in

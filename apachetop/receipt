@@ -13,6 +13,8 @@ WGET_URL="$WEB_SITE/archive/refs/tags/$VERSION.tar.gz"
 DEPENDS="gamin pcre2 readline ncurses"
 BUILD_DEPENDS="gamin-dev pcre2-dev readline-dev ncurses-dev automake libtool"
 
+HOST_ARCH="i486 x86_64"
+
 # What is the latest version available today?
 current_version()
 {

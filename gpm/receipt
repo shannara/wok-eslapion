@@ -9,7 +9,7 @@ LICENSE="GPL2"
 TARBALL="$PACKAGE-$VERSION.tar.bz2"
 WEB_SITE="https://www.nico.schottelius.org/software/gpm/"
 WGET_URL="https://www.nico.schottelius.org/software/gpm/archives/$TARBALL"
-HOST_ARCH="i486 arm"
+HOST_ARCH="i486 arm x86_64"
 
 DEPENDS="ncurses"
 BUILD_DEPENDS="gawk bison ncurses-dev automake autoconf libtool texinfo"

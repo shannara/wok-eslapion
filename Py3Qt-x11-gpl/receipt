@@ -17,6 +17,8 @@ libQtDBus libQtClucene sip3 gcc-lib-base dbus"
 BUILD_DEPENDS="python3-dev sip3-dev Qt4-dev qmake \
 dbus-dev dbus-python-dev"
 
+HOST_ARCH="i486 x86_64"
+
 current_version()
 {
 	wget -O - https://riverbankcomputing.com/software/pyqt/download 2>/dev/null | \

@@ -10,6 +10,7 @@ SOURCE="Python"
 TARBALL="$SOURCE-$VERSION.tar.xz"
 WEB_SITE="https://www.python.org/"
 WGET_URL="https://www.python.org/ftp/python/$VERSION/$TARBALL"
+HOST_ARCH="i486 x86_64"
 
 RELATED="python3-dev python3-idle" # version must match
 DEPENDS="openssl bzlib readline sqlite zlib ncursesw gdbm libffi"
@@ -95,6 +96,10 @@ genpkg_rules()
         mkdir $fs/usr/bin && mkdir $fs/usr/lib
     cp -a $install/usr/bin/* $fs/usr/bin
     cp -a $install/usr/lib/* $fs/usr/lib
+
+    # Ensure we don't have pyc file
+    find $fs/usr/lib -name "*.pyc" -delete 
+
     # needed for mercurial to work now
 #    cp -a $install/usr/include/python${python_version}m/pyconfig.h \
 #        $fs/usr/include/python${python_version}m

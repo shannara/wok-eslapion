@@ -14,6 +14,8 @@ DEPENDS="atk-dev cairo-dev dbus-dev gdk-pixbuf-dev glib-dev gtk+3
 	xorg-libXcomposite-dev xorg-libXcursor-dev xorg-libXdamage-dev 
 	xorg-libXi-dev xorg-libXinerama-dev xorg-libXrandr-dev libepoxy-dev"
 
+HOST_ARCH="i486 x86_64"
+
 # Rules to gen a SliTaz package suitable for Tazpkg.
 genpkg_rules()
 {

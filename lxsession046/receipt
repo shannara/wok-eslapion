@@ -10,7 +10,7 @@ LICENSE="GPL2"
 WEB_SITE="https://www.lxde.org/"
 TARBALL="$ORIGIN-$VERSION.tar.gz"
 WGET_URL="$SF_MIRROR/lxde/$TARBALL"
-HOST_ARCH="i486 arm"
+HOST_ARCH="i486 arm x86_64"
 PROVIDE="lxsession"
 
 DEPENDS="gtk+ dbus"

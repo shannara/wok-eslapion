@@ -14,6 +14,8 @@ WGET_URL="$WEB_SITE/archive/json-c-$VERSION.tar.gz"
 DEPENDS=""
 BUILD_DEPENDS="automake bash libtool cmake"
 
+HOST_ARCH="i486 x86_64"
+
 current_version()
 {
 	wget -O - ${WGET_URL%/arch*}/tags 2>/dev/null | \
@@ -27,6 +29,7 @@ compile_rules()
 
 	cmake \
 	   -DCMAKE_INSTALL_PREFIX=/usr \
+	   -DCMAKE_INSTALL_LIBDIR=/usr/lib \
 	   -DBUILD_STATIC_LIBS=OFF \
 	   -DCMAKE_BUILD_TYPE=Release \
 	-Wno-dev .. &&

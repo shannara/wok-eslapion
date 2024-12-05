@@ -17,6 +17,8 @@ EXTRA_SOURCE_FILES="$EXTRA_TOOL"
 
 BUILD_DEPENDS="dosbox upx"
 
+HOST_ARCH="i486 x86_64"
+
 # What is the latest version available today?
 current_version()
 {

@@ -24,7 +24,7 @@ BUILD_DEPENDS="atk-dev automake dbus-dev dbus-glib-dev faenza-icon-theme
 	xorg-inputproto xorg-libX11-dev xorg-libXext-dev xorg-libXrender-dev 
 	xorg-xextproto"
 
-HOST_ARCH="i486 arm"
+HOST_ARCH="i486 arm x86_64"
 
 current_version()
 {
@@ -34,7 +34,7 @@ current_version()
 
 # Handle cross compilation.
 case "$ARCH" in
-	i?86)
+	i?86|x86_64)
 		# Remove cups-dev (avoid loop)
 		BUILD_DEPENDS="$BUILD_DEPENDS bash cups-dev gobject-introspection-dev \
 		perl pkg-config tiff-dev shared-mime-info-dev" ;;

@@ -10,7 +10,7 @@ CATEGORY="security"
 WEB_SITE="https://gnome.org/"
 TARBALL="$PACKAGE-$VERSION.tar.xz"
 WGET_URL="$GNOME_MIRROR/$PACKAGE/$SERIES/$TARBALL"
-HOST_ARCH="i486 arm"
+HOST_ARCH="i486 arm x86_64"
 
 DEPENDS="libgio libgpg-error"
 BUILD_DEPENDS="libgcrypt-dev gobject-introspection-dev vala"

@@ -11,6 +11,8 @@ WEB_SITE="https://ninja-build.org/"
 TARBALL="$PACKAGE-$VERSION.tar.gz"
 WGET_URL="https://github.com/ninja-build/$PACKAGE/archive/v$VERSION.tar.gz"
 
+HOST_ARCH="i486 x86_64"
+
 DEPENDS="gcc-lib-base"
 BUILD_DEPENDS="python3"
 

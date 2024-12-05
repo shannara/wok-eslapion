@@ -1,7 +1,7 @@
 # SliTaz package receipt.
 
 PACKAGE="linux64-without-modules-debug"
-VERSION="5.10.217"
+VERSION="5.10.221"
 CATEGORY="base-system"
 SHORT_DESC="The Linux kernel debug files."
 MAINTAINER="devel@slitaz.org"
@@ -10,6 +10,7 @@ WANTED="linux"
 WEB_SITE="https://www.kernel.org/"
 PROVIDE="linux-debug:linux64-without-modules"
 
+HOST_ARCH="i486 x86_64"
 # Rules to gen a SliTaz package suitable for Tazpkg.
 genpkg_rules()
 {

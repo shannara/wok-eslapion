@@ -13,6 +13,8 @@ DEPENDS="expat fontconfig freetype libpng libQt5Core xorg-libICE xorg-libSM
 	xorg-libXrandr xorg-libXrender"
 WANTED="qt5"
 
+HOST_ARCH="i486 x86_64"
+
 # Rules to gen a SliTaz package suitable for Tazpkg.
 genpkg_rules()
 {

@@ -14,6 +14,8 @@ WGET_URL="https://github.com/hyperrealm/$PACKAGE/archive/v$VERSION.tar.gz"
 DEPENDS=""
 BUILD_DEPENDS="automake texinfo"
 
+HOST_ARCH="i486 x86_64"
+
 current_version()
 {
 	wget -O - ${WGET_URL%/arch*}/releases 2>/dev/null | \
@@ -23,12 +25,13 @@ current_version()
 # Rules to configure and make the package.
 compile_rules()
 {
+	# --disable-cxx, libconfig++ need for libffado
+
 	autoreconf &&
 	./configure				\
 		--prefix=/usr			\
 		--infodir=/usr/share/info	\
 		--mandir=/usr/share/man		\
-		--disable-cxx			\
 		--disable-doc			\
 		$CONFIGURE_ARGS &&
 	make &&

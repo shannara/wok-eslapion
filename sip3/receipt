@@ -16,6 +16,8 @@ WGET_URL="https://www.riverbankcomputing.com/static/Downloads/sip/$VERSION/$TARB
 DEPENDS="gcc-lib-base python3"
 BUILD_DEPENDS="python3-dev"
 
+HOST_ARCH="i486 x86_64"
+
 # What is the latest version available today?
 current_version()
 {

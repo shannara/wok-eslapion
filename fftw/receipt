@@ -13,6 +13,8 @@ WGET_URL="$WEB_SITE/$TARBALL"
 
 BUILD_DEPENDS="gfortran"
 
+HOST_ARCH="i486 x86_64"
+
 # Rules to configure and make the package.
 
 # What is the latest version available today?

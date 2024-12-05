@@ -7,7 +7,7 @@ SHORT_DESC="Enlightened Sound Daemon"
 MAINTAINER="allan316@gmail.com"
 LICENSE="GPL2"
 WEB_SITE="https://web.archive.org/web/20160411164635/http://www.tux.org/~ricdude/EsounD.html"
-HOST_ARCH="i486 arm"
+HOST_ARCH="i486 x86_64 arm"
 
 WANTED="esound"
 DEPENDS="esound pkg-config"

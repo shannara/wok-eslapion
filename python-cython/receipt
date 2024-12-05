@@ -16,6 +16,8 @@ WGET_URL="https://github.com/$SOURCE/$SOURCE/archive/$VERSION.tar.gz"
 DEPENDS="python"
 BUILD_DEPENDS="python python-dev"
 
+HOST_ARCH="i486 x86_64"
+
 current_version()
 {
 	wget -O - ${WGET_URL%/arch*}/releases 2>/dev/null | \

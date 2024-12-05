@@ -11,7 +11,7 @@ WEB_SITE="https://libcheck.github.io/check/"
 DEPENDS="check pkg-config"
 WANTED="check"
 
-HOST_ARCH="i486 arm"
+HOST_ARCH="i486 arm x86_64"
 
 # Rules to gen a SliTaz package suitable for Tazpkg.
 genpkg_rules()

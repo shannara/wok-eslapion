@@ -14,6 +14,8 @@ WGET_URL="$GNU_MIRROR/libcdio/$TARBALL"
 DEPENDS="gcc-lib-base libcddb ncurses"
 BUILD_DEPENDS="gcc-lib-base libcddb libcddb-dev ncurses-dev"
 
+HOST_ARCH="i486 x86_64"
+
 # What is the latest version available today?
 current_version()
 {

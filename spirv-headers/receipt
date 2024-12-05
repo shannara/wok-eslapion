@@ -13,6 +13,8 @@ WGET_URL="https://github.com/KhronosGroup/SPIRV-Headers/archive/refs/tags/vulkan
 DEPENDS=""
 BUILD_DEPENDS="cmake"
 
+HOST_ARCH="i486 x86_64"
+
 # Rules to configure and make the package.
 compile_rules()
 {

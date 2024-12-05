@@ -10,7 +10,7 @@ TARBALL="$PACKAGE-$VERSION.tar.gz"
 WEB_SITE="http://openbox.org/"
 WGET_URL="http://openbox.org/dist/openbox/$TARBALL"
 TAGS="window-manager"
-HOST_ARCH="i486 arm"
+HOST_ARCH="i486 arm x86_64"
 
 SUGGESTED="obconf spacefm pcmanfm hsetroot wbar2 conky"
 DEPENDS="pango glib xorg-libX11 fontconfig freetype xorg-libXrandr \
@@ -20,13 +20,13 @@ libxml2-dev xcb-util-dev python-xdg"
 
 # Handle slitaz arch: /etc/slitaz/slitaz.conf
 case "$SLITAZ_ARCH" in 
-	i?86) DEPENDS="$DEPENDS startup-notification" ;;
+	i?86|x86_64) DEPENDS="$DEPENDS startup-notification" ;;
 	arm*) DEPENDS="$DEPENDS hsetroot tint2" ;;
 esac
 
 # Handle cross compilation
 case "$ARCH" in 
-	i?86) BUILD_DEPENDS="$BUILD_DEPENDS startup-notification-dev xorg-dev" ;;
+	i?86|x86_64) BUILD_DEPENDS="$BUILD_DEPENDS startup-notification-dev xorg-dev" ;;
 esac
 
 # What is the latest version available today?

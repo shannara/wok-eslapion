@@ -1,7 +1,7 @@
 # SliTaz package receipt.
 
 PACKAGE="linux64-media"
-VERSION="5.10.217"
+VERSION="5.10.221"
 CATEGORY="base-system"
 SHORT_DESC="The Linux kernel media modules."
 MAINTAINER="slaxemulator@gmail.com"
@@ -15,6 +15,7 @@ WEB_SITE="https://kernel.org/"
 MOD_PATH="lib/modules/$VERSION-slitaz64/kernel"
 MODULES="drivers/media drivers/mfd"
 
+HOST_ARCH="i486 x86_64"
 # Rules to gen a SliTaz package suitable for Tazpkg.
 genpkg_rules()
 {

@@ -8,6 +8,7 @@ MAINTAINER="pankso@slitaz.org"
 LICENSE="GPL2"
 WANTED="glibc"
 WEB_SITE="http://www.gnu.org/software/libc/"
+HOST_ARCH="i486 x86_64"
 
 DEPENDS="glibc-base"
 

@@ -11,8 +11,17 @@ SOURCE="mach64"
 TARBALL="$SOURCE-$VERSION.tar.gz"
 WGET_URL="http://trya.alwaysdata.net/linux/$TARBALL"
 
-DEPENDS="linux"
-BUILD_DEPENDS="linux-module-headers"
+BUILD_DEPENDS="xz"
+case $ARCH in
+	i?86)
+		DEPENDS="linux"
+		BUILD_DEPENDS="$BUILD_DEPENDS linux-module-headers" ;;
+	x86_64)
+		DEPENDS="linux64"
+		BUILD_DEPENDS="$BUILD_DEPENDS linux64-module-headers" ;;
+esac
+
+HOST_ARCH="i486 x86_64"
 
 # What is the latest version available today?
 current_version()

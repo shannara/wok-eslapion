@@ -17,6 +17,8 @@ DEPENDS="expat gcc-lib-base gtk+ jpeg libdv libsdl libsdl-gfx xorg-libX11 xorg-l
 	xorg-libXinerama xorg-libXrandr xorg-libXrender xorg-libXdamage"
 BUILD_DEPENDS="$DEPENDS jpeg-dev libdv-dev libsdl-gfx-dev"
 
+HOST_ARCH="i486 x86_64"
+
 # What is the latest version available today?
 current_version()
 {

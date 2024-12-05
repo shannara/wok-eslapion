@@ -9,7 +9,7 @@ LICENSE="MIT"
 TARBALL="$PACKAGE-$VERSION.tar.gz"
 WEB_SITE="https://www.x.org/"
 WGET_URL="http://download.tuxfamily.org/slitaz/sources/fonts/$TARBALL"
-HOST_ARCH="i486 arm"
+HOST_ARCH="i486 arm x86_64"
 
 BUILD_DEPENDS="advancecomp"
 

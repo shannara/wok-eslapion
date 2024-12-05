@@ -9,17 +9,19 @@ LICENSE="GPL2"
 TARBALL="$PACKAGE-$VERSION.tar.xz"
 WEB_SITE="https://wiki.gnome.org/LibRsvg"
 WGET_URL="$GNOME_MIRROR/$PACKAGE/${VERSION%.*}/$TARBALL"
-HOST_ARCH="i486 arm"
+HOST_ARCH="i486 arm x86_64"
 
 DEPENDS="bzlib cairo fontconfig freetype gdk-pixbuf glib glibc-base harfbuzz \
-	libcroco libffi libgio libpng libxcb libxml2 pango pcre pixman xorg-libX11 \
+	libffi libgio libpng libxcb libxml2 pango pcre pixman xorg-libX11 \
 	xorg-libXau xorg-libXdmcp xorg-libXext xorg-libXrender zlib"
 BUILD_DEPENDS="cairo-dev expat-dev fontconfig-dev freetype-dev gdk-pixbuf-dev 
-	glib-dev libcroco-dev libffi-dev libpng-dev libxml2-dev pango-dev"
+	glib-dev libffi-dev libpng-dev libxml2-dev pango-dev"
+# libcroco / libcroco-dev (unmaintained)
+
 
 # Handle cross compilation
 case "$ARCH" in
-	i?86) BUILD_DEPENDS="gtk-doc perl libgsf libcroco-dev \
+	i?86|x86_64) BUILD_DEPENDS="gtk-doc perl libgsf \
 	gobject-introspection-dev gtk+3-dev rust-cargo" ;;
 esac
 

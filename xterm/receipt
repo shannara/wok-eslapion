@@ -19,7 +19,7 @@ BUILD_DEPENDS="expat-dev fontconfig-dev freetype-dev ncurses-dev
 
 GENERIC_PIXMAPS="no"
 
-HOST_ARCH="i486 arm"
+HOST_ARCH="i486 arm x86_64"
 
 current_version()
 {

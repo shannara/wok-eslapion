@@ -17,6 +17,8 @@ WGET_URL="https://github.com/$SOURCE/$SOURCE/archive/refs/tags/$VERSION.tar.gz"
 DEPENDS="libjpeg-turbo"
 BUILD_DEPENDS="cmake nasm"
 
+HOST_ARCH="i486 x86_64"
+
 # @maintainer: Please update also: libjpeg-turbo and libjpeg-turbo-dev
 
 # What is the latest version available today?

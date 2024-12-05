@@ -13,6 +13,8 @@ WEB_SITE="https://gstreamer.freedesktop.org/"
 DEPENDS="gstreamer-dev gst-plugins-base-dev lame-dev libdvdread-dev
 libcdio-dev libmad-dev libmpeg2-dev x264-dev"
 
+HOST_ARCH="i486 x86_64"
+
 # Rules to gen a SliTaz package suitable for Tazpkg.
 genpkg_rules()
 {

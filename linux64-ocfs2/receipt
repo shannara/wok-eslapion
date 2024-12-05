@@ -1,7 +1,7 @@
 # SliTaz package receipt.
 
 PACKAGE="linux64-ocfs2"
-VERSION="5.10.217"
+VERSION="5.10.221"
 CATEGORY="base-system"
 SHORT_DESC="ocfs2 filesystem"
 MAINTAINER="slaxemulator@gmail.com"
@@ -11,6 +11,7 @@ WANTED="linux"
 DEPENDS="linux64"
 PROVIDE="linux-ocfs2:linux64"
 
+HOST_ARCH="i486 x86_64"
 # Rules to gen a SliTaz package suitable for Tazpkg.
 genpkg_rules()
 {

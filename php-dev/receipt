@@ -14,6 +14,8 @@ DEPENDS="cyrus-sasl jpeg libcomerr3 libkrb5 libldap libmcrypt \
 libmysqlclient libpng libpostgresqlclient libtool libunixODBC \
 mhash net-snmp openssl11 php"
 
+HOST_ARCH="i486 x86_64"
+
 # Rules to gen a SliTaz package suitable for Tazpkg.
 genpkg_rules()
 {

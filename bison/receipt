@@ -16,7 +16,7 @@ SUGGESTED="bison-lang"
 DEPENDS="m4"
 BUILD_DEPENDS="m4"
 
-HOST_ARCH="i486 arm"
+HOST_ARCH="i486 arm x86_64"
 
 # What is the latest version available today?
 current_version()

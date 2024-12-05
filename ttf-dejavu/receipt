@@ -15,7 +15,7 @@ WGET_URL="$SF_MIRROR/dejavu/$TARBALL"
 BUILD_DEPENDS="fontforge"
 SPLIT="ttf-dejavu-extra"
 
-HOST_ARCH="i486 arm"
+HOST_ARCH="i486 arm x86_64"
 
 current_version()
 {
