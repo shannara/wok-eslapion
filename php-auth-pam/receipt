@@ -13,6 +13,8 @@ WGET_URL="http://archive.debian.org/debian/pool/main/p/$PACKAGE/$TARBALL"
 DEPENDS="php-apache pam"
 BUILD_DEPENDS="php-dev pam pam-dev autoconf automake sed coreutils-conditions"
 
+HOST_ARCH="i486 x86_64"
+
 # Rules to configure and make the package.
 compile_rules()
 {

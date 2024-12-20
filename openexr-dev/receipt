@@ -11,6 +11,8 @@ WEB_SITE="https://www.openexr.com/"
 DEPENDS="ilmbase-dev openexr pkg-config"
 WANTED="openexr"
 
+HOST_ARCH="i486 x86_64"
+
 # Rules to gen a SliTaz package suitable for Tazpkg.
 genpkg_rules()
 {
@@ -18,7 +20,7 @@ genpkg_rules()
 #	mkdir -p $fs/usr/share
 
 	cp -a $install/usr/include		$fs/usr
-	cp -a $install/usr/lib/pkgconfig	$fs/usr/lib
+	cp -a $install/usr/lib*/pkgconfig	$fs/usr/lib
 
 # 2.4.1 no longer supplied:
 #	cp -a $install/usr/lib/*.*a		$fs/usr/lib

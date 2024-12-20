@@ -28,7 +28,7 @@ current_version()
 compile_rules()
 {
 	#sed -i 's|sys.stdin.readline()|"yes"	# &|' configure.py
-	python configure.py
+	python configure.py --confirm-license
 	make $MAKEFLAGS &&
 	make DESTDIR=$DESTDIR install
 }

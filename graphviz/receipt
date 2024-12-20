@@ -21,6 +21,8 @@ BUILD_DEPENDS="automake expat-dev gdk-pixbuf-dev guile-dev
 
 # libcroco (unmaintained)
 
+HOST_ARCH="i486 x86_64"
+
 # What is the latest version available today?
 current_version()
 {
@@ -77,9 +79,9 @@ genpkg_rules()
 	mkdir -p $fs/usr/lib
 	mkdir -p $fs/usr/share/graphviz
 
-	cp -a $install/usr/lib/*.so*			$fs/usr/lib
-	cp -a $install/usr/lib/pkgconfig		$fs/usr/lib/
-	cp -a $install/usr/lib/graphviz			$fs/usr/lib/
+	cp -a $install/usr/lib*/*.so*			$fs/usr/lib
+	cp -a $install/usr/lib*/pkgconfig		$fs/usr/lib/
+	cp -a $install/usr/lib*/graphviz		$fs/usr/lib/
 	rm -f						$fs/usr/lib/graphviz/*.la
 	cp -a $install/usr/share/graphviz/lefty		$fs/usr/share/graphviz
 	cp -a $install/usr/share/graphviz/graphs	$fs/usr/share/graphviz

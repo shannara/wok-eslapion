@@ -68,6 +68,8 @@ compile_rules()
 	-Dllvm=enabled \
 	-Dshared-llvm=enabled \
 	-Dshared-glapi=enabled \
+	-Ddri3=enabled \
+	-Dgbm=enabled \
 	-Degl=enabled \
 	-Dgles1=enabled \
 	-Dgles2=enabled \

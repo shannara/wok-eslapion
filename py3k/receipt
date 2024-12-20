@@ -16,6 +16,8 @@ tk xorg-libXext"
 BUILD_DEPENDS="bzip2-dev readline-dev gdbm-dev openssl-dev sqlite-dev \
 zlib-dev tk-dev ncursesw-dev liblzma-dev wget"
 
+HOST_ARCH="i486 x86_64"
+
 # What is the latest version available today?
 current_version()
 {

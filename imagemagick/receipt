@@ -26,6 +26,8 @@ BUILD_DEPENDS="bzip2-dev cairo-dev expat-dev fftw-dev fontconfig-dev
 
 # libcroco (unmaintained)
 
+HOST_ARCH="i486 x86_64"
+
 # What is the latest version available today?
 current_version()
 {
@@ -58,8 +60,8 @@ genpkg_rules()
 
 	cp -a $install/etc				$fs
 	cp -a $install/usr/bin				$fs/usr
-	cp -a $install/usr/lib/*.so*			$fs/usr/lib
-	cp -a $install/usr/lib/$SOURCE-$SHORT_VERSION	$fs/usr/lib
+	cp -a $install/usr/lib*/*.so*			$fs/usr/lib
+	cp -a $install/usr/lib*/$SOURCE-$SHORT_VERSION	$fs/usr/lib
 	cp -a $install/usr/share/$SOURCE-*		$fs/usr/share
 
 	# CVE-2016-3714 work around v5

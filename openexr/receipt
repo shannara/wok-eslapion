@@ -14,6 +14,8 @@ WGET_URL="https://github.com/$PACKAGE/$PACKAGE/archive/v$VERSION/$TARBALL"
 DEPENDS="ilmbase zlib"
 BUILD_DEPENDS="cmake ilmbase-dev zlib-dev"
 
+HOST_ARCH="i486 x86_64"
+
 current_version()
 {
 	wget -O - ${WGET_URL%/arch*}/releases 2>/dev/null | \
@@ -37,5 +39,5 @@ genpkg_rules()
 	mkdir -p $fs/usr/lib
 
 	cp -a $install/usr/bin		$fs/usr
-	cp -a $install/usr/lib/*.so*	$fs/usr/lib
+	cp -a $install/usr/lib*/*.so*	$fs/usr/lib
 }

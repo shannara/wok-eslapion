@@ -13,6 +13,7 @@ xorg-bigreqsproto
 xorg-compositeproto
 xorg-damageproto
 xorg-dri2proto
+xorgproto
 xorg-fixesproto
 xorg-fontcacheproto
 xorg-fontsproto
