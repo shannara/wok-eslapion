@@ -1,0 +1,3 @@
+/usr/lib/pkgconfig/presentproto.pc
+/usr/include/X11/extensions/presentproto.h
+/usr/include/X11/extensions/presenttokens.h

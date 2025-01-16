@@ -1,7 +1,7 @@
 # SliTaz package receipt.
 
 PACKAGE="libd3d9-mesa"
-VERSION="21.3.5"
+VERSION="21.3.8"
 CATEGORY="development"
 SHORT_DESC="Mesa Direct3D9 API."
 MAINTAINER="maintainer@slitaz.org"

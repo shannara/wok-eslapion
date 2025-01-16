@@ -1,7 +1,7 @@
 # SliTaz package receipt.
 
 PACKAGE="mesa-vdpau"
-VERSION="21.3.5"
+VERSION="21.3.8"
 CATEGORY="x-window"
 SHORT_DESC="Mesa VDPAU drivers."
 MAINTAINER="maintainer@slitaz.org"

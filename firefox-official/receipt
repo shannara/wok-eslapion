@@ -15,7 +15,7 @@ case $SLITAZ_ARCH in
 	i?86)
 		WGET_URL="http://ftp.mozilla.org/pub/firefox/releases/$VERSION/linux-i686/en-US/$TARBALL" ;;
 	x86_64)
-		VERSION="128.5.2esr"
+		VERSION="128.6.0esr"
 		TARBALL="firefox-$VERSION.tar.bz2"
 		WGET_URL="http://ftp.mozilla.org/pub/firefox/releases/$VERSION/linux-x86_64/en-US/$TARBALL" ;;		
 esac
@@ -79,7 +79,7 @@ compile_rules()
 
 	# Disable update
 	case $SLITAZ_ARCH in
-		i?86)
+		i?86|x86_64)
 			cp $stuff/policies.json	$install$fx/distribution ;;
 	esac
 }

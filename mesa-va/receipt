@@ -1,7 +1,7 @@
 # SliTaz package receipt.
 
 PACKAGE="mesa-va"
-VERSION="21.3.5"
+VERSION="21.3.8"
 CATEGORY="x-window"
 SHORT_DESC="Mesa VA-API drivers."
 MAINTAINER="maintainer@slitaz.org"

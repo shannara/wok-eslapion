@@ -1,7 +1,7 @@
 # SliTaz package receipt.
 
 PACKAGE="libglapi-mesa"
-VERSION="21.3.5"
+VERSION="21.3.8"
 CATEGORY="x-window"
 SHORT_DESC="OpenGL API library."
 MAINTAINER="maintainer@slitaz.org"

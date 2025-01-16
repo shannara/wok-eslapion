@@ -1,51 +1,29 @@
 # SliTaz package receipt.
 
 PACKAGE="xorg-inputproto"
-VERSION="2.4"
-RVERSION="2.3.2"
+VERSION="2021.5"
 CATEGORY="development"
 SHORT_DESC="Input extension headers."
 MAINTAINER="pankso@slitaz.org"
 LICENSE="other"
 WEB_SITE="https://www.x.org/wiki/"
-
 SOURCE="inputproto"
-TARBALL="$SOURCE-$RVERSION.tar.bz2"
-WGET_URL="$XORG_MIRROR/proto/$TARBALL"
-
+WANTED="xorgproto"
 DEPENDS="xorg-xproto pkg-config"
-BUILD_DEPENDS="xorg-util-macros"
 
 HOST_ARCH="i486 arm x86_64"
-
-current_version()
-{
-	wget -O - $(dirname $WGET_URL) 2>/dev/null | \
-	sed "/$SOURCE-[0-9]/!d;/tar/!d;s|.*$SOURCE-\\(.*\\).tar.*\".*|\\1|" | sort -Vr | sed q
-}
-
-# Rules to configure and make the package.
-compile_rules()
-{
-	# patch to bump 2.4
-	# see https://build.opensuse.org/package/show/openSUSE:Leap:15.5/inputproto
-	patch -p1 < $stuff/inputproto-2.4.patch
-
-	./configure			\
-		--sysconfdir=/etc	\
-		--localstatedir=/var	\
-		$CONFIGURE_ARGS &&
-	make &&
-	make install
-}
 
 # Rules to gen a SliTaz package suitable for Tazpkg.
 genpkg_rules()
 {
-	mkdir -p $fs/usr/share/licenses
+        mkdir -p $fs/usr/share/licenses
+        cp -a $WOK/xorgproto/source/*/COPYING-$SOURCE $fs/usr/share/licenses/$PACKAGE.txt
 
-	cp -a $src/COPYING	$fs/usr/share/licenses/$PACKAGE.txt
-	cp -a $install/*	$fs
+        for file in $(cat $WOK/xorgproto/stuff/$PACKAGE.list)
+        do
+                mkdir -p $fs/$(dirname $file)
+                cp $install/$file $fs/$file
+        done
 
         # Ensure remove .la files
         find $fs -name "*.la" -delete

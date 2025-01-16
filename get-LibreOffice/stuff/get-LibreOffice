@@ -9,6 +9,7 @@
 # modified by Hans-Günter Theisgen on 2020-03-17
 # modified by Hans-Günter Theisgen on 2020-07-24
 # modified by Hans-Günter Theisgen on 2022-06-15
+# modified by shann on 2025-01-10
 #
 
 #	=== Initialisations ===
@@ -21,10 +22,21 @@ WEB_SITE="https://www.libreoffice.org"
 LICENCE="MPL v2.0"
 
 DIR="stable"
-SUFFIX="Linux_x86_rpm.tar.gz"
+
+case $(arch) in
+	i?86)
+		ARCH="x86"
+		TARARCH="$ARCH"
+		SUFFIX="Linux_x86_rpm.tar.gz" ;;
+	x86_64)
+		ARCH="x86_64"
+		TARARCH="x86-64"
+		SUFFIX="Linux_x86-64_rpm.tar.gz" ;;
+esac
+
 PREFIX="http://download.documentfoundation.org/libreoffice/$DIR"
 
-DEPENDS="cups"
+DEPENDS="cups libkrb5 libcomerr3 nss"
 EXCLUDE="kde|gnome|test"
 
 # Declare functions check_root, status, ...
@@ -140,24 +152,24 @@ for VERSION in $VERSIONS
 
 	VER="${VERSION/\-/}" # without hyphens
 	TARBALL="LibreOffice_${VER}_${SUFFIX}"
-	WGET_URL="$PREFIX/${VERSION}/rpm/x86/${TARBALL}"
+	WGET_URL="$PREFIX/${VERSION}/rpm/$ARCH/${TARBALL}"
 
 	# Set LANG_URL to fetch language package
 	if [ "$lang" = "automatic" ]
 	  then	# use language from $LANG of running process
 		for LOC in ${LANG/_/-} ${LANG%_*}
 		  do
-			L_SUFFIX="Linux_x86_rpm_langpack_$LOC.tar.gz"
+			L_SUFFIX="Linux_${TARARCH}_rpm_langpack_$LOC.tar.gz"
 			L_TARBALL="LibreOffice_${VER}_${L_SUFFIX}"
-			LANG_URL="$PREFIX/${VERSION}/rpm/x86/${L_TARBALL}"
+			LANG_URL="$PREFIX/${VERSION}/rpm/$ARCH/${L_TARBALL}"
 			busybox wget -s $LANG_URL 2> /dev/null || continue
 			echo "Added language pack for $LANG ($LOC)."
 			break
 		  done
 	  else
-		L_SUFFIX="Linux_x86_rpm_langpack_$lang.tar.gz"
+		L_SUFFIX="Linux_${TARARCH}_rpm_langpack_$lang.tar.gz"
 		L_TARBALL="LibreOffice_${VER}_${L_SUFFIX}"
-		LANG_URL="$PREFIX/${VERSION}/rpm/x86/${L_TARBALL}"
+		LANG_URL="$PREFIX/${VERSION}/rpm/$ARCH/${L_TARBALL}"
 		busybox wget -s $LANG_URL 2> /dev/null &&
 		echo "Added language pack for $lang."
 	fi
@@ -252,15 +264,8 @@ mv usr/share/icons	$PACKAGE-$VERSION/fs/usr/share
 mv usr/bin		$PACKAGE-$VERSION/fs/usr
 
 # relocalised libexec directory
-bin=$PACKAGE-$VERSION/fs/usr/bin/libreoffice${VERSION:0:3}
-if [ -L $bin ]
-	then
-	  target=$(readlink $bin)
-	  rm -f $bin
-	  ln -s ${target/opt/usr\/lib\/libreoffice} $bin
-	else
-	  sed -i 's#/opt/#/usr/lib/libreoffice/#'  $bin
-fi
+bin=$PACKAGE-$VERSION/fs/usr/bin/libreoffice${VERSION:0:4}
+ln -sf /usr/lib/libreoffice/libreoffice${VERSION:0:4}/program soffice $bin
 
 # Create recipe for SliTaz package
 cat > $PACKAGE-$VERSION/receipt <<EOT

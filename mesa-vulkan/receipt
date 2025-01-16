@@ -1,7 +1,7 @@
 # SliTaz package receipt.
 
 PACKAGE="mesa-vulkan"
-VERSION="21.3.5"
+VERSION="21.3.8"
 CATEGORY="development"
 SHORT_DESC="Mesa Vulkan drivers."
 MAINTAINER="maintainer@slitaz.org"

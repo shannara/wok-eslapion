@@ -22,15 +22,16 @@
  			arch="-$ARCH"
  			root="$CROSS_TREE/sysroot" ;;
  	esac
-@@ -1171,7 +1171,7 @@
- 	action 'Getting standard devel files...'
- 	mkdir -p $fs/usr/lib
-- 	cp -a $install/usr/lib/pkgconfig $fs/usr/lib
+@@ -1170,8 +1174,8 @@
+ get_dev_files() {
+	action 'Getting standard devel files...'
+	mkdir -p $fs/usr/lib
+-	cp -a $install/usr/lib/pkgconfig $fs/usr/lib
 -	cp -a $install/usr/lib/*a $fs/usr/lib
 +	cp -a $install/usr/lib*/pkgconfig $fs/usr/lib
 +	cp -a $install/usr/lib*/*a $fs/usr/lib
- 	cp -a $install/usr/include $fs/usr
- 	status
+	cp -a $install/usr/include $fs/usr
+	status
  }
 @@ -1206,6 +1206,9 @@
  			copy $j $fs$(dirname ${j#.})

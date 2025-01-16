@@ -14,16 +14,18 @@ WGET_URL="http://xorg.freedesktop.org/releases/individual/xserver/$TARBALL"
 # Mesa build dep make also Xorg depends on libdrm.
 DEPENDS="xorg-xkeyboard-config xorg-libpciaccess xorg-libXxf86vm xorg-libXfont \
 xorg-libXfont2 xorg-libXau xorg-base-fonts xorg-libxshmfence libgcrypt \
-pixman udev libdrm libepoxy libgbm-mesa xorg-xf86-input-evdev libglvnd"
+pixman udev libdrm libepoxy libgbm-mesa xorg-xf86-input-evdev libegl-mesa"
 BUILD_DEPENDS="xorg-libxkbfile-dev xorg-libpciaccess-dev xorg-libXxf86vm-dev \
 xorg-libXfont-dev libgcrypt-dev pixman-dev udev-dev mesa-dev pkg-config perl \
 flex xorg-xf86driproto xorg-xcmiscproto xorg-bigreqsproto xorg-randrproto \
-xorg-presentproto xorgproto xorg-libXau-dev xorg-dev-proto libepoxy-dev \
-xorg-xkbcomp-dev xorg-libXfont2-dev libdrm-dev xorg-glproto xorg-libxshmfence-dev \
-xorg-libXv-dev xcb-util-dev xcb-util-image-dev xcb-util-renderutil-dev \
-xcb-util-keysyms-dev xcb-util-wm-dev"
+xorg-presentproto xorg-dri2proto xorg-dri3proto xorg-libXau-dev xorg-dev-proto \
+libepoxy-dev xorg-xkbcomp-dev xorg-libXfont2-dev libdrm-dev xorg-glproto \
+xorg-libxshmfence-dev xorg-libXv-dev xcb-util-dev xcb-util-image-dev \
+xcb-util-renderutil-dev xcb-util-keysyms-dev xcb-util-wm-dev"
 
 # xorg-dri2proto / xorg-dri3proto (use xorgproto instead)
+
+# libglvnd
 
 HOST_ARCH="i486 x86_64"
 
@@ -86,6 +88,10 @@ compile_rules()
 	patch -p1 < $stuff/CVE-2024-31081.patch
 	patch -p1 < $stuff/CVE-2024-31082.patch
 	patch -p1 < $stuff/CVE-2024-31083.patch
+
+	# Patch xorg CVEs October 2024
+	# see https://lists.x.org/archives/xorg-announce/2024-October/003545.html
+	patch -p1 < $stuff/CVE-2024-9632.patch
 
 	# Fix libshadow
 	# See https://gitlab.archlinux.org/archlinux/packaging/packages/xorg-server/-/tree/1.20.13-3?ref_type=tags

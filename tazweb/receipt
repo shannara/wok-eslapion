@@ -14,7 +14,7 @@ WGET_URL="http://hg.slitaz.org/$PACKAGE/archive/$VERSION.tar.gz"
 
 DEPENDS="webkitgtk libsoup"
 BUILD_DEPENDS="glib-dev gtk+-dev libsoup-dev webkitgtk-dev \
-libidn-dev libxslt-dev"
+libidn-dev libxslt-dev libglvnd-dev"
 HOST_ARCH="i486 arm x86_64"
 
 current_version()
@@ -28,6 +28,8 @@ current_version()
 compile_rules()
 {
 	patch -p1 < $stuff/build_libwebkit.patch
+	export LDFLAGS="$LDFLAGS -lGL"
+
 	make -j 1 &&
 	make DESTDIR=$install install
 }

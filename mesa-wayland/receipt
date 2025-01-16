@@ -1,7 +1,7 @@
 # SliTaz package receipt.
 
 PACKAGE="mesa-wayland"
-VERSION="21.3.5"
+VERSION="21.3.8"
 CATEGORY="x-window"
 SHORT_DESC="3D Graphics Library that is an open-source implementaton of OpenGL."
 MAINTAINER="pascal.bellard@slitaz.org"

@@ -22,6 +22,13 @@ EXCLUDE="kde|gnome|test|onlineupdate"
 . /lib/libtaz.sh
 # and make commandline options (if any) available as variables
 
+case $(arch) in
+	i?86)
+		TARARCH="x86" ;;
+	x86_64)
+		TARARCH="x86_64" ;;
+esac
+
 is_installed()
 {
 	if [ -d $ROOT$PKGS_DB/installed/$PACKAGE ]
@@ -101,7 +108,7 @@ fi
 
 MV=${VERSION%%.*}	# main version
 
-TARBALL=Apache_OpenOffice_${VERSION}_Linux_x86_install-rpm_${lang}.tar.gz
+TARBALL=Apache_OpenOffice_${VERSION}_Linux_${TARARCH}_install-rpm_${lang}.tar.gz
 echo "Archive is $TARBALL ..."
 WGET_URL=https://archive.apache.org/dist/openoffice/$VERSION/binaries/$lang/$TARBALL
 

@@ -12,6 +12,8 @@ TARBALL="$PACKAGE-$VERSION.tar.bz2"
 WGET_URL="git|https://github.com/google/woff2.git"
 BRANCH="4721483ad780ee2b63cb787bfee4aa64b61a0446"
 
+HOST_ARCH="i486 x86_64"
+
 DEPENDS="brotli"
 BUILD_DEPENDS="cmake ninja git brotli-dev"
 

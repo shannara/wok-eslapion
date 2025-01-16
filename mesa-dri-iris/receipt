@@ -1,7 +1,7 @@
 # SliTaz package receipt.
 
 PACKAGE="mesa-dri-iris"
-VERSION="21.3.5"
+VERSION="21.3.8"
 CATEGORY="x-window"
 SHORT_DESC="Mesa DRI drivers for Intel Iris."
 MAINTAINER="pascal.bellard@slitaz.org"

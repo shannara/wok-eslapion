@@ -10,6 +10,8 @@ WEB_SITE="http://hunspell.github.io/"
 TARBALL="$PACKAGE-$VERSION.tar.gz"
 WGET_URL="$SF_MIRROR/hunspell/$TARBALL"
 
+HOST_ARCH="i486 x86_64"
+
 BUILD_DEPENDS="automake libtool gettext perl"
 
 # Rules to configure and make the package.     
@@ -27,5 +29,5 @@ genpkg_rules()
 {                                                   
         mkdir -p $fs/usr/bin $fs/usr/lib
 	cp -a $install/usr/bin $fs/usr
-        cp -a $install/usr/lib/*.so* $fs/usr/lib
+        cp -a $install/usr/lib*/*.so* $fs/usr/lib
 }   

@@ -8,7 +8,7 @@ WANTED="webkit2gtk"
 MAINTAINER="mallory@sweetpeople.org"
 LICENSE="LGPL2"
 WEB_SITE="https://webkitgtk.org"
-HOST_ARCH="i486 arm"
+HOST_ARCH="i486 x86_64 arm"
 
 DEPENDS="webkit2gtk libatomic libsoup-dev enchant-dev libtasn1-dev sqlite-dev \
 harfbuzz-icu gstreamer-1.0 gst-plugins-base-1.0 libegl-mesa libsecret-dev \
@@ -20,7 +20,7 @@ genpkg_rules()
 	mkdir -p $fs/usr/lib $fs/usr/share
 	# ARM: no pkg-config, include or gir files 
 	case "$ARCH" in
-		i?86)
+		i?86|x86_64)
 			cp -a $install/usr/lib/pkgconfig $fs/usr/lib
 			cp -a $install/usr/lib/girepository-1.0 $fs/usr/lib
 			cp -a $install/usr/share/gir-1.0 $fs/usr/share

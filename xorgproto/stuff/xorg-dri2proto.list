@@ -1,0 +1,3 @@
+/usr/include/X11/extensions/dri2tokens.h
+/usr/include/X11/extensions/dri2proto.h
+/usr/lib/pkgconfig/dri2proto.pc

@@ -1,0 +1,8 @@
+/usr/include/X11/extensions/xtrapproto.h
+/usr/include/X11/extensions/xtraplib.h
+/usr/include/X11/extensions/xtraplibp.h
+/usr/include/X11/extensions/xtrapemacros.h
+/usr/include/X11/extensions/xtrapbits.h
+/usr/include/X11/extensions/xtrapddmi.h
+/usr/include/X11/extensions/xtrapdi.h
+/usr/lib/pkgconfig/trapproto.pc

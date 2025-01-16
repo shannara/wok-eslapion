@@ -1,8 +1,7 @@
 # SliTaz package receipt.
 
 PACKAGE="xorg-randrproto"
-VERSION="1.6.0"
-RVERSION="1.5.0"
+VERSION="2021.5"
 CATEGORY="development"
 SHORT_DESC="Randr extension headers."
 MAINTAINER="pankso@slitaz.org"
@@ -10,44 +9,23 @@ LICENSE="other"
 WEB_SITE="https://www.x.org/wiki/"
 
 SOURCE="randrproto"
-TARBALL="$SOURCE-$RVERSION.tar.bz2"
-WGET_URL="$XORG_MIRROR/proto/$TARBALL"
+WANTED="xorgproto"
 
 DEPENDS="pkg-config xorg-renderproto"
-BUILD_DEPENDS="xorg-util-macros"
 
 HOST_ARCH="i486 arm x86_64"
-
-current_version()
-{
-	wget -O - $(dirname $WGET_URL) 2>/dev/null | \
-	sed "/$SOURCE-[0-9]/!d;/tar/!d;s|.*$SOURCE-\\(.*\\).tar.*\".*|\\1|" | sort -Vr | sed q
-}
-
-# Rules to configure and make the package.
-compile_rules()
-{
-	# Patch to bump 1.6.0
-	# see https://build.opensuse.org/package/show/openSUSE:Leap:15.4/randrproto
-	patch -p1 < $stuff/randrproto-2018.4.patch
-	
-	./configure			\
-		--sysconfdir=/etc	\
-		--localstatedir=/var	\
-		$CONFIGURE_ARGS &&
-	make &&
-	make install
-}
 
 # Rules to gen a SliTaz package suitable for Tazpkg.
 genpkg_rules()
 {
-	mkdir -p $fs/usr/share/licenses
+        mkdir -p $fs/usr/share/licenses
+        cp -a $WOK/xorgproto/source/*/COPYING-$SOURCE $fs/usr/share/licenses/$PACKAGE.txt
 
-	cp -a $src/COPYING	$fs/usr/share/licenses/$PACKAGE.txt
-	cp -a $install/*	$fs
-
-	rm -rf $fs/usr/share/doc
+        for file in $(cat $WOK/xorgproto/stuff/$PACKAGE.list)
+        do
+                mkdir -p $fs/$(dirname $file)
+                cp $install/$file $fs/$file
+        done
 
         # Ensure remove .la files
         find $fs -name "*.la" -delete

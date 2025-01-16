@@ -13,6 +13,8 @@ SOURCE="openjpeg"
 TARBALL="$PACKAGE-$VERSION.tar.gz"
 WGET_URL="https://github.com/uclouvain/$SOURCE/archive/v$VERSION.tar.gz"
 
+HOST_ARCH="i486 x86_64"
+
 DEPENDS="glibc-base tiff zlib"
 BUILD_DEPENDS="cmake tiff-dev"
 

@@ -15,7 +15,7 @@ DEPENDS="gtk+ enchant libxslt expat gtk+ jpeg libpng libxml2 sqlite \
 xorg-libICE xorg-libSM xorg-libX11 xorg-libXau xorg-libXcomposite \
 xorg-libXcursor xorg-libXdmcp xorg-libXext xorg-libXfixes xorg-libXinerama \
 xorg-libXrandr xorg-libXrender xorg-libXt acl xorg-libXdamage libsoup \
-gcc-lib-base libtasn1 util-linux-uuid glib-networking harfbuzz-icu libglvnd \
+gcc-lib-base libtasn1 util-linux-uuid glib-networking harfbuzz-icu \
 libegl-mesa libwebp libsecret gstreamer-1.0 gst-plugins-base-1.0 libatomic"
 BUILD_DEPENDS="autoconf automake115 gtk+-dev enchant-dev libxslt-dev jpeg-dev libpng-dev \
 glib-dev sqlite-dev gnutls-dev xorg-libXdamage-dev acl-dev libsoup-dev \
@@ -41,6 +41,12 @@ esac
 # Rules to configure and make the package.
 compile_rules()
 {
+	# Not try to build webkitgtk on tank
+	case "$(cat "$1/etc/hostname" 2> /dev/null)" in
+		tank*)
+			exit 0 ;;
+	esac
+
 	# Patch with new icu
 	patch -p1 < $stuff/webkitgtk-JSStringRef-typedef.patch
 	patch -p1 < $stuff/webkitgtk-fix-platform-graphics.patch

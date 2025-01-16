@@ -1,7 +1,7 @@
 # SliTaz package receipt.
 
 PACKAGE="mesa-dri-d3d12"
-VERSION="21.3.5"
+VERSION="21.3.8"
 CATEGORY="x-window"
 SHORT_DESC="Mesa classic DRI + Gallium3D drivers for D3D12 API."
 MAINTAINER="pascal.bellard@slitaz.org"

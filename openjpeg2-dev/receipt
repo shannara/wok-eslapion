@@ -8,6 +8,8 @@ MAINTAINER="al.bobylev@gmail.com"
 LICENSE="BSD"
 WEB_SITE="https://www.openjpeg.org/"
 
+HOST_ARCH="i486 x86_64"
+
 DEPENDS="openjpeg2"
 WANTED="openjpeg2"
 
@@ -17,5 +19,5 @@ genpkg_rules()
         mkdir -p $fs/usr/lib
 
         cp -a $install/usr/include              $fs/usr
-        cp -a $install/usr/lib/pkgconfig        $fs/usr/lib
+        cp -a $install/usr/lib*/pkgconfig        $fs/usr/lib
 }

@@ -1,7 +1,7 @@
 # SliTaz package receipt.
 
 PACKAGE="mesa"
-VERSION="21.3.5"
+VERSION="21.3.8"
 CATEGORY="meta"
 SHORT_DESC="3D Graphics Library that is an open-source implementaton of OpenGL."
 MAINTAINER="pascal.bellard@slitaz.org"
@@ -13,15 +13,15 @@ WGET_URL="https://archive.mesa3d.org/$TARBALL"
 PROVIDE="mesa"
 
 DEPENDS="expat xorg-libXdamage xorg-libXxf86vm xorg-libXt udev xorg-libxshmfence \
-libglvnd libegl-mesa libgbm-mesa libglapi-mesa libglx-mesa \
+libegl-mesa libgbm-mesa libglapi-mesa libglx-mesa \
 libopencl-mesa libos-mesa libxvmc-mesa libxatracker-mesa mesa-vulkan"
 
 BUILD_DEPENDS="expat-dev libdrm-dev xorg-libXdamage-dev pkg-config \
 xorg-libXxf86vm-dev xorg-libXt-dev xorg-libXvMC-dev xorg-libXv-dev \
-xorgproto xorg-glproto talloc xorg-makedepend lesstif-dev \
+xorg-dri2proto xorg-dri3proto xorg-glproto talloc xorg-makedepend lesstif-dev \
 libxml2-python xorg-imake xorg-libxshmfence-dev udev-dev file \
 xorg-libpciaccess-dev libtool meson054 llvm python3-mako libvdpau-dev \
-elfutils-dev libglvnd-dev directx-headers libclc libva-dev clang polly cmake"
+elfutils-dev directx-headers libclc libva-dev clang polly cmake"
 # libpthread-stubs-dev xorg-dri2proto xorg-dri3proto xorg-presentproto
 
 HOST_ARCH="i486 x86_64"
@@ -64,7 +64,7 @@ compile_rules()
 	-Dgallium-opencl=icd \
 	-Dvulkan-drivers=$VULKAN_DRIVERS \
 	-Dvulkan-layers=device-select \
-	-Dglvnd=true \
+	-Dglvnd=false \
 	-Dllvm=enabled \
 	-Dshared-llvm=enabled \
 	-Dshared-glapi=enabled \
@@ -76,6 +76,7 @@ compile_rules()
 	-Dopengl=true \
 	-Dosmesa=true \
 	-Dglx=dri \
+	-Dglx-direct=true \
 	-Dstrip=true
 
 	ninja -C _build

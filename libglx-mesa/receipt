@@ -1,7 +1,7 @@
 # SliTaz package receipt.
 
 PACKAGE="libglx-mesa"
-VERSION="21.3.5"
+VERSION="21.3.8"
 CATEGORY="development"
 SHORT_DESC="OpenGL GLX vendor library."
 MAINTAINER="pascal.bellard@slitaz.org"

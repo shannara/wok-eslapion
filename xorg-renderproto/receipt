@@ -1,45 +1,29 @@
 # SliTaz package receipt.
 
 PACKAGE="xorg-renderproto"
-VERSION="0.11.1"
+VERSION="2021.5"
 CATEGORY="development"
 SHORT_DESC="Render extension headers"
 MAINTAINER="pankso@slitaz.org"
 LICENSE="other"
 WEB_SITE="https://www.x.org/"
 SOURCE="renderproto"
-TARBALL="$SOURCE-$VERSION.tar.bz2"
-WGET_URL="$XORG_MIRROR/proto/$TARBALL"
+WANTED="xorgproto"
 HOST_ARCH="i486 arm x86_64"
 
 DEPENDS="xorg-xproto pkg-config"
-BUILD_DEPENDS="xorg-util-macros"
-
-current_version()
-{
-	wget -O - $(dirname $WGET_URL) 2>/dev/null | \
-	sed "/$SOURCE-[0-9]/!d;/tar/!d;s|.*$SOURCE-\\(.*\\).tar.*\".*|\\1|" | sort -Vr | sed q
-}
-
-# Rules to configure and make the package.
-compile_rules()
-{
-	./configure \
-		--sysconfdir=/etc \
-		--localstatedir=/var \
-		$CONFIGURE_ARGS &&
-	make &&
-	make install
-}
 
 # Rules to gen a SliTaz package suitable for Tazpkg.
 genpkg_rules()
 {
-	mkdir -p $fs/usr/share/licenses
-	cp -a $src/COPYING $fs/usr/share/licenses/$PACKAGE.txt
+        mkdir -p $fs/usr/share/licenses
+        cp -a $WOK/xorgproto/source/*/COPYING-$SOURCE $fs/usr/share/licenses/$PACKAGE.txt
 
-	cp -a $install/* $fs
-	rm -rf $fs/usr/share/doc
+        for file in $(cat $WOK/xorgproto/stuff/$PACKAGE.list)
+        do
+                mkdir -p $fs/$(dirname $file)
+                cp $install/$file $fs/$file
+        done
 
         # Ensure remove .la files
         find $fs -name "*.la" -delete

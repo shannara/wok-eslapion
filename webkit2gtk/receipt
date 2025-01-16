@@ -10,7 +10,7 @@ LICENSE="LGPL2"
 TARBALL="$SOURCE-$VERSION.tar.xz"
 WEB_SITE="https://webkitgtk.org"
 WGET_URL="$WEB_SITE/releases/$TARBALL"
-HOST_ARCH="i486 arm"
+HOST_ARCH="i486 x86_64 arm"
 
 DEPENDS="gtk+3 enchant libxslt expat jpeg libpng libxml2 sqlite \
 xorg-libICE xorg-libSM xorg-libX11 xorg-libXau xorg-libXcomposite \
@@ -36,7 +36,7 @@ current_version()
 
 # Handle cross compilation.
 case "$ARCH" in
-	i?86) 
+	i?86|x86_64) 
 		BUILD_DEPENDS="$BUILD_DEPENDS tar gettext m4 bison flex gperf
 		autoconf automake115 gtk-doc libtool" ;;
 esac
@@ -44,6 +44,13 @@ esac
 # Rules to configure and make the package.
 compile_rules()
 {
+
+	# Not try to build webkit2gtk on tank
+	case "$(cat "$1/etc/hostname" 2> /dev/null)" in
+		tank*)
+			exit 0 ;;
+	esac
+
 	# libwebkit does not like parallel builds.
 	#export MAKEFLAGS=$(echo $MAKEFLAGS | sed 's/-j[0-9]*/-j1/')
 
@@ -54,6 +61,10 @@ compile_rules()
 	export CFLAGS="$CFLAGS -g1"
 	export CXXFLAGS="$CFLAGS -g1 -fpermissive"
 	export LDFLAGS="$LDFLAGS -Wl,--no-keep-memory"
+
+	# wk
+	cp $WOK/gcc/install/usr/lib64/libstdc++fs.a /usr/lib
+	export LDLIBS="$LDLIBS -lstdc++fs"
 
 	# Disable WPE, seem issue to found wpebackend
 	#-DWPE_INCLUDE_DIR=/usr/include/wpe-1.0 \                                                                   

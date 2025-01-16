@@ -8,6 +8,8 @@ MAINTAINER="maintainer@slitaz.org"
 LICENSE="GPL2 LGPL2.1 MPL"
 WEB_SITE="http://hunspell.github.io/"
 
+HOST_ARCH="i486 x86_64"
+
 DEPENDS="hyphen"
 WANTED="hyphen"
 

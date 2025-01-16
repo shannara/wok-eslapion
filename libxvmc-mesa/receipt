@@ -1,7 +1,7 @@
 # SliTaz package receipt.
 
 PACKAGE="libxvmc-mesa"
-VERSION="21.3.5"
+VERSION="21.3.8"
 CATEGORY="x-window"
 SHORT_DESC="Mesa XvMC drivers."
 MAINTAINER="maintainer@slitaz.org"

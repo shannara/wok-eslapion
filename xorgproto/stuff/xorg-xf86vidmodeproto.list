@@ -1,0 +1,4 @@
+/usr/include/X11/extensions/xf86vmproto.h
+/usr/include/X11/extensions/xf86vmstr.h
+/usr/include/X11/extensions/xf86vm.h
+/usr/lib/pkgconfig/xf86vidmodeproto.pc
