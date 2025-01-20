@@ -1,0 +1,13 @@
+--- a/cook
++++ b/cook
+@@ -263,6 +263,10 @@
+				cd $pkgsrc; git checkout $BRANCH; cd ..
+			fi
+			cd $SRC
++			if [ -n "$BRANCH" ]; then
++				mv $pkgsrc $pkgsrc-$BRANCH
++				pkgsrc="$pkgsrc-$BRANCH"
++			fi
+			create_tarball ;;
+ 
+		cvs*)
