@@ -32,6 +32,8 @@ compile_rules()
 #	patch -Np1 -i $stuff/readline-6.3-upstream_fixes-3.patch
 	sed -i '/(MV)/d' Makefile*
 
+	export LDFLAGS="-Wl,--copy-dt-needed-entries -ltinfo"
+
 	./configure				\
 		--disable-install-examples	\
 		$CONFIGURE_ARGS &&
