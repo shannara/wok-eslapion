@@ -1,0 +1,21 @@
+# SliTaz package receipt.
+
+PACKAGE="libQt5PrintSupport"
+VERSION="5.14.2"
+CATEGORY="development"
+SHORT_DESC="Qt5 PrintSupport library."
+MAINTAINER="maintainer@slitaz.org"
+LICENSE="GPL3 LGPL3"
+WEB_SITE="https://www.qt.io/"
+
+DEPENDS="glib zlib"
+WANTED="qt5"
+
+HOST_ARCH="i486 x86_64"
+
+# Rules to gen a SliTaz package suitable for Tazpkg.
+genpkg_rules()
+{
+	mkdir -p $fs/usr/lib
+	cp -a $install/usr/lib/libQt5PrintSupport.so*	$fs/usr/lib
+}
