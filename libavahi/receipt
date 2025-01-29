@@ -1,0 +1,30 @@
+# SliTaz package receipt.
+
+PACKAGE="libavahi"
+VERSION="1.0"
+CATEGORY="network"
+SHORT_DESC="libavahi hack for LibreOffice."
+MAINTAINER="maintainer@slitaz.org"
+LICENSE="GPL"
+WEB_SITE="https://communitytest.documentfoundation.org/t/libsdlo-so-slitaz-gnu-linux-avahi/58304/4"
+
+HOST_ARCH="i486 x86_64"
+
+# Rules to configure and make the package.
+compile_rules()
+{
+	# Create and copy libavahi to src dir
+	mkdir -p $src && cd $src
+	cp $stuff/*.c $src
+	
+	gcc -c libavahi-client.c libavahi-common.c
+	gcc -shared -o libavahi-client.so.3 libavahi-client.o
+	gcc -shared -o libavahi-common.so.3 libavahi-common.o
+}
+
+# Rules to gen a SliTaz package suitable for Tazpkg.
+genpkg_rules()
+{
+	mkdir -p $fs/usr/lib
+	cp -a $src/*.so*	$fs/usr/lib
+}
