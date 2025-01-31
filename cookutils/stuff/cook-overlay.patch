@@ -1,0 +1,46 @@
+--- a/cook
++++ b/cook
+@@ -1021,7 +1021,7 @@
+ 	tac ${1}rw/aufs-umount.sh | sh
+ 	umount -l ${1}root 2> /dev/null
+ 	umount -l ${1}root 2> /dev/null
+-	rm -rf ${1}rw
++	rm -rf ${1}rw ${1}data ${1}work
+ 	rmdir ${1}r*
+ }
+ 
+@@ -1038,8 +1038,8 @@
+ 	grep -q ^AUFS_NOT_SUPPORTED $receipt && return
+ 	grep -q ^AUFS_NOT_RAMFS $receipt && base="/mnt/aufsmnt$$"
+ 	[ -n "$AUFS_MOUNTS" -a ! -f /aufs-umount.sh ] || return
+-	grep "^nodev.aufs$" /proc/filesystems || modprobe aufs 2> /dev/null || return
+-	mkdir ${base}root ${base}rw || return
++	grep "^nodev.overlay$" /proc/filesystems || modprobe overlay 2> /dev/null || return
++	mkdir ${base}root ${base}rw ${base}data ${base}work|| return
+ 
+ 	_ 'Setup aufs chroot...'
+ 
+@@ -1052,10 +1052,10 @@
+ 	done
+ 	for mnt in $(ls -d $AUFS_MOUNTS | sort | uniq); do
+ 		mount --bind $mnt ${base}root$mnt
+-		if [ $mnt == / ] && ! mount -t aufs -o br=${base}rw:/ none ${base}root; then
++		if [ $mnt == / ] && ! mount -t overlay -o redirect_dir=on,lowerdir=${base}rw:/,upperdir=${base}data,workdir=${base}work none ${base}root; then
+ 			_ 'Aufs mount failure'
+ 			umount ${base}root
+-			rm -rf ${base}r*
++			rm -rf ${base}*
+ 			return
+ 		fi
+ 		echo "umount ${base}root$mnt" >> ${base}rw/aufs-umount.sh
+--- a/cook.conf
++++ b/cook.conf
+@@ -38,7 +38,7 @@
+ 
+ # List of packages installed in build chroot by cook or the Cooker setup.
+ SETUP_PKGS="slitaz-toolchain pkg-config intltool gettext zlib-dev bzip2
+-aufs-utils aufs m4 syslinux-extra pcre pcre-dev bash xorg-dev mercurial 
++linux64-overlayfs m4 syslinux-extra pcre pcre-dev bash xorg-dev mercurial 
+ rsync dropbear tazlito"
+ 
+ # Target host architecture type (Glibc doesn't support i386 anymore).
