@@ -8,7 +8,7 @@ MAINTAINER="maintainer@slitaz.org"
 LICENSE="MIT"
 WEB_SITE="https://www.mesa3d.org/"
 
-DEPENDS="libdrm"
+DEPENDS="libdrm clang-lib-cpp"
 WANTED="mesa"
 
 HOST_ARCH="i486 x86_64"

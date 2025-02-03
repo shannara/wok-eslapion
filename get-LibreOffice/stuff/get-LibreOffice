@@ -36,7 +36,7 @@ esac
 
 PREFIX="http://download.documentfoundation.org/libreoffice/$DIR"
 
-DEPENDS="cups libkrb5 libcomerr3 nss gtk+3 libavahi librsvg"
+DEPENDS="cups libkrb5 libcomerr3 nss gtk+3 libavahi librsvg adwaita-icon-theme"
 EXCLUDE="kde|test" # keep gnome for gtk3 ui
 
 # Declare functions check_root, status, ...
