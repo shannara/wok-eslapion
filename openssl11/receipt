@@ -46,6 +46,7 @@ compile_rules()
 	patch -p1 < $stuff/0002-openssl-1.1.1y_CVE-2024-2511_CVE-2024-4741.patch
 	patch -p1 < $stuff/0003-openssl-1.1.1za_CVE-2024-5535.patch
 	patch -p1 < $stuff/0004-openssl-1.1.1zb_CVE_2024_9143.patch
+	patch -p1 < $stuff/0005-openssl-1.1.1zb_p2_CVE_2024_13176.patch
 
 	# Add -Wa,--noexecstack here so that libcrypto's assembler modules will be
 	# marked as not requiring an executable stack (compatibility improvement).
