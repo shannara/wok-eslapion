@@ -67,14 +67,6 @@ genpkg_rules()
 
 	# Configuration file
 	cp -a $stuff/etc/init.d $fs/etc
-	cp -a $src/support-files/my-medium.cnf $fs/etc/mysql/my.cnf
-	cp -a $src/support-files/my-small.cnf $fs/etc/mysql
-	grep -q "bind-address" $fs/etc/mysql/my.cnf || sed -i \
-		's/^\[mysqld\]/[mysqld]\nbind-address\t= 127.0.0.1/' \
-		$fs/etc/mysql/my.cnf
-
-	# Permissions
-	chmod 600 $fs/etc/mysql/my.cnf
 
 	cat $stuff/*.files-list | while read file; do
 		[ -f $fs$file ] && rm -f $fs$file
@@ -98,6 +90,14 @@ post_install()
 		chroot "$1/" addgroup -S $group
 		chroot "$1/" adduser -s /bin/false -S -D -H -G $group $user
 		status
+	fi
+
+
+	if ! grep -q ^MYSQL_OPTIONS "$1/etc/daemons.conf"; then
+		echo '# Mariadb options.' >> "$1/etc/daemons.conf"
+ 		echo 'MYSQL_OPTIONS="--bind-address=127.0.0.1 --pid-file=/var/run/mysqld/mysql.pid \
+		--datadir=/var/lib/mysql --user=mysql --socket=/var/run/mysqld/mysqld.sock"' >> "$1/etc/daemons.conf"
+		echo '' >> "$1/etc/daemons.conf"
 	fi
 
 	cat <<EOF
