@@ -1,7 +1,7 @@
 # SliTaz package receipt.
 
 PACKAGE="mariadb"
-VERSION="10.0.11"
+VERSION="10.5.28"
 CATEGORY="office"
 SHORT_DESC="SQL database system."
 MAINTAINER="erjo@slitaz.org"
@@ -20,6 +20,8 @@ CROSS="bug: can not run test programm"
 DEPENDS="busybox libmariadbclient mariadb-client zlib slitaz-base-files \
 gcc-lib-base"
 BUILD_DEPENDS="cmake ncurses-dev bison openssl-dev"
+
+HOST_ARCH="i486 x86_64"
 
 # What is the latest version available today?
 current_version()
