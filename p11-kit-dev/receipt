@@ -9,7 +9,7 @@ LICENSE="BSD"
 WEB_SITE="https://p11-glue.freedesktop.org/"
 LFS="http://www.linuxfromscratch.org/blfs/view/stable/postlfs/p11-kit.html"
 
-DEPENDS="cacerts gettext glib glib-dev gtk-doc libffi libffi-dev \
+DEPENDS="cacerts gettext glib glib-dev gtk-doc libffi-dev \
 	libtasn1-dev libxslt p11-kit pkg-config"
 WANTED="p11-kit"
 

@@ -12,7 +12,8 @@ LFS="http://www.linuxfromscratch.org/blfs/view/stable/postlfs/p11-kit.html"
 TARBALL="$PACKAGE-$VERSION.tar.xz"
 WGET_URL="https://github.com/p11-glue/p11-kit/releases/download/$VERSION/$TARBALL"
 
-BUILD_DEPENDS="cacerts gettext glib glib-dev gtk-doc libffi libffi-dev
+DEPENDS="libffi"
+BUILD_DEPENDS="cacerts gettext glib glib-dev gtk-doc libffi-dev
 	libtasn1-dev libxslt"
 
 HOST_ARCH="i486 x86_64"
