@@ -1,7 +1,7 @@
 # SliTaz package receipt.
 
 PACKAGE="mariadb-test"
-VERSION="10.1.12"
+VERSION="10.5.28"
 CATEGORY="misc"
 SHORT_DESC="SQL database system tests and benchs."
 MAINTAINER="erjo@slitaz.org"
@@ -10,6 +10,8 @@ WEB_SITE="https://www.mysql.com/"
 WANTED="mariadb"
 
 DEPENDS="mariadb perl libssl"
+
+HOST_ARCH="i486 x86_64"
 
 # Rules to gen a SliTaz package suitable for Tazpkg.
 genpkg_rules()
