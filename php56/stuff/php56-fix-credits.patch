@@ -1,0 +1,361 @@
+diff -ur php5.6-5.6.40/acinclude.m4 php5.6-5.6.40+fix/acinclude.m4
+--- php5.6-5.6.40/acinclude.m4	2024-05-23 14:09:30.000000000 -0400
++++ php5.6-5.6.40+fix/acinclude.m4	2024-05-23 13:48:34.577161200 -0400
+@@ -1226,14 +1226,14 @@
+ #include <unistd.h>
+ #include <errno.h>
+ $1
+-    main() {
++    int main() {
+     int fd = open("conftest_in", O_WRONLY|O_CREAT, 0600);
+ 
+-    if (fd < 0) exit(1);
+-    if (pwrite(fd, "text", 4, 0) != 4) exit(1);
++    if (fd < 0) return 1;
++    if (pwrite(fd, "text", 4, 0) != 4) return 1;
+     /* Linux glibc breakage until 2.2.5 */
+-    if (pwrite(fd, "text", 4, -1) != -1 || errno != EINVAL) exit(1);
+-    exit(0);
++    if (pwrite(fd, "text", 4, -1) != -1 || errno != EINVAL) return 1;
++    return 0;
+     }
+ 
+   ],[
+@@ -1256,14 +1256,14 @@
+ #include <unistd.h>
+ #include <errno.h>
+ $1
+-    main() {
++    int main() {
+     char buf[3]; 
+     int fd = open("conftest_in", O_RDONLY);
+-    if (fd < 0) exit(1);
+-    if (pread(fd, buf, 2, 0) != 2) exit(1);
++    if (fd < 0) return 1;
++    if (pread(fd, buf, 2, 0) != 2) return 1;
+     /* Linux glibc breakage until 2.2.5 */
+-    if (pread(fd, buf, 2, -1) != -1 || errno != EINVAL) exit(1);
+-    exit(0);
++    if (pread(fd, buf, 2, -1) != -1 || errno != EINVAL) return 1;
++    return 0;
+     }
+   ],[
+     ac_cv_pread=yes
+@@ -1364,22 +1364,23 @@
+ #define _REENTRANT
+ #include <sys/types.h>
+ #include <dirent.h>
++#include <unistd.h>
+ 
+ #ifndef PATH_MAX
+ #define PATH_MAX 1024
+ #endif
+ 
+-main() {
++int main() {
+   DIR *dir;
+   char entry[sizeof(struct dirent)+PATH_MAX];
+   struct dirent *pentry = (struct dirent *) &entry;
+ 
+   dir = opendir("/");
+   if (!dir) 
+-    exit(1);
++    return 1;
+   if (readdir_r(dir, (struct dirent *) entry, &pentry) == 0)
+-    exit(0);
+-  exit(1);
++    return 0;
++  return 1;
+ }
+     ],[
+       ac_cv_what_readdir_r=POSIX
+@@ -1709,6 +1710,7 @@
+   AC_CACHE_VAL(_cv_have_broken_glibc_fopen_append,[
+   AC_TRY_RUN([
+ #include <stdio.h>
++#include <unistd.h>
+ int main(int argc, char *argv[])
+ {
+   FILE *fp;
+@@ -1718,7 +1720,7 @@
+   fp = fopen(filename, "w");
+   if (fp == NULL) {
+     perror("fopen");
+-    exit(2);
++    return 2;
+   }
+   fputs("foobar", fp);
+   fclose(fp);
+@@ -1792,13 +1794,13 @@
+ 
+ cookie_io_functions_t funcs = {reader, writer, seeker, closer};
+ 
+-main() {
++int main() {
+   struct cookiedata g = { 0 };
+   FILE *fp = fopencookie(&g, "r", funcs);
+ 
+   if (fp && fseek(fp, 8192, SEEK_SET) == 0 && g.pos == 8192)
+-    exit(0);
+-  exit(1);
++    return 0;
++  return 1;
+ }
+ 
+ ], [
+diff -ur php5.6-5.6.40/configure.in php5.6-5.6.40+fix/configure.in
+--- php5.6-5.6.40/configure.in	2024-05-23 14:09:30.000000000 -0400
++++ php5.6-5.6.40+fix/configure.in	2024-05-23 14:04:17.692495865 -0400
+@@ -701,6 +701,7 @@
+ [AC_TRY_LINK([#include <netdb.h>],
+                 [struct addrinfo *g,h;g=&h;getaddrinfo("","",g,&g);], 
+   AC_TRY_RUN([
++#include <string.h>
+ #include <netdb.h>
+ #include <sys/types.h>
+ #ifndef AF_INET
+@@ -713,11 +714,11 @@
+   hints.ai_flags = AI_NUMERICHOST;
+ 
+   if (getaddrinfo("127.0.0.1", 0, &hints, &ai) < 0) {
+-    exit(1);
++    return 1;
+   }
+ 
+   if (ai == 0) {
+-    exit(1);
++    return 1;
+   }
+ 
+   pai = ai;
+@@ -725,16 +726,16 @@
+   while (pai) {
+     if (pai->ai_family != AF_INET) {
+       /* 127.0.0.1/NUMERICHOST should only resolve ONE way */
+-      exit(1);
++      return 1;
+     }
+     if (pai->ai_addr->sa_family != AF_INET) {
+       /* 127.0.0.1/NUMERICHOST should only resolve ONE way */
+-      exit(1);
++      return 1;
+     }
+     pai = pai->ai_next;
+   }
+   freeaddrinfo(ai);
+-  exit(0);
++  return 0;
+ }
+   ],ac_cv_func_getaddrinfo=yes, ac_cv_func_getaddrinfo=no, ac_cv_func_getaddrinfo=no),
+ ac_cv_func_getaddrinfo=no)])
+diff -ur php5.6-5.6.40/ext/mbstring/libmbfl/filters/mbfilter_utf8_mobile.c php5.6-5.6.40+fix/ext/mbstring/libmbfl/filters/mbfilter_utf8_mobile.c
+--- php5.6-5.6.40/ext/mbstring/libmbfl/filters/mbfilter_utf8_mobile.c	2019-01-09 04:54:13.000000000 -0500
++++ php5.6-5.6.40+fix/ext/mbstring/libmbfl/filters/mbfilter_utf8_mobile.c	2024-05-23 13:55:24.474378784 -0400
+@@ -38,6 +38,7 @@
+ 
+ extern int mbfl_filt_ident_utf8(int c, mbfl_identify_filter *filter);
+ extern int mbfl_filt_conv_utf8_wchar_flush(mbfl_convert_filter *filter);
++extern int mbfl_filt_put_invalid_char(int c, mbfl_convert_filter *filter);
+ 
+ extern const unsigned char mblen_table_utf8[];
+ 
+diff -ur php5.6-5.6.40/ext/standard/config.m4 php5.6-5.6.40+fix/ext/standard/config.m4
+--- php5.6-5.6.40/ext/standard/config.m4	2019-01-09 04:54:13.000000000 -0500
++++ php5.6-5.6.40+fix/ext/standard/config.m4	2024-05-23 13:47:47.979663044 -0400
+@@ -7,6 +7,8 @@
+ AC_TRY_RUN( [
+ #include <stdio.h>
+ #include <stdlib.h>
++#include <string.h>
++#include <unistd.h>
+ 
+ int main(int argc, char **argv)
+ {
+@@ -61,6 +63,7 @@
+   
+ AC_CACHE_CHECK(for standard DES crypt, ac_cv_crypt_des,[
+   AC_TRY_RUN([
++#include <string.h>
+ #if HAVE_UNISTD_H
+ #include <unistd.h>
+ #endif
+@@ -72,9 +75,9 @@
+ int main() {
+ #if HAVE_CRYPT
+ 	char *encrypted = crypt("rasmuslerdorf","rl");
+-	exit(!encrypted || strcmp(encrypted,"rl.3StKT.4T8M"));
++	return !encrypted || strcmp(encrypted,"rl.3StKT.4T8M");
+ #else
+-	exit(1);
++	return 1;
+ #endif
+ }],[
+   ac_cv_crypt_des=yes
+@@ -86,6 +89,7 @@
+ 
+ AC_CACHE_CHECK(for extended DES crypt, ac_cv_crypt_ext_des,[
+   AC_TRY_RUN([
++#include <string.h>
+ #if HAVE_UNISTD_H
+ #include <unistd.h>
+ #endif
+@@ -97,9 +101,9 @@
+ int main() {
+ #if HAVE_CRYPT
+ 	char *encrypted = crypt("rasmuslerdorf","_J9..rasm");
+-	exit(!encrypted || strcmp(encrypted,"_J9..rasmBYk8r9AiWNc"));
++	return !encrypted || strcmp(encrypted,"_J9..rasmBYk8r9AiWNc");
+ #else
+-	exit(1);
++	return 1;
+ #endif
+ }],[
+   ac_cv_crypt_ext_des=yes
+@@ -111,6 +115,7 @@
+ 
+ AC_CACHE_CHECK(for MD5 crypt, ac_cv_crypt_md5,[
+ AC_TRY_RUN([
++#include <string.h>
+ #if HAVE_UNISTD_H
+ #include <unistd.h>
+ #endif
+@@ -132,9 +137,9 @@
+ 	strcpy(answer,salt);
+ 	strcat(answer,"rISCgZzpwk3UhDidwXvin0");
+ 	encrypted = crypt("rasmuslerdorf",salt);
+-	exit(!encrypted || strcmp(encrypted,answer));
++	return !encrypted || strcmp(encrypted,answer);
+ #else
+-	exit(1);
++	return 1;
+ #endif
+ }],[
+   ac_cv_crypt_md5=yes
+@@ -146,6 +151,7 @@
+ 
+ AC_CACHE_CHECK(for Blowfish crypt, ac_cv_crypt_blowfish,[
+ AC_TRY_RUN([
++#include <string.h>
+ #if HAVE_UNISTD_H
+ #include <unistd.h>
+ #endif
+@@ -164,9 +170,9 @@
+ 	strcpy(answer,salt);
+ 	strcpy(&answer[29],"nIdrcHdxcUxWomQX9j6kvERCFjTg7Ra");
+ 	encrypted = crypt("rasmuslerdorf",salt);
+-	exit(!encrypted || strcmp(encrypted,answer));
++	return !encrypted || strcmp(encrypted,answer);
+ #else
+-	exit(1);
++	return 1;
+ #endif
+ }],[
+   ac_cv_crypt_blowfish=yes
+@@ -178,6 +184,7 @@
+ 
+ AC_CACHE_CHECK(for SHA512 crypt, ac_cv_crypt_sha512,[
+ AC_TRY_RUN([
++#include <string.h>
+ #if HAVE_UNISTD_H
+ #include <unistd.h>
+ #endif
+@@ -195,9 +202,9 @@
+ 	strcpy(answer, salt);
+ 	strcat(answer, "EeHCRjm0bljalWuALHSTs1NB9ipEiLEXLhYeXdOpx22gmlmVejnVXFhd84cEKbYxCo.XuUTrW.RLraeEnsvWs/");
+ 	encrypted = crypt("rasmuslerdorf",salt);
+-	exit(!encrypted || strcmp(encrypted,answer));
++	return !encrypted || strcmp(encrypted,answer);
+ #else
+-	exit(1);
++	return 1;
+ #endif
+ }],[
+   ac_cv_crypt_sha512=yes
+@@ -209,6 +216,7 @@
+ 
+ AC_CACHE_CHECK(for SHA256 crypt, ac_cv_crypt_sha256,[
+ AC_TRY_RUN([
++#include <string.h>
+ #if HAVE_UNISTD_H
+ #include <unistd.h>
+ #endif
+@@ -226,9 +234,9 @@
+ 	strcpy(answer, salt);
+ 	strcat(answer, "cFAm2puLCujQ9t.0CxiFIIvFi4JyQx5UncCt/xRIX23");
+ 	encrypted = crypt("rasmuslerdorf",salt);
+-	exit(!encrypted || strcmp(encrypted,answer));
++	return !encrypted || strcmp(encrypted,answer);
+ #else
+-	exit(1);
++	return 1;
+ #endif
+ }],[
+   ac_cv_crypt_sha256=yes
+diff -ur php5.6-5.6.40/ext/standard/credits.c php5.6-5.6.40+fix/ext/standard/credits.c
+--- php5.6-5.6.40/ext/standard/credits.c	2024-05-23 14:09:30.000000000 -0400
++++ php5.6-5.6.40+fix/ext/standard/credits.c	2024-05-23 14:01:57.931256428 -0400
+@@ -31,6 +31,8 @@
+ 
+ #define CREDIT_LINE(module, authors) php_info_print_table_row(2, module, authors)
+ 
++PHPAPI void php_print_packaging_credits(int flag, int top TSRMLS_DC);
++
+ PHPAPI void php_print_credits(int flag TSRMLS_DC) /* {{{ */
+ {
+ 	if (!sapi_module.phpinfo_as_text && flag & PHP_CREDITS_FULLPAGE) {
+diff -ur php5.6-5.6.40/Zend/acinclude.m4 php5.6-5.6.40+fix/Zend/acinclude.m4
+--- php5.6-5.6.40/Zend/acinclude.m4	2019-01-09 04:54:13.000000000 -0500
++++ php5.6-5.6.40+fix/Zend/acinclude.m4	2024-05-23 13:54:34.437545201 -0400
+@@ -67,7 +67,10 @@
+ dnl
+ AC_DEFUN([AC_ZEND_BROKEN_SPRINTF],[
+   AC_CACHE_CHECK(whether sprintf is broken, ac_cv_broken_sprintf,[
+-    AC_TRY_RUN([main() {char buf[20];exit(sprintf(buf,"testing 123")!=11); }],[
++    AC_TRY_RUN([
++#include <stdio.h>
++int main() {char buf[20]; return sprintf(buf,"testing 123")!=11; }
++],[
+       ac_cv_broken_sprintf=no
+     ],[
+       ac_cv_broken_sprintf=yes
+diff -ur php5.6-5.6.40/Zend/Zend.m4 php5.6-5.6.40+fix/Zend/Zend.m4
+--- php5.6-5.6.40/Zend/Zend.m4	2024-05-23 14:09:30.000000000 -0400
++++ php5.6-5.6.40+fix/Zend/Zend.m4	2024-05-23 13:47:10.698374780 -0400
+@@ -118,16 +118,16 @@
+ 		double d = (double) LONG_MIN * LONG_MIN + 2e9;
+ 
+ 		if ((long) d == 2e9 && (long) -d == -2e9) {
+-			exit(0);
++			return 0;
+ 		}
+ 	} else if (sizeof(long) == 8) {
+ 		double correct = 18e18 - ((double) LONG_MIN * -2); /* Subtract ULONG_MAX + 1 */
+ 
+ 		if ((long) 18e18 == correct) { /* On 64-bit, only check between LONG_MAX and ULONG_MAX */
+-			exit(0);
++			return 0;
+ 		}
+ 	}
+-	exit(1);
++	return 1;
+ }
+ ], [
+   AC_DEFINE([ZEND_DVAL_TO_LVAL_CAST_OK], 1, [Define if double cast to long preserves least significant bits])
+@@ -276,7 +276,7 @@
+   fprintf(fp, "%d %d\n", ZEND_MM_ALIGNMENT < 4 ? 4 : ZEND_MM_ALIGNMENT, zeros);  
+   fclose(fp);
+ 
+-  exit(0);
++  return 0;
+ }
+ ], [
+   LIBZEND_MM_ALIGN=`cat conftest.zend | cut -d ' ' -f 1`
+@@ -345,6 +345,7 @@
+ #include <sys/mman.h>
+ #include <stdlib.h>
+ #include <stdio.h>
++#include <unistd.h>
+ #ifndef MAP_ANON
+ # ifdef MAP_ANONYMOUS
+ #  define MAP_ANON MAP_ANONYMOUS
+

@@ -1,0 +1,69 @@
+# SliTaz package receipt.
+
+PACKAGE="php56-apache"
+VERSION="5.6.40"
+CATEGORY="development"
+SHORT_DESC="PHP 5.6 module for apache."
+MAINTAINER="shann@slitaz.org"
+LICENSE="BSD"
+WEB_SITE="https://www.php.net/"
+
+PROVIDE="php:apache"
+DEPENDS="apache libxml2 php56-common zlib"
+WANTED="php56"
+
+HOST_ARCH="i486 x86_64"
+
+# Rules to gen a SliTaz package suitable for Tazpkg.
+genpkg_rules()
+{
+	mkdir -p $fs/usr/share
+	cp -a $install/usr/share/apache	$fs/usr/share
+}
+
+# Post and pre install commans to stop
+# and restart Web server if needed.
+pre_install()
+{
+	if [ -z "$1" -a -f "/var/run/apache/httpd.pid" ]
+	  then
+		/etc/init.d/apache stop
+	fi
+}
+
+post_install()
+{
+	grep -q php5_module "$1/etc/apache/httpd.conf" ||
+	{
+	    sed -e 's|mod_rewrite.so|mod_rewrite.so\nLoadModule php5_module share/apache/modules/libphp5.so|' \
+	    	-e 's|DirectoryIndex index.html|DirectoryIndex index.html index.php|' \
+		-e 's|mime.types|mime.types\n    AddType application/x-httpd-php .php .php3 .php4 .php5 .php7\n    AddType application/x-httpd-php-source .phps|' \
+	        -i "$1/etc/apache/httpd.conf"
+	}
+
+	[ -f "$1/etc/apache/conf.d/phpinfo" ] || 
+		cat > "$1/etc/apache/conf.d/phpinfo" <<EOT
+<IfModule mod_alias.c>
+    Alias /phpinfo /usr/share/php56info
+</IfModule>
+<DirectoryMatch /usr/share/php56info/>
+    DirectoryIndex index.php
+    Options +FollowSymLinks
+    AllowOverride None
+    Order allow,deny
+    Allow from all
+    Require all granted
+</DirectoryMatch>
+EOT
+
+	# Restart Web server.
+	if [ -z "$1" -a -f "/var/run/apache/httpd.pid" ]
+	  then
+		/etc/init.d/apache stop
+		sleep 2
+	fi
+	if [ -z "$1" ]
+	  then
+		/etc/init.d/apache start
+	fi
+}

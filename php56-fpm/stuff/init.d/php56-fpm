@@ -1,0 +1,56 @@
+#!/bin/sh
+# /etc/init.d/php56-fpm : Start, stop and restart php56-fpm server on SliTaz, at
+# boot time or with the command line.
+#
+# To start php56-fpm server at boot time, just put php56-fpm in the $RUN_DAEMONS
+# variable of /etc/rcS.conf and configure options with /etc/daemons.conf
+#
+. /etc/init.d/rc.functions
+. /etc/daemons.conf
+
+NAME=php56-fpm
+DESC="$(_ '%s server' php56-fpm)"
+DAEMON=/usr/sbin/php-fpm56
+OPTIONS=$PHP56FPM_OPTIONS
+PIDFILE=/var/run/php/php5.6-fpm.pid
+
+case "$1" in
+  start)
+    if active_pidfile $PIDFILE php-fpm56 ; then
+      _ '%s is already running.' $NAME
+      exit 1
+    fi
+    action 'Starting %s: %s...' "$DESC" $NAME
+    $DAEMON $OPTIONS >/dev/null
+    status
+    ;;
+  stop)
+    if ! active_pidfile $PIDFILE php-fpm56 ; then
+      _ '%s is not running.' $NAME
+      exit 1
+    fi
+    action 'Stopping %s: %s...' "$DESC" $NAME
+    kill $(cat $PIDFILE) >/dev/null
+    status
+    sleep 2
+    ;;
+  restart)
+    if ! active_pidfile $PIDFILE php-fpm56 ; then
+      _ '%s is not running.' $NAME
+      exit 1
+    fi
+    action 'Restarting %s: %s...' "$DESC" $NAME
+    kill $(cat $PIDFILE)
+    sleep 2
+    $DAEMON $OPTIONS &
+    status
+    sleep 2
+    ;;
+  *)
+    emsg "<n><b>$(_ 'Usage:')</b> $0 [start|stop|restart]"
+    newline
+    exit 1
+    ;;
+esac
+
+exit 0
