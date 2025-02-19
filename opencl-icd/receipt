@@ -1,0 +1,40 @@
+# SliTaz package receipt.
+
+PACKAGE="opencl-icd"
+VERSION="2.3.2"
+CATEGORY="development"
+SHORT_DESC="OpenCL ICD Bindings"
+MAINTAINER="maintainer@slitaz.org"
+LICENSE="Apache"
+TARBALL="$PACKAGE-$VERSION.tar.gz"
+WEB_SITE="https://github.com/OCL-dev/ocl-icd"
+WGET_URL="https://github.com/OCL-dev/ocl-icd/archive/refs/tags/v$VERSION.tar.gz"
+BRANCH="v$VERSION"
+
+DEPENDS=""
+BUILD_DEPENDS="automake libtool opencl-headers mesa-dev ruby-dev"
+
+HOST_ARCH="i486 x86_64"
+
+# Rules to configure and make the package.
+compile_rules()
+{
+	autoreconf -vif
+
+	./configure \
+		--prefix=/usr		\
+		--libdir=/usr/lib	\
+		--sysconfdir=/etc	\
+		--disable-debug		\
+	$CONFIGURE_ARGS
+
+	make
+	make install DESTDIR=$install
+}
+
+# Rules to gen a SliTaz package suitable for Tazpkg.
+genpkg_rules()
+{
+	mkdir -p $fs/usr/lib
+	cp -a $install/usr/lib/*.so* $fs/usr/lib
+}

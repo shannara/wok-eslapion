@@ -21,7 +21,7 @@ xorg-libXxf86vm-dev xorg-libXt-dev xorg-libXvMC-dev xorg-libXv-dev \
 xorg-dri2proto xorg-dri3proto xorg-glproto talloc xorg-makedepend lesstif-dev \
 libxml2-python xorg-imake xorg-libxshmfence-dev udev-dev file \
 xorg-libpciaccess-dev libtool meson054 llvm python3-mako libvdpau-dev \
-elfutils-dev directx-headers libclc libva-dev clang polly cmake"
+elfutils-dev directx-headers libclc-dev libva-dev clang polly cmake"
 # libpthread-stubs-dev xorg-dri2proto xorg-dri3proto xorg-presentproto
 
 HOST_ARCH="i486 x86_64"

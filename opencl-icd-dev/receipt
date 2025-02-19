@@ -1,0 +1,23 @@
+# SliTaz package receipt.
+
+PACKAGE="opencl-icd-dev"
+VERSION="2.3.2"
+CATEGORY="development"
+SHORT_DESC="OpenCL ICD Bindings"
+MAINTAINER="maintainer@slitaz.org"
+LICENSE="Apache"
+WEB_SITE="https://github.com/OCL-dev/ocl-icd"
+WANTED="opencl-icd"
+
+DEPENDS="opencl-headers opencl-icd"
+
+HOST_ARCH="i486 x86_64"
+
+# Rules to gen a SliTaz package suitable for Tazpkg.
+genpkg_rules()
+{
+        mkdir -p $fs/usr/bin $fs/usr/lib
+        cp -a $install/usr/bin $fs/usr
+        cp -a $install/usr/include $fs/usr   
+        cp -a $install/usr/lib/pkgconfig $fs/usr/lib 
+}
