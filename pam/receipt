@@ -47,7 +47,7 @@ genpkg_rules()
 	cp -a $install/lib/*so* $fs/lib
 	cp -a $install/lib/security $fs/lib
 	rm -f $fs/lib/security/*.la
-	cp -a $stuff/* $fs	
+	cp -a $stuff/etc $fs
 }
 
 pre_remove()
