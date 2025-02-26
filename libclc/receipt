@@ -17,12 +17,18 @@ HOST_ARCH="i486 x86_64"
 # Rules to configure and make the package.
 compile_rules()
 {
+
+	# Patch to add AMD gfx9 and gfx10
+	# See https://bugs.llvm.org/show_bug.cgi?id=44841
+	# and https://github.com/llvm/llvm-project/issues/52665
+	patch -p1 < $stuff/libclc-add-missing-AMD-gfx9-and-gfx10-symlinks.patch
+
         mkdir build && cd build
         CC=gcc CXX=g++ \
         cmake \
             -DCMAKE_INSTALL_PREFIX=/usr \
             -DCMAKE_BUILD_TYPE=Release \
-	    -DCMAKE_INSTALL_DATADIR=/usr/lib \
+	    -DCMAKE_INSTALL_DATADIR=lib \
             -Wno-dev \
         ..
 
