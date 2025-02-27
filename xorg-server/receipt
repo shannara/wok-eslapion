@@ -93,6 +93,21 @@ compile_rules()
 	# see https://lists.x.org/archives/xorg-announce/2024-October/003545.html
 	patch -p1 < $stuff/CVE-2024-9632.patch
 
+	# Patch xorg CVEs February 2025
+	# see https://lists.x.org/archives/xorg-announce/2025-February/003584.html
+	patch -p1 < $stuff/CVE-2025-26594.01.patch
+	patch -p1 < $stuff/CVE-2025-26595.patch
+	patch -p1 < $stuff/CVE-2025-26596.patch
+	patch -p1 < $stuff/CVE-2025-26597.patch
+	patch -p1 < $stuff/CVE-2025-26598.patch
+	patch -p1 < $stuff/CVE-2025-26599.01.patch
+	patch -p1 < $stuff/CVE-2025-26599.02.patch
+	patch -p1 < $stuff/CVE-2025-26600.patch
+	patch -p1 < $stuff/CVE-2025-26601.01.patch
+	patch -p1 < $stuff/CVE-2025-26601.02.patch
+	patch -p1 < $stuff/CVE-2025-26601.03.patch
+	patch -p1 < $stuff/CVE-2025-26601.04.patch
+
 	# Fix libshadow
 	# See https://gitlab.archlinux.org/archlinux/packaging/packages/xorg-server/-/tree/1.20.13-3?ref_type=tags
 	patch -p1 < $stuff/fix-libshadow.patch
