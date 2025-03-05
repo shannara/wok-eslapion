@@ -14,8 +14,8 @@ WGET_URL="https://free.nchc.org.tw/drbl-core/src/stable/$TARBALL"
 
 DEPENDS="bash drbl partclone ntfsprogs ntfs-3g partimage sshfs-fuse \
 coreutils-command coreutils-context-system coreutils-disk \
-coreutils-redirection screen gptfdisk util-linux-sfdisk \
-util-linux-setterm parted"
+coreutils-redirection coreutils-file-output-part screen gptfdisk \
+util-linux-sfdisk util-linux-setterm parted"
 BUILD_DEPENDS=""
 
 HOST_ARCH="i486 x86_64"
