@@ -12,7 +12,7 @@ WGET_URL="$WEB_SITE/archive/refs/tags/$VERSION.tar.gz"
 HOST_ARCH="i486 arm x86_64"
 
 DEPENDS="opencl-icd libclc"
-BUILD_DEPENDS="opencl-icd-dev opencl-headers"
+BUILD_DEPENDS="opencl-icd-dev opencl-headers libclc-dev"
 
 # Rules to configure and make the package.
 compile_rules()

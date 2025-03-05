@@ -14,8 +14,9 @@ WGET_URL="$GNU_MIRROR/$PACKAGE/$TARBALL"
 CONFIG_FILES="/etc/screenrc"
 
 SUGGESTED="screen-terminfo"
-DEPENDS="elfutils"
-BUILD_DEPENDS="automake ncursesw-extra texinfo"
+BUILD_DEPENDS="automake ncursesw-dev ncursesw-extra texinfo"
+
+HOST_ARCH="i486 x86_64"
 
 # What is the latest version available today?
 current_version()

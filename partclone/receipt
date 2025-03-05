@@ -1,19 +1,21 @@
 # SliTaz package receipt.
 
 PACKAGE="partclone"
-VERSION="0.2.70"
+VERSION="0.3.32"
 CATEGORY="system-tools"
 SHORT_DESC="Utilities to smartly backup partitions."
 MAINTAINER="erjo@slitaz.org"
 LICENSE="GPL2"
 WEB_SITE="https://partclone.org/"
 TARBALL="$PACKAGE-$VERSION.tar.gz"
-WGET_URL="$SF_MIRROR/$PACKAGE/$TARBALL"
+WGET_URL="https://github.com/Thomas-Tsai/partclone/archive/refs/tags/$VERSION.tar.gz"
 TAGS="backup"
 
 DEPENDS="ncursesw ntfs-3g e2fsprogs"
 BUILD_DEPENDS="util-linux-blkid-dev util-linux-uuid-dev libxslt e2fsprogs-dev \
- ncursesw-dev ntfsprogs-dev ntfs-3g-dev docbook-xsl"
+ncursesw-dev ntfsprogs-dev ntfs-3g-dev docbook-xsl automake libtool openssl-dev"
+
+HOST_ARCH="i486 x86_64"
 
 # What is the latest version available today?
 current_version()
@@ -25,6 +27,13 @@ current_version()
 # Rules to configure and make the package.
 compile_rules()
 {
+
+	# Workaround to build thanks aleksej
+	# see https://forum.slitaz.org/topic/parclone-needs-to-be-rebuilded
+	export RPM_ARCH=$ARCH
+	sed -i 's|exit 1|exit 0|' fail-mbr/compile-mbr.sh
+
+	./autogen &&
 	./configure LDFLAGS="$LDFLAGS -lcom_err" $CONFIGURE_ARGS \
 		--enable-extfs \
 		--enable-fat \

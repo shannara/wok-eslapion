@@ -28,7 +28,7 @@ compile_rules()
         cmake \
             -DCMAKE_INSTALL_PREFIX=/usr \
             -DCMAKE_BUILD_TYPE=Release \
-	    -DCMAKE_INSTALL_DATADIR=lib \
+	    -DLIB_SUFFIX="" \
             -Wno-dev \
         ..
 
@@ -39,6 +39,6 @@ compile_rules()
 # Rules to gen a SliTaz package suitable for Tazpkg.
 genpkg_rules()
 {
-        mkdir -p $fs/usr/lib
-	cp -a $install/usr/lib/clc          $fs/usr/lib
+        mkdir -p $fs/usr/share
+	cp -a $install/usr/share/clc          $fs/usr/share
 }

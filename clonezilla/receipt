@@ -1,7 +1,7 @@
 # SliTaz package receipt.
 
 PACKAGE="clonezilla"
-VERSION="3.27.16"
+VERSION="5.6.13"
 CATEGORY="misc"
 SHORT_DESC="The Free and Open Source Software for Disk Imaging and Cloning"
 MAINTAINER="shann@slitaz.org"
@@ -9,11 +9,16 @@ LICENSE="GPL2"
 WEB_SITE="https://clonezilla.org"
 
 TARBALL="$PACKAGE-$VERSION.tar.xz"
-WGET_URL="https://free.nchc.org.tw/drbl-core/old/src/$TARBALL"
+#WGET_URL="https://free.nchc.org.tw/drbl-core/old/src/$TARBALL"
+WGET_URL="https://free.nchc.org.tw/drbl-core/src/stable/$TARBALL"
 
 DEPENDS="bash drbl partclone ntfsprogs ntfs-3g partimage sshfs-fuse \
-coreutils-disk coreutils-redirection util-linux-setterm parted"
+coreutils-command coreutils-context-system coreutils-disk \
+coreutils-redirection screen gptfdisk util-linux-sfdisk \
+util-linux-setterm parted"
 BUILD_DEPENDS=""
+
+HOST_ARCH="i486 x86_64"
 
 # What is the latest version available today?
 current_version()

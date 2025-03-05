@@ -1,7 +1,7 @@
 # SliTaz package receipt.
 
 PACKAGE="drbl"
-VERSION="2.25.10"
+VERSION="5.3.2"
 CATEGORY="misc"
 SHORT_DESC="Diskless Remote Boot in Linux"
 MAINTAINER="shann@slitaz.org"
@@ -9,14 +9,14 @@ LICENSE="GPL2"
 WEB_SITE="https://drbl.org/"
 
 TARBALL="$PACKAGE-$VERSION.tar.xz"
-#WGET_URL="http://free.nchc.org.tw/$PACKAGE-core/src/stable/$TARBALL"
-#https://sourceforge.net/projects/drbl/files/drbl_stable/2.25.10/drbl-2.25.10.tar.xz/download
-WGET_URL="$SF_MIRROR/$PACKAGE/$TARBALL"
+WGET_URL="http://free.nchc.org.tw/$PACKAGE-core/src/stable/$TARBALL"
 
 DEPENDS="bash bc binutils dialog disktype dmidecode e2fsprogs ethtool expect \
 file gnu-netcat lzop memtest mtools openssh parted partimage perl pigz procps \
-reiserfsprogs rsync strace tcpdump syslinux systemd udpcast"
+reiserfsprogs rsync strace tcpdump syslinux udpcast"
 BUILD_DEPENDS=""
+
+HOST_ARCH="i486 x86_64"
 
 # What is the latest version available today?
 current_version()
@@ -35,4 +35,9 @@ compile_rules()
 genpkg_rules()
 {
 	cp -a $install/* $fs/
+
+	# Fix miss UTF-8 locale
+	for lang in $(ls $fs/usr/share/drbl/lang/bash |grep -Ev 'check-bash-lang|UTF-8'); do
+	    ln -s $lang $fs/usr/share/drbl/lang/bash/$lang.UTF-8
+	done
 }
