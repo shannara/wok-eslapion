@@ -11,6 +11,8 @@ WEB_SITE="https://design.ubuntu.com/font/"
 TARBALL="$PACKAGE-$VERSION.zip"
 WGET_URL="https://assets.ubuntu.com/v1/0cef8205-$TARBALL"
 
+HOST_ARCH="i486 x86_64"
+
 # What is the latest version available today?
 current_version()
 {
@@ -22,5 +24,5 @@ current_version()
 genpkg_rules()
 {
 	mkdir -p $fs/usr/share/fonts/truetype/ubuntu
-	cp $src/*	$fs/usr/share/fonts/truetype/ubuntu
+	cp -a $src/ubuntu-font-family*/*	$fs/usr/share/fonts/truetype/ubuntu
 }

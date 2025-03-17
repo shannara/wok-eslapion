@@ -1,0 +1,30 @@
+# SliTaz package receipt.
+
+PACKAGE="opencl-amdgpu-pro-icd"
+VERSION="20.10"
+CATEGORY="x-window"
+SHORT_DESC="non-free AMD OpenCL ICD Loaders"
+MAINTAINER="maintainer@slitaz.org"
+LICENSE="CUSTOM"
+TARBALL="opencl-amdgpu-pro-icd_20.10-1048554_amd64.deb"
+WEB_SITE="https://drivers.amd.com/drivers/linux/"
+#WGET_URL="https://drivers.amd.com/drivers/linux/amdgpu-pro-20.10-1048554-ubuntu-18.04.tar.xz"
+
+DEPENDS=""
+BUILD_DEPENDS=""
+
+HOST_ARCH="i486 x86_64"
+
+# Rules to configure and make the package.
+compile_rules()
+{
+	dpkg-deb -x $SRC/$TARBALL $install
+}
+
+# Rules to gen a SliTaz package suitable for Tazpkg.
+genpkg_rules()
+{
+	mkdir -p $fs/usr/lib $fs/etc
+	cp -a $install/etc $fs/etc
+	cp -a $install/opt/amdgpu-pro/lib/x86_64-linux-gnu/*.so* $fs/usr/lib
+}
