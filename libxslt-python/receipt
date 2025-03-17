@@ -1,7 +1,7 @@
 # SliTaz package receipt.
 
 PACKAGE="libxslt-python"
-VERSION="1.1.35"
+VERSION="1.1.43"
 CATEGORY="development"
 SHORT_DESC="Python module for libxslt."
 MAINTAINER="slaxemulator@gmail.com"
