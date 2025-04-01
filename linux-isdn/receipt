@@ -1,7 +1,7 @@
 # SliTaz package receipt.
 
 PACKAGE="linux-isdn"
-VERSION="5.10.221"
+VERSION="5.10.235"
 CATEGORY="base-system"
 SHORT_DESC="The Linux kernel isdn modules."
 MAINTAINER="devel@slitaz.org"

@@ -1,7 +1,7 @@
 # SliTaz package receipt.
 
 PACKAGE="linux-source"
-VERSION="5.10.221"
+VERSION="5.10.235"
 CATEGORY="development"
 SHORT_DESC="The Linux kernel source files."
 MAINTAINER="devel@slitaz.org"
@@ -13,8 +13,6 @@ DEPENDS="linux slitaz-toolchain ncurses-dev perl xz lzma patch busybox-boot"
 # Rules to gen a SliTaz package suitable for Tazpkg.
 genpkg_rules()
 {
-	local _AUFSVER=`grep  ^VERSION= $WOK/aufs/receipt | cut -d "=" -f2 | sed -e 's/"//g'`
-	local AUFSDIR="aufs-${_AUFSVER}"
 	mkdir -p $fs/usr/src/kernel-patches \
 			$fs/lib/modules/$VERSION-slitaz \
 			$fs/usr/bin $fs/usr/sbin
@@ -27,13 +25,6 @@ genpkg_rules()
 	ln -s rdev $fs/usr/sbin/ramsize
 	ln -s rdev $fs/usr/sbin/vidmode
 	sed -i "s|=XXX|=$VERSION|g" $fs/usr/bin/get-linux-source
-	# Copy Aufs2 source files
-	if [ -d $WOK/$WANTED/$AUFSDIR ]; then
-		mkdir $fs/usr/src/kernel-patches/slitaz/aufs2
-		cp -a $WOK/$WANTED/$AUFSDIR/Documentation \
-			$WOK/$WANTED/$AUFSDIR/fs $WOK/$WANTED/$AUFSDIR/include \
-			$fs/usr/src/kernel-patches/slitaz/aufs2
-	fi
 	ln -s /usr/src/linux-$VERSION \
 		$fs/lib/modules/$VERSION-slitaz/source
 }

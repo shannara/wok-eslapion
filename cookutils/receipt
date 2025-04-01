@@ -49,6 +49,9 @@ compile_rules()
 		sed -i 's|ARCH="i486"|ARCH="x86_64"|' $DESTDIR/etc/slitaz/cook.conf
 		sed -i 's|-march=nocona -Os -pipe|-march=nocona -Os -pipe -fomit-frame-pointer -fPIC|' $DESTDIR/etc/slitaz/cook.conf ;;
 	esac
+
+	# Remove aufs from CROSS_SETUP, use overlay now
+	sed 's/aufs-utils aufs /linux-overlayfs/g' $DESTDIR/etc/slitaz/cook.conf
 }
 
 # Rules to gen a SliTaz package suitable for Tazpkg.

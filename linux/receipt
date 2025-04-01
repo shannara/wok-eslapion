@@ -1,7 +1,7 @@
 # SliTaz package receipt.
 
 PACKAGE="linux"
-VERSION="5.10.221"
+VERSION="5.10.235"
 CATEGORY="base-system"
 SHORT_DESC="The Linux kernel and modules."
 MAINTAINER="devel@slitaz.org"
@@ -134,10 +134,7 @@ install_module_headers()
 	mkdir -p $1/$path/drivers/media/tuners
 	cp -a $src/drivers/media/tuners/*.h $1/$path/drivers/media/tuners/
 
-	# add xfs and shmem for aufs building
-	mkdir -p $1/$path/fs/xfs
-	mkdir -p $1/$path/mm
-	#cp -a $src/fs/xfs/xfs_sb.h $1/$path/fs/xfs/xfs_sb.h
+	mkdir -p $1/$path/fs
 	cp -a $src/fs/*.h $1/$path/fs/
 	
 	# copy in Kconfig files
@@ -182,27 +179,7 @@ compile_rules()
 			return 0 ;;
 	esac
 
-	# Check for Aufs and get source/patches if needed
-	echo "Checking for Aufs packages..."
-	AUFSVER=$(grep ^VERSION= $WOK/linux-aufs/receipt | cut -d "=" -f2 | sed -e 's/"//g')
-	AUFSSRCDIR="$WOK/linux-aufs/source"
-	AUFSDIR="$AUFSSRCDIR/linux-aufs-${AUFSVER}"
-	if [ ! -d "$AUFSDIR" ]; then
-		[ ! -f "$SRC/aufs-${AUFSVER}.tar.bz2" ] && cook aufs --getsrc
-		mkdir -p $AUFSSRCDIR
-		echo "Extracting: aufs-${AUFSVER}.tar.bz2"
-		tar xjf $SRC/aufs-${AUFSVER}.tar.bz2 -C $AUFSSRCDIR/
-		mv $AUFSSRCDIR/aufs-${AUFSVER} $AUFSDIR
-		( cd $AUFSDIR ; [ -d fs ] || git checkout origin/aufs${VERSION%.*} )
-	fi
-	
 	echo "cook:linux" > $command
-
-	echo "Copying Aufs files and patches..."
-	cp -a $AUFSDIR/Documentation $AUFSDIR/fs $AUFSDIR/include $src
-
-	# Use fixed patchs from stuff
-	cp -a $AUFSDIR/aufs5-*.patch $stuff
 
 	# SliTaz db stuff
 	[ -d $WOK/$PACKAGE/source/slitaz ] && rm -rf $WOK/$PACKAGE/source/slitaz
@@ -223,9 +200,6 @@ compile_rules()
 		patch -p1 < $WOK/$PACKAGE/source/slitaz/$patch_file || return 1
 		touch done.$patch_file
 	done <<EOT
-aufs5-base.patch
-aufs5-standalone.patch
-aufs5-mmap.patch
 EOT
 
 # Patch for 3.16.55, need tweak for 4.x
