@@ -27,5 +27,6 @@ genpkg_rules()
 	chmod +x				$fs/usr/bin/*
 	
 	cp -a $install/usr/include		$fs/usr
-	cp -a $install/usr/share/aclocal	$fs/usr/share
+	# not exit since 1.1.43
+	#cp -a $install/usr/share/aclocal	$fs/usr/share
 }
