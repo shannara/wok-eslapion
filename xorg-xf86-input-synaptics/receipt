@@ -10,6 +10,7 @@ SOURCE="xf86-input-synaptics"
 TARBALL="$SOURCE-$VERSION.tar.bz2"
 WEB_SITE="https://www.x.org/"
 WGET_URL="$XORG_MIRROR/driver/$TARBALL"
+CONFIG_FILES="/etc/X11/xorg.conf.d/45-synaptics.conf"
 
 DEPENDS="xorg-server xorg-libXtst mtdev"
 BUILD_DEPENDS="xorg-server-dev \
