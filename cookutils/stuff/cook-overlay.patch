@@ -40,7 +40,7 @@
  # List of packages installed in build chroot by cook or the Cooker setup.
  SETUP_PKGS="slitaz-toolchain pkg-config intltool gettext zlib-dev bzip2
 -aufs-utils aufs m4 syslinux-extra pcre pcre-dev bash xorg-dev mercurial 
-+linux64-overlayfs m4 syslinux-extra pcre pcre-dev bash xorg-dev mercurial 
++linux-overlayfs m4 syslinux-extra pcre pcre-dev bash xorg-dev mercurial 
  rsync dropbear tazlito"
  
  # Target host architecture type (Glibc doesn't support i386 anymore).

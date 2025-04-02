@@ -51,7 +51,7 @@ compile_rules()
 	esac
 
 	# Remove aufs from CROSS_SETUP, use overlay now
-	sed -i 's/aufs-utils aufs /linux-overlayfs/g' $DESTDIR/etc/slitaz/cook.conf
+	sed -i 's/aufs-utils aufs /linux-overlayfs /g' $DESTDIR/etc/slitaz/cook.conf
 }
 
 # Rules to gen a SliTaz package suitable for Tazpkg.
