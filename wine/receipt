@@ -1,7 +1,7 @@
 # SliTaz package receipt.
 
 PACKAGE="wine"
-VERSION="5.0"
+VERSION="7.0"
 CATEGORY="misc"
 TAGS="windows emulator" # wine is not an emulator
 SHORT_DESC="Windows API for Linux."
@@ -28,6 +28,14 @@ current_version()
 # Rules to configure and make the package.
 compile_rules()
 {
+	# use arch 586 instead i486, similar to mesa build issue
+	# see https://bugs.freedesktop.org/show_bug.cgi?id=93089
+ 	case $ARCH in
+ 		i?86)
+ 			export CFLAGS="-march=i586 -Os -pipe -fomit-frame-pointer"
+ 			export CXXFLAGS="$CFLAGS"
+ 	esac
+
 	./configure $CONFIGURE_ARGS &&
 	make $MAKEFLAGS &&
 	make install
