@@ -13,7 +13,7 @@ WEB_SITE="https://drivers.amd.com/drivers/linux/"
 DEPENDS=""
 BUILD_DEPENDS=""
 
-HOST_ARCH="i486 x86_64"
+HOST_ARCH="x86_64"
 
 # Rules to configure and make the package.
 compile_rules()
