@@ -1,7 +1,7 @@
 # SliTaz package receipt.
 
 PACKAGE="python3-idle"
-VERSION="3.9.19"
+VERSION="3.9.22"
 CATEGORY="development"
 SHORT_DESC="Python GUI IDE using TK Toolkit."
 MAINTAINER="pankso@slitaz.org"
