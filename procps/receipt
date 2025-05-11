@@ -35,12 +35,12 @@ compile_rules()
 # Rules to gen a SliTaz package suitable for Tazpkg.
 genpkg_rules()
 {
-	mkdir -p $fs/usr 
+	mkdir -p $fs/usr $fs/lib 
 
 	cp -a $install/usr/bin	$fs/usr
 	cp -a $install/bin	$fs
 	cp -a $install/sbin	$fs
-	cp -a $install/lib64	$fs/lib
+	cp -a $install/lib*/*	$fs/lib
 }
 
 # Overlap busybox
