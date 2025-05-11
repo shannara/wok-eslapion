@@ -54,6 +54,10 @@ compile_rules()
 	patch -p0 < $stuff/undo_gen_icons.patch
 	find . -name Makefile.in | xargs sed -i 's|@AUTOMAKE@|automake|'
 
+	# Patch for CVE-2024-6655
+	# see https://www.openwall.com/lists/oss-security/2024/09/09/1
+	patch -p1 < $stuff/stop-looking-for-modules-in-cwd.patch
+
 	./configure				\
 		--prefix=/usr			\
 		--sysconfdir=/etc		\

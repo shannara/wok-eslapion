@@ -16,6 +16,8 @@ BUILD_DEPENDS="libcap-dev libmysqlclient libpostgresqlclient
 	mysql-dev openldap-dev openssl-dev pam-dev 
 	postgresql-dev sqlite-dev"
 
+HOST_ARCH="i486 x86_64"
+
 # What is the latest version available today?
 current_version()
 {

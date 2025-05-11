@@ -16,7 +16,7 @@ WGET_URL="${WEB_SITE}pub/$TARBALL"
 DEPENDS="glib libxml2 zlib"
 BUILD_DEPENDS="glib-dev groff libxml2-dev pkg-config"
 
-HOST_ARCH="i486 arm"
+HOST_ARCH="i486 x86_64 arm"
 
 # What is the latest version available today?
 current_version()

@@ -10,13 +10,15 @@ LICENSE="GPL2"
 WEB_SITE="https://oss.oetiker.ch/rrdtool/"
 
 TARBALL="$PACKAGE-$VERSION.tar.gz"
-WGET_URL="${WEB_SITE}pub/$TARBALL"
+WGET_URL="https://github.com/oetiker/rrdtool-1.x/releases/v$VERSION/$TARBALL"
 
 DEPENDS="cairo fontconfig freetype glib libpng libwrap libxml2 pango pixman 
 	xcb-util xorg-base-fonts zlib"
 BUILD_DEPENDS="cairo-dev fontconfig-dev freetype-dev glib-dev groff 
 	libpng-dev libwrap-dev libxml2-dev lua-dev pango-dev perl pixman-dev 
 	pkg-config python-dev python-setuptools ruby tcl-dev zlib-dev"
+
+HOST_ARCH="i486 x86_64"
 
 # What is the latest version available today?
 current_version()

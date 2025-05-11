@@ -14,8 +14,9 @@ WGET_URL="https://github.com/$PACKAGE/$PACKAGE/archive/$VERSION.tar.gz"
 
 DEPENDS="iptables python"
 BUILD_DEPENDS="python"
-
 CONFIG_FILES="/etc/fail2ban"
+
+HOST_ARCH="i486 x86_64"
 
 current_version()
 {

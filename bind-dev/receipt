@@ -10,6 +10,8 @@ WEB_SITE="https://www.isc.org/bind/"
 
 WANTED="bind"
 
+HOST_ARCH="i486 x86_64"
+
 # Rules to gen a SliTaz package suitable for Tazpkg.
 genpkg_rules()
 {
@@ -19,4 +21,3 @@ genpkg_rules()
 	cp -a $install/usr/include	$fs/usr
 	find $fs -type f -name '*.la' -exec chmod a+x \{\} \;
 }
-

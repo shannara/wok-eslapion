@@ -51,6 +51,7 @@ case "$ARCH" in
 			--enable-fpm					\
 			--enable-ftp					\
 			--enable-zip					\
+			--enable-opcache				\
 			--enable-maintainer-zts				\
 			--disable-mbregex				\
 			--enable-mbstring				\

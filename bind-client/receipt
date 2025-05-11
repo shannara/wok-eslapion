@@ -8,8 +8,10 @@ MAINTAINER="pascal.bellard@slitaz.org"
 LICENSE="ISC"
 WEB_SITE="https://www.isc.org/bind/"
 
-DEPENDS="gcc83-lib-base attr libbind libcrypto libpcap readline"
+DEPENDS="gcc-lib-base attr libbind libcrypto libpcap readline"
 WANTED="bind"
+
+HOST_ARCH="i486 x86_64"
 
 # Rules to gen a SliTaz package suitable for Tazpkg.
 genpkg_rules()
@@ -22,4 +24,3 @@ post_remove()
 {
 	ln -s /bin/busybox "$1/usr/bin/nslookup"
 }
-

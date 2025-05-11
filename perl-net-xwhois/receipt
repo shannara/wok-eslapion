@@ -13,6 +13,8 @@ TARBALL="$SOURCE-$VERSION.tar.gz"
 WEB_SITE="https://metacpan.org/dist/Net-XWhois"
 WGET_URL="https://cpan.metacpan.org/authors/id/V/VI/VIPUL/$TARBALL"
 
+HOST_ARCH="i486 x86_64"
+
 current_version()
 {
 	wget -O - $WEB_SITE 2>/dev/null | \

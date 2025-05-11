@@ -14,6 +14,8 @@ WGET_URL="https://procps.sourceforge.net/$TARBALL"
 DEPENDS="ncurses"
 BUILD_DEPENDS="ncurses-dev"
 
+HOST_ARCH="i486 x86_64"
+
 # What is the latest version available today?
 current_version()
 {
@@ -38,7 +40,7 @@ genpkg_rules()
 	cp -a $install/usr/bin	$fs/usr
 	cp -a $install/bin	$fs
 	cp -a $install/sbin	$fs
-	cp -a $install/lib	$fs
+	cp -a $install/lib64	$fs/lib
 }
 
 # Overlap busybox

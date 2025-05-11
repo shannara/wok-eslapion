@@ -16,6 +16,8 @@ DEPENDS="zlib"
 BUILD_DEPENDS="zlib-dev openssl-dev autoconf automake libtool"
 SUGGESTED="ssh knock"
 
+HOST_ARCH="i486 x86_64"
+
 current_version()
 {
 	wget -O - ${WGET_URL%/arch*}/commits/master 2>/dev/null | \
@@ -28,6 +30,7 @@ compile_rules()
 	autoreconf -i
 	./configure --prefix=/usr \
 		--mandir=/usr/share/man \
+		LDFLAGS="-lssl -lcrypto" \
 		$CONFIGURE_ARGS &&
 	make &&
 	make DESTDIR=$DESTDIR install

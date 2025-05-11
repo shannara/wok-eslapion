@@ -12,9 +12,9 @@ NAME=Named
 DESC="$(_ '%s daemon' Named)"
 DAEMON=/usr/sbin/named
 OPTIONS=$NAMED_OPTIONS
-PIDFILE=/var/run/named.pid
+PIDFILE=/var/run/named/named.pid
 #[ -n "$OPTIONS" ] || OPTIONS="-u nobody"
-[ -f /etc/bind/rndc.key ] || rndc-confgen -r /dev/urandom -a
+[ -f /etc/bind/rndc.key ] || rndc-confgen -b 512 -a
 
 case "$1" in
   start)

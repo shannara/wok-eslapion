@@ -16,6 +16,8 @@ BUILD_DEPENDS="automake popt-dev"
 
 CONFIG_FILES="/etc/logrotate.conf"
 
+HOST_ARCH="i486 x86_64"
+
 current_version()
 {
 	wget -O - ${WGET_URL%/down*} 2>/dev/null | \

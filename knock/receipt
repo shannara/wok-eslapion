@@ -16,6 +16,8 @@ BUILD_DEPENDS="automake libpcap-dev"
 
 CONFIG_FILES="/etc/knockd.conf"
 
+HOST_ARCH="i486 x86_64"
+
 # What is the latest version available today?
 current_version()
 {

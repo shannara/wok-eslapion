@@ -16,7 +16,7 @@ WGET_URL="http://www.dabeaz.com/$SOURCE/$TARBALL"
 DEPENDS="python"
 BUILD_DEPENDS="python python-dev python-setuptools"
 
-HOST_ARCH="i486 arm"
+HOST_ARCH="i486 x86_64 arm"
 
 # What is the latest version available today?
 current_version()
