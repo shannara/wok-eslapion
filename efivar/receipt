@@ -60,7 +60,7 @@ post_install()
 	fi
 	# and after reboot:
 	# insert mount into /etc/init.d/local.sh
-	if [ -f /etc/init.d/local.sh ]; then
+	if [ -f $1/etc/init.d/local.sh ]; then
 	grep -qs efivarfs $1/etc/init.d/local.sh ||
 	echo -e "#inserted by post_install of evifar up to END-efivar:
 if [ -d /sys/firmware/efi/efivars ]; then

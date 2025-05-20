@@ -1,7 +1,7 @@
 # SliTaz package receipt.
 
 PACKAGE="screen"
-VERSION="4.9.0"
+VERSION="4.9.1"
 CATEGORY="system-tools"
 SHORT_DESC="Terminal multiplexer."
 MAINTAINER="pascal.bellard@slitaz.org"
@@ -28,6 +28,14 @@ current_version()
 # Rules to configure and make the package.
 compile_rules()
 {
+	# CVEs
+	# see https://www.cve.org/CVERecord?id=CVE-2025-46802
+	# see https://www.cve.org/CVERecord?id=CVE-2025-46804
+	# see https://www.cve.org/CVERecord?id=CVE-2025-46805
+	patch -p1 < $stuff/CVE-2025-46802.patch
+	patch -p1 < $stuff/CVE-2025-46804.patch
+	patch -p1 < $stuff/CVE-2025-46805.patch
+
 	./autogen.sh &&
 	./configure					\
 		--with-sys-screenrc=/etc/screenrc	\
