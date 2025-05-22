@@ -38,11 +38,6 @@ cook_tmp_toolchain()
 	# GHOST
 	patch -Np1 -i $stuff/glibc-2.14.1-CVE-2015-0235.patch
 
-	# Patch for CVE-2025-4802, adjust for backport to 2.28
-	# see https://www.cve.org/CVERecord?id=CVE-2025-4802
-	# see https://sourceware.org/cgit/glibc/commit/?id=1e18586c
-	patch -Np1 -i $stuff/CVE-2025-4802.patch
-
 	# Build in a separate directory.
 	mkdir ../glibc-build && cd ../glibc-build
 
@@ -139,6 +134,11 @@ compile_rules()
 	# see https://sourceware.org/git/?p=glibc.git;a=blob;f=advisories/GLIBC-SA-2024-0004;h=23a8115d;hb=HEAD
 	# https://sourceware.org/git/?p=glibc.git;a=patch;h=682ad4c8 (adjust little for 2.28)
 	patch -p1 < $stuff/glibc-2.28-CVE-2024-2961.patch
+
+	# Patch for CVE-2025-4802, adjust for backport to 2.28
+	# see https://www.cve.org/CVERecord?id=CVE-2025-4802
+	# see https://sourceware.org/cgit/glibc/commit/?id=1e18586c
+	patch -p1 -i $stuff/CVE-2025-4802.patch
 
 	# Update for binutils 2.29, see https://sourceware.org/bugzilla/show_bug.cgi?id=21661
 	sed -i 's|obstack_compat;|obstack_compat  __attribute__ ((nocommon));|' malloc/obstack.c
