@@ -38,6 +38,11 @@ cook_tmp_toolchain()
 	# GHOST
 	patch -Np1 -i $stuff/glibc-2.14.1-CVE-2015-0235.patch
 
+	# Patch for CVE-2025-4802, adjust for backport to 2.28
+	# see https://www.cve.org/CVERecord?id=CVE-2025-4802
+	# see https://sourceware.org/cgit/glibc/commit/?id=1e18586c
+	patch -Np1 -i $stuff/CVE-2025-4802.patch
+
 	# Build in a separate directory.
 	mkdir ../glibc-build && cd ../glibc-build
 
