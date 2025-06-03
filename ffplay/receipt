@@ -1,7 +1,7 @@
 # SliTaz package receipt.
 
 PACKAGE="ffplay"
-VERSION="4.4.1"
+VERSION="4.4.6"
 CATEGORY="multimedia"
 TAGS="audio video player"
 SHORT_DESC="Very simple and portable media player using the ffmpeg and the SDL library."
