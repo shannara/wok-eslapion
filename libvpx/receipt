@@ -25,6 +25,10 @@ current_version()
 # Rules to configure and make the package.
 compile_rules()
 {
+	# Patch for CVE-2025-5283
+	# see https://www.cve.org/CVERecord?id=CVE-2025-5283
+	patch -p1 < $stuff/CVE-2025-5283.patch
+
 	./configure				\
 		--enable-vp8			\
 		--enable-runtime-cpu-detect	\
