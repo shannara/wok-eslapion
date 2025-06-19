@@ -108,6 +108,14 @@ compile_rules()
 	patch -p1 < $stuff/CVE-2025-26601.03.patch
 	patch -p1 < $stuff/CVE-2025-26601.04.patch
 
+	# Patch xorg CVEs June 2025
+	# see https://lists.x.org/archives/xorg/2025-June/062055.html
+	patch -p1 < $stuff/CVE-2025-49175.patch
+	patch -p1 < $stuff/CVE-2025-49176.patch
+	patch -p1 < $stuff/CVE-2025-49178.patch
+	patch -p1 < $stuff/CVE-2025-49180_1.patch
+	patch -p1 < $stuff/CVE-2025-49180_2.patch	
+
 	# Fix libshadow
 	# See https://gitlab.archlinux.org/archlinux/packaging/packages/xorg-server/-/tree/1.20.13-3?ref_type=tags
 	patch -p1 < $stuff/fix-libshadow.patch

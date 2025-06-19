@@ -8,7 +8,7 @@ MAINTAINER="pankso@slitaz.org"
 LICENSE="GPL2"
 WANTED="geany"
 WEB_SITE="https://www.geany.org/"
-HOST_ARCH="i486 arm"
+HOST_ARCH="i486 arm x86_64"
 
 DEPENDS="geany pkg-config"
 
@@ -16,7 +16,6 @@ DEPENDS="geany pkg-config"
 genpkg_rules()
 {
 	mkdir -p $fs/usr/lib/geany
-	cp -a $install/usr/lib/geany/*.*a $fs/usr/lib/geany
 	cp -a $install/usr/lib/pkgconfig $fs/usr/lib
 	cp -a $install/usr/include $fs/usr
 }

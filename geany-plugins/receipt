@@ -9,7 +9,7 @@ LICENSE="GPL2"
 TARBALL="$PACKAGE-$VERSION.tar.gz"
 WEB_SITE="https://plugins.geany.org/"
 WGET_URL="$WEB_SITE/$PACKAGE/$TARBALL"
-#HOST_ARCH="i486 arm"
+HOST_ARCH="i486 arm x86_64"
 COOKOPTS="!pngquant !optipng"
 
 DEPENDS="enchant gtkspell geany lua"
@@ -17,7 +17,7 @@ BUILD_DEPENDS="gtkspell-dev geany-dev lua-dev libxml2-dev bash"
 
 # Handle cross compilation.
 case "$ARCH" in
-	i?86) 
+	i?86|x86_64) 
 		BUILD_DEPENDS="gtkspell-dev geany-dev lua-dev libxml2-dev vte-dev"
 esac
 
