@@ -1,7 +1,7 @@
 # SliTaz package receipt.
 
 PACKAGE="linux-media"
-VERSION="5.10.235"
+VERSION="5.10.238"
 CATEGORY="base-system"
 SHORT_DESC="The Linux kernel media modules."
 MAINTAINER="slaxemulator@gmail.com"

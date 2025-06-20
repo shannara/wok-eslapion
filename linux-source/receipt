@@ -1,7 +1,7 @@
 # SliTaz package receipt.
 
 PACKAGE="linux-source"
-VERSION="5.10.235"
+VERSION="5.10.238"
 CATEGORY="development"
 SHORT_DESC="The Linux kernel source files."
 MAINTAINER="devel@slitaz.org"

@@ -1,6 +1,6 @@
 #
 # Automatically generated file; DO NOT EDIT.
-# Linux/x86_64 5.10.235 Kernel Configuration
+# Linux/x86_64 5.10.238 Kernel Configuration
 #
 CONFIG_CC_VERSION_TEXT="x86_64-slitaz-linux-gcc (SliTaz64) 8.3.0"
 CONFIG_CC_IS_GCC=y
@@ -1587,8 +1587,6 @@ CONFIG_HAVE_EBPF_JIT=y
 #
 # Device Drivers
 #
-CONFIG_HAVE_EISA=y
-# CONFIG_EISA is not set
 CONFIG_HAVE_PCI=y
 CONFIG_PCI=y
 CONFIG_PCI_DOMAINS=y
