@@ -1,0 +1,22 @@
+# SliTaz package receipt.
+
+PACKAGE="libdbusmenu-gtk2-dev"
+VERSION="16.04.0"
+CATEGORY="development"
+SHORT_DESC="libdbusmenu-gtk2 devel files."
+MAINTAINER="shann@slitaz.org"
+LICENSE="GPL3 LGPL2.1 LGPL3"
+WANTED="libdbusmenu-gtk2"
+WEB_SITE="https://launchpad.net/libdbusmenu"
+
+DEPENDS="pkg-config libdbusmenu-gtk2"
+
+HOST_ARCH="x86_64"
+
+# Rules to gen a SliTaz package suitable for Tazpkg.
+genpkg_rules()
+{
+	mkdir -p $fs/usr/lib
+	cp -a $install/usr/lib/pkgconfig $fs/usr/lib
+	cp -a $install/usr/include $fs/usr
+}

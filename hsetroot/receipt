@@ -16,7 +16,7 @@ DEPENDS="freetype imlib2 libpng xorg-libX11 xorg-libXau
 	xorg-libXdmcp xorg-libXext"
 BUILD_DEPENDS="imlib2-dev libpng-dev pkg-config"
 
-HOST_ARCH="i486 arm"
+HOST_ARCH="i486 arm x86_64"
 
 # ARM: imlib2-dev must be installed in build chroot
 

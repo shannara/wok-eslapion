@@ -1,7 +1,7 @@
 # SliTaz package receipt.
 
 PACKAGE="libmpdclient"
-VERSION="2.10"
+VERSION="2.23"
 CATEGORY="system-tools"
 SHORT_DESC="C & C++ API library for MPD."
 MAINTAINER="erjo@slitaz.org"
@@ -9,9 +9,10 @@ LICENSE="BSD"
 TARBALL="$PACKAGE-$VERSION.tar.xz"
 WEB_SITE="http://mpd.wikia.com/wiki/ClientLib:libmpdclient"
 WGET_URL="https://www.musicpd.org/download/$PACKAGE/2/$TARBALL"
-HOST_ARCH="i486 arm"
+HOST_ARCH="i486 arm x86_64"
 
 DEPENDS=""
+BUILD_DEPENDS="meson"
 
 # What is the latest version available today?
 current_version()
@@ -23,11 +24,10 @@ current_version()
 # Rules to configure and make the package.
 compile_rules()
 {
-	cd $src
-	./configure \
-	--disable-documentation \
-		$CONFIGURE_ARGS &&
-	make && make install
+	meson   _build		\
+		--prefix=/usr &&
+	ninja -C _build &&
+	ninja -C _build install
 }
 
 # Rules to gen a SliTaz package suitable for Tazpkg.

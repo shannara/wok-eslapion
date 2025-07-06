@@ -1,0 +1,19 @@
+# SliTaz package receipt.
+
+PACKAGE="get-spotify-client"
+VERSION="1.00"
+CATEGORY="non-free"
+SHORT_DESC="Get Spotify client."
+MAINTAINER="shann@slitaz.org"
+LICENSE="BSD"
+WEB_SITE="https://spotify.com/"
+
+HOST_ARCH="i486 x86_64"
+
+# Rules to gen a SliTaz package suitable for Tazpkg.
+genpkg_rules()
+{
+	mkdir -p $fs/usr/bin
+	install -o root -g root -m755 \
+		stuff/get-spotify-client   $fs/usr/bin
+}

@@ -15,11 +15,11 @@ DEPENDS="alsa-lib audiofile faad2 flac glib lame libboost \
 	libcrypto libcurl libid3tag libmad libogg libsamplerate \
 	libvorbis libwrap sqlite"
 BUILD_DEPENDS="alsa-lib-dev audiofile-dev curl-dev faad2-dev flac-dev \
-	gcc83 glib-dev lame-dev libboost-dev libid3tag-dev \
+	glib-dev lame-dev libboost-dev libid3tag-dev \
 	libmad-dev libogg-dev libsamplerate-dev libvorbis-dev \
 	libwrap-dev meson zlib-dev"
 
-HOST_ARCH="i486 arm"
+HOST_ARCH="i486 arm x86_64"
 
 # What is the latest version available today?
 current_version()
@@ -46,9 +46,8 @@ esac
 compile_rules()
 {
 #	sed -i 's/<stdbool.h>/&\n#include <stdio.h>/' src/decoder_api.h
-	export	CC=gcc-83
-	export	CXX=g++-83
 	meson . output			\
+		--prefix=/usr		\
 		-Djack=disabled		\
 		-Dao=disabled		\
 		-Dmodplug=disabled	\
@@ -67,8 +66,7 @@ genpkg_rules()
 	mkdir -p $fs/usr/sbin
 	mkdir -p $fs/etc
 	cp -a $install/usr/bin/mpd	$fs/usr/sbin
-	cp $install/usr/share/doc/mpd/mpdconf.example \
-		$fs/etc/mpd.conf
+	cp $src/doc/mpdconf.example	$fs/etc/mpd.conf
 	cp -a $stuff/*			$fs
 }
 

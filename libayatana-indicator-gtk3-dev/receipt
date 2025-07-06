@@ -1,0 +1,23 @@
+# SliTaz package receipt.
+
+PACKAGE="libayatana-indicator-gtk3-dev"
+VERSION="0.9.4"
+CATEGORY="development"
+SHORT_DESC="Ayatana Indicators shared library GTK3 - development files."
+MAINTAINER="shann@slitaz.org"
+LICENSE="LGPL2.1"
+WEB_SITE="https://github.com/AyatanaIndicators/libayatana-indicator/" 
+
+DEPENDS="libayatana-indicator-gtk3 libayatana-ido-gtk3-dev"
+WANTED="libayatana-indicator-gtk3"
+
+HOST_ARCH="x86_64"
+
+# Rules to gen a SliTaz package suitable for Tazpkg.
+genpkg_rules()
+{
+	mkdir -p $fs/usr/include $fs/usr/lib
+
+	cp -a $install/usr/lib*/pkgconfig	$fs/usr/lib
+	cp -a $install/usr/include/*		$fs/usr/include
+}

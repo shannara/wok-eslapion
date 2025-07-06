@@ -14,7 +14,7 @@ WGET_URL="https://www.musicpd.org/download/mpc/${VERSION%.*}/$TARBALL"
 DEPENDS="libmpdclient mpd"
 BUILD_DEPENDS="libmpdclient-dev meson"
 
-HOST_ARCH="i486 arm"
+HOST_ARCH="i486 arm x86_64"
 
 # What is the latest version available today?
 current_version()
