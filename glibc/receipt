@@ -1,7 +1,7 @@
 # SliTaz package receipt.
 
 PACKAGE="glibc"
-VERSION="2.28"
+VERSION="2.31"
 CATEGORY="meta"
 SHORT_DESC="The GNU C libraries. This package is used to compile the libc."
 MAINTAINER="pankso@slitaz.org"
@@ -134,11 +134,13 @@ compile_rules()
 	# see https://sourceware.org/git/?p=glibc.git;a=blob;f=advisories/GLIBC-SA-2024-0004;h=23a8115d;hb=HEAD
 	# https://sourceware.org/git/?p=glibc.git;a=patch;h=682ad4c8 (adjust little for 2.28)
 	patch -p1 < $stuff/glibc-2.28-CVE-2024-2961.patch
+	#patch -p1 < $stuff/glibc-2.32-CVE-2024-2961.patch
 
-	# Patch for CVE-2025-4802, adjust for backport to 2.28
+	# Patch for CVE-2025-4802, adjust for backport to 2.28 and 2.31
 	# see https://www.cve.org/CVERecord?id=CVE-2025-4802
 	# see https://sourceware.org/cgit/glibc/commit/?id=1e18586c
-	patch -p1 -i $stuff/CVE-2025-4802.patch
+	patch -p1 -i $stuff/glibc-2.28-CVE-2025-4802.patch
+	#patch -p1 -i $stuff/CVE-2025-4802.patch
 
 	# Update for binutils 2.29, see https://sourceware.org/bugzilla/show_bug.cgi?id=21661
 	sed -i 's|obstack_compat;|obstack_compat  __attribute__ ((nocommon));|' malloc/obstack.c
@@ -158,7 +160,7 @@ compile_rules()
 	mkdir -p $WOK/$PACKAGE/install/etc
 	touch $WOK/$PACKAGE/install/etc/ld.so.conf
 	mkdir ../glibc-build && cd ../glibc-build
-	
+
 	# Read the INSTALL file in glibc. Also Glibc dont build with -Os flag.
 	# --enale-kernel use latest SliTaz Kernel version. From Glibc INSTALL:
 	# "The higher the VERSION number is, the less compatibility code is

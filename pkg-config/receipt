@@ -30,8 +30,13 @@ current_version()
 # Rules to configure and make the package.
 compile_rules()
 {
+	# Fix issue happen sometime
+	# see https://github.com/msys2/MINGW-packages/pull/1686
+	patch -p1 < $stuff/1031-fix-glib-gettext-m4-error.patch
+
 	autoreconf
 	sed -i 's/\$(LN).*pkg-config\$(EXEEXT) \$(host_tool)/echo \1/' Makefile*
+
 	case "$ARCH" in
 		arm)
 			./configure \

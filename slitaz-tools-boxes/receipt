@@ -14,7 +14,7 @@ WGET_URL="http://hg.slitaz.org/slitaz-tools/archive/$VERSION.tar.bz2"
 GENERIC_MENUS="no"
 HOST_ARCH="i486 arm x86_64"
 
-DEPENDS="slitaz-tools gettext-base yad xorg-xhost"
+DEPENDS="slitaz-tools gettext-base yad-gtk2 xorg-xhost"
 BUILD_DEPENDS="tzdata"
 SIBLINGS="slitaz-tools tazdrop"
 

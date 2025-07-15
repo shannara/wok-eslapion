@@ -16,6 +16,8 @@ xorg-xcompmgr transset-df ttf-dejavu slim"
 BUILD_DEPENDS="" # see below
 SIBLINGS="slitaz-configs-base"
 
+CONFIG_FILES="/etc/xdg/openbox/menu.xml"
+
 # Special case for ARM since some (most) config files are in slitaz-arm repo.
 # i486/arm common configs are provided by slitaz-configs-base.
 case "$SLITAZ_ARCH" in
@@ -80,6 +82,12 @@ genpkg_rules()
 	chown -R root.root $fs
 }
 
+pre_install()
+{
+	# Save previous menu.xml symlink
+	cp -a /etc/xdg/openbox/menu.xml /etc/xdg/openbox/menu.xml.save
+}
+
 post_install()
 {
 	case "$SLITAZ_ARCH" in
@@ -92,4 +100,7 @@ post_install()
 					"$1/etc/slim.conf"
 			fi ;;
 	esac
+
+	# Restore previous menu.xml symlink
+	mv /etc/xdg/openbox/menu.xml.save /etc/xdg/openbox/menu.xml
 }

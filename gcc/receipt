@@ -56,6 +56,11 @@ compile_rules()
 	# Allow build gcc 6.3.0 from gcc > 6.3.0
 	patch -p1 < $stuff/gcc-6.3.0-ubsan.patch
 
+	# Patch libsanitizer to be build with glibc > 2.30
+	# see https://bugs.gentoo.org/708346
+	patch -p1 < $stuff/glibc-2.31-libsanitizer-1.patch
+	patch -p1 < $stuff/glibc-2.31-libsanitizer-2.patch
+
 	mkdir -p ../gcc-build && cd ../gcc-build
 
 	# This is the default GCC and we want a native build to cross compile after.
