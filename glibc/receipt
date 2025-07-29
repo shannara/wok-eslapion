@@ -177,7 +177,7 @@ compile_rules()
 	{ libc_cv_slibdir=/lib $src/configure \
 		--disable-profile \
 		--enable-add-ons \
-		--enable-kernel=5.10.221 \
+		--enable-kernel=3.16.55 \
 		--enable-obsolete-rpc \
 		--libexecdir=/usr/lib/glibc \
 		--build=$HOST_SYSTEM \
