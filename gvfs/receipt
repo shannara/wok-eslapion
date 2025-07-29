@@ -1,7 +1,7 @@
 # SliTaz package receipt.
 
 PACKAGE="gvfs"
-VERSION="1.22.1"
+VERSION="1.36.3"
 CATEGORY="system-tools"
 SHORT_DESC="Userspace virtual filesystem designed to work with gio"
 MAINTAINER="pankso@slitaz.org"
@@ -17,7 +17,7 @@ BUILD_DEPENDS="dbus-dev glib-dev udev-dev libgudev-dev fuse2-dev \
 udisks2-dev samba-dev smbclient expat-dev libarchive-dev libgcrypt-dev \
 libsoup-dev libxml2-dev libcdio-dev dbus-glib-dev bluez-dev expat-dev \
 libgphoto2-dev libmtp-dev gtk+3-dev glibc-dev sqlite-dev \
-libcdio-paranoia-dev libtool"
+libcdio-paranoia-dev libtool gcr-dev polkit-dev libcap-dev meson054"
 
 HOST_ARCH="i486 x86_64"
 
@@ -31,16 +31,33 @@ current_version()
 # Rules to configure and make the package.
 compile_rules()
 {
+	# Use meson 0.54, issue with meson
+	# ERROR: compiler.has_header got unknown keyword arguments "dependendencies"
+
 	patch -p0 -i $stuff/allow-dropbear-ssh.patch
 
-	./configure \
+	meson _build \
 		--prefix=/usr \
-		--libexecdir=/usr/lib/$PACKAGE \
-		--sysconfdir=/etc \
-		--disable-documentation \
-		--disable-bash-completion \
-		$CONFIGURE_ARGS && \
-		make && make install
+		--libdir=lib \
+		--libexecdir=lib/$PACKAGE \
+		--bindir=/usr/bin \
+		--sbindir=/usr/sbin \
+		--buildtype=release \
+	-Dsystemduserunitdir=no \
+	-Dtmpfilesdir=no \
+	-Dafc=false \
+	-Dbluray=false \
+	-Ddnssd=false \
+	-Dgcr=false \
+	-Dgoa=false \
+	-Dgoogle=false \
+	-Dkeyring=false \
+	-Dlogind=false \
+	-Dnfs=false \
+	-Ddeprecated_programs=true
+
+	ninja -C _build &&
+	ninja -C _build install
 }
 
 # Rules to gen a SliTaz package suitable for Tazpkg.

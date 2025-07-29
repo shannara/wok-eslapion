@@ -1,6 +1,7 @@
 [Desktop Entry]
 Type=Action
 Name=Open Folder As Root
+Name[fr]=Ouvrir le dossier en tant que Root
 Name[ru]=Открыть папку от имени Root
 Icon=dialog-password
 Profiles=root_on_folder;

@@ -1,0 +1,16 @@
+diff -u udev/source/udev-182/src/udev-event.c.orig udev/source/udev-182/src/udev-event.
+c
+--- a/src/udev-event.c
++++ b/src/udev-event.c
+@@ -883,6 +883,11 @@
+         if (udev_device_get_subsystem(dev) == NULL)
+                 return -1;
+ 
++       if (strcmp(udev_device_get_action(dev), "bind") == 0 || strcmp(udev_device_get_action(dev), "unbind") == 0) {
++               // Ignore bind/unbind events
++               return 0;
++       }
++
+         if (strcmp(udev_device_get_action(dev), "remove") == 0) {
+                 udev_device_read_db(dev, NULL);
+                 udev_device_delete_db(dev);

@@ -1,6 +1,7 @@
 [Desktop Entry]
 Type=Action
 Name=Set as wallpaper
+Name[fr]=Définir comme fond d'écran
 Name[ru]=Сделать фоном рабочего стола
 Icon=preferences-desktop-wallpaper
 Profiles=image_wallpaper;

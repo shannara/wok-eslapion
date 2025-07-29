@@ -49,9 +49,14 @@ compile_rules()
 	# see https://github.com/openwrt/packages/issues/2293
 	patch -p1 < $stuff/udev-gcc6.patch
 
-	# Patch for glibc >= 2.28
+	# Patch for glibc >= 2.18
 	# see https://svn.exactcode.de/t2/trunk/package/filesystem/udev/hotfix-glibc2.18.patch
-	patch -p1 < $stuff/udev-glibc2.28.patch
+	patch -p1 < $stuff/udev-glibc2.18.patch
+
+	# Patch to fix android mtp issue with pcmanfm
+	# see https://github.com/systemd/systemd/issues/8221#issuecomment-384416020
+	# thanks Stephan Wezel (thewolfwilcome)
+	patch -p1 < $stuff/udev-events-android.patch
 
 	LDFLAGS='-lrt' ./configure \
 		--exec-prefix="" \

@@ -1,6 +1,7 @@
 [Desktop Entry]
 Type=Action
 Name=Run Slideshow
+Name[fr]=Lancer le diaporama
 Name[ru]=Запустить слайдшоу
 Icon=image-x-generic
 Profiles=viewnior_on_folder;viewnior_on_images;gpicview_on_folder;gpicview_on_images;
