@@ -42,6 +42,10 @@ compile_rules()
 {
 	export LD_LIBRARY_PATH="$LD_LIBRARY_PATH:${src}/lib"
 
+	# Patch to be build with gcc 10
+	# see https://bugs.gentoo.org/722102
+	patch -p1 < $stuff/qtlocation-5.14.2-gcc-10.patch
+
 	./configure						\
 		-prefix		/usr				\
 		-confirm-license				\

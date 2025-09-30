@@ -14,6 +14,8 @@ DAEMON=/usr/sbin/php-fpm56
 OPTIONS=$PHP56FPM_OPTIONS
 PIDFILE=/var/run/php/php5.6-fpm.pid
 
+[ -d /var/run/php ] || mkdir -p /var/run/php
+
 case "$1" in
   start)
     if active_pidfile $PIDFILE php-fpm56 ; then

@@ -12,7 +12,7 @@ TARBALL="$PACKAGE-$VERSION.tar.bz2"
 WGET_URL="https://github.com/pupnp/pupnp/releases/download/release-$VERSION/$TARBALL"
 
 DEPENDS="libxml2"
-BUILD_DEPENDS="libpthread-stubs libxml2-dev"
+BUILD_DEPENDS="libxml2-dev"
 
 HOST_ARCH="i486 x86_64"
 

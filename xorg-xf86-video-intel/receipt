@@ -21,8 +21,9 @@ WGET_URL="git|https://gitlab.freedesktop.org/xorg/driver/xf86-video-intel.git"
 
 DEPENDS="libdrm libdrm-intel mesa-dri-intel xcb-util xorg-libXfont2 \
 xorg-libXvMC xorg-server"
-BUILD_DEPENDS="automake libtool git libdrm-dev libpthread-stubs-dev \
-xcb-util-dev xorg-libXfont2-dev xorg-libXvMC-dev xorg-server-dev"
+BUILD_DEPENDS="automake libtool git libdrm-dev xcb-util-dev \
+xorg-libXfont2-dev xorg-libXvMC-dev xorg-server-dev"
+# libpthread-stubs-dev
 
 MODS='/usr/lib/X11/modules'
 

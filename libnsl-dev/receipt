@@ -10,7 +10,7 @@ WEB_SITE="https://github.com/thkukuk/libnsl/"
 
 HOST_ARCH="i486 x86_64"
 
-DEPENDS="libnsl"
+DEPENDS="libnsl libtirpc-dev"
 WANTED="libnsl"
 
 # Rules to gen a SliTaz package suitable for Tazpkg.

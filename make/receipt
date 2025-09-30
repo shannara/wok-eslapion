@@ -26,10 +26,6 @@ current_version()
 # Rules to configure and make the package.
 compile_rules()
 {
-	#patch -p1 < $stuff/make-4.2.1.patch
-	#patch -p1 < $stuff/make-glob.patch
-	#autoreconf -vif
-
 	./configure $CONFIGURE_ARGS &&
 	make -j 1 &&
 	make install

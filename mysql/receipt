@@ -17,7 +17,7 @@ CROSS="bug: can not run test programm"
 DEPENDS="busybox libmysqlclient mysql-client zlib slitaz-base-files \
 gcc-lib-base openssl readline"
 BUILD_DEPENDS="cmake openssl-dev zlib-dev ncurses-dev readline-dev \
-libtirpc-dev"
+libtirpc-dev rpcsvc-proto"
 
 HOST_ARCH="i486 x86_64"
 

@@ -30,6 +30,7 @@ compile_rules()
 		wget -P $SOURCES_REPOSITORY https://github.com/NixOS/nixpkgs/raw/master/pkgs/tools/cd-dvd/cdrkit/cdrkit-1.1.9-efi-boot.patch
 	patch -p1 < $SOURCES_REPOSITORY/cdrkit-1.1.9-efi-boot.patch
 	patch -p1 < $stuff/cdrkit-1.1.9-sort-catalog.patch
+	patch -p1 < $stuff/cdrkit-1.1.11-gcc10.patch # see https://sources.debian.org/patches/cdrkit/9:1.1.11-3.4
 	make PREFIX=/usr && make install PREFIX=/usr
 }
 

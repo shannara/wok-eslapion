@@ -12,9 +12,9 @@ TARBALL="$PACKAGE-$VERSION.tar.xz"
 WGET_URL="$WEB_SITE/$PACKAGE/$TARBALL"
 
 DEPENDS="glibc-base udev xorg-libpciaccess"
-BUILD_DEPENDS="gc-dev libpthread-stubs-dev pkg-config \
+BUILD_DEPENDS="gc-dev pkg-config \
 	udev-dev xorg-libpciaccess-dev meson"
-	#xorg-dev xorg-dev-proto
+	#xorg-dev xorg-dev-proto libpthread-stubs-dev
 
 case $SLITAZ_ARCH in
         i?86)

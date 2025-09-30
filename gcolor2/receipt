@@ -31,6 +31,10 @@ compile_rules()
 	cp $stuff/*.po* $src/po
 	sed -i 's|@CATALOGS@|ru.gmo|' $src/po/Makefile.in.in
 
+	# Patch to be build with gcc 10
+	# see https://bugs.gentoo.org/708752
+	patch -p1 < $stuff/gcolor2-0.4-fno-common.patch
+
 	./configure $CONFIGURE_ARGS &&
 	make &&
 	make DESTDIR=$DESTDIR install

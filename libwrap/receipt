@@ -31,7 +31,11 @@ compile_rules()
 	patch -p1 -i $stuff/tcp_wrappers-7.6-shared_lib_plus_plus-1.patch
 	touch done.tcp_wrappers-7.6-shared_lib_plus_plus-1.patch
 	sed -i -e "s,^extern char \*malloc();,/* & */," scaffold.c 
-		
+
+	# Fix remove sys_errlist sys_nerr call from glibc > 2.31
+	# see https://www.linuxquestions.org/questions/slackware-14/slackware-from-scratch-and-x11-4175560702/page49.html#post6154760
+	sed -i -e 's/-DHAVE_WEAKSYMS/-DHAVE_WEAKSYMS -DHAVE_STRERROR/' Makefile
+	
 	make REAL_DAEMON_DIR=/usr/sbin STYLE=-DPROCESS_OPTIONS linux
 }
 

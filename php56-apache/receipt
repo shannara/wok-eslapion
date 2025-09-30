@@ -44,9 +44,9 @@ post_install()
 	[ -f "$1/etc/apache/conf.d/phpinfo" ] || 
 		cat > "$1/etc/apache/conf.d/phpinfo" <<EOT
 <IfModule mod_alias.c>
-    Alias /phpinfo /usr/share/php56info
+    Alias /phpinfo /usr/share/phpinfo
 </IfModule>
-<DirectoryMatch /usr/share/php56info/>
+<DirectoryMatch /usr/share/phpinfo/>
     DirectoryIndex index.php
     Options +FollowSymLinks
     AllowOverride None

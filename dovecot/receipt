@@ -11,9 +11,9 @@ WEB_SITE="https://dovecot.org/"
 TARBALL="$PACKAGE-$VERSION.tar.gz"
 WGET_URL="https://www.dovecot.org/releases/${VERSION:0:3}/$TARBALL"
 
-DEPENDS="libcap libmysqlclient libssl openldap pam postgresql"
+DEPENDS="libcap libmysqlclient libssl openldap libpostgresqlclient"
 BUILD_DEPENDS="libcap-dev libmysqlclient libpostgresqlclient 
-	mysql-dev openldap-dev openssl-dev pam-dev 
+	mysql-dev openldap-dev openssl-dev 
 	postgresql-dev sqlite-dev"
 
 HOST_ARCH="i486 x86_64"
@@ -33,6 +33,7 @@ compile_rules()
 		--sysconfdir=/etc		\
 		--localstatedir=/var		\
 		--libexecdir=/usr/lib/$PACKAGE	\
+		--without-pam			\
 		--with-ldap=plugin		\
 		--with-mysql			\
 		--with-pgsql			\

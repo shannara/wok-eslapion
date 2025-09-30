@@ -25,7 +25,13 @@ current_version()
 # Rules to configure and make the package.
 compile_rules()
 {
-	sed -i 's|uname -m|echo i486|' Makefile
+	case "$HOST_ARCH" in
+		i?86)
+			sed -i 's|uname -m|echo i486|' Makefile ;;
+		x86_64)
+			sed -i 's|uname -m|echo x86_64|' Makefile ;;
+	esac
+
 	sed -i 's|STACK|STACK_OF(X509)|' openssl.c
 	make SENDMAIL=/usr/sbin/sendmail &&
 	make PREFIX=/usr UCBINSTALL=/usr/bin/install \

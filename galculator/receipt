@@ -30,6 +30,10 @@ compile_rules()
 	# Binutils 2.22 break many packages build without LDFLAGS set correctly.
 	export LDFLAGS="$LDFLAGS -Wl,--copy-dt-needed-entries"
 
+	# Fix multiple definition of prefs
+	# see https://github.com/galculator/galculator/pull/45
+	sed -i 's/s_preferences/extern s_preferences/g' src/main.c
+
 	mkdir	m4
 	./autogen.sh			\
 		--enable-gtk3=no	\

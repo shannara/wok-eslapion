@@ -29,6 +29,9 @@ compile_rules()
 	# Patches from slackware for mem > 4G and nvme
 	patch -p1 < $stuff/lilo.ignore.usable.memory.above.4G.diff
 	patch -p1 < $stuff/lilo.nvme.support.diff
+	# Patch to be build with gcc 10
+	# see https://gitweb.gentoo.org/repo/gentoo.git/tree/sys-boot/lilo/files
+	patch -p1 < $stuff/lilo.gcc10.patch
 	make alles &&
 	make install
 }

@@ -1,7 +1,7 @@
 # SliTaz package receipt.
 
 PACKAGE="gcc"
-VERSION="8.3.0"
+VERSION="10.2.0"
 CATEGORY="development"
 SHORT_DESC="The GNU Compiler Collection."
 MAINTAINER="pankso@slitaz.org"
@@ -52,14 +52,6 @@ compile_rules()
 	esac
 
 	#sed -i 's@\./fixinc\.sh@-c true@' gcc/Makefile.in
-
-	# Allow build gcc 6.3.0 from gcc > 6.3.0
-	patch -p1 < $stuff/gcc-6.3.0-ubsan.patch
-
-	# Patch libsanitizer to be build with glibc > 2.30
-	# see https://bugs.gentoo.org/708346
-	patch -p1 < $stuff/glibc-2.31-libsanitizer-1.patch
-	patch -p1 < $stuff/glibc-2.31-libsanitizer-2.patch
 
 	mkdir -p ../gcc-build && cd ../gcc-build
 

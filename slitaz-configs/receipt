@@ -85,7 +85,9 @@ genpkg_rules()
 pre_install()
 {
 	# Save previous menu.xml symlink
-	cp -a /etc/xdg/openbox/menu.xml /etc/xdg/openbox/menu.xml.save
+	if [ -d $1/etc/xdg/openbox ]; then
+		cp -a /etc/xdg/openbox/menu.xml $1/etc/xdg/openbox/menu.xml.save
+	fi
 }
 
 post_install()
@@ -102,5 +104,7 @@ post_install()
 	esac
 
 	# Restore previous menu.xml symlink
+	[ -s $1/etc/xdg/openbox/menu.xml.save ] &&
 	mv /etc/xdg/openbox/menu.xml.save /etc/xdg/openbox/menu.xml
+	true
 }

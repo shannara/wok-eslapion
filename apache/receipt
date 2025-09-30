@@ -37,6 +37,7 @@ compile_rules()
 
 	./configure				\
 		--mandir=/usr/share/man		\
+		--enable-mpms-shared=all	\
 		--enable-mods-shared=all	\
 		--enable-proxy			\
 		--enable-proxy-fcgi		\

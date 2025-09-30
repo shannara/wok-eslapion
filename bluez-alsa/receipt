@@ -29,6 +29,9 @@ current_version()
 # Rules to configure and make the package.
 compile_rules()
 {
+	# Workaround to be build with gcc 10
+	export CFLAGS="$CFLAGS -fcommon"
+
 	mkdir m4 2> /dev/null
 	autoreconf --install &&
 	mkdir build &&

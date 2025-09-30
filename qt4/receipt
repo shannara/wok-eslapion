@@ -55,6 +55,10 @@ compile_rules()
 	patch -p1 < $stuff/qt4-openssl-1.1-support.patch
 	patch -p1 < $stuff/disable-sslv3.patch
 
+	# Patch for build with gcc >= 9
+	# see https://bugs.debian.org/cgi-bin/bugreport.cgi?bug=925811
+	patch -p1 < $stuff/gcc9_build_fix.patch
+
 	# Force std=gnu++98 to sanity built qt4
 	export CXXFLAGS="$CXXFLAGS -std=gnu++98"
 

@@ -27,6 +27,12 @@ current_version()
 # Rules to configure and make the package.
 compile_rules()
 {
+	# Workaround with gcc 10, multiple definition see as error
+	# multiple definition of `postpipe';
+	# multiple definition of `printer_model'; 
+	# multiple definition of `cupsfilter';
+	export CFLAGS="$CFLAGS -fcommon"
+
 	./configure			\
 		--prefix=/usr		\
 		--sysconfdir=/etc	\

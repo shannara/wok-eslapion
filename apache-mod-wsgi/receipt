@@ -1,7 +1,7 @@
 # SliTaz package receipt.
 
 PACKAGE="apache-mod-wsgi"
-VERSION="4.6.5"
+VERSION="4.9.4"
 CATEGORY="network"
 SHORT_DESC="Python WSGI adapter module for Apache."
 MAINTAINER="erjo@slitaz.org"
@@ -27,9 +27,11 @@ current_version()
 # Rules to configure and make the package.
 compile_rules()
 {
-	./configure --prefix=/usr &&
+	./configure 		\
+	    --prefix=/usr 	\
+	    --with-python=python &&
 	make &&
-	make install
+	make DESTDIR=$install install
 }
 
 # Rules to gen a SliTaz package suitable for Tazpkg.
@@ -43,15 +45,17 @@ genpkg_rules()
 
 post_install()
 {
-	# Enable WSGI module
-	echo "# Python WSGI module" >> "$1/etc/apache/httpd.conf"
-	echo "Include /etc/apache/extra/httpd-mod-wsgi.conf  " >> "$1/etc/apache/httpd.conf"
+	if ! grep -q  WSGI_PY2 "$1/etc/apache/httpd.conf"; then
+		# Enable WSGI_PY2 module
+		echo "# Python WSGI_PY2 module" >> "$1/etc/apache/httpd.conf"
+		echo "Include /etc/apache/extra/httpd-mod-wsgi.conf" >> "$1/etc/apache/httpd.conf"
+	fi
 }
 
 post_remove()
 {
 	# Remove WSGI configuration
-	sed -i	-e s/\# Python.*//		\
+	sed -i	-e s/\# Python WSGI_PY2.*//		\
 		-e s/.*httpd-mod-wsgi.conf//	\
 		"$1/etc/apache/httpd.conf"
 }

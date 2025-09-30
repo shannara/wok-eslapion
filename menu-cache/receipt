@@ -24,6 +24,10 @@ current_version()
 # Rules to configure and make the package.
 compile_rules()
 {
+	# Patch to be build with gcc 10
+	# see https://sources.debian.org/patches/menu-cache/1.1.0-1.1/
+	patch -p1 < $stuff/menu-cache-1.1.0-0001-Support-gcc10-compilation.patch
+
 	./configure \
 		--prefix=/usr \
 		--sysconfdir=/etc \

@@ -39,6 +39,7 @@ compile_rules()
 	patch -p1 -i $stuff/cook-x86_64.patch
 	patch -p1 -i $stuff/cook-git-branch.patch
 	patch -p1 -i $stuff/cook-overlay.patch
+	patch -p1 -i $stuff/fix-svgcleaner_compressor.patch
 	sed -i 's|preinit core-4in1|preinit core-4in1 core-5in1|' cookiso
 	mkdir -p $DESTDIR/usr/bin $DESTDIR/etc/slitaz
 	make DESTDIR=$DESTDIR install

@@ -34,6 +34,9 @@ compile_rules()
 			ARCH_ARGS="USE_64=1" ;;
 	esac
 
+	# We set NSS_ENABLE_WERROR=0 to avoid issue with new gcc 10 / glibc 2.34
+	# see BLFS and https://bugs.gentoo.org/567158
+
 	sed -i "s|uname -m|echo $cpu|" nss/coreconf/arch.mk nss/tests/run_niscc.sh
 	patch -Np1 -i $stuff/nss-$VERSION-standalone-1.patch &&
 	cd nss &&
@@ -41,6 +44,7 @@ compile_rules()
 		NSPR_INCLUDE_DIR=/usr/include/nspr \
 		USE_SYSTEM_ZLIB=1 \
 		ZLIB_LIBS=-lz \
+		NSS_ENABLE_WERROR=0 \
 		$ARCH_ARGS \
 		$([ -f /usr/include/sqlite3.h ] && echo NSS_USE_SYSTEM_SQLITE=1) &&
 	mkdir -p $install/usr/lib $install/usr/include/nss			&&

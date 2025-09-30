@@ -11,9 +11,9 @@ WEB_SITE="https://busybox.net/"
 WGET_URL="https://busybox.net/downloads/$TARBALL"
 HOST_ARCH="i486 arm x86_64"
 
-DEPENDS="slitaz-base-files glibc-base ncurses-common"
+DEPENDS="slitaz-base-files glibc-base ncurses-common libtirpc"
 BUILD_DEPENDS="bzip2 pam pam-dev uclibc-cross-compiler-i486 \
-musl-libc-dev dietlibc gettext-tools"
+musl-libc-dev dietlibc gettext-tools libtirpc-dev"
 
 CONFIG_FILES="/etc/dnsd.conf /etc/inetd.conf /etc/udhcpd.conf \
 /etc/resolv.conf /etc/httpd.conf"
@@ -26,7 +26,7 @@ esac
 # Handle cross compilation
 case "$ARCH" in
 	arm*) BUILD_DEPENDS="bzip2" ;;
-	x86_64) BUILD_DEPENDS="bzip2 gettext-tools" ;;
+	x86_64) BUILD_DEPENDS="bzip2 gettext-tools libtirpc-dev" ;;
 esac
 
 # What is the latest version available today?
@@ -69,6 +69,10 @@ EOT
 # Rules to configure and make the package.
 compile_rules()
 {
+	# With glibc > 2.31 rpc removed, need to use libtirpc
+	export CFLAGS="$CFLAGS -I/usr/include/tirpc"
+	export LDFLAGS="$LDFLAGS -ltirpc"
+
 	case "$ARCH" in
 		arm*)
 			echo "cook: CROSS_COMPILE=$CROSS_COMPILE"

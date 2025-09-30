@@ -31,8 +31,21 @@ current_version()
 # Rules to configure and make the package.
 compile_rules()
 {
+	# Patch to be build with glibc >= 2.30
+	# see https://bugs.gentoo.org/692144
+	patch -p1 < $stuff/fix_glibc230.patch
+
+	# Patch to be build with gcc 10
+	# see https://bugs.gentoo.org/803929
+	# Thanks Openembedded team for patch
+	patch -p1 < $stuff/fix_gcc10.patch
+	patch -p1 < $stuff/fix_gcc10_2.patch
+
+	export CFLAGS="$CFLAGS -fcommon"
+	export CCFLAGS="$CCFLAGS -fcommon"
+
 	make makefiles \
-	CCARGS='-DHAS_DB -DHAS_LDAP \
+	CCARGS='-fcommon -DHAS_DB -DHAS_LDAP \
 		-DUSE_SASL_AUTH -DUSE_CYRUS_SASL -I /usr/include/sasl \
 		-DHAS_MYSQL -I/usr/include/mysql \
 		-DDEF_DAEMON_DIR=\"/usr/lib/postfix\" \

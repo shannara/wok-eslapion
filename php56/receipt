@@ -11,7 +11,7 @@ WEB_SITE="https://www.php.net/"
 TARBALL="$PACKAGE-$VERSION.tar.xz"
 WGET_URL="https://packages.sury.org/php/pool/main/p/php5.6/php5.6_5.6.40.orig.tar.xz"
 
-DEPENDS="libssl libzip libxml2 lighttpd php-common sqlite"
+DEPENDS="libssl libzip libxml2 lighttpd php56-common sqlite"
 BUILD_DEPENDS="apache apache-dev apr-dev apr-util-dev c-client 
 	coreutils-conditions curl-dev cyrus-sasl-dev gettext 
 	jpeg-dev libldap libmcrypt-dev libmysqlclient libpng-dev 

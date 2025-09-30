@@ -13,6 +13,9 @@ WGET_URL="https://github.com/thkukuk/libnsl/releases/download/v$VERSION/$TARBALL
 
 HOST_ARCH="i486 x86_64"
 
+DEPENDS="libtirpc"
+BUILD_DEPENDS="libtirpc-dev"
+
 # What is the latest version available today?
 current_version()
 {

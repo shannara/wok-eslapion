@@ -1,7 +1,7 @@
 # SliTaz package receipt.
 
 PACKAGE="glibc"
-VERSION="2.31"
+VERSION="2.34"
 CATEGORY="meta"
 SHORT_DESC="The GNU C libraries. This package is used to compile the libc."
 MAINTAINER="pankso@slitaz.org"
@@ -79,82 +79,16 @@ compile_rules()
 		[ -d "/var/lib/tazpkg/installed/gawk" ] || tazpkg get-install gawk
 	fi
 
-	# Make 4.x support...
-	sed -i 's/3\.79/4.* | &/' configure*
 	# Fixes and patches from LFS, Redhat
 	sed -i -e 's/"db1"/& \&\& $name ne "nss_test1"/' scripts/test-installation.pl
 	sed -i 's|@BASH@|/bin/bash|' elf/ldd.bash.in
 
-        # Fix a bug that prevents Glibc from building with GCC-6.3.0
-        # https://bugzilla.redhat.com/show_bug.cgi?id=1312963 (-Werror=parentheses)
-        # https://sourceware.org/pipermail/libc-alpha/2015-April/059886.html (array-bounds)
-        #patch -p1 -i $stuff/glibc-2.21-gcc6_fix-1.patch
-        # https://gcc.gnu.org/bugzilla/show_bug.cgi?id=68024 (patch for style-definition)
-        #patch -p1 -i $stuff/glibc-2.21-gcc6_fix-2.patch
-        # https://gcc.gnu.org/legacy-ml/gcc-patches/2015-11/msg00105.html
-        #patch -p1 -i $stuff/glibc-2.21-gcc6_fix-3.patch
-
-        # Glibc misc Bug Fixes
-        # fix for {linux,sys}/xattr.h incompatibility - commit fdbe8eae
-        #patch -p1 -i $stuff/glibc-2.19-xattr_header.patch
-
-        # fix issues in sin/cos slow path calculation - commit ffe768a9
-        #patch -p1 -i $stuff/glibc-2.19-fix-sign-in-bsloww1-input.patch
-
-        # fix tzselect with missing TZDIR - commit 893b4f37/c72399fb
-        #patch -p1 -i $stuff/glibc-2.19-tzselect-default.patch
-
-	# Glibc misc Bug Fixes
-	#patch -Np1 -i $stuff/glibc-2.14.1-fixes-1.patch
-	
-	# Glibc Bug Sort Relocatable Objects Patch
-	#patch -Np1 -i $stuff/glibc-2.14.1-sort-1.patch
-	
-	# Fix a bug that prevents Glibc from building with GCC-4.6.2
-	#patch -Np1 -i $stuff/glibc-2.14.1-gcc_fix-1.patch
-	
-	# Revert commit causing issues with crappy DNS servers
-	#patch -Np1 -i $stuff/glibc-2.14-revert-4768ae77.patch
-	
-	# re-export RPC interface until libtirpc is ready as a replacement
-	# http://sourceware.org/git/?p=glibc.git;a=commitdiff;h=acee4873 (only fedora branch...)
-	#patch -Np1 -i $stuff/glibc-2.14-reexport-rpc-interface.patch
-	# http://sourceware.org/git/?p=glibc.git;a=commitdiff;h=bdd816a3 (only fedora branch...)
-	#patch -Np1 -i $stuff/glibc-2.14-reinstall-nis-rpc-headers.patch
-	# GHOST
-	#patch -Np1 -i $stuff/glibc-2.14.1-CVE-2015-0235.patch
-
-        # https://sourceware.org/bugzilla/show_bug.cgi?id=21661
-        #patch -p1 -i $stuff/glibc-2.23-gcc.patch
-
 	# Patch for reenable C.UTF8
 	patch -p1 -i $stuff/glibc-c-utf8-locale.patch
 
-	# Patch for CVE-2024-2961
-	# see https://sourceware.org/git/?p=glibc.git;a=blob;f=advisories/GLIBC-SA-2024-0004;h=23a8115d;hb=HEAD
-	# https://sourceware.org/git/?p=glibc.git;a=patch;h=682ad4c8 (adjust little for 2.28)
-	patch -p1 < $stuff/glibc-2.28-CVE-2024-2961.patch
-	#patch -p1 < $stuff/glibc-2.34-CVE-2024-2961.patch
-
-	# Patch for CVE-2025-4802, adjust for backport to 2.28 and 2.31
-	# see https://www.cve.org/CVERecord?id=CVE-2025-4802
-	# see https://sourceware.org/cgit/glibc/commit/?id=1e18586c
-	#patch -p1 -i $stuff/glibc-2.28-CVE-2025-4802.patch
-	patch -p1 -i $stuff/CVE-2025-4802.patch
-
-	# Update for binutils 2.29, see https://sourceware.org/bugzilla/show_bug.cgi?id=21661
-	sed -i 's|obstack_compat;|obstack_compat  __attribute__ ((nocommon));|' malloc/obstack.c
-
-        # Fix unused const variable
-        sed -i 's|static const float one=1.0;|static const float __attribute__ ((unused)) one=1.0;|' \
-        sysdeps/ieee754/flt-32/s_cosf.c 
-        sed -i 's|static const char rcsid\[\] =|static const char __attribute__ ((unused)) rcsid\[\] =|' \
-        resolv/base64.c
-
-	# Fix a stack imbalance that occurs under some conditions:
-	#sed -i '195,213 s/PRIVATE_FUTEX/FUTEX_CLOCK_REALTIME/' \
-	#	nptl/sysdeps/unix/sysv/linux/x86_64/pthread_rwlock_timedrdlock.S \
-	#	nptl/sysdeps/unix/sysv/linux/x86_64/pthread_rwlock_timedwrlock.S
+	# Fix CVE-2021-38604
+	sed -e '/NOTIFY_REMOVED)/s/)/ \&\& data.attr != NULL)/' \
+	    -i sysdeps/unix/sysv/linux/mq_notify.c
 
 	# Glibc needs ld.so.conf in the install destdir.
 	mkdir -p $WOK/$PACKAGE/install/etc

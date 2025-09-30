@@ -41,12 +41,15 @@ compile_rules()
 		i?86|x86_64) ARCH_ARGS="--disable-werror --enable-64-bit-bfd" ;;
 	esac
 
+	# Fix unstable state when build glibc > 2.31
+	# https://gcc.gnu.org/bugzilla/show_bug.cgi?id=100896
+	# reenable initfini-array (--disable-initfini-array)
+
 	mkdir	../binutils-build &&
 	cd	../binutils-build &&
 	$src/configure					\
 		--program-prefix=$TOOLPREFIX		\
 		--enable-shared				\
-		--disable-initfini-array		\
 		--with-bugurl="http://bugs.slitaz.org/"	\
 		$CONFIGURE_ARGS				\
 		$ARCH_ARGS &&

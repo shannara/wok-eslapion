@@ -33,6 +33,9 @@ compile_rules()
 
 	# Patch for new gcc
 	patch -p1 < $stuff/gpm.gcc7.diff
+	# Patch for new gcc 10
+	# see https://sources.debian.org/patches/gpm/1.20.7-10/
+	patch -p1 < $stuff/gpm.gcc10.patch
 
 	./autogen.sh
 	ln -s headers/gpm.h src		# ???

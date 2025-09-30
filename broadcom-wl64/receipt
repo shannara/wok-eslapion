@@ -42,6 +42,7 @@ compile_rules()
 014-linux414.patch
 017-linux56.patch
 018-linux59.patch
+fix_time_macros_gcc10.patch
 EOT
 
     # Use cross toolchain x86_64

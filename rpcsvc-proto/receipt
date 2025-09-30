@@ -1,0 +1,36 @@
+# SliTaz package receipt.
+
+PACKAGE="rpcsvc-proto"
+VERSION="1.4.3"
+CATEGORY="system-tools"
+SHORT_DESC="rpcsvc protocol definitions from glibc."
+MAINTAINER="maintainer@slitaz.org"
+LICENSE="BSD"
+WEB_SITE="https://github.com/thkukuk/rpcsvc-proto"
+
+TARBALL="$PACKAGE-$VERSION.tar.gz"
+WGET_URL="https://github.com/thkukuk/rpcsvc-proto/archive/v$VERSION/$TARBALL"
+
+BUILD_DEPENDS="automake libtool"
+
+HOST_ARCH="i486 arm x86_64"
+
+# Rules to configure and make the package.
+compile_rules()
+{
+	autoreconf -vif
+
+	./configure			\
+		--prefix=/usr		\
+		$CONFIGURE_ARGS &&
+	make &&
+	make install
+}
+
+# Rules to gen a SliTaz package suitable for Tazpkg.
+genpkg_rules()
+{
+	mkdir $fs/usr
+	cp -a $install/usr/bin $fs/usr
+	cp -a $install/usr/include $fs/usr
+}

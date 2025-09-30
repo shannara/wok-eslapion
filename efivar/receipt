@@ -29,6 +29,14 @@ compile_rules()
 	# replace char16_t by wchar_t:
 	sed -i 's|char16_t|wchar_t|g'	src/export.c
 
+	# Patch to be build with gcc >= 9
+	# see https://gitlab.gnome.org/sthursfield/buildroot-minimal-iso/-/tree/2022.02.10/package/efivar?ref_type=tags
+	# see https://github.com/rhboot/efivar/issues/123
+	# see https://patchwork.ozlabs.org/project/buildroot/patch/20190623024614.53491-1-james.hilliard1@gmail.com/#2200411
+	patch -p1 < $stuff/0002-dp.h-make-format_guid-handle-misaligned-guid-pointer.patch
+	patch -p1 < $stuff/0003-Fix-all-the-places-Werror-address-of-packed-member-c.patch
+	patch -p1 < $stuff/0004-Fix-another-error-of-Werror-address-of-packed-member.patch
+
 	make libdir=/usr/lib &&
 	make libdir=/usr/lib DESTDIR=$DESTDIR install
 }

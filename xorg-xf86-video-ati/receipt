@@ -13,7 +13,8 @@ WGET_URL="$XORG_MIRROR/driver/$TARBALL"
 TAGS="xorg display"
 
 DEPENDS="xorg-server mesa-dri-ati"
-BUILD_DEPENDS="xorg-server-dev libpthread-stubs-dev xorg-xf86driproto"
+BUILD_DEPENDS="xorg-server-dev xorg-xf86driproto"
+# libpthread-stubs-dev
 
 MODS='/usr/lib/X11/modules'
 
@@ -28,6 +29,10 @@ current_version()
 # Rules to configure and make the package.
 compile_rules()
 {
+	# Patch to be build with gcc 10
+	# see https://cgit.freedesktop.org/xorg/driver/xf86-video-ati/patch/?id=f223035f
+	patch -p1 < $stuff/fix_gcc10.patch
+
 	./configure \
 		--sysconfdir=/etc \
 		--mandir=/usr/share/man \

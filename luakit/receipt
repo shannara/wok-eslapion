@@ -1,0 +1,35 @@
+# SliTaz package receipt.
+
+PACKAGE="luakit"
+VERSION="2.3.3"
+CATEGORY="network"
+SHORT_DESC="Fast, small, webkit based browser framework extensible by Lua."
+MAINTAINER="shann@slitaz.org"
+LICENSE="GPL3"
+WEB_SITE="https://luakit.github.io"
+TARBALL="$PACKAGE-$VERSION.tar.gz"
+WGET_URL="https://github.com/luakit/luakit/archive/refs/tags/$VERSION.tar.gz"
+
+HOST_ARCH="x86_64"
+
+DEPENDS="webkit2gtk gtk+3 luajit lua5.1-filesystem"
+BUILD_DEPENDS="webkit2gtk-dev gtk+3-dev lua5.1-dev lua5.1-filesystem luajit-dev"
+
+# Rules to configure and make the package.
+compile_rules()
+{
+	make DEVELOPMENT_PATHS=0 PREFIX=/usr USE_LUAJIT=1 luakit
+	make DESTDIR=$DESTDIR PREFIX=/usr luakit install
+}
+
+# Rules to gen a SliTaz package suitable for Tazpkg.
+genpkg_rules()
+{
+	mkdir -p $fs/usr/lib
+	mkdir -p $fs/usr/share
+
+	cp -a $install/etc			$fs
+	cp -a $install/usr/bin			$fs/usr
+	cp -a $install/usr/lib/luakit		$fs/usr/lib
+	cp -a $install/usr/share/luakit		$fs/usr/share
+}

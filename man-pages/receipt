@@ -11,6 +11,8 @@ WEB_SITE="https://www.kernel.org/doc/man-pages/"
 TARBALL="$PACKAGE-$VERSION.tar.xz"
 WGET_URL="https://www.kernel.org/pub/linux/docs/man-pages/$TARBALL"
 
+HOST_ARCH="i486 x86_64"
+
 # What is the latest version available today?
 current_version()
 {
