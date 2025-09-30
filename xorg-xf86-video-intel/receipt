@@ -10,12 +10,7 @@ LICENSE="MIT"
 WEB_SITE="https://www.x.org/wiki/"
 
 SOURCE="xf86-video-intel"
-case $SLITAZ_ARCH in
-	i?86)
-		BRANCH="d39197bb" ;;
-	x86_64)
-		BRANCH="a511f22c" ;;
-esac
+BRANCH="a511f22c"
 TARBALL="$SOURCE-$VERSION-$BRANCH.tar.bz2"
 WGET_URL="git|https://gitlab.freedesktop.org/xorg/driver/xf86-video-intel.git"
 
@@ -38,22 +33,6 @@ current_version()
 # Rules to configure and make the package.
 compile_rules()
 {
-	case $SLITAZ_ARCH in
-		i?86)
-			# Patch from use driver with new Xorg
-			# see https://gnats.netbsd.org/51687
-			patch -Np1 < $stuff/patch-src_compat-api.h
-			patch -Np1 < $stuff/patch-src_legacy_i810_i810__video.c
-			patch -Np1 < $stuff/patch-src_sna_sna__accel.c
-			patch -Np1 < $stuff/patch-src_sna_sna__acpi.c
-			patch -Np1 < $stuff/patch-src_sna_sna__driver.c
-			patch -Np1 < $stuff/patch-src_sna_sna.h
-			patch -Np1 < $stuff/patch-src_uxa_intel__display.c
-			patch -Np1 < $stuff/patch-src_uxa_intel.h
-			# see https://lists.x.org/archives/xorg-devel/2018-May/056924.html
-			patch -Np1 < $stuff/patch2-src_sna_sna__accel.c
-	esac
-
 	# Patch to fix build for i686
 	# see https://src.fedoraproject.org/rpms/xorg-x11-drv-intel/c/f2e86334f3a168b04afddb57d4bc4f630e59a5e9
 	patch -Np1 < $stuff/fix_build_i686.patch

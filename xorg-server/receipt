@@ -118,6 +118,13 @@ compile_rules()
 	# See https://gitlab.archlinux.org/archlinux/packaging/packages/xorg-server/-/tree/1.20.13-3?ref_type=tags
 	patch -p1 < $stuff/fix-libshadow.patch
 
+	# Seem issue with gcc10 beed array-bounds ignore
+	# see https://bugs.gentoo.org/926355
+	case $SLITAZ_ARCH in
+		i?86)
+			export CFLAGS="$CFLAGS -Wno-error=array-bounds" ;;
+	esac
+
 	# Xephyr make possible to use Xorg in a chroot.
 	./configure \
 		--prefix=/usr \

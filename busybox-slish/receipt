@@ -15,6 +15,9 @@ WEB_SITE="https://busybox.net/"
 # I dont want to compile all BB packages just for a basic build!
 #
 compile_rules() {
+	# Patch to be build with new glibc (stime removed)
+	patch -p1 < $stuff/busybox-remove-stime.patch
+
 	sed -i 's|uname -m|echo i486|' Makefile
 	cp $stuff/busybox-${VERSION%.*}.config .config
 	make oldconfig && 

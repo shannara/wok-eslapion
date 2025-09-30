@@ -56,6 +56,8 @@ compile_rules()
 
 	# Patch sanitizer only on x86_64
 	case $ARCH in
+		i?86)
+			patch -p1 < $stuff/build_with_glibc-2.31.patch ;;
 		x86_64)
 			patch -p1 < $stuff/fix_sanitizer.patch ;;
 	esac

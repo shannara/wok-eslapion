@@ -41,6 +41,10 @@ compile_rules()
 	# see also: http://git.savannah.gnu.org/cgit/grub.git/commit/?id=6643507ce
 
 	case $SLITAZ_ARCH in
+		i?86)
+			# Fix build with gcc10
+			# see https://www.mail-archive.com/grub-devel@gnu.org/msg29867.html
+			patch -p1 < $stuff/fix-gcc10.patch ;;
 		x86_64)
 			sed -i 's|sys/types.h>|&\n#include <sys/sysmacros.h>|' util/getroot.c grub-core/kern/emu/hostdisk.c
 
