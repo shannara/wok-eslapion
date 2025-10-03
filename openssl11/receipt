@@ -2,7 +2,7 @@
 
 PACKAGE="openssl11"
 SOURCE="openssl"
-VERSION="1.1.1zb"
+VERSION="1.1.1zd"
 _realver="1.1.1w"
 CATEGORY="security"
 SHORT_DESC="Open source Secure Sockets Layer (1.1.1 series)."
@@ -47,6 +47,11 @@ compile_rules()
 	patch -p1 < $stuff/0003-openssl-1.1.1za_CVE-2024-5535.patch
 	patch -p1 < $stuff/0004-openssl-1.1.1zb_CVE_2024_9143.patch
 	patch -p1 < $stuff/0005-openssl-1.1.1zb_p2_CVE_2024_13176.patch
+
+	# Backport fix CVE 2025-9230
+	# see https://build.opensuse.org/package/show/SUSE:SLE-15-SP6:Update/openssl-1_1
+	# see https://github.com/openssl/openssl/commit/a79c4ce559c6a3a8fd4109e9f33c1185d5bf2def
+	patch -p1 < $stuff/0006-openssl-1.1.1zd_CVE_2025-9230.patch
 
 	# Add -Wa,--noexecstack here so that libcrypto's assembler modules will be
 	# marked as not requiring an executable stack (compatibility improvement).
