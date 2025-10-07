@@ -1,0 +1,225 @@
+--- a/tazinst
++++ b/tazinst
+@@ -83,7 +83,7 @@
+ # bootloaders (key:help)
+ readonly LST_BOOTLOADER="
+ auto:$(_ 'Automatic selection')
+-grub:$(_ 'GRUB legacy bootloader')
++grub:$(_ 'GRUB2 bootloader')
+ syslinux:$(_ 'Lightweight bootloader')"
+ 
+ # predefined iso (key:url:help)
+@@ -1495,15 +1495,15 @@
+ 		unset BOOTLOADER
+ 		printf "%s" "$(list_bootloader)" | \
+ 			grep -q "syslinux" && BOOTLOADER=syslinux
+-		if [ "$(p_table $ROOT_UUID)" = "msdos" ]; then
++		if [ "$(p_table $ROOT_UUID)" = "msdos" ] || [ "$(p_table $ROOT_UUID)" = "gpt" ]; then
+ 			printf "%s" "$(list_bootloader)" | \
+ 				grep -q " grub" && BOOTLOADER=grub
+ 		fi
+ 	fi
+ 	case "$BOOTLOADER" in
+ 		grub)
+-			grub_config
+-			grub_install ;;
++			grub_install
++			grub_config ;;
+ 		syslinux)
+ 			syslinux_config
+ 			syslinux_install ;;
+@@ -1511,7 +1511,6 @@
+ 			syslinux_config
+ 			log "$(_ 'No bootloader to install.')" ;;
+ 	esac
+-	[ -d /sys/firmware/efi ] && efiboot_install
+ }
+ 
+ # print disk num
+@@ -1564,128 +1563,98 @@
+ 
+ 
+ #-----------
+-# 5.1 grub1
++# 5.1 grub2
+ #-----------
+ 
+-grub_password_command()
+-{
+-	grub --batch 2> /dev/null <<EOT | sed '/^Encrypted/!d;s|^Encrypted: |password --md5 |'
+-md5crypt
+-$ROOT_PWD
+-EOT
+-}
+-
+-# create grub legacy conf
++# create grub2 conf
+ grub_config()
+ {
+-	# backup an existing conf
+-	[ -e "$TARGET_ROOT/boot/grub/menu.lst" ] && \
+-		cp $TARGET_ROOT/boot/grub/menu.lst \
+-			$TARGET_ROOT/boot/grub/menu.bak
+-	# create the target GRUB configuration.
+-	mkdir -p $TARGET_ROOT/boot/grub || error8
+-	cat > $TARGET_ROOT/boot/grub/menu.lst <<_EOF_
+-# /boot/grub/menu.lst: GRUB boot loader configuration.
+-#
+ 
+-# By default, boot the first entry.
+-default 0
++	local efi=""
++	if [ -d /sys/firmware/efi ]; then
++		efi="efi/EFI/"
++	fi
+ 
+-# Boot automatically after 8 secs.
+-timeout 8
++	# create the target GRUB configuration.
++	mkdir -p $TARGET_ROOT/boot/${efi}grub || error8
+ 
+-# Graphical splash image.
+-splashimage=/boot/grub/splash.xpm.gz
++	local fs_uuid=$(blkid -s UUID -o value $ROOT_UUID)
++	# liveboot option
++	if [ -n "$LIVEBOOT" ]; then
++		# Copy rootfs.gz for rescue
++		mv $TARGET_ROOT/boot/tazinst.$$/rootfs.gz $TARGET_ROOT/boot/rootfs-rescue.gz
+ 
+-# Root password is required for edition
+-$(grub_password_command)
++		cat >> $TARGET_ROOT/etc/grub.d/40_custom <<_EOF_
+ 
+-# Change the colors.
+-#color yellow/brown light-green/black
++menuentry 'SliTaz GNU/Linux rescue (Kernel $KERNEL)' {
++        load_video
++        insmod gzio
++        insmod part_gpt
++        insmod ext2
+ 
+-# For booting SliTaz from : $ROOT_UUID
+-#
+-title SliTaz GNU/Linux $(cat $TARGET_ROOT/etc/slitaz-release) (Kernel $KERNEL)
+-root (hd$(disknum $ROOT_UUID),$(partnum $ROOT_UUID))
+-kernel /boot/$KERNEL root=$(rootdev $ROOT_UUID) $KERNEL_ARGS$(rootdelay)
++        search --no-floppy --fs-uuid --set=root $fs_uuid
+ 
+-_EOF_
++        linux /boot/$KERNEL rw root=/dev/null
++        initrd /boot/rootfs-rescue.gz
++}
+ 
+-	if [ -n "$LIVEBOOT" ]; then
+-		local rootfs_files="$(cd $TARGET_ROOT/boot/tazinst.$$ ; ls rootfs*)"
+-		log "$(_ 'Enabling live/rescue boot with %s' "$rootfs_files")"
+-		for i in $rootfs_files; do
+-			[ -s $TARGET_ROOT/boot/$i ] &&
+-				mv $TARGET_ROOT/boot/$i $TARGET_ROOT/boot/$i.bak
+-			mv $TARGET_ROOT/boot/tazinst.$$/$i $TARGET_ROOT/boot/
+-		done
+-		cat >> $TARGET_ROOT/boot/grub/menu.lst <<_EOF_
+-# For booting SliTaz Live from : $ROOT_UUID
+-#
+-title SliTaz GNU/Linux rescue $(cat $TARGET_ROOT/etc/slitaz-release) (Kernel $KERNEL)
+-$(grub_password_command)
+-root (hd$(disknum $ROOT_UUID),$(partnum $ROOT_UUID))
+-kernel /boot/$KERNEL $(sed 's|.*gz ||' /proc/cmdline)
+-initrd /boot/$ROOTFS
+-
+ _EOF_
+ 	fi
+ 
+-	if [ -n "$WEBBOOT" -a -n "$IPXE" ]; then
+-		log "$(_ 'Enabling Webboot using %s' $IPXE)"
+-		mv -f $TARGET_ROOT/boot/tazinst.$$/$IPXE $TARGET_ROOT/boot/
+-		cat >> $TARGET_ROOT/boot/grub/menu.lst <<_EOF_
+-# For booting SliTaz Live from the web
+-#
+-title SliTaz GNU/Linux web boot
+-$(grub_password_command)
+-root (hd$(disknum $ROOT_UUID),$(partnum $ROOT_UUID))
+-kernel /boot/$IPXE
++	# webboot option seem not work for current remove it
+ 
+-_EOF_
+-	fi
+ 	rm -rf $TARGET_ROOT/boot/tazinst.$$ 2> /dev/null
+ 
++	# Need rework winboot option
+ 	local winpart="$(winboot_uuid)"
+-	if [ -n "$winpart" ]; then
+-		log "$(_ 'Enabling Windows dual-boot')"
+-		cat >> $TARGET_ROOT/boot/grub/menu.lst <<_EOF_
+-# For booting Windows :
+-#
+-title Microsoft Windows
+-	  rootnoverify (hd$(disknum $winpart),$(partnum $winpart))
+-	  chainloader +1
++	#if [ -n "$winpart" ]; then
++	#fi
+ 
+-_EOF_
+-	fi
++        # mount /proc /dev /sys for grub config                                 
++        for fs in proc dev sys; do                                              
++                mount --bind /$fs $TARGET_ROOT/$fs
++	done
+ 
++	# Generate grub.cfg
++	chroot $TARGET_ROOT "grub-mkconfig" > $TARGET_ROOT/boot/${efi}grub/grub.cfg
++
++        # Unmount /proc /dev /sys                                               
++        for fs in proc dev sys; do                                              
++                umount $TARGET_ROOT/$fs                                         
++        done
++
+ 	# log
+-	printf "%s\n" "/boot/grub/menu.lst:" >> "$LOG"
+-	printf "%s\n" "--- menu.lst -------------" >> "$LOG"
+-	cat $TARGET_ROOT/boot/grub/menu.lst >> "$LOG"
+-	printf "%s\n\n" "--- menu.lst -------------" >> "$LOG"
++	printf "%s\n" "/boot/${efi}grub/grub.cfg:" >> "$LOG"
++	printf "%s\n" "--- grub.cfg -------------" >> "$LOG"
++	cat $TARGET_ROOT/boot/${efi}grub/grub.cfg >> "$LOG"
++	printf "%s\n\n" "--- grub.cfg -------------" >> "$LOG"
+ }
+ 
+ # GRUB info with disk name used for grub
+ grub_install()
+ {
+-	# install grub
+ 	local target_disk="$(uuid2disk $ROOT_UUID)"
++
+ 	log "$(_ 'Installing GRUB on: %s' "$target_disk")"
+ 	/usr/sbin/grub-install --version >> "$LOG" || error 5 "$(_ 'GRUB not found')"
+-	/usr/sbin/grub-install --no-floppy \
+-			--root-directory=$TARGET_ROOT $target_disk >>"$LOG" 2>>"$LOG"
++
++	# if system boot efi install grub-efi else grub
++	# we use --force in case of nvme device
++	if [ -d /sys/firmware/efi ]; then
++		/usr/sbin/grub-install --target=x86_64-efi \
++			--efi-directory=$TARGET_ROOT/boot/efi \
++			--boot-directory=$TARGET_ROOT/boot/efi/EFI \
++			--directory=$TARGET_ROOT/boot/grub/x86_64-efi \
++			--bootloader-id=grub --removable --force $target_disk >>"$LOG" 2>> "$LOG"
++	else
++		/usr/sbin/grub-install --target=i386-pc \
++			--boot-directory=$TARGET_ROOT/boot --force $target_disk >>"$LOG" 2>> "$LOG"
++	fi
++
+ 	# set boot flag
+ 	log "$(_ 'Setting the boot flag')"
+ 	/usr/sbin/parted "$(uuid2disk $ROOT_UUID)" \
+ 		set "$(($(partnum $ROOT_UUID)+1))" boot on 2>> "$LOG"
+-	# splash image
+-	if [ -f "$SOURCE_ROOT/boot/grub/splash.xpm.gz" ]; then
+-		log "$(_ 'Copying splash image')"
+-		mkdir -p $TARGET_ROOT/boot/grub
+-		cp $SOURCE_ROOT/boot/grub/splash.xpm.gz \
+-			$TARGET_ROOT/boot/grub
+-	fi
+ }
+ 
+ 

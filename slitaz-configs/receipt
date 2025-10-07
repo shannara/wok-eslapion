@@ -86,7 +86,7 @@ pre_install()
 {
 	# Save previous menu.xml symlink
 	if [ -d $1/etc/xdg/openbox ]; then
-		cp -a /etc/xdg/openbox/menu.xml $1/etc/xdg/openbox/menu.xml.save
+		cp -a $1/etc/xdg/openbox/menu.xml $1/etc/xdg/openbox/menu.xml.save
 	fi
 }
 
@@ -105,6 +105,6 @@ post_install()
 
 	# Restore previous menu.xml symlink
 	[ -s $1/etc/xdg/openbox/menu.xml.save ] &&
-	mv /etc/xdg/openbox/menu.xml.save /etc/xdg/openbox/menu.xml
+	mv $1/etc/xdg/openbox/menu.xml.save $1/etc/xdg/openbox/menu.xml
 	true
 }

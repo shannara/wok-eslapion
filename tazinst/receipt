@@ -34,6 +34,10 @@ compile_rules()
 	# Thanks Saipul, fix miss folder search for syslinux install
 	patch -p1 < $stuff/fix-syslinux-install.patch
 
+	# Add grub2 support and remove webboot option
+	#patch -p1 < $stuff/grub2-support.patch
+	#patch -p1 < $stuff/remove-webboot-option.patch
+
 	make &&
 	make DESTDIR=$DESTDIR VERSION=$VERSION install
 }

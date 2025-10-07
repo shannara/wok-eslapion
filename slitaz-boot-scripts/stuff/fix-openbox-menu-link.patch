@@ -1,0 +1,14 @@
+--- a/etc/init.d/system.sh
++++ b/etc/init.d/system.sh
+@@ -60,6 +60,11 @@
+ 	echo "$tz" > /etc/TZ
+ fi
+ 
++# Ensure Openbox menu is linked correctly
++case "${LANG%%_*}" in
++	de|fr|it|ru) ln -sf menu.${LANG%%_*}.xml /etc/xdg/openbox/menu.xml ;;	
++esac
++
+ # Activate an eventual swap file or partition
+ if ! grep -q 'noswap' /proc/cmdline; then
+ if blkid | grep -q 'TYPE="swap"'; then

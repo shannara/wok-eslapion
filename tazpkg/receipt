@@ -57,8 +57,12 @@ compile_rules()
 	# Patch for x86_64 support
 	patch -p1 < $stuff/tazpkg-x86_64.patch
 
-	# Ensure we don't add Âorig / .rej
+	# Ensure we don't add .orig / .rej
 	rm -rf modules/*.orig modules/*.rej
+
+	# Enable it locale
+	sed -i 's/fr ja/fr it ja/' Makefile
+	cp $stuff/it.po po
 
 	sed -i 's|\. receipt|. ./receipt|' */*
 	make && make DESTDIR=$DESTDIR VERSION=$VERSION install

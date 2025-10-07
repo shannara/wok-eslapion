@@ -1,0 +1,13 @@
+--- a/rootfs/etc/skel/.xinitrc
++++ b/rootfs/etc/skel/.xinitrc
+@@ -15,6 +15,10 @@
+ 
+ LOG="/dev/tty9" ; X=$LOG ; ERR=$X
+ 
++# Ensure keymap is set correctly on panel when slim autologin
++kmaplang=$(cat /etc/keymap.conf | awk -F'-' '{print $1}')
++setxkbmap $kmaplang
++
+ case "$WINDOW_MANAGER" in
+ 	openbox|lxde*|icewm*|xfce4|compiz|karmen|dwm|fluxbox*|razor*|mate*)
+ 		$EXEC ${WINDOW_MANAGER%-session}-session ;;

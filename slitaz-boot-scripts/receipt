@@ -43,6 +43,9 @@ genpkg_rules()
 	# /init need to call /lib/ld-linux-x86-64.so.2 instead /lib/ld-linux.so.2
 	patch -p1 < $stuff/fix-x86_64.patch
 
+	# Ensure openbox menu link is set correctly
+	patch -p1 < $stuff/fix-openbox-menu-link.patch
+
 	cp -a $src/etc $fs
 	cp -a $src/usr $fs
 	cp -a $src/init $fs
