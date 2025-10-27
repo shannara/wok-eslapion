@@ -12,6 +12,8 @@ WEB_SITE="https://www.midnight-commander.org/"
 TARBALL="$PACKAGE-$VERSION.tar.xz"
 WGET_URL="http://ftp.midnight-commander.org/$TARBALL"
 
+CONFIG_FILES="/etc/mc"
+
 SUGGESTED="cdrkit-isoinfo file gpm lynx mc-lang poppler-apps w3m wv xz"
 DEPENDS="e2fsprogs gcc-lib-base glib ncursesw util-linux-blkid"
 BUILD_DEPENDS="gcc glib-dev gpm-dev ncursesw-dev ncurses-extra
@@ -101,4 +103,11 @@ EOF
 
 	chmod 755		$fs/usr/bin/mc.sh
 	chown -R root:root	$fs
+
+	cook_config_dotnew
+}
+
+post_install()
+{
+	config_dotnew "$CONFIG_FILES"
 }

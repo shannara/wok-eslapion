@@ -95,6 +95,8 @@ genpkg_rules()
 		$fs/etc/dropbear/dropbear_ecdsa_host_key \
 		$fs/etc/dropbear/dropbear_ed25519_host_key
 
+	cook_config_dotnew
+
 	# Fix dropbear initscript perms
 	chown -R root.root $fs
 }
@@ -102,6 +104,8 @@ genpkg_rules()
 # Post message when installing.
 post_install()
 {
+	config_dotnew "$CONFIG_FILES"
+
 	while read dropbear openssh ; do
 		[ -s "$1/$openssh" ] || continue
 		[ -s "$1/$dropbear" ] && continue

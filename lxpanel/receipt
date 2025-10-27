@@ -89,10 +89,14 @@ genpkg_rules()
 
 	cp -a $install/usr/share/lxpanel/ui	$fs/usr/share/lxpanel
 	cp -a $install/usr/share/lxpanel/x*	$fs/usr/share/lxpanel
+
+	cook_config_dotnew
 }
 
 post_install()
 {
+	config_dotnew "$CONFIG_FILES"
+
 	# clean LXPanel menu caches
 	chroot "$1/" rm home/*/.cache/menus/* 2>/dev/null
 	:

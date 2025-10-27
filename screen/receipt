@@ -58,4 +58,11 @@ genpkg_rules()
 	cp -a $install/etc			$fs
 	cp -a $install/usr/bin/screen-$VERSION	$fs/usr/bin/screen
 	cp -a $install/usr/share/screen		$fs/usr/share
+
+	cook_config_dotnew
+}
+
+post_install()
+{
+	config_dotnew "$CONFIG_FILES"
 }

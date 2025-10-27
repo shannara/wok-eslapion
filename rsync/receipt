@@ -58,6 +58,8 @@ genpkg_rules()
 	cp -a $stuff/usr	$fs
 	chown root.root		$fs/etc/init.d/*
 	chmod 0644		$fs/etc/rsyncd.conf
+
+	cook_config_dotnew
 }
 
 post_install()
@@ -68,6 +70,8 @@ post_install()
 #rsync	stream	tcp	nowait	root	rsync	rsync	-daemon
 EOT
 	true
+
+	config_dotnew "$CONFIG_FILES"
 }
 
 post_remove()

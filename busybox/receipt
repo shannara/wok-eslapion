@@ -238,6 +238,8 @@ genpkg_rules()
 	for link in $REMOVED_SYMLINKS; do
 		rm -f $fs$link
 	done
+
+	cook_config_dotnew
 }
 
 # GNU utils stuff.
@@ -269,6 +271,8 @@ pre_install()
 
 post_install()
 {
+	config_dotnew "$CONFIG_FILES"
+
 	local i
 	[ -f $1/etc/resolv.conf-busybox-install ] &&
 	mv -f $1/etc/resolv.conf-busybox-install $1/etc/resolv.conf

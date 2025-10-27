@@ -48,6 +48,8 @@ genpkg_rules()
 	cp -a $install/usr/sbin	$fs/usr
 	cp -a $install/usr/lib/	$fs/usr
 	cp -a $install/etc	$fs/
+
+	cook_config_dotnew
 }
 
 pre_install()
@@ -68,4 +70,6 @@ post_install()
 		chown root.root	"$1/etc/sudoers"
 		chmod 0440	"$1/etc/sudoers"
 	fi
+
+	config_dotnew "$CONFIG_FILES"
 }

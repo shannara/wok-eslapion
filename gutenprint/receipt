@@ -12,6 +12,8 @@ WEB_SITE="https://gimp-print.sourceforge.net/"
 TARBALL="$PACKAGE-$VERSION.tar.xz"
 WGET_URL="$SF_MIRROR/gimp-print/$TARBALL"
 
+CONFIG_FILES="/etc/cups/command.types"
+
 SUGGESTED="gutenprint-lang"
 DEPENDS="cups gmp gnutls gtk+ libtasn1 readline"
 BUILD_DEPENDS="cups-dev expat-dev foomatic-db-engine gmp-dev gnutls-dev
@@ -59,6 +61,13 @@ genpkg_rules()
 	cp -a $install/usr/share/$PACKAGE	$fs/usr/share	
 	cp -a $install/etc			$fs
 
+	cook_config_dotnew
+
 	# Remove documentation
 	rm -rf					$fs/usr/share/$PACKAGE/doc
+}
+
+post_install()
+{
+	config_dotnew "$CONFIG_FILES"
 }

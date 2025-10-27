@@ -11,6 +11,8 @@ WEB_SITE="https://cherokee-project.com/"
 TARBALL="$PACKAGE-$VERSION.zip"
 WGET_URL="https://github.com/shannara/cherokee-webserver/archive/master.zip"
 
+CONFIG_FILES="/etc/cherokee /etc/logrotate.d/cherokee /etc/pam.d/cherokee"
+
 PROVIDE="lighttpd"
 DEPENDS="cyrus-sasl ffmpeg libldap libmysqlclient openssl pcre python"
 BUILD_DEPENDS="autoconf automake cyrus-sasl-dev ffmpeg-dev gettext 
@@ -80,4 +82,11 @@ genpkg_rules()
 	cp -a $install/var			$fs
 	cp -a $install/etc			$fs
 	cp -a $stuff/cherokee			$fs/etc/init.d
+
+	cook_config_dotnew
+}
+
+post_install()
+{
+	config_dotnew "$CONFIG_FILES"
 }

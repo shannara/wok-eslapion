@@ -14,6 +14,8 @@ SOURCE="ImageMagick"
 TARBALL="$SOURCE-${VERSION%.*}-${VERSION##*.}.tar.xz"
 WGET_URL="https://imagemagick.org/archive/releases/$TARBALL"
 
+CONFIG_FILES="/etc/ImageMagick-7"
+
 DEPENDS="bzlib cairo expat fftw fontconfig freetype gcc-lib-base
 	graphviz ilmbase jasper jbigkit jpeg lcms libgio
 	libgomp libgsf libltdl libpng librsvg libxml2 openexr
@@ -76,4 +78,11 @@ genpkg_rules()
   <policy domain="coder" rights="none" pattern="WIN" />
   <policy domain="coder" rights="none" pattern="PLT" />
 EOT
+
+	cook_config_dotnew
+}
+
+post_install()
+{
+	config_dotnew "$CONFIG_FILES"
 }

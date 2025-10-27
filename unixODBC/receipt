@@ -15,6 +15,10 @@ WGET_URL="${WEB_SITE}$TARBALL"
 DEPENDS="libunixODBC readline"
 BUILD_DEPENDS="readline-dev"
 
+CONFIG_FILES="
+/etc/odbc.ini
+/etc/odbcinst.ini"
+
 HOST_ARCH="i486 arm x86_64"
 
 # @maintainer:	Please update also libunixODBC
@@ -42,4 +46,10 @@ genpkg_rules()
 {
 	cook_copy_folders	bin
 	cook_copy_folders	etc
+	cook_config_dotnew
+}
+
+post_install()
+{
+	config_dotnew "$CONFIG_FILES"
 }

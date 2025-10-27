@@ -11,6 +11,8 @@ WEB_SITE="http://www.sane-project.org/"
 TARBALL="$PACKAGE-$VERSION.tar.gz"
 WGET_URL="https://anduin.linuxfromscratch.org/BLFS/sane/$TARBALL"
 
+CONFIG_FILES="/etc/sane.d"
+
 DEPENDS="jpeg libgphoto2 libltdl libusb-compat libv4l tiff zlib"
 BUILD_DEPENDS="jpeg-dev libgphoto2-dev libtool libusb-compat-dev 
 	libv4l-dev tiff-dev zlib-dev automake"
@@ -85,6 +87,8 @@ genpkg_rules()
    
 	# fix hp officejets
 	echo "hpaio" >> "$fs/etc/sane.d/dll.conf"
+
+	cook_config_dotnew
 }
 
 post_install()
@@ -106,6 +110,8 @@ post_install()
 	rm -f "$1"/var/cache/tazpanel/* 2> /dev/null
 	[ -e "$1/var/www/tazpanel/tmp" ] ||
 		ln -s /tmp "$1/var/www/tazpanel/tmp"
+
+	config_dotnew "$CONFIG_FILES"
 }
 
 post_remove()

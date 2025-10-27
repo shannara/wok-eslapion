@@ -61,6 +61,7 @@ genpkg_rules()
 
 	# rc script.
 	cp -a $WOK/$SOURCE/stuff/etc	$fs
+	cook_config_dotnew
 	chown -R root.root		$fs
 
 	# slim-theme manager
@@ -74,6 +75,8 @@ post_install()
 	USER=$(awk -F: '/:1000:1000:/ { print $1 }' < "$1/etc/passwd")
 	[ -n "$USER" ] &&
 	sed -i s/"default_user .*"/"default_user        $USER"/ "$1/etc/slim.conf"
+
+	config_dotnew "$CONFIG_FILES"
 
 	# In order to update the SLiM, we need to restart it.
 	# We can't just "/etc/init.d/slim restart" because it momentarily interrupts

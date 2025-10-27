@@ -18,6 +18,8 @@ coreutils-redirection coreutils-file-output-part screen gptfdisk \
 util-linux-sfdisk util-linux-setterm parted"
 BUILD_DEPENDS=""
 
+CONFIG_FILES="/etc/drbl/drbl-ocs.conf"
+
 HOST_ARCH="i486 x86_64"
 
 # What is the latest version available today?
@@ -43,4 +45,11 @@ genpkg_rules()
 	cp -a $install/usr/bin $fs/usr
 	cp -a $install/usr/sbin $fs/usr
 	cp -a $install/usr/share $fs/usr
+
+	cook_config_dotnew
+}
+
+post_install()
+{
+	config_dotnew "$CONFIG_FILES"
 }

@@ -16,6 +16,16 @@ BUILD_DEPENDS="libcap-dev libmysqlclient libpostgresqlclient
 	mysql-dev openldap-dev openssl-dev 
 	postgresql-dev sqlite-dev"
 
+CONFIG_FILES="
+/etc/dovecot/dovecot-dict-auth.conf.ext
+/etc/dovecot/dovecot-dict-sql.conf.ext
+/etc/dovecot/dovecot-ldap.conf.ext
+/etc/dovecot/dovecot-oauth2.conf.ext
+/etc/dovecot/dovecot-sql.conf.ext
+/etc/dovecot/dovecot.conf
+/etc/dovecot/conf.d
+/etc/ssl/dovecot-openssl.cnf"
+
 HOST_ARCH="i486 x86_64"
 
 # What is the latest version available today?
@@ -82,11 +92,15 @@ genpkg_rules()
 	# Unsafe, see CVE-2014-3566 POODLE
 	sed -i -e "s|^#ssl_protocols =.*|ssl_protocols = !SSLv2 !SSLv3|" \
 					$fs/etc/dovecot/conf.d/10-ssl.conf
+
+	cook_config_dotnew
 }
 
 # Post install commands for Tazpkg.
 post_install()
 {
+	config_dotnew "$CONFIG_FILES"
+
 	local user
 	local group
 

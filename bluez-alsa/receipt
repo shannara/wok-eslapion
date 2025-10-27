@@ -56,4 +56,11 @@ genpkg_rules()
 	cp -a $install/usr/bin				$fs/usr
 	cp -a $install/usr/lib/alsa-lib/*.so*		$fs/usr/lib/alsa-lib
 	cp -a $install/etc/alsa/conf.d			$fs/etc/alsa
+
+	cook_config_dotnew
+}
+
+post_install()
+{
+	config_dotnew "$CONFIG_FILES"
 }

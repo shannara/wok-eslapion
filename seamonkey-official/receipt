@@ -18,7 +18,7 @@ case $SLITAZ_ARCH in
                 WGET_URL="http://archive.seamonkey-project.org/releases/$VERSION/linux-x86_64/en-GB/$TARBALL" ;;
 esac
 
-DEPENDS="alsa-lib curl glib gtk+3 jpeg libevent libIDL libnotify 
+DEPENDS="adwaita-icon-theme librsvg alsa-lib curl glib gtk+3 jpeg libevent libIDL libnotify
 	libvpx xorg-libX11 xorg-libXt"
 
 HOST_ARCH="i486 x86_64"

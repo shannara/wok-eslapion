@@ -10,7 +10,14 @@ TARBALL="$PACKAGE-$VERSION.tgz"
 WEB_SITE="https://www.openldap.org/"
 WGET_URL="ftp://ftp.openldap.org/pub/OpenLDAP/$PACKAGE-release/$TARBALL"
 TAZPANEL_DAEMON="man::slapd|help::/usr/libexec/slapd|edit::/etc/openldap/slapd.conf|options::LDAP_OPTIONS|web::$WEB_SITE"
-CONFIG_FILES="/etc/openldap"
+CONFIG_FILES="
+/etc/openldap/schema
+/etc/openldap/ldap.conf
+/etc/openldap/ldap.conf.default
+/etc/openldap/slapd.conf
+/etc/openldap/slapd.conf.default
+/etc/openldap/slapd.ldif
+/etc/openldap/slapd.ldif.default"
 DATABASE_FILES="/var/openldap-*"
 
 DEPENDS="libdb openssl libcomerr3 util-linux-uuid libldap"
@@ -59,11 +66,15 @@ genpkg_rules()
 	cp -a $install/var $fs
 	cp -a $stuff/etc/init.d $fs/etc
 	chmod 700 $fs/var/lib/openldap $fs/etc/openldap
+
+	cook_config_dotnew
 }
 
 # Pre and post install commands for Tazpkg.
 post_install()
 {
+	config_dotnew "$CONFIG_FILES"
+
 	nl="\\n"
 	( cd "$1/$INSTALLED/" ; grep -l /etc/openldap/slapd.conf */receipt ) | \
 	while read file; do

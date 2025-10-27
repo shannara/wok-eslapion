@@ -82,10 +82,14 @@ genpkg_rules()
 
 	# Example configuration file (grub.cfg).
 	cp stuff/example-grub.cfg	$fs/boot/grub
+
+	cook_config_dotnew
 }
 
 post_install()
 {
+	config_dotnew "$CONFIG_FILES"
+
 	cat <<EOT
 
 # To install grub to MBR on device sda enter:

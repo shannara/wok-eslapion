@@ -12,6 +12,12 @@ WEB_SITE="https://www.freedesktop.org/wiki/Software/PolicyKit"
 WGET_URL="https://hal.freedesktop.org/releases/$TARBALL"
 PROVIDE="polkit"
 
+CONFIG_FILES="
+/etc/dbus-1/system.d/org.freedesktop.PolicyKit1.conf
+/etc/pam.d/polkit-1
+/etc/polkit-1/localauthority.conf.d/50-localauthority.conf
+/etc/polkit-1/nullbackend.conf.d/50-nullbackend.conf"
+
 DEPENDS="glib libgio gobject-introspection dbus dbus-glib expat pam"
 BUILD_DEPENDS="glib-dev libgio-dev gobject-introspection-dev dbus-dev \
 dbus-glib-dev expat-dev pam-dev"
@@ -47,10 +53,18 @@ genpkg_rules()
 	mkdir -p $fs/usr/lib $fs/usr/share
 	cp -a $install/usr/bin $fs/usr
 	cp -a $install/etc $fs
+	rm -r $fs/etc/polkit-1/localauthority
 	cp -a $install/usr/lib/*.so* $fs/usr/lib
 	cp -a $install/usr/lib/polkit-1 $fs/usr/lib
 	rm $fs/usr/lib/polkit-1/extensions/*.*a
 	cp -a $install/usr/share/dbus-1 $fs/usr/share
 	cp -a $install/usr/share/polkit-1 $fs/usr/share
 	cp -a $install/var $fs
+
+	cook_config_dotnew
+}
+
+post_install()
+{
+	config_dotnew "$CONFIG_FILES"
 }

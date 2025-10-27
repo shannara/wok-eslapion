@@ -10,6 +10,8 @@ TARBALL="$PACKAGE-$VERSION.tar.bz2"
 WEB_SITE="https://heirloom.sourceforge.net/mailx.html"
 WGET_URL="$SF_MIRROR/project/heirloom/heirloom-mailx/$VERSION/$TARBALL"
 
+CONFIG_FILES="/etc/nail.rc"
+
 DEPENDS="sendmail"
 
 HOST_ARCH="i486 x86_64"
@@ -46,4 +48,11 @@ genpkg_rules()
 	cp -a $install/usr/bin $fs/usr
 	cd $fs/usr/bin
 	ln -s mailx mail && ln -s mailx nail
+
+	cook_config_dotnew
+}
+
+post_install()
+{
+	config_dotnew "$CONFIG_FILES"
 }

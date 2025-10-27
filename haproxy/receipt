@@ -38,6 +38,8 @@ genpkg_rules()
     cp -a $stuff/acme-webroot.lua $fs/etc/haproxy/modules
 
     cp $stuff/daemon $fs/etc/init.d/haproxy
+
+    cook_config_dotnew
 }
 
 # Pre and post install command for Tazpkg.
@@ -64,4 +66,6 @@ post_install()
         echo 'HAPROXY_OPTIONS="-q -f /etc/haproxy/haproxy.cfg"' >> $root/etc/daemons.conf
         echo '' >> $root/etc/daemons.conf
     fi
+
+    config_dotnew "$CONFIG_FILES"
 }

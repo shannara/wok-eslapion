@@ -69,5 +69,12 @@ genpkg_rules()
 	mkdir -p $fs/etc/mercurial
 	cp -a $stuff/hgweb.config	$fs/etc/mercurial
 	
+	cook_config_dotnew
+
 	chown -R root.root		$fs
+}
+
+post_install()
+{
+	config_dotnew "$CONFIG_FILES"
 }

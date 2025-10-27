@@ -13,6 +13,8 @@ WGET_URL="https://github.com/OpenPrinting/$PACKAGE/releases/download/$VERSION/$T
 EXTRA_SOURCE_FILES="$PACKAGE-7371.u"
 WGET_URL2="https://mirror.slitaz.org/sources/packages-cooking/c/cups-filters-7371.u"
 
+CONFIG_FILES="/etc/cups/cups-browsed.conf"
+
 DEPENDS="lcms poppler qpdf ghostscript gutenprint glib libexif"
 BUILD_DEPENDS="ijs-dev libpng-dev lcms-dev poppler-dev qpdf-dev \
 dbus-dev libexif-dev cups-dev gmp-dev zlib-dev jpeg-dev tiff-dev \
@@ -70,4 +72,11 @@ genpkg_rules()
 	cp -a $install/usr/share/cups	$fs/usr/share
 	rm -fr				$fs/etc/rc*.d
 	rm -fr				$fs/usr/share/cups/ppdc
+
+	cook_config_dotnew
+}
+
+post_install()
+{
+	config_dotnew "$CONFIG_FILES"
 }

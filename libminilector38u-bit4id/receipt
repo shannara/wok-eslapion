@@ -1,0 +1,28 @@
+# SliTaz package receipt.
+
+PACKAGE="libminilector38u-bit4id"
+VERSION="1.0.0"
+CATEGORY="system-tools"
+SHORT_DESC="Firmware for minilector bit4id smart card reader"
+MAINTAINER="maintainer@slitaz.org"
+LICENSE="LGPL"
+WEB_SITE="http://www.bit4id.com"
+TARBALL="$PACKAGE-$VERSION.zip"
+WGET_URL="https://web.archive.org/web/20150805090616/http://www.pkgbuild.com/~giovanni/Linux.zip"
+
+DEPENDS="libusb-compat"
+
+COOKOPTS="!strip"
+
+# Rules to configure and make the package.
+compile_rules()
+{
+	cd $src
+	dpkg-deb -x 2008_10_09_libminilector38u-bit4id.deb libminilector38u
+}
+
+# Rules to gen a SliTaz package suitable for Tazpkg.
+genpkg_rules()
+{
+	cp -a $src/libminilector38u/* $fs
+}

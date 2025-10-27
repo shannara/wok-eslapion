@@ -19,6 +19,8 @@ BUILD_DEPENDS="alsa-lib-dev audiofile-dev curl-dev faad2-dev flac-dev \
 	libmad-dev libogg-dev libsamplerate-dev libvorbis-dev \
 	libwrap-dev meson zlib-dev"
 
+CONFIG_FILES="/etc/mpd.conf"
+
 HOST_ARCH="i486 arm x86_64"
 
 # What is the latest version available today?
@@ -68,10 +70,14 @@ genpkg_rules()
 	cp -a $install/usr/bin/mpd	$fs/usr/sbin
 	cp $src/doc/mpdconf.example	$fs/etc/mpd.conf
 	cp -a $stuff/*			$fs
+
+	cook_config_dotnew
 }
 
 post_install()
 {
+	config_dotnew "$CONFIG_FILES"
+
 	newline
 	# Drop root priviledges and enable pid file
 	action 'Enabling mpd.conf...'

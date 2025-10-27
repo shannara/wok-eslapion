@@ -11,6 +11,8 @@ WEB_SITE="http://www.tslib.org/"
 TARBALL="$PACKAGE-$VERSION.tar.gz"
 WGET_URL="https://github.com/libts/$PACKAGE/archive/$VERSION.tar.gz"
 
+CONFIG_FILES="/etc/ts.conf"
+
 BUILD_DEPENDS="autoconf automake libtool"
 
 HOST_ARCH="i486 x86_64 arm"
@@ -46,4 +48,11 @@ genpkg_rules()
 	cp -a $install/usr/lib/*.so*	$fs/usr/lib
 	cp -a $install/usr/bin		$fs/usr
 	cp -a $install/etc		$fs
+
+	cook_config_dotnew
+}
+
+post_install()
+{
+	config_dotnew "$CONFIG_FILES"
 }

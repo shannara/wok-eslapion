@@ -59,11 +59,15 @@ genpkg_rules()
 	cat $stuff/*.files-list | while read file; do
 		rm -rf $fs$file
 	done
+
+	cook_config_dotnew
 }
 
 # Pre and post install commands for Tazpkg.
 post_install()
 {
+	config_dotnew "$CONFIG_FILES"
+
 	cat <<EOF
 ----
 The main configuration file is /etc/samba/smb.conf

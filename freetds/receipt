@@ -11,6 +11,8 @@ WEB_SITE="https://www.freetds.org/"
 TARBALL="$PACKAGE-$VERSION.tar.bz2"
 WGET_URL="${WEB_SITE}files/stable/$TARBALL"
 
+CONFIG_FILES="/etc/freetds.conf /etc/locales.conf /etc/pool.conf"
+
 DEPENDS="libunixODBC ncurses readline"
 BUILD_DEPENDS="readline-dev"
 
@@ -45,4 +47,11 @@ genpkg_rules()
 	cp -a $install/etc		$fs
 	cp -a $install/usr/bin		$fs/usr
 	cp -a $install/usr/lib/*.so*	$fs/usr/lib
+
+	cook_config_dotnew
+}
+
+post_install()
+{
+	config_dotnew "$CONFIG_FILES"
 }

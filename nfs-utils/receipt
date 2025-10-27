@@ -63,10 +63,14 @@ genpkg_rules()
 	cp -a $install/var	$fs
 	cp -a $install/sbin	$fs
 	cp -a $install/usr/sbin	$fs/usr
+
+	cook_config_dotnew
 }
 
 post_install()
 {
+	config_dotnew "$CONFIG_FILES"
+
 	grep ^nfs "$1/etc/services" ||
 	sed -i 's|.*	2401/tcp.*|nfs	2049/tcp\nnfs	2049/udp\n&|' "$1/etc/services"
 	[ -s "$1/etc/exports" ] || cat >  "$1/etc/exports" <<EOT

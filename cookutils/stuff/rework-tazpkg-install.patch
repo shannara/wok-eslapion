@@ -1,0 +1,77 @@
+--- a/cook
++++ b/cook
+@@ -832,18 +832,6 @@
+ 		mkdir -p $fs
+ 	fi
+ 
+-	# Check CONFIG_FILES
+-	if [ -n "$CONFIG_FILES" ]; then
+-		for i in $CONFIG_FILES; do
+-			if [ ! -e $fs$i ]; then
+-				case $i in
+-					*/) mkdir -p $fs$i ;;
+-					*)  mkdir -p $fs$(dirname $i); touch $fs$i ;;
+-				esac
+-			fi
+-		done
+-	fi
+-
+ 	# First QA check to stop now if genpkg_rules failed.
+ 	lerror=$(_n 'ERROR')
+ 	if fgrep -q ^$lerror $LOGS/$pkg.log; then
+@@ -888,11 +876,13 @@
+ 	action 'Compressing the FS...'
+ 	newest="$(find receipt stuff 2>/dev/null | xargs ls -td | sed q)"
+ 	find fs -newer $newest -exec touch -hr $newest {} \;
+-	find fs | cpio -o -H newc --quiet | lzma e fs.cpio.lzma -si
++	cd fs
++	find * | tar --no-recursion -T - -cf - | xz -9 --threads=2 -c > ../fs.tar.xz
++	cd ..
+ 	rm -rf fs
+ 	status
+ 
+-	PACKED_SIZE=$(du -chs fs.cpio.lzma receipt files.list md5sum description.txt \
++	PACKED_SIZE=$(du -chs fs.tar.xz receipt files.list md5sum description.txt \
+ 		2>/dev/null | awk 'END{ print $1 }')
+ 
+ 	action 'Updating receipt sizes...'
+@@ -916,10 +906,10 @@
+ 	status
+ 
+ 	action 'Restoring original package tree...'
+-	unlzma -c fs.cpio.lzma | cpio -idm --quiet
++	mkdir fs && tar xf fs.tar.xz -C fs
+ 	status
+ 
+-	rm fs.cpio.lzma; cd ..
++	rm fs.tar.xz; cd ..
+ 
+ 	# QA and give info.
+ 	tazpkg=$(ls *.tazpkg)
+@@ -1200,6 +1190,26 @@
+ 	status
+ }
+ 
++
++# Function to use in genpkg_rules() to manage dotnew files from $install to $fs
++
++cook_config_dotnew() {
++	action 'Copying dotnew files...'
++	if [ -n "$CONFIG_FILES" ]; then
++		for file in $CONFIG_FILES; do
++			if [ -d $fs$file ]; then
++				for f in $(ls $fs$file); do
++					mv $fs$file/$f $fs$file/$f.new
++				done
++			else 
++				if [ -r $fs$file ]; then
++					mv $fs$file $fs$file.new
++				fi
++			fi
++		done
++	fi
++	status
++}
+ 
+ # Function to use in genpkg_rules() to copy specified files from $install to $fs
+ 

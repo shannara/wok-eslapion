@@ -60,6 +60,7 @@ compile_rules()
 	install -v -m755 Linux*/bin/certutil $install/usr/bin		&&
 	install -v -m755 Linux*/bin/nss-config $install/usr/bin		&&
 	install -v -m755 Linux*/bin/pk12util $install/usr/bin		&&
+	install -v -m755 Linux*/bin/modutil $install/usr/bin		&&
 	install -v -m644 Linux*/lib/pkgconfig/nss.pc $install/usr/lib/pkgconfig
 }
 

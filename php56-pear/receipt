@@ -8,6 +8,8 @@ MAINTAINER="shann@slitaz.org"
 LICENSE="BSD"
 WEB_SITE="https://www.php.net/"
 
+CONFIG_FILES="/etc/php56/pear.conf"
+
 DEPENDS="php56-cli"
 WANTED="php56"
 
@@ -22,6 +24,8 @@ genpkg_rules()
         cp -a $install/usr/share/php56		$fs/usr/share
         cp -a $install/etc/php56/pear.conf	$fs/etc/php56
         cp -a $install/usr/bin/pe*		$fs/usr/bin
+
+	cook_config_dotnew
 }
 
 # Pre and post install commands for Tazpkg.
@@ -41,6 +45,8 @@ EOT
 
 post_install()
 {
+	config_dotnew "$CONFIG_FILES"
+
 	grep ^include_path "$1/etc/php56/php.ini"
 	sed -i 's|/php/includes"|/php/includes"\ninclude_path = ".:/usr/share/php"|' \
 		"$1/etc/php56/php.ini"

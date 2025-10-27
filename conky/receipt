@@ -12,6 +12,8 @@ WGET_URL="$SF_MIRROR/$PACKAGE/$TARBALL"
 TAGS="desktop monitoring"
 HOST_ARCH="i486 arm x86_64"
 
+CONFIG_FILES="/etc/conky"
+
 DEPENDS="expat fontconfig freetype glib xorg-libX11 xorg-libXau \
 xorg-libXdamage xorg-libXdmcp xorg-libXext xorg-libXfixes libxcb \
 xorg-libXft xorg-libXrender zlib ncursesw wireless_tools imlib2"
@@ -53,4 +55,11 @@ genpkg_rules()
 	cp -f $install/etc/conky/conky_no_x11.conf $fs/etc/conky
 	cp -a $stuff/conky.conf $fs/etc/conky
 	cp -a $stuff/conky.desktop $fs/etc/xdg/autostart
+
+	cook_config_dotnew
+}
+
+post_install()
+{
+	config_dotnew "$CONFIG_FILES"
 }

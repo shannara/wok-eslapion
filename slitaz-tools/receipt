@@ -21,7 +21,8 @@ CONFIG_FILES="
 /etc/TZ
 /etc/keymap.conf
 /etc/locale.conf
-/etc/slitaz/firewall.conf"
+/etc/slitaz/firewall.conf
+/etc/slitaz/firewall.sh"
 
 current_version()
 {
@@ -47,4 +48,11 @@ genpkg_rules()
 	cp -a $install/* $fs
 	chmod 0644 $fs/usr/share/locale/*/*/*.mo
 	chown -R root.root $fs
+
+	cook_config_dotnew
+}
+
+post_install()
+{
+	config_dotnew "$CONFIG_FILES"
 }

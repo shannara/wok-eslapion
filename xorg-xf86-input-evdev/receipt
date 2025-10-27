@@ -53,4 +53,11 @@ genpkg_rules()
 
 	cp -a ${install}${MODS}/input/*.so	${fs}${MODS}/input
 	cp -a $stuff/*evdev.conf		$fs/etc/X11/xorg.conf.d
+
+	cook_config_dotnew
+}
+
+post_install()
+{
+	config_dotnew "$CONFIG_FILES"
 }

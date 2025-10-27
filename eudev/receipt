@@ -11,6 +11,8 @@ WEB_SITE="https://wiki.gentoo.org/wiki/Project:Eudev"
 TARBALL="$PACKAGE-$VERSION.tar.gz"
 WGET_URL="https://github.com/eudev-project/$PACKAGE/archive/refs/tags/v$VERSION.tar.gz"
 
+CONFIG_FILES="/etc/udev/rules.d /etc/udev/udev.conf"
+
 PROVIDE="udev"
 DEPENDS="acl dbus kmod pciids usbids util-linux-blkid eudev-lib"
 BUILD_DEPENDS="acl-dev automake dbus-dev gperf kmod-dev libtool libxslt docbook-xsl
@@ -59,6 +61,7 @@ genpkg_rules()
 	mv -f $fs/lib/udev/rules.d	$fs/etc/udev
 	cp $stuff/udev.conf		$fs/etc/udev
 	cp $stuff/*.rules		$fs/etc/udev/rules.d
+	cook_config_dotnew	
 
 	# Create some devices and directories that Udev cannot handle
 	# due to them being required very early in the boot process
@@ -81,6 +84,8 @@ list_udev_group()
 
 post_install()
 {
+	config_dotnew "$CONFIG_FILES"
+
 	# Sanity check for udev+ldap boot
 	list_udev_group "$1" GROUP | \
 	while read x

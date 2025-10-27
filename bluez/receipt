@@ -92,6 +92,8 @@ genpkg_rules()
 	cp -a $src/test/simple-agent		$fs/usr/bin/bluez-simple-agent
 	cp  $src/src/main.conf			$fs/etc/bluetooth
 #	cp  $src/audio/audio.conf		$fs/etc/bluetooth
+
+	cook_config_dotnew
 }
 
 # Post message when installing.
@@ -103,4 +105,6 @@ post_install()
 printf "PIN:%04d\n" \${1:-$(($RANDOM%10000))}
 EOT
 	chmod +x $1/usr/bin/bluepin
+
+	config_dotnew "$CONFIG_FILES"
 }

@@ -12,6 +12,8 @@ WEB_SITE="https://github.com/Cisco-Talos/clamav"
 TARBALL="$PACKAGE-$VERSION.tar.gz"
 WGET_URL="https://www.clamav.net/downloads/production/$TARBALL"
 
+CONFIG_FILES="/etc/clamav"
+
 DEPENDS="bzip2 gmp libcurl libjson-c libltdl libssl libxml2 ncurses 
 	pcre2 slitaz-base-files zlib"
 BUILD_DEPENDS="bzip2-dev check-dev cmake curl-dev gmp-dev libjson-c-dev
@@ -86,6 +88,8 @@ genpkg_rules()
 		-e "s|^#PidFile.*|PidFile /run/clamav/clamd.pid|" \
 		-e "s|^#LocalSocket /tmp/clamd.socket|LocalSocket /run/clamav/clamd-socket|" \
 		$fs/etc/clamav/clamd.conf
+
+	cook_config_dotnew
 }
 
 post_install()
@@ -120,6 +124,8 @@ EOT
 	chroot "$1/" chown -R ${user}.${group}	/run/clamav
 	chroot "$1/" chown -R ${user}.${group}	/var/lib/clamav
 	chroot "$1/" chown -R ${user}.${group}	/var/log/clamav
+
+	config_dotnew "$CONFIG_FILES"
 }
 
 # Delete user clamav when package is removed.
@@ -127,4 +133,3 @@ post_remove()
 {
 	chroot "$1/" deluser clamav
 }
-

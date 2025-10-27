@@ -12,6 +12,11 @@ SOURCE="LVM2"
 TARBALL="$SOURCE.$VERSION.tgz"
 WGET_URL="ftp://sourceware.org/pub/lvm2/old/$TARBALL"
 
+CONFIG_FILES="
+/etc/lvm/lvm.conf
+/etc/lvm/lvmlocal.conf
+/etc/lvm/profile"
+
 DEPENDS="libaio libdevmapper linux-md ncurses readline"
 BUILD_DEPENDS="coreutils-file-format libaio-dev ncurses-dev readline-dev 
 	udev-dev"
@@ -62,4 +67,11 @@ genpkg_rules()
 	# split libdevmapper
 	rm -f				$fs/usr/lib/libdevmapper*.so*
 	rm -f				$fs/usr/sbin/dmsetup
+
+	cook_config_dotnew
+}
+
+post_install()
+{
+	config_dotnew "$CONFIG_FILES"
 }

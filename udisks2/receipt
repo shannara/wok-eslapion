@@ -10,6 +10,11 @@ WEB_SITE="https://www.freedesktop.org/wiki/Software/udisks/"
 TARBALL="udisks-$VERSION.tar.bz2"
 WGET_URL="https://udisks.freedesktop.org/releases/$TARBALL"
 
+CONFIG_FILES="
+/etc/dbus-1/system.d/org.freedesktop.UDisks2.conf
+/etc/udev/rules.d/80-udisks2.rules
+/etc/udev/rules.d/99-udisks2.rules"
+
 DEPENDS="libatasmart libgudev polkit"
 BUILD_DEPENDS="docbook-xsl gtk-doc libgudev-dev polkit-dev libatasmart-dev \
 gobject-introspection-dev"
@@ -51,4 +56,11 @@ genpkg_rules()
 
 	# mount to "/media" instead of "/media/<user>"
 	cp $stuff/99-udisks2.rules $fs/etc/udev/rules.d/
+
+	cook_config_dotnew
+}
+
+post_install()
+{
+	config_dotnew "$CONFIG_FILES"
 }

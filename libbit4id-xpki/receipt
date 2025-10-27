@@ -1,0 +1,37 @@
+# SliTaz package receipt.
+
+PACKAGE="libbit4id-xpki"
+VERSION="1.4.10"
+CATEGORY="system-tools"
+SHORT_DESC="Bit4ID Universal Middleware (Smart Card driver)"
+MAINTAINER="maintainer@slitaz.org"
+LICENSE="LGPL"
+WEB_SITE="http://www.bit4id.com"
+
+case $SLITAZ_ARCH in
+	i?86)
+		TARBALL="libbit4xpki-idemia-i386.1.4.10-647.deb"
+		WGET_URL="https://swdownload1.agenziaentrate.gov.it/pub/sanita/$TARBALL" ;;
+esac
+
+COOKOPTS="!strip"
+
+# Rules to configure and make the package.
+compile_rules()
+{
+	case $SLITAZ_ARCH in
+		i?86)
+			dpkg-deb -x $SRC/$TARBALL $install ;;
+	esac
+}
+
+# Rules to gen a SliTaz package suitable for Tazpkg.
+genpkg_rules()
+{
+	case $SLITAZ_ARCH in
+		i?86)
+			# Copy everything
+			cp -a $install/* $fs
+			rm -rf $fs/usr/share/bit4id/x ;;
+	esac
+}

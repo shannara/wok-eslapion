@@ -12,7 +12,7 @@ TARBALL="$PACKAGE-$VERSION.tar.bz2"
 WGET_URL="https://salsa.debian.org/rousseau/$PACKAGE/-/archive/$VERSION/$TARBALL"
 
 DEPENDS="pcsc-lite perl-glib perl-gtk2 perl-pcsc"
-BUILD_DEPENDS="pcsc-lite-dev"
+BUILD_DEPENDS="autoconf libtool pcsc-lite-dev"
 
 # What is the latest version available today?
 current_version()
@@ -25,6 +25,8 @@ current_version()
 compile_rules()
 {
 #	sed -i -e 's:-Wall -O2:${CFLAGS}:g' Makefile
+	./bootstrap
+
 	./configure		\
 		--prefix=/usr	\
 		$CONFIGURE_ARGS &&

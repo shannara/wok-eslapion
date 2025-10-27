@@ -65,12 +65,16 @@ genpkg_rules()
 				$fs/etc/init.d/rc.shutdown \
 				$fs/etc/init.d/system.sh ;;
 	esac
+
+	cook_config_dotnew
 }
 
 # Post install commands.
 #
 post_install()
 {
+	config_dotnew "$CONFIG_FILES"
+
 	case "$SLITAZ_ARCH" in
 		i?86|x86_64)
 			echo

@@ -98,6 +98,8 @@ EOT
 	chmod go-rwx $fs/etc/ppp/*secrets
 	chmod go-rwx $fs/etc/ppp/options
 	chmod 711 $fs/etc/ppp/scripts/*
+
+	cook_config_dotnew
 }
 
 post_install()
@@ -107,4 +109,6 @@ post_install()
 	chmod 4750 $1/usr/sbin/pppd
 	echo
 	echo " ADD yourself to group dialout to use pppd: addgroup tux dialout"
+
+	config_dotnew "$CONFIG_FILES"
 }

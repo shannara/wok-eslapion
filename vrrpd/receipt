@@ -29,4 +29,11 @@ genpkg_rules()
     cp $src/vrrpd $src/atropos $fs/usr/sbin
     cp -R $src/configs/vrrpd $fs/etc/
     cp $stuff/daemon $fs/etc/init.d/vrrpd
+
+    cook_config_dotnew
+}
+
+post_install()
+{
+	config_dotnew "$CONFIG_FILES"
 }

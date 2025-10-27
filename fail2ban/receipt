@@ -14,7 +14,12 @@ WGET_URL="https://github.com/$PACKAGE/$PACKAGE/archive/$VERSION.tar.gz"
 
 DEPENDS="iptables python"
 BUILD_DEPENDS="python"
-CONFIG_FILES="/etc/fail2ban"
+CONFIG_FILES="
+/etc/fail2ban/action.d
+/etc/fail2ban/filter.d
+/etc/fail2ban/fail2ban.conf
+/etc/fail2ban/jail.conf
+/etc/logrotate.d/fail2ban"
 
 HOST_ARCH="i486 x86_64"
 
@@ -110,4 +115,11 @@ EOT
 	endscript
 }
 EOT
+
+	cook_config_dotnew
+}
+
+post_install()
+{
+	config_dotnew "$CONFIG_FILES"
 }

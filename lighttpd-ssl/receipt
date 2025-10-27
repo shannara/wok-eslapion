@@ -94,6 +94,8 @@ genpkg_rules()
 }
 EOT
 
+	cook_config_dotnew
+
 	# Logs directory.
 	mkdir -p $fs/var/log/lighttpd
 	chown 80.80	$fs/var/log/lighttpd
@@ -143,6 +145,8 @@ ${hostname:-slitaz}
 
 EOT
 	fi
+
+	config_dotnew "$CONFIG_FILES"
 
 	# Just in case.
 	chown www.www "$1/var/log/lighttpd"

@@ -44,6 +44,8 @@ genpkg_rules()
 	echo -e "#Logrotate configuration file\n\ninclude /etc/logrotate.d" \
 				> $fs/etc/logrotate.conf
 	cook_copy_folders	sbin
+
+	cook_config_dotnew
 }
 
 post_install()
@@ -54,6 +56,8 @@ post_install()
 		echo -e "#Run log rotation\n25 6 * * * /usr/sbin/logrotate /etc/logrotate.conf " \
 	   		>> "$1/var/spool/cron/crontabs/root"
 	fi
+
+	config_dotnew "$CONFIG_FILES"
 }
 
 

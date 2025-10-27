@@ -11,6 +11,8 @@ WEB_SITE="https://lynx.invisible-island.net/"
 TARBALL="$PACKAGE${VERSION/rel/rel.}.tar.bz2"
 WGET_URL="https://invisible-mirror.net/archives/$PACKAGE/tarballs/$TARBALL"
 
+CONFIG_FILES="/etc/lynx.cfg /etc/lynx.lss"
+
 # Will require build dep libtirpc after glibc is upgraded to 2.14.
 DEPENDS="libssl ncursesw zlib"
 BUILD_DEPENDS="libtirpc ncursesw-dev openssl-dev zlib-dev patch"
@@ -52,6 +54,13 @@ genpkg_rules()
 
 	cp -a $install/usr/bin	$fs/usr
 	cp -a $install/etc	$fs/
+
+	cook_config_dotnew
+}
+
+post_install()
+{
+	config_dotnew "$CONFIG_FILES"
 }
 
 testsuite()

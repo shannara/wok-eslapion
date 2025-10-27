@@ -1,0 +1,120 @@
+--- a/modules/install
++++ b/modules/install
+@@ -202,7 +202,7 @@
+ 	action 'Extracting package...'
+ 
+ 	# Extract "outer layer": cpio; remove the original package file
+-	cpio -idm --quiet < "$1" && rm -f "$1"
++	cpio -idm --quiet < "$1"
+ 
+ 	# "Inner layer" may vary
+ 	if [ -f fs.cpio.lzma ]; then
+@@ -363,12 +363,8 @@
+ 		separator '-'
+ 	fi
+ 
+-	action 'Copying package...'
+-	cp "$PACKAGE_FILE" "$TMP_DIR"
+-	status
+-
+ 	cd "$TMP_DIR"
+-	extract_package "$(basename "$PACKAGE_FILE")"
++	extract_package "$PACKAGE_FILE"
+ 
+ 	# Include temporary receipt to get the right variables
+ 	. "$TMP_DIR/receipt.var"
+@@ -453,38 +453,6 @@
+ 	call_pre_install "$INSTALLED/$PACKAGE/receipt"
+ 
+ 
+-	if [ -n "$CONFIG_FILES" ]; then
+-		# Save "official" configuration files
+-		action 'Saving configuration files...'
+-		debug "\n"
+-
+-		cd fs
+-		local config_file
+-		for config_file in $CONFIG_FILES; do
+-			debug "  config_file: '$config_file'"
+-			find ${config_file#/} -type f 2>/dev/null
+-		done | cpio -o -H newc --quiet | gzip -9 > "$INSTALLED/$PACKAGE/volatile.cpio.gz"
+-		cd ..
+-
+-		if [ -z "$newconf" ]; then
+-			debug "  no '--newconf': clean official config files"
+-			# Keep user configuration files: remove "official" from fs tree
+-			for config_file in $CONFIG_FILES; do
+-				for config_file_official in $(find "fs$config_file" ! -type d 2>/dev/null | sed 's|^fs||'); do
+-					if [ -e "$root$config_file_official" ]; then
+-						debug "    official '$config_file_official' will be skipped"
+-						rm "fs$config_file_official"
+-					else
+-						debug "    official '$config_file_official' will be written"
+-					fi
+-				done
+-			done
+-		fi
+-		# always '[ Done ]' status, unless '--newconf' is passed or not
+-		:; status
+-	fi
+-
+-
+ 	if [ -n "$(ls fs/* 2>/dev/null)" ]; then
+ 		action 'Installing package...'
+ 
+@@ -485,22 +481,27 @@
+ 	fi
+ 
+ 
+-	if [ -n "$(ls fs/* 2>/dev/null)" ]; then
++	if [ -n "$(ls fs* 2>/dev/null)" ]; then
+ 		action 'Installing package...'
+ 
+-		debug '\n  resolving destination links in source'
+-		IFS=$'\n'
+-		for dir in $(find fs -type d | sed 's|^fs||;/^$/d'); do
+-			if ldir=$(readlink -n $root$dir); then
+-				debug "  * mv 'fs$dir'\n    -> 'fs${dir%/*}/$ldir'"
+-				mkdir -p "fs${dir%/*}/${ldir%/*}"
+-				mv "fs$dir" "fs${dir%/*}/$ldir"
+-			fi
+-		done
+-		unset IFS
+-
++		if [ -n "$(ls fs/* 2>/dev/null)" ]; then
++			debug '\n  resolving destination links in source'
++			IFS=$'\n'
++			for dir in $(find fs -type d | sed 's|^fs||;/^$/d'); do
++				if ldir=$(readlink -n $root$dir); then
++					debug "  * mv 'fs$dir'\n    -> 'fs${dir%/*}/$ldir'"
++					mkdir -p "fs${dir%/*}/${ldir%/*}"
++					mv "fs$dir" "fs${dir%/*}/$ldir"
++				fi
++			done
++			unset IFS
++		fi
+ 		debug '  copying folders and files to destination'
+-		cp -af fs/* "$root/"
++		if [ -d fs ]; then
++			cp -af fs/* "$root/"
++		elif [ -f fs.tar.xz ]; then
++			tar xf fs.tar.xz -C "$root/"
++		fi
+ 		status
+ 	fi
+ 
+--- a/modules/install
++++ b/modules/install
+@@ -509,8 +509,10 @@
+ 		action 'Removing old files...'
+ 		while read file; do
+ 			dir="$root$file"
+-			# Remove specified file
+-			rm -f "$dir"
++			# Remove specified file, exclude config files
++			if ! echo "$CONFIG_FILES" | grep -q "$dir"; then
++				rm -f "$dir"
++			fi
+ 			# Recursive remove non-empty up-dirs
+ 			while [ "$dir" != "$root/" ]; do
+ 				dir=$(dirname "$dir") 

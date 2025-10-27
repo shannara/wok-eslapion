@@ -48,6 +48,9 @@ current_version()
 # Rules to configure and make the package.
 compile_rules()
 {
+	# Add config_dotnew function to manage config files
+	patch -p1 < $stuff/add-configfiles.patch
+
 	make DESTDIR=$DESTDIR install
 
 	case $ARCH in
@@ -114,6 +117,8 @@ genpkg_rules()
 	# Update copyright year
 	grep -rl 'copy; 2' $fs/var/www | xargs \
 		sed -i "s/copy; [0-9]*/copy; $(date +%Y)/"
+
+	cook_config_dotnew
 }
 
 # Pre and post install to backup all /etc/settings
@@ -136,6 +141,8 @@ post_install()
 			ln -sf lib $1/lib64
 			ln -sf lib $1/usr/lib64 ;;
 	esac
+
+	config_dotnew "$CONFIG_FILES"
 
 	for i in passwd shadow group gshadow ; do
 		[ -s $1/etc/$i.orig ] || continue

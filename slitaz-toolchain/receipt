@@ -10,7 +10,7 @@ WEB_SITE="http://www.slitaz.org/"
 
 HOST_ARCH="i486 x86_64"
 
-DEPENDS="binutils linux-api-headers glibc-dev gcc make elfkickers"
+DEPENDS="binutils linux-api-headers glibc-dev gcc make elfkickers zstd"
 
 # The goal here is to build and install SliTaz toolchain. We build the toolchain
 # from SliTaz packages, on SliTaz and for SliTaz so in case of new and important

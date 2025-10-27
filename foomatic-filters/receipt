@@ -12,6 +12,8 @@ WEB_SITE="https://wiki.linuxfoundation.org/openprinting/database/foomatic"
 TARBALL="$PACKAGE-$VERSION.tar.gz"
 WGET_URL="https://www.openprinting.org/download/foomatic/$TARBALL"
 
+CONFIG_FILES="/etc/foomatic/filter.conf.sample /etc/foomatic/filter.conf"
+
 DEPENDS="gcc-lib-base ghostscript"
 BUILD_DEPENDS="a2ps autoconf cups cups-dev dbus-dev ghostscript-dev"
 
@@ -50,4 +52,11 @@ genpkg_rules()
 	cp -a $install/usr/bin		$fs/usr
 	cp -a $install/usr/lib/cups	$fs/usr/lib
 	cp -a $install/etc		$fs
+
+	cook_config_dotnew
+}
+
+post_install()
+{
+	config_dotnew "$CONFIG_FILES"
 }

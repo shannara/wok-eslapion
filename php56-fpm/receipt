@@ -25,10 +25,14 @@ genpkg_rules()
 	cp -a $stuff/www.conf $fs/etc/php56/pool.d
 	cp -a $install/usr/sbin/php-fpm56 $fs/usr/sbin
 	cp -a $install/usr/share/php56/fpm $fs/usr/share/php56
+
+	cook_config_dotnew
 }
 
 post_install()
 {
+	config_dotnew "$CONFIG_FILES"
+
 	sed -i 's/#LoadModule proxy_module/LoadModule proxy_module/g' \
 		$1/etc/apache/httpd.conf 
 	sed -i 's/#LoadModule proxy_fcgi_module/LoadModule proxy_fcgi_module/g' \

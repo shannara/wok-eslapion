@@ -16,6 +16,8 @@ file gnu-netcat lzop memtest mtools openssh parted partimage perl pigz procps \
 reiserfsprogs rsync strace tcpdump syslinux udpcast"
 BUILD_DEPENDS=""
 
+CONFIG_FILES="/etc/drbl/boot-local-efi.cfg /etc/drbl/drbl.conf"
+
 HOST_ARCH="i486 x86_64"
 
 # What is the latest version available today?
@@ -40,4 +42,11 @@ genpkg_rules()
 	for lang in $(ls $fs/usr/share/drbl/lang/bash |grep -Ev 'check-bash-lang|UTF-8'); do
 	    ln -s $lang $fs/usr/share/drbl/lang/bash/$lang.UTF-8
 	done
+
+	cook_config_dotnew
+}
+
+post_install()
+{
+	config_dotnew "$CONFIG_FILES"
 }

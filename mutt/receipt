@@ -59,11 +59,14 @@ genpkg_rules()
 
 	rm -r				$fs/usr/share/doc
 	rm -r				$fs/usr/share/man
+
+	cook_config_dotnew
 }
 
 post_install()
 {
 	grep -q ^mail: "$1/etc/group"  || chroot "$1/" addgroup mail
+	config_dotnew "$CONFIG_FILES"
 }
 
 post_remove()

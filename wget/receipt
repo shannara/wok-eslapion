@@ -50,6 +50,12 @@ genpkg_rules()
 {
 	cook_copy_folders	etc
 	cook_copy_folders	bin
+	cook_config_dotnew
+}
+
+post_install()
+{
+	config_dotnew $CONFIG_FILES
 }
 
 post_remove()

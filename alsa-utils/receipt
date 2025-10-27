@@ -60,6 +60,8 @@ genpkg_rules()
 
 	# Remove alsaconf (use soundconf).
 	rm					$fs/usr/sbin/alsaconf
+
+	cook_config_dotnew
 }
 
 # Main alsa configuration (card name, volumes, etc) have moved upstream. So backup
@@ -79,4 +81,6 @@ post_install()
 	  then
 		mv "$1/tmp/asound.state"	"$1/var/lib/alsa"
 	fi
+
+	config_dotnew "$CONFIG_FILES"
 }

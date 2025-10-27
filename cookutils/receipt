@@ -40,6 +40,7 @@ compile_rules()
 	patch -p1 -i $stuff/cook-git-branch.patch
 	patch -p1 -i $stuff/cook-overlay.patch
 	patch -p1 -i $stuff/fix-svgcleaner_compressor.patch
+	patch -p1 -i $stuff/rework-tazpkg-install.patch
 	sed -i 's|preinit core-4in1|preinit core-4in1 core-5in1|' cookiso
 	mkdir -p $DESTDIR/usr/bin $DESTDIR/etc/slitaz
 	make DESTDIR=$DESTDIR install
@@ -68,6 +69,8 @@ genpkg_rules()
 	ln -s cgi-bin/cooker
 	# Daemon goes in cookutils-daemon
 	rm -rf $fs/etc/init.d
+
+	cook_config_dotnew
 }
 
 # Pre and post install commands for Tazpkg.
@@ -78,6 +81,8 @@ pre_install()
 
 post_install()
 {
+	config_dotnew "$CONFIG_FILES"
+
 	MD5="$(sed '/^SETUP_MD5/!d;s|.*="\(.*\)".*|\1|' \
 			$1/etc/slitaz/cook.conf.old 2> /dev/null)"
 	sed -i "s|^SETUP_MD5=\"\"|SETUP_MD5=\"$MD5\"|" $1/etc/slitaz/cook.conf

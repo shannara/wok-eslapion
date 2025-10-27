@@ -15,6 +15,8 @@ WGET_URL="${WEB_SITE}files/$TARBALL"
 SUGGESTED="perl-geo-ipfree perl-net-xwhois"
 DEPENDS="perl"
 
+CONFIG_FILES="/etc/awstats/awstats.model.conf"
+
 HOST_ARCH="i486 x86_64"
 
 # What is the latest version available today?
@@ -71,10 +73,14 @@ genpkg_rules()
 	chmod a+x	$fs/usr/share/awstats/classes/src/Makefile.pl
 	chmod a+x	$fs/usr/share/awstats/extras/update
 	chmod a+x	$fs/var/www/cgi-bin/awstats.pl
+
+	cook_config_dotnew
 }
 
 post_install()
 {
+	config_dotnew "$CONFIG_FILES"
+
 	# Set lighttpd or apache config
 	if [ -f "$1/etc/apache/httpd.conf" ]
 	  then

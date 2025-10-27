@@ -62,6 +62,8 @@ genpkg_rules()
 	cat $WOK/$SOURCE/stuff/*.files-list | while read file; do
 		rm -rf $fs$file
 	done
+
+	cook_config_dotnew
 }
 
 # Pre and post install commands for Tazpkg.
@@ -78,4 +80,6 @@ To start $PACKAGE server you can run :
 Or add $PACKAGE to RUN_DAEMONS in /etc/rcS.conf
 ----
 EOF
+
+	config_dotnew "$CONFIG_FILES"
 }

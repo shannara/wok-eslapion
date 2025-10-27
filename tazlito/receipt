@@ -59,4 +59,11 @@ genpkg_rules()
 	# Declare /etc/tazlito/distro-packages.list & /etc/tazlito/tazlito.conf
 	touch $fs/etc/tazlito/tazlito.conf
 	touch $fs/etc/tazlito/distro-packages.list
+
+	cook_config_dotnew
+}
+
+post_install()
+{
+	config_dotnew "$CONFIG_FILES"
 }

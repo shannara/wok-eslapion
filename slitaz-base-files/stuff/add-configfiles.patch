@@ -1,0 +1,31 @@
+--- a/rootfs/usr/lib/slitaz/libpkg.sh
++++ b/rootfs/usr/lib/slitaz/libpkg.sh
+@@ -49,6 +49,28 @@
+ 	fi
+ }
+ 
++# Manage config files
++config_dotnew() {
++	for file in $1; do
++		# In case of folder we need config files inside
++		if [ -d $root/$file ]; then
++			dir=$file
++			for f in $(ls $root/$dir |grep '.new'); do
++				config_dotnew $dir/${f%.new}
++			done
++		else
++			# If no config file, mv it over
++			if [ ! -r $root/$file ]; then
++				if [ -r $root/$file.new ]; then
++					mv $root/$file.new $root/$file
++				fi
++			elif [ "`cat $root/$file | md5sum`" = "`cat $root/$file.new | md5sum`" ]; then
++				rm $root/$file.new
++			fi
++		fi
++	done
++}
++
+ #
+ # Do we realy need the code below here ???
+ #

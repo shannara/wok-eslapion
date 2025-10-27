@@ -78,6 +78,7 @@ genpkg_rules()
 
 	# rc script.
 	cp -a $stuff/etc		$fs
+	cook_config_dotnew
 	chown -R root.root		$fs
 
 	# slim-theme manager and default strings
@@ -93,6 +94,8 @@ post_install()
 	[ -n "$USER" ] &&
 	sed -i s/"default_user .*"/"default_user        $USER"/ "$1/etc/slim.conf"
 	sed -i 's|>/tmp/X-output||' "$1/etc/slim.conf"
+
+	config_dotnew "$CONFIG_FILES"
 }
 
 testsuite()

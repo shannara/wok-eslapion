@@ -1,0 +1,51 @@
+# SliTaz package receipt.
+
+PACKAGE="seamonkey-official-sse"
+VERSION="2.49.5"
+CATEGORY="network"
+TAGS="web-browser"
+SHORT_DESC="Official Seamonkey build by the seamonkey-project (English language) SSE only."
+MAINTAINER="mojo@slitaz.org"
+LICENSE="MPL2"
+WEB_SITE="https://www.seamonkey-project.org"
+
+TARBALL="seamonkey-$VERSION.tar.bz2"
+WGET_URL="http://archive.seamonkey-project.org/releases/$VERSION/linux-i686/en-GB/$TARBALL"
+
+DEPENDS="adwaita-icon-theme librsvg alsa-lib curl glib gtk+3 jpeg libevent libIDL libnotify 
+	libvpx xorg-libX11 xorg-libXt"
+
+# What is the latest version available today?
+current_version()
+{
+	wget -O - $WEB_SITE 2>/dev/null | \
+	sed '/SeaMonkey [0-9]/!d;s|.*SeaMonkey ||;s|".*||;q'
+}
+
+# Rules to configure and make the package.
+compile_rules()
+{
+	# Installation path
+	fx='/opt/seamonkey'
+
+	mkdir -p \
+		$install$fx \
+		$install/usr/bin \
+		$install/usr/share/applications \
+		$install/usr/share/pixmaps 
+
+	# Copy everything
+	cp -a $src/*	$install$fx
+
+	# Executable
+	ln -s $fx/seamonkey	$install/usr/bin/seamonkey-official
+
+	# Allow user updates (save user's and our traffic)
+	chmod -R a+w $install$fx
+}
+
+# Rules to gen a SliTaz package suitable for Tazpkg.
+genpkg_rules()
+{
+	cp -a $install/*	$fs
+}

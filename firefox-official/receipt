@@ -9,13 +9,14 @@ MAINTAINER="al.bobylev@gmail.com"
 LICENSE="MPL2"
 WEB_SITE="https://www.mozilla.org/firefox"
 
-TARBALL="firefox-$VERSION.tar.bz2"
+TARBALL="firefox-${VERSION}-${SLITAZ_ARCH}.tar.bz2"
+SRCTAR="firefox-$VERSION.tar.bz2"
 
 case $SLITAZ_ARCH in
 	i?86)
-		WGET_URL="http://ftp.mozilla.org/pub/firefox/releases/$VERSION/linux-i686/en-US/$TARBALL" ;;
+		WGET_URL="http://ftp.mozilla.org/pub/firefox/releases/$VERSION/linux-i686/en-US/$SRCTAR" ;;
 	x86_64)
-		WGET_URL="http://ftp.mozilla.org/pub/firefox/releases/$VERSION/linux-x86_64/en-US/$TARBALL" ;;		
+		WGET_URL="http://ftp.mozilla.org/pub/firefox/releases/$VERSION/linux-x86_64/en-US/$SRCTAR" ;;
 esac
 
 PROVIDE="browser-html5"

@@ -134,4 +134,11 @@ genpkg_rules()
 			cp -a $WOK/grub2/stuff/example-grub.cfg \
 				$fs/boot/grub ;;
 	esac
+
+	cook_config_dotnew
+}
+
+post_install()
+{
+	config_dotnew "$CONFIG_FILES"
 }

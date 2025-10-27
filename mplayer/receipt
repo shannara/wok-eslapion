@@ -14,6 +14,8 @@ WGET_URL="http://www1.mplayerhq.hu/MPlayer/releases/$TARBALL"
 
 HOST_ARCH="i486 x86_64 arm"
 
+CONFIG_FILES="/etc/mplayer"
+
 # Dont forget to update all related pkgs
 RELATED="mplayer-codecs mencoder" 
 DEPENDS="alsa-lib audiofile enca esound ncurses cdparanoia-III ffmpeg
@@ -103,4 +105,11 @@ genpkg_rules()
 			cp -f $stuff/mplayer-arm.conf $fs/etc/mplayer/mplayer.conf 
 			cd $fs/usr/bin && ln -s mplayer gmplayer ;;
 	esac
+
+	cook_config_dotnew
+}
+
+post_install()
+{
+	config_dotnew "$CONFIG_FILES"
 }

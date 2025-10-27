@@ -11,6 +11,8 @@ WEB_SITE="http://www.gnu.org/software/a2ps/"
 WGET_URL="$GNU_MIRROR/$PACKAGE/$TARBALL"
 TAGS="ps print convert"
 
+CONFIG_FILES="/etc/a2ps-site.cfg /etc/a2ps.cfg"
+
 BUILD_DEPENDS="gperf"
 
 HOST_ARCH="i486 x86_64"
@@ -38,4 +40,11 @@ genpkg_rules()
 	cp -a $install/* $fs
 	rm -rf $fs/usr/lib $fs/usr/include $fs/usr/share/man $fs/usr/share/info
 	sed -i 's/^FileCommand/#FileCommand/' $fs/etc/a2ps.cfg
+
+	cook_config_dotnew
+}
+
+post_install()
+{
+	config_dotnew "$CONFIG_FILES"
 }

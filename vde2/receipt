@@ -12,6 +12,8 @@ REPOLOGY="vde"
 TARBALL="$PACKAGE-$VERSION.tar.gz"
 WGET_URL="https://github.com/virtualsquare/vde-2/archive/refs/tags/v$VERSION.tar.gz"
 
+CONFIG_FILES="/etc/vde2/vdecmd /etc/vde2/libvdemgmt"
+
 DEPENDS="libcrypto"
 BUILD_DEPENDS="automake libcrypto libcrypto-dev libtool"
 
@@ -49,4 +51,11 @@ genpkg_rules()
 #	cp -a $install/usr/sbin			$fs/usr
 	cp -a $install/usr/lib/*.so*		$fs/usr/lib
 	cp -a $install/usr/lib/vde2/*.so*	$fs/usr/lib/vde2
+
+	cook_config_dotnew
+}
+
+post_install()
+{
+	config_dotnew "$CONFIG_FILES"
 }

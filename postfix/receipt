@@ -94,11 +94,14 @@ EOF
 	cp -a $stuff/etc/init.d $fs/etc
 	rm -f $fs/usr/lib/postfix/post* $fs/usr/lib/postfix/*.cf
 	strip -s $fs/usr/lib/postfix/*
+
+	cook_config_dotnew
 }
 
 # Pre and post install commands for Tazpkg.
 post_install()
 {
+	config_dotnew "$CONFIG_FILES"
 
 	local user
 	local group

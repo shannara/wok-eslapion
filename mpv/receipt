@@ -14,6 +14,8 @@ WGET_URL="https://github.com/mpv-player/mpv/archive/v$VERSION.tar.gz"
 WAFTOOL="waf-1.8.12"
 EXTRA_SOURCE_FILES="$WAFTOOL"
 
+CONFIG_FILES="/etc/mpv"
+
 DEPENDS="alsa-lib bzlib ffmpeg glib glibc-base gmp lame lcms libdrm \
 	libegl-mesa libjpeg liblzma libpng libsdl libtasn1 libtinfo \
 	libv4l libxcb libxml2 lua nettle pcre udev xorg-libX11 \
@@ -69,4 +71,11 @@ genpkg_rules()
 	cp $WOK/$PACKAGE/source/$PACKAGE-$VERSION/etc/*.conf \
 				$install/etc/mpv
 	cp -a $install/*	$fs
+
+	cook_config_dotnew
+}
+
+post_install()
+{
+	config_dotnew "$CONFIG_FILES"
 }

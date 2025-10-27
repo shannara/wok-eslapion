@@ -41,10 +41,6 @@ compile_rules()
 	# see also: http://git.savannah.gnu.org/cgit/grub.git/commit/?id=6643507ce
 
 	case $SLITAZ_ARCH in
-		i?86)
-			# Fix build with gcc10
-			# see https://www.mail-archive.com/grub-devel@gnu.org/msg29867.html
-			patch -p1 < $stuff/fix-gcc10.patch ;;
 		x86_64)
 			sed -i 's|sys/types.h>|&\n#include <sys/sysmacros.h>|' util/getroot.c grub-core/kern/emu/hostdisk.c
 
@@ -59,6 +55,10 @@ compile_rules()
 			sed -i 's/.*unsupported relocation.*/continue;/' util/grub-module-verifier*.c*
 			sed -i 's|.*add fixup entry for R_X86_64_32|// &|' util/grub-mkimage*.c* ;;
 	esac
+
+	# Fix build with gcc10
+	# see https://www.mail-archive.com/grub-devel@gnu.org/msg29867.html
+	patch -p1 < $stuff/fix-gcc10.patch
 
 	./autogen.sh &&
 	./configure			\
@@ -110,4 +110,11 @@ genpkg_rules()
 			cp -a $WOK/grub2/stuff/example-grub.cfg \
 				$fs/boot/grub ;;
 	esac
+
+	cook_config_dotnew
+}
+
+post_install()
+{
+	config_dotnew "$CONFIG_FILES"
 }

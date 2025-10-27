@@ -75,6 +75,7 @@ genpkg_rules()
 
 	# Configuration file.
 	cp -a $stuff/etc	$fs
+	cook_config_dotnew
 	chown -R 0.0		$fs/etc
 
 	# Logs directory.
@@ -93,7 +94,7 @@ testsuite()
 pre_install()
 {
 	[ -z "$1" ] &&
-	for i in httpd ngnix apache cherokee $PACKAGE
+	for i in httpd nginx apache cherokee $PACKAGE
 	  do
 		[ -f /etc/init.d/$i ] && /etc/init.d/$i stop
 	  done
@@ -113,6 +114,8 @@ post_install()
 		rm -rf "$1/etc/lighttpd"
 		mv "$1/etc/lighttpd.bak" "$1/etc/lighttpd"
 	fi
+
+	config_dotnew "$CONFIG_FILES"
 
 	# Just in case.
 	chown www.www "$1/var/log/$PACKAGE"

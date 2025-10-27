@@ -12,6 +12,8 @@ WGET_URL="http://hg.slitaz.org/tazpkg/archive/$VERSION.tar.gz"
 TAGS="slitaz package-manager"
 HOST_ARCH="i486 arm x86_64"
 
+CONFIG_FILES="/etc/slitaz/tazpkg.conf"
+
 DEPENDS="busybox gettext-base"
 SUGGESTED="tazpanel"
 BUILD_DEPENDS="gettext tidy-html5 libnotify-dev glib-dev"
@@ -57,6 +59,11 @@ compile_rules()
 	# Patch for x86_64 support
 	patch -p1 < $stuff/tazpkg-x86_64.patch
 
+	# Patch to improve install feature,
+	# don't copy package and fs twice
+	# Use tar.xz instead cpio.lzma, extract on root directly
+	patch -p1 < $stuff/tazpkg-rework-install.patch
+
 	# Ensure we don't add .orig / .rej
 	rm -rf modules/*.orig modules/*.rej
 
@@ -81,6 +88,41 @@ genpkg_rules()
 	icons="$fs/usr/share/icons/hicolor/32x32/mimetypes"
 	mkdir -p $icons
 	ln -s ../apps/tazpkg.png $icons/application-x-tazpkg.png
+
+	cook_config_dotnew
+}
+
+pre_install()
+{
+	# Transition between fs.cpio.lzma to fs.tar.xz
+	if ! grep -q config_dotnew "$1/usr/lib/slitaz/libpkg.sh"; then
+		tar xf $TMP_DIR/fs.tar.xz -C "$1/"
+
+		cat >> $1/usr/lib/slitaz/libpkg.sh << "EOT"
+# Manage config files MERGE_DOTNEW
+config_dotnew() {
+	for file in $1; do
+		# In case of folder we need config files inside
+		if [ -d $root/$file ]; then
+			dir=$file
+			for f in $(ls $root/$dir |grep '.new'); do
+				config_dotnew $dir/${f%.new}
+			done
+		else
+			# If no config file, mv it over
+			if [ ! -r $root/$file ]; then
+				if [ -r $root/$file.new ]; then
+					mv $root/$file.new $root/$file
+				fi
+			elif [ "`cat $root/$file | md5sum`" = "`cat $root/$file.new | md5sum`" ]; then
+				rm $root/$file.new
+			fi
+		fi
+	done
+}
+
+EOT
+	fi
 }
 
 post_install()
@@ -107,4 +149,11 @@ NOTIFY_GEOM="360x80-0+24"
 EOT
 	fi
 	:
+
+	# We need source libpkg.sh during transition fs.cpio.lzma > fs.tar.xz
+	# to honor config_dotnew
+	if grep -q MERGE_DOTNEW /usr/lib/slitaz/libpkg.sh; then
+		. /usr/lib/slitaz/libpkg.sh 
+		config_dotnew "$CONFIG_FILES"
+	fi
 }

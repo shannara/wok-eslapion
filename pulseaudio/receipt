@@ -20,8 +20,10 @@ BUILD_DEPENDS="alsa-lib-dev autoconf automake dbus-dev file flac-dev \
 	m4 pkg-config speex-dev udev-dev util-linux-uuid-dev"
 SPLIT="pulseaudio-locale pulseaudio-man pulseaudio-vala pulseaudio-dev"
 
-CONFIG_FILES="/etc/pulse/client.conf /etc/pulse/daemon.conf \
-	/etc/pulse/default.pa"
+CONFIG_FILES="
+/etc/pulse/client.conf
+/etc/pulse/daemon.conf
+/etc/pulse/default.pa"
 
 HOST_ARCH="i486 x86_64"
 
@@ -62,4 +64,11 @@ genpkg_rules()
 	cook_copy_files		*.pa *.conf *.rules *.desktop *.so*
 
 	find $fs -name '*console-kit*' -delete
+
+	cook_config_dotnew
+}
+
+post_install()
+{
+	config_dotnew "$CONFIG_FILES"
 }

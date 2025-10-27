@@ -41,4 +41,11 @@ genpkg_rules()
 	mkdir -p $fs
 	cp -a $install/usr $fs
 	cp -a $install/etc $fs
+
+	cook_config_dotnew
+}
+
+post_install()
+{
+	config_dotnew "$CONFIG_FILES"
 }

@@ -19,7 +19,7 @@ BUILD_DEPENDS="gtk+-dev glib-dev libcrypto-dev openssl-dev zlib-dev"
 SPLIT="sftp-server"
 TAZPANEL_DAEMON="man::sshd|edit::/etc/ssh/sshd_config|options|web::$WEB_SITE"
 
-CONFIG_FILES="/etc/ssh/*config /etc/ssh/moduli"
+CONFIG_FILES="/etc/ssh/ssh_config /etc/ssh/sshd_config /etc/ssh/moduli"
 SECRET_FILES="/etc/ssh/*key*"
 
 HOST_ARCH="i486 arm x86_64"
@@ -89,10 +89,14 @@ Host *+*
   ProxyCommand ssh \$(echo %h | sed 's/+[^+]*$//;s/\\([^+%%]*\\)%%\\([^+]*\\)\$/\\2 -l \\1/;s/:/ -p /') exec nc -w1 \$(echo %h | sed 's/^.*+//;/:/!s/\$/ %p/;s/:/ /')
 
 EOT
+
+	cook_config_dotnew
 }
 
 post_install()
 {
+	config_dotnew "$CONFIG_FILES"
+
 	grep -q ssh "$1/etc/inetd.conf" ||
 	cat >> "$1/etc/inetd.conf" <<EOT
 #ssh	stream	tcp	nowait	root	sshd	sshd	-i

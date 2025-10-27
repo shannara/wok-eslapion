@@ -61,5 +61,12 @@ genpkg_rules()
 	cp -a $install/usr/bin/hg	$fs/usr/bin/hg-python3
 	cp -a $install/usr/lib		$fs/usr
 
+	cook_config_dotnew
+
 	chown -R root.root		$fs
+}
+
+post_install()
+{
+	config_dotnew "$CONFIG_FILES"
 }

@@ -104,4 +104,11 @@ genpkg_rules()
 	# Themes.
 	cp -a $install/usr/share/themes		$fs/usr/share
 	cp -a $install/usr/share/glib-2.0	$fs/usr/share
+
+	cook_config_dotnew
+}
+
+post_install()
+{
+	config_dotnew "$CONFIG_FILES"
 }

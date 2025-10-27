@@ -1,7 +1,7 @@
 # SliTaz package receipt.
 
 PACKAGE="x11vnc"
-VERSION="0.9.16"
+VERSION="0.9.17"
 CATEGORY="network"
 TAGS="vnc server"
 SHORT_DESC="VNC server for real X displays."
