@@ -118,6 +118,9 @@ genpkg_rules()
 	grep -rl 'copy; 2' $fs/var/www | xargs \
 		sed -i "s/copy; [0-9]*/copy; $(date +%Y)/"
 
+	# Set 6.0 release version
+	sed -i 's/cooking/6.0/g' $fs/etc/slitaz-release
+
 	cook_config_dotnew
 }
 
@@ -141,6 +144,11 @@ post_install()
 			ln -sf lib $1/lib64
 			ln -sf lib $1/usr/lib64 ;;
 	esac
+
+	# We ensure set 6.0 for slitaz-release
+	if grep -q current "$1/etc/slitaz-release"; then
+		sed -i 's/current.*/6.0/g' "$1/etc/slitaz-release"
+	fi
 
 	config_dotnew "$CONFIG_FILES"
 

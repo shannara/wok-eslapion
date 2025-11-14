@@ -1,0 +1,2 @@
+# Define uid map for unprivileged container
+# <user>:<start_id>:<end_id>

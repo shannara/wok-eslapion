@@ -13,6 +13,8 @@ TAGS="ethernet bridge"
 
 BUILD_DEPENDS="automake"
 
+HOST_ARCH="i486 x86_64"
+
 # What is the latest version available today?
 current_version()
 {

@@ -12,7 +12,9 @@ TARBALL="$PACKAGE-$VERSION.tar.gz"
 WGET_URL="https://github.com/apache/xerces-c/archive/v$VERSION.tar.gz"
 
 DEPENDS="gcc-lib-base glibc-base icu libcrypto libcurl"
-BUILD_DEPENDS="automake"
+BUILD_DEPENDS="automake libtool"
+
+HOST_ARCH="i486 x86_64"
 
 # What is the latest version available today?
 current_version()

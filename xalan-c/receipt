@@ -14,6 +14,8 @@ WGET_URL="https://github.com/apache/$PACKAGE/archive/refs/tags/Xalan-C_${VERSION
 DEPENDS="gcc-lib-base glibc-base icu libcrypto libcurl xerces-c"
 BUILD_DEPENDS="cmake xerces-c-dev"
 
+HOST_ARCH="i486 x86_64"
+
 # What is the latest version available today?
 current_version()
 {

@@ -1,0 +1,48 @@
+# SliTaz package receipt.
+
+PACKAGE="shadow"
+VERSION="4.6"
+CATEGORY="system-tools"
+SHORT_DESC="Programs for handling passwords in a secure way"
+MAINTAINER="maintainer@slitaz.org"
+LICENSE="BSD"
+WEB_SITE="https://github.com/shadow-maint/shadow"
+
+TARBALL="$PACKAGE-$VERSION.tar.xz"
+WGET_URL="https://github.com/shadow-maint/shadow/releases/download/$VERSION/$TARBALL"
+
+BUILD_DEPENDS="acl-dev attr-dev gettext"
+DEPENDS="acl attr"
+
+HOST_ARCH="i486 x86_64"
+
+# Rules to configure and make the package.
+compile_rules() {
+    # Disable the installation of the `groups` program and its man pages, as
+    # Coreutils provides a better version.
+    sed -i 's/groups$(EXEEXT) //' src/Makefile.in
+    find man -name Makefile.in -exec sed -i 's/groups\.1 / /'   {} \;
+    find man -name Makefile.in -exec sed -i 's/getspnam\.3 / /' {} \;
+    find man -name Makefile.in -exec sed -i 's/passwd\.5 / /'   {} \;
+
+    sed -i -e 's|#ENCRYPT_METHOD DES|ENCRYPT_METHOD SHA512|' \
+        -e 's|/var/spool/mail|/var/mail|' etc/login.defs
+    sed -i 's|bash|sh|' etc/useradd
+
+    ./configure \
+        --with-group-name-max-length=32 &&
+    make &&
+    make install
+
+    mv $install/usr/bin/passwd $install/bin
+}
+
+# Rules to gen a SliTaz package suitable for Tazpkg.
+genpkg_rules()
+{
+    mkdir -p $fs/usr/bin $fs/usr/sbin
+
+    # Only need newuidmap, newgidmap and usermod
+    cp -a $install/usr/bin/new* $fs/usr/bin
+    cp -a $install/usr/sbin/usermod $fs/usr/sbin
+}

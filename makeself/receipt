@@ -11,6 +11,8 @@ WEB_SITE="https://makeself.io/"
 TARBALL="$PACKAGE-$VERSION.tar.gz"
 WGET_URL="https://github.com/megastep/$PACKAGE/archive/release-$VERSION.tar.gz"
 
+HOST_ARCH="i486 x86_64"
+
 current_version()
 {
 	wget -O - ${WGET_URL%/arch*}/releases 2>/dev/null | \

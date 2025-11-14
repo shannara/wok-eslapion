@@ -1,10 +1,10 @@
 # SliTaz package receipt.
 
 PACKAGE="lxc-dev"
-VERSION="4.0.12"
+VERSION="5.0.3"
 CATEGORY="development"
 SHORT_DESC="Userspace control package for Linux Containers - development files."
-MAINTAINER="pascal.bellard@slitaz.org"
+MAINTAINER="maintainer@slitaz.org"
 LICENSE="LGPL2.1"
 WEB_SITE="https://linuxcontainers.org/lxc/"
 

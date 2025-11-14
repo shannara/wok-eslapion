@@ -1,19 +1,23 @@
 # SliTaz package receipt.
 
 PACKAGE="lxc"
-VERSION="4.0.12"
+VERSION="5.0.3"
 CATEGORY="system-tools"
 SHORT_DESC="Userspace control package for Linux Containers."
-MAINTAINER="pascal.bellard@slitaz.org"
+MAINTAINER="maintainer@slitaz.org"
 LICENSE="LGPL2.1"
 WEB_SITE="https://linuxcontainers.org/lxc/"
 
 TARBALL="$PACKAGE-$VERSION.tar.gz"
 WGET_URL="https://linuxcontainers.org/downloads/$PACKAGE/$TARBALL"
 
-DEPENDS="bridge-utils gcc83-lib-base gnutls iptables libcap linux-bridge
-	linux-netfilter perl util-linux-getopt"
-BUILD_DEPENDS="gcc83 gnutls-dev libcap-dev util-linux-getopt"
+DEPENDS="bridge-utils gcc-lib-base gnutls iptables libcap \
+linux-bridge linux-netfilter perl util-linux-getopt libseccomp \
+busybox-pam shadow"
+BUILD_DEPENDS="meson gnutls-dev libcap-dev openssl-dev \
+libseccomp-dev pam-dev util-linux-getopt"
+
+HOST_ARCH="i486 x86_64"
 
 # What is the latest version available today?
 current_version()
@@ -25,23 +29,34 @@ current_version()
 # Rules to configure and make the package.
 compile_rules()
 {
-	./configure				\
-		CC=gcc-83			\
-		CXX=g++-83			\
-		--prefix=/usr			\
-		--mandir=/usr/share/man		\
-		--sysconfdir=/etc		\
-		--libexec=/usr/lib/$PACKAGE	\
-		--localstatedir=/var		\
-		$CONFIGURE_ARGS &&
-	make &&
-	make install DESTDIR=$DESTDIR
+	# Workaround, with lxc > 4.x we have flood cc1 about miss usr/include
+	CFLAGS="$CFLAGS -Wno-missing-include-dirs"
+
+	meson _build \
+	    --prefix=/usr \
+	    --libdir=lib \
+	    --libexecdir=/usr/lib \
+	    --bindir=/usr/bin \
+	    --sbindir=/usr/sbin \
+	    --sysconfdir=/etc \
+	    --buildtype=release \
+	-Ddistrosysconfdir=/etc/default \
+	-Dglobal-config-path=/etc/lxc \
+	-Drootfs-mount-path=/var/lib/lxc \
+	-Dapparmor=false \
+	-Dselinux=false \
+	-Dman=false \
+	-Dpam-cgroup=true \
+	-Dinit-script=sysvinit
+
+	ninja -C _build
+	DESTDIR=$install ninja -C _build install
 }
 
 # Rules to gen a SliTaz package suitable for Tazpkg.   
 genpkg_rules()                                      
 {
-	mkdir -p $fs/usr/share
+	mkdir -p $fs/lib $fs/etc/init.d $fs/usr/share
 
 	cp -a $install/usr/share/lxc	$fs/usr/share
 
@@ -50,21 +65,56 @@ genpkg_rules()
 
 	rm -rf				$fs/usr/lib/pkgconfig
 
-	cook_copy_folders	etc
+	cp -a $install/etc/default $fs/etc
+	cp -a $install/etc/lxc	$fs/etc
+
 	cook_copy_folders	var
 
 	sed -i	-e 's/^is_set(/zgrep() { zcat | grep "$@"; }\n\n&/' \
 		-e 's/\(.*\$GREP .*\)\(\$CONFIG.*\)/\1< \2/' \
 					$fs/usr/bin/lxc-checkconfig
 	chmod +x			$fs/usr/bin/lxc-*
+
+	# Copy stuff for cgroupfs
+	cp -a $stuff/cgroupfs-* $fs/usr/bin
+	chmod +x $fs/usr/bin/cgroupfs-*
+	cp -a $stuff/cgroupfs $fs/etc/init.d
+
+	## Copy necessary stuff for unprivileged containers
+	# Move pam_cgfs.so to /lib/security
+	mv $fs/usr/lib/security	$fs/lib
+	chmod +x $fs/lib/security/pam_cgfs.so
+	cp $stuff/lxc-usernet $fs/etc/lxc
+	mkdir $fs/usr/share/lxc/examples
+	cp $stuff/default-unprivileged.conf $fs/usr/share/lxc/examples
+	cp $stuff/sub*id $fs/etc
+
+	# Ensure cgroup mounted inside containers
+	sed -i 's/cgroup:mixed/cgroup:mixed:force/g' $fs/usr/share/lxc/templates/lxc-*
 }
 
 post_install()
 {
+        grep ^RUN_DAEMONS "$1/etc/rcS.conf" | grep -q "cgroupfs" || sed -i \
+          's/RUN_DAEMONS="/&cgroupfs /' "$1/etc/rcS.conf"
+
+	grep -q 'pam_cgfs.so' "$1/etc/pam.d/login" || cat <<EOT >> "$1/etc/pam.d/login"
+session	required	pam_cgfs.so	-c freezer,cpu,cpuset,memory
+EOT
+
+	# mount cgroup hierarchy
+	$1/etc/init.d/cgroupfs start
+
 	[ -n "$1" ] && return
 	lxc-checkconfig  | tee /dev/stderr | grep -q required && cat <<EOT
 
 You have to fix your kernel configuration first to use lxc !
 
 EOT
+}
+
+pre_remove()
+{
+	sed -i "s/cgroupfs //" "$1/etc/rcS.conf"
+	sed -i '/pam_cgfs/d' "$1/etc/pam.d/login"
 }

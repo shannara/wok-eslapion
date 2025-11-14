@@ -1,7 +1,9 @@
 # SliTaz package receipt.
 
+PACKED_SIZE="360.0K"
+UNPACKED_SIZE="1.2M"
 PACKAGE="iasl"
-VERSION="20211217"
+VERSION="20250404"
 CATEGORY="development"
 SHORT_DESC="Intel ACPI Source Language compiler."
 MAINTAINER="slaxemulator@gmail.com"
@@ -10,9 +12,12 @@ WEB_SITE="https://acpica.org"
 
 SOURCE="acpica-unix"
 TARBALL="$SOURCE-$VERSION.tar.gz"
-WGET_URL="$WEB_SITE/sites/acpica/files/$TARBALL"
+#WGET_URL="$WEB_SITE/sites/acpica/files/$TARBALL"
+WGET_URL="https://github.com/user-attachments/files/19613932/acpica-unix-$VERSION.tar.gz"
 
 BUILD_DEPENDS="bison flex"
+
+HOST_ARCH="i486 x86_64"
 
 # What is the latest version available today?
 current_version()
@@ -24,11 +29,6 @@ current_version()
 # Rules to configure and make the package.
 compile_rules()
 {
-	# Fix building.
-	sed -i -e 's/-Werror//g' \
-		generate/unix/Makefile.config \
-		generate/unix/iasl/Makefile
-
 	make
 }
 

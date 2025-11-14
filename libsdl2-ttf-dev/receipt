@@ -1,7 +1,7 @@
 # SliTaz package receipt.
 
 PACKAGE="libsdl2-ttf-dev"
-VERSION="2.0.18"
+VERSION="2.24.0"
 CATEGORY="development"
 SHORT_DESC="SDL2 ttf library - development files."
 MAINTAINER="tcg.thegamer@gmail.com"
@@ -12,7 +12,7 @@ SOURCE="SDL2_ttf"
 DEPENDS="libsdl2-ttf pkg-config"
 WANTED="libsdl2-ttf"
 
-HOST_ARCH="i486 arm"
+HOST_ARCH="i486 arm x86_64"
 
 # Rules to gen a SliTaz package suitable for Tazpkg.
 genpkg_rules()

@@ -2,7 +2,7 @@
 
 PACKAGE="yajl"
 VERSION="2.1.0"
-CATEGORY="development"
+CATEGORY="misc"
 SHORT_DESC="Yet Another JSON Library."
 MAINTAINER="slaxemulator@gmail.com"
 LICENSE="BSD"
@@ -11,7 +11,9 @@ WEB_SITE="https://lloyd.github.io/yajl/"
 TARBALL="$PACKAGE-$VERSION.tar.gz"
 WGET_URL="https://github.com/lloyd/$PACKAGE/archive/refs/tags/$VERSION.tar.gz"
 
-BUILD_DEPENDS="cmake doxygen git"
+BUILD_DEPENDS="cmake git"
+
+HOST_ARCH="i486 x86_64"
 
 current_version()
 {
@@ -30,5 +32,7 @@ compile_rules()
 # Rules to gen a SliTaz package suitable for Tazpkg.
 genpkg_rules()
 {
-	cp -a $install/usr $fs
+	mkdir -p $fs/usr/lib
+	cp -a $install/usr/bin $fs/usr
+	cp -a $install/usr/lib/*.so* $fs/usr/lib
 }

@@ -1,7 +1,7 @@
 # SliTaz package receipt.
 
 PACKAGE="virtualbox-ose-guestutils"
-VERSION="4.2.6"
+VERSION="7.0.26"
 CATEGORY="misc"
 SHORT_DESC="VirtualBox Guest userspace utilities, useful for running Slitaz inside a virtual machine"
 MAINTAINER="slaxemulator@gmail.com"
@@ -10,8 +10,10 @@ WANTED="virtualbox-ose"
 WEB_SITE="https://www.virtualbox.org/"
 TAGS="virtualization"
 
-DEPENDS="xorg-libXfixes xorg-libXmu xorg-xrandr"
+DEPENDS="pciutils xorg-libXfixes xorg-libXmu xorg-xrandr"
 BUILD_DEPENDS=""
+
+HOST_ARCH="x86_64"
 
 # Rules to gen a SliTaz package suitable for Tazpkg.
 genpkg_rules()
@@ -34,9 +36,9 @@ genpkg_rules()
 
 	install -D vboxvideo_drv_112.so \
 		"$fs/usr/lib/X11/modules/drivers/vboxvideo.so"
-	install -d "$fs/usr/lib/dri"
-	install -m755 VBoxOGL*.so "$fs/usr/lib"
-	ln -s /usr/lib/VBoxOGL.so "$fs/usr/lib/dri/vboxvideo_dri.so"
+	#install -d "$fs/usr/lib/dri"
+	#install -m755 VBoxOGL*.so "$fs/usr/lib"
+	#ln -s /usr/lib/VBoxOGL.so "$fs/usr/lib/dri/vboxvideo_dri.so"
 	install -m755 -D pam_vbox.so "$fs/lib/security/pam_vbox.so"
 
 	# virtualbox-ose-additions-modules
@@ -45,16 +47,16 @@ genpkg_rules()
 	cd "$src/out/linux.$BUILD_PLATFORM_ARCH/release/bin/additions/src"
 
 	cd vboxguest
-	install -D -m644 vboxguest.ko \
-		"$fs/lib/modules/$KERNEL_VERSION-slitaz/misc/vboxguest.ko"
+	install -D -m644 vboxguest.ko.xz \
+		"$fs/lib/modules/$KERNEL_VERSION-slitaz64/misc/vboxguest.ko.xz"
 
 	cd ../vboxsf
-	install -D -m644 vboxsf.ko \
-		"$fs/lib/modules/$KERNEL_VERSION-slitaz/misc/vboxsf.ko"
+	install -D -m644 vboxsf.ko.xz \
+		"$fs/lib/modules/$KERNEL_VERSION-slitaz64/misc/vboxsf.ko.xz"
 
 	cd ../vboxvideo
-	install -D -m644 vboxvideo.ko \
-		"$fs/lib/modules/$KERNEL_VERSION-slitaz/misc/vboxvideo.ko"
+	install -D -m644 vboxvideo.ko.xz \
+		"$fs/lib/modules/$KERNEL_VERSION-slitaz64/misc/vboxvideo.ko.xz"
 
 	install -D -m 0644 "$stuff/60-vboxguest.rules" \
 		"$fs/etc/udev/rules.d/60-vboxguest.rules"

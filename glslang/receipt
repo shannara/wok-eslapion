@@ -1,0 +1,45 @@
+# SliTaz package receipt.
+
+PACKAGE="glslang"
+VERSION="1.4.328.1"
+CATEGORY="development"
+SHORT_DESC="OpenGL and OpenGL ES shader front end and validator."
+MAINTAINER="maintainer@slitaz.org"
+LICENSE="BSD"
+WEB_SITE="https://github.com/KhronosGroup/glslang/"
+
+TARBALL="$PACKAGE-$VERSION.tar.gz"
+WGET_URL="https://github.com/KhronosGroup/$PACKAGE/archive/refs/tags/vulkan-sdk-$VERSION.tar.gz"
+
+DEPENDS=""
+BUILD_DEPENDS="cmake spirv-headers"
+
+HOST_ARCH="i486 x86_64"
+
+# What is the latest version available today?
+current_version()
+{
+	wget -O - ${WGET_URL%/*} 2>/dev/null | \
+	sed "/$PACKAGE-/!d;/tar/!d;/latest/d;s|.*$PACKAGE-||;s|.tar.*||" | sort -Vr | sed q
+}
+
+# Rules to configure and make the package.
+compile_rules()
+{
+	mkdir _build && cd _build
+	cmake .. \
+		-DCMAKE_INSTALL_PREFIX=/usr \
+		-DCMAKE_INSTALL_LIBDIR="/usr/lib" \
+		-DENABLE_OPT="OFF" \
+		-DCMAKE_BUILD_TYPE='Release'
+
+	make $MAKEFLAGS &&
+	make install DESTDIR=$DESTDIR
+}
+
+# Rules to gen a SliTaz package suitable for Tazpkg.
+genpkg_rules()
+{
+	cook_copy_folders	bin
+	cook_copy_files		*.so*
+}

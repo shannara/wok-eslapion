@@ -10,7 +10,7 @@ LICENSE="LGPL2.1"
 TARBALL="$SOURCE-$VERSION.tar.gz"
 WEB_SITE="http://www.libsdl.org/projects/SDL_ttf/"
 WGET_URL="http://www.libsdl.org/projects/SDL_ttf/release/$TARBALL"
-HOST_ARCH="i486 arm"
+HOST_ARCH="i486 arm x86_64"
 
 DEPENDS="libsdl freetype zlib"
 BUILD_DEPENDS="libsdl-dev freetype-dev"

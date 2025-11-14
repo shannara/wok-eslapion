@@ -11,7 +11,7 @@ WEB_SITE="https://www.libssh2.org/"
 TARBALL="$PACKAGE-$VERSION.tar.gz"
 WGET_URL="$WEB_SITE/download/$TARBALL"
 
-DEPENDS="libgcrypt libgpg-error libssl zlib"
+DEPENDS="libcrypto libssl zlib"
 BUILD_DEPENDS="libgcrypt-dev openssl-dev zlib-dev"
 
 HOST_ARCH="i486 x86_64"

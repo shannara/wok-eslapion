@@ -26,7 +26,7 @@ esac
 # Handle cross compilation
 case "$ARCH" in
 	arm*) BUILD_DEPENDS="bzip2" ;;
-	x86_64) BUILD_DEPENDS="bzip2 gettext-tools libtirpc-dev" ;;
+	x86_64) BUILD_DEPENDS="bzip2 pam-dev gettext-tools libtirpc-dev" ;;
 esac
 
 # What is the latest version available today?
@@ -82,13 +82,22 @@ compile_rules()
 			make && make install || return 1
 			chmod 4755 $src/_install/bin/busybox ;;
 		x86_64)
-                        echo "=== Build busybox ==="                            
-                        sed -i 's|uname -m|echo x86_64|' Makefile                 
-                        apply_bb_patchs &&                                      
-                        make oldconfig | sed 's|ERROR|error|' &&                
-                        make && make install || return 1                        
+                        echo "=== Build busybox ==="
+                        sed -i 's|uname -m|echo x86_64|' Makefile
+                        apply_bb_patchs &&
+                        make oldconfig | sed 's|ERROR|error|' &&
+                        make && make install || return 1
 			mv docs/busybox.1 docs/busybox.base.1
-                    	chmod 4755 $src/_install/bin/busybox ;;                                    
+                    	chmod 4755 $src/_install/bin/busybox
+
+			# prepare busybox-pam package
+			echo "=== Build busybox-pam ==="
+			sed -i 's/# CONFIG_PAM is not set/CONFIG_PAM=y/' .config
+			make oldconfig | sed 's|ERROR|error|' &&
+			make || return 1
+			strip --strip-unneeded -R .eh_frame -R .eh_frame_hdr busybox			
+			mv busybox busybox-pam
+			chmod 4755 busybox-pam ;;
 		i?86)
 			echo "=== Build busybox ==="
 			sed -i 's|uname -m|echo i486|' Makefile

@@ -1,7 +1,7 @@
 # SliTaz package receipt.
 
 PACKAGE="virtualbox-ose"
-VERSION="4.2.6"
+VERSION="7.0.26"
 CATEGORY="misc"
 SHORT_DESC="Powerful x86 virtualization for enterprise as well as home use (Open Source Edition)"
 MAINTAINER="slaxemulator@gmail.com"
@@ -13,16 +13,19 @@ WGET_URL="http://download.virtualbox.org/virtualbox/$VERSION/$TARBALL"
 TAGS="virtualization"
 PROVIDE="virtualbox"
 
-DEPENDS="libxml2 xorg-libXcursor libIDL xorg-libXinerama libsdl \
-xorg-libXmu curl libvncserver libpng jpeg mesa libglu-mesa vde2 \
-python libQtCore libQtGui libQtNetwork libQtOpenGL \
-virtualbox-ose-modules"
-BUILD_DEPENDS="bin86 dev86 iasl libIDL libsdl-dev mesa-dev libxslt-dev \
-libglu-mesa-dev Qt4-dev libsdl-ttf-dev alsa-lib-dev hal-dev xorg-libXtst-dev \
-xorg-libXrandr-dev python python-dev xalan-c curl-dev xalan-c-dev \
-xerces-c-dev openssl-dev zlib-dev libcap-dev glib-dev libvncserver-dev \
-pam pam-dev bzip2 linux-module-headers pkg-config tar wget vde2-dev \
-libpng-dev gsoap-dev libdevmapper-dev makeself cdrkit flex"
+DEPENDS="libxml2 xorg-libXcursor libIDL xorg-libXmu xorg-libXinerama libsdl2 \
+libpng jpeg mesa libglu-mesa vde2 python libQt5Core libQt5Gui libQt5Widgets \
+libQt5PrintSupport libQt5X11Extras libQt5DBus libQt5Help libQt5Xcb libQt5OpenGL \
+libvpx coreutils-file-special gsoap virtualbox-ose-modules64"
+BUILD_DEPENDS="bin86 dev86 iasl libIDL libsdl12-compat-dev libsdl2-dev mesa-dev \
+libxslt-dev libglu-mesa-dev Qt5-dev libsdl2-ttf-dev alsa-lib-dev hal-dev \
+xorg-libXtst-dev xorg-libXrandr-dev python python-dev curl-dev xalan-c-dev \
+xerces-c-dev openssl-dev zlib-dev libcap-dev glib-dev libvncserver-dev pam-dev \
+bzip2 linux64-module-headers pkg-config tar wget vde2-dev libpng-dev gsoap-dev \
+libdevmapper-dev makeself cdrkit flex yasm liblzma-dev libvpx-dev glslang curl-dev \
+directx-headers libQt5PrintSupport bc findutils diffutils elfutils-dev docbook-xsl"
+
+HOST_ARCH="x86_64"
 
 current_version()
 {
@@ -33,29 +36,55 @@ current_version()
 # Rules to configure and make the package.
 compile_rules()
 {
-	grep -rl 'uname -m' $src | xargs sed -i 's|\(.\)uname -m|\1echo i486|'
-	patch -p1 < $stuff/virtualbox-linux.patch
-	cp $stuff/vbox-cpuhotplug.dsl src/VBox/Devices/PC/
-	sed -i '/Wake up on LAN/{NNNNNd};s|S2BF, 1|&, Serialized|' \
-		src/VBox/Devices/PC/vbox.dsl
+	# Create symlink for /usr/src/linux/build
+	ln -s /usr/src/linux /usr/src/linux/build
+
+	grep -rl 'uname -m' $src | xargs sed -i 's|\(.\)uname -m|\1echo x86_64|'
+	patch -p1 < $stuff/001-disable-update.patch
+	patch -p1 < $stuff/004-drop-Wno-format.patch
+	patch -p1 < $stuff/fix-build-kernel-modules.patch
 	sed -i '/soapvbox\*\.h/d' src/VBox/Main/webservice/Makefile.kmk
 	cp $stuff/LocalConfig.kmk .
 	./configure \
+		--disable-vmmraw \
 		--disable-pulse \
 		--disable-java \
 		--disable-docs \
-		--enable-webservice \
 		--enable-vde \
+		--enable-webservice \
 		--with-linux=/usr/src/linux
 	source ./env.sh
 	kmk all 2>&1 | grep -v 'kmk: No such'
 
-	# Prepare modules tree.
+	# Prepare modules tree
 	mkdir -p $src/out/linux.amd64/release/bin
-	cp -a $src/out/linux.$BUILD_PLATFORM_ARCH/release/bin/src \
-		$src/out/linux.amd64/release/bin/src
+	# linux64-module-headers seem not enought for build module
+	# Use linux kernel source and modules_prepare
+	tar xf $SRC/linux-$kvers.tar.xz
+	cd linux-$kvers
+	cp $WOK/linux/stuff/linux-slitaz.config64 .config
+        make ARCH=x86_64 CROSS_COMPILE=x86_64-slitaz-linux- modules_prepare
+        cp $WOK/linux/install/linux64/usr/src/linux-$kvers-slitaz64/Module.symvers .
+        cd -
+
+	# build kernel modules
+	for mod in vboxdrv vboxnetflt vboxnetadp
+	do
+		cd "$src/out/linux.amd64/release/bin/src/$mod"
+		KBUILD_NOPEDANTIC=1 make -C $src/linux-$kvers M=`pwd` &&
+		xz $src/out/linux.amd64/release/bin/src/$mod/*.ko
+	done
+
 	# build guest additions modules
-	KERN_DIR=/usr/src/linux make -C "$src/out/linux.$BUILD_PLATFORM_ARCH/release/bin/additions/src"
+	for mod in vboxguest vboxsf vboxvideo
+	do
+		cd "$src/out/linux.amd64/release/bin/additions/src/$mod"
+                KBUILD_NOPEDANTIC=1 make -C $src/linux-$kvers M=`pwd` &&
+                xz $src/out/linux.amd64/release/bin/additions/src/$mod/*.ko
+        done
+
+	# Clean linux source
+	rm -rf $src/linux-$kvers
 }
 
 # Rules to gen a SliTaz package suitable for Tazpkg.
@@ -78,21 +107,20 @@ genpkg_rules()
 	ln -sf VBox $fs/usr/bin/virtualbox
 	ln -sf VBox $fs/usr/bin/vboxwebsrv
 
-	install -m 0755 VBoxTunctl "$fs/usr/bin"
-
 	# components
 	install -D -m 0755 components/* $fs/usr/lib/virtualbox/components
 
 	# lib
 	install -m 0755 *.so "$fs/usr/lib/virtualbox"
-	install -m 0644 *.gc *.r0  VBoxEFI*.fd "$fs/usr/lib/virtualbox"
+	install -m 0644 *.r0  VBoxEFI*.fd "$fs/usr/lib/virtualbox"
 
 	#setuid root binaries
-	install -m 4755 VBoxSDL VirtualBox VBoxHeadless VBoxNetDHCP VBoxNetAdpCtl  "$fs/usr/lib/virtualbox"
+	install -m 4755 VirtualBoxVM VBoxSDL VBoxHeadless VBoxNetDHCP VBoxNetAdpCtl  "$fs/usr/lib/virtualbox"
+	install -m 0755 VirtualBox "$fs/usr/lib/virtualbox"
 
 	#other binaries
-	#install -m 0755 VBoxManage VBoxSVC VBoxExtPackHelperApp VBoxXPCOMIPCD VBoxTestOGL vboxwebsrv webtest "$fs/usr/lib/virtualbox"
-	install -m 0755 VBoxManage VBoxSVC VBoxExtPackHelperApp VBoxXPCOMIPCD VBoxTestOGL "$fs/usr/lib/virtualbox"
+	install -m 0755 VBoxManage VBoxSVC VBoxExtPackHelperApp VBoxXPCOMIPCD VBoxTestOGL vboxwebsrv webtest "$fs/usr/lib/virtualbox"
+	#install -m 0755 VBoxManage VBoxSVC VBoxExtPackHelperApp VBoxXPCOMIPCD VBoxTestOGL "$fs/usr/lib/virtualbox"
 
 	#language
 	install -m 0755 nls/*.qm "$fs/usr/share/virtualbox/nls"

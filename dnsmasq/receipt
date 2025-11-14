@@ -11,12 +11,12 @@ WEB_SITE="https://thekelleys.org.uk/dnsmasq/doc.html"
 TARBALL="$PACKAGE-$VERSION.tar.gz"
 WGET_URL="https://www.thekelleys.org.uk/$PACKAGE/$TARBALL"
 
-DEPENDS="gcc83-lib-base"
-BUILD_DEPENDS="coreutils-file-sort gcc83"
+DEPENDS="gcc-lib-base"
+BUILD_DEPENDS="coreutils-file-sort"
 
 CONFIG_FILES="/etc/dnsmasq.conf"
 
-HOST_ARCH="i486 arm"
+HOST_ARCH="i486 arm x86_64"
 
 # What is the latest version available today?
 current_version()
@@ -35,11 +35,9 @@ compile_rules()
 	export	CFLAGS="$CFLAGS -std=c99"
 
 	make				\
-		CC=gcc-83		\
 		CFLAGS="$CFLAGS"	\
 		PREFIX=$DESTDIR/usr &&
 	make	install			\
-		CC=gcc-83		\
 		CFLAGS="$CFLAGS"	\
 		PREFIX=$DESTDIR/usr &&
 

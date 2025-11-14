@@ -140,6 +140,13 @@ post_install()
 	grep -q ^Icon= $1/usr/share/applications/tazpkg-url.desktop ||
 	  echo "Icon=tazpkg" >> $1/usr/share/applications/tazpkg-url.desktop
 
+	# We need source libpkg.sh during transition fs.cpio.lzma > fs.tar.xz
+	# to honor config_dotnew
+	if grep -q MERGE_DOTNEW /usr/lib/slitaz/libpkg.sh; then
+		. /usr/lib/slitaz/libpkg.sh 
+		config_dotnew "$CONFIG_FILES"
+	fi
+
 	# Make sure new config is present
 	if ! grep -q ^NOTIFY_GEOM "$1/etc/slitaz/tazpkg.conf"; then
 		cat >> "$1/etc/slitaz/tazpkg.conf" << "EOT"
@@ -149,11 +156,4 @@ NOTIFY_GEOM="360x80-0+24"
 EOT
 	fi
 	:
-
-	# We need source libpkg.sh during transition fs.cpio.lzma > fs.tar.xz
-	# to honor config_dotnew
-	if grep -q MERGE_DOTNEW /usr/lib/slitaz/libpkg.sh; then
-		. /usr/lib/slitaz/libpkg.sh 
-		config_dotnew "$CONFIG_FILES"
-	fi
 }

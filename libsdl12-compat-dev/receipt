@@ -1,0 +1,28 @@
+# SliTaz package receipt.
+
+PACKAGE="libsdl12-compat-dev"
+VERSION="1.2.70"
+CATEGORY="development"
+SHORT_DESC="SDL 1.2 runtime compatibility library using SDL 2.0 - development files."
+MAINTAINER="maintainer@slitaz.org"
+LICENSE="LGPL2.1"
+WEB_SITE="http://www.libsdl.org/"
+
+WANTED="libsdl12-compat"
+
+DEPENDS="libsdl12-compat"
+
+HOST_ARCH="i486 arm x86_64"
+
+# Rules to gen a SliTaz package suitable for Tazpkg.
+genpkg_rules()
+{
+	mkdir -p $fs/usr/lib
+	mkdir -p $fs/usr/share
+
+	cp -a $install/usr/bin			$fs/usr
+	cp -a $install/usr/include		$fs/usr
+	cp -a $install/usr/lib*/*.a		$fs/usr/lib
+	cp -a $install/usr/lib*/pkgconfig	$fs/usr/lib
+	cp -a $install/usr/share/aclocal	$fs/usr/share
+}

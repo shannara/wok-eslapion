@@ -1,0 +1,4 @@
+# List of users allowed to use bridge on lxc containers
+#
+# <user> veth <bridge> <number_allow>
+#

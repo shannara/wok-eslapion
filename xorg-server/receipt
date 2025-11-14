@@ -114,6 +114,13 @@ compile_rules()
 	patch -p1 < $stuff/CVE-2025-49180_1.patch
 	patch -p1 < $stuff/CVE-2025-49180_2.patch	
 
+	# Patch xorg CVEs Oct 2025
+	# see https://lists.x.org/archives/xorg-announce/2025-October/003635.html
+	patch -p1 < $stuff/CVE-2025-62229.patch
+	patch -p1 < $stuff/CVE-2025-62230_1.patch
+	patch -p1 < $stuff/CVE-2025-62230_2.patch
+	patch -p1 < $stuff/CVE-2025-62231.patch
+
 	# Fix libshadow
 	# See https://gitlab.archlinux.org/archlinux/packaging/packages/xorg-server/-/tree/1.20.13-3?ref_type=tags
 	patch -p1 < $stuff/fix-libshadow.patch
