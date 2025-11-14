@@ -1,7 +1,5 @@
 # SliTaz package receipt.
 
-PACKED_SIZE="360.0K"
-UNPACKED_SIZE="1.2M"
 PACKAGE="iasl"
 VERSION="20250404"
 CATEGORY="development"
