@@ -14,11 +14,12 @@ EXTRA_SOURCE_FILES="$UEFIZIP"
 TAGS="virtualization emulator"
 
 DEPENDS="alsa-lib libgnutls libtasn1 libsasl vde2 libcurl ncurses \
-attr util-linux-uuid libgio glib libusb zlib liblzma pixman libsdl2"
+attr util-linux-uuid libgio glib libusb zlib liblzma pixman libsdl2 \
+spice-server"
 BUILD_DEPENDS="gettext perl alsa-lib-dev gnutls-dev libtasn1-dev \
 vde2-dev curl-dev attr-dev util-linux-uuid-dev libgio-dev glib-dev \
 autoconf automake libtool bison flex libusb-dev ncurses-dev xz-dev \
-file ninja meson pixman-dev libsdl2-dev"
+file ninja meson pixman-dev libsdl2-dev spice-protocol spice-server-dev"
 
 HOST_ARCH="i486 x86_64"
 
@@ -57,6 +58,8 @@ compile_rules()
 		--enable-vde \
 		--enable-sdl \
 		--enable-curses \
+		--enable-spice \
+		--enable-spice-protocol \
 		--disable-attr \
 		--audio-drv-list=sdl,alsa,oss \
 		--target-list="$TARGET" \

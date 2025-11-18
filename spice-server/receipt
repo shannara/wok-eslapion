@@ -1,0 +1,38 @@
+# SliTaz package receipt.
+
+PACKAGE="spice-server"
+VERSION="0.16.0"
+CATEGORY="x-window"
+SHORT_DESC="SPICE server"
+MAINTAINER="maintainer@slitaz.org"
+LICENSE="BSD"
+WEB_SITE="https://www.spice-space.org/"
+TARBALL="spice-$VERSION.tar.bz2"
+WGET_URL="https://www.spice-space.org/download/releases/$PACKAGE/$TARBALL"
+
+DEPENDS="pixman libjpeg libsasl lz4-lib pcre libssl"
+BUILD_DEPENDS="meson spice-protocol pixman-dev openssl-dev jpeg-dev \
+python3-pyparsing lz4-dev cyrus-sasl-dev"
+
+HOST_ARCH="i486 x86_64"
+
+# Rules to configure and make the package.
+compile_rules()
+{
+	meson	_build			\
+		--buildtype=release	\
+		--prefix=/usr		\
+	-Dgstreamer=no			\
+	-Dtests=false
+
+	ninja	-C _build &&
+	ninja	-C _build install
+}
+
+# Rules to gen a SliTaz package suitable for Tazpkg.
+genpkg_rules()
+{
+	mkdir -p $fs/usr/lib
+
+	cp -a $install/usr/lib/*.so* $fs/usr/lib
+}

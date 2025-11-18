@@ -1,0 +1,24 @@
+# SliTaz package receipt.
+
+PACKAGE="spice-server-dev"
+VERSION="0.16.0"
+CATEGORY="x-window"
+SHORT_DESC="SPICE server - development files"
+MAINTAINER="maintainer@slitaz.org"
+LICENSE="BSD"
+WEB_SITE="https://www.spice-space.org/"
+WANTED="spice-server"
+
+DEPENDS="spice-server jpeg-dev lz4-dev \
+pixman-dev openssl-dev cyrus-sasl-dev"
+
+HOST_ARCH="i486 x86_64"
+
+# Rules to gen a SliTaz package suitable for Tazpkg.
+genpkg_rules()
+{
+	mkdir -p $fs/usr/lib
+
+	cp -a $install/usr/include $fs/usr
+	cp -a $install/usr/lib/pkgconfig $fs/usr/lib
+}

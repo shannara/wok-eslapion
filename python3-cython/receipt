@@ -1,0 +1,39 @@
+# SliTaz package receipt.
+
+PACKAGE="python3-cython"
+VERSION="0.29.30"
+CATEGORY="development"
+SHORT_DESC="Language to write C extensions for Python 3."
+MAINTAINER="pankso@slitaz.org"
+LICENSE="Apache"
+WEB_SITE="https://pypi.org/project/cython/"
+REPOLOGY="python:cython"
+
+SOURCE="cython"
+TARBALL="$SOURCE-$VERSION.tar.gz"
+WGET_URL="https://github.com/$SOURCE/$SOURCE/archive/$VERSION.tar.gz"
+
+DEPENDS="python3"
+BUILD_DEPENDS="python3 python3-dev"
+
+HOST_ARCH="i486 x86_64"
+
+current_version()
+{
+	wget -O - ${WGET_URL%/arch*}/releases 2>/dev/null | \
+	sed '/archive.*tar/!d;/[0-9]a[0-9]/d;s|.*/\(.*\).tar.*|\1|;q'
+}
+
+# Rules to configure and make the package.
+compile_rules()
+{
+	python3 setup.py build &&
+	python3 setup.py install --root=$DESTDIR
+}
+
+# Rules to gen a SliTaz package suitable for Tazpkg.
+genpkg_rules()
+{
+	cook_copy_folders	bin
+	cook_copy_folders	lib
+}

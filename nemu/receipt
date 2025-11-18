@@ -1,0 +1,38 @@
+# SliTaz package receipt.
+
+PACKAGE="nemu"
+VERSION="3.4.0"
+CATEGORY="misc"
+SHORT_DESC="ncurses interface for QEMU."
+MAINTAINER="maintainer@slitaz.org"
+LICENSE="BSD"
+TARBALL="$PACKAGE-$VERSION.tar.gz"
+WEB_SITE="https://github.com/nemuTUI/nemu"
+WGET_URL="https://github.com/nemuTUI/nemu/archive/refs/tags/v$VERSION.tar.gz"
+TAGS="virtualization emulator"
+
+DEPENDS="libarchive libjson-c libsqlite ncursesw"
+BUILD_DEPENDS="cmake libarchive-dev libjson-c-dev sqlite-dev ncursesw-dev"
+HOST_ARCH="i486 x86_64"
+
+# Rules to configure and make the package.
+compile_rules()
+{
+	mkdir build && cd build
+	cmake \
+	    -DCMAKE_BUILD_TYPE=Release \
+	    -DCMAKE_INSTALL_PREFIX=/usr \
+	-Wno-dev \
+	..
+	
+	make && make install
+}
+
+# Rules to gen a SliTaz package suitable for Tazpkg.
+genpkg_rules()
+{
+	mkdir -p $fs/usr/bin $fs/usr/share
+
+	cp -a $install/usr/bin/* $fs/usr/bin
+	cp -a $install/usr/share/nemu $fs/usr/share
+}

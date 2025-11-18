@@ -1,0 +1,37 @@
+# SliTaz package receipt.
+
+PACKAGE="python3-pyparsing"
+VERSION="2.4.7"
+CATEGORY="development"
+SHORT_DESC="Python3 parsing module."
+MAINTAINER="pascal.bellard@slitaz.org"
+LICENSE="MIT"
+WEB_SITE="https://pypi.org/project/pyparsing/"
+
+SOURCE="pyparsing"
+TARBALL="$SOURCE-$VERSION.tar.gz"
+WGET_URL="https://files.pythonhosted.org/packages/source/p/$SOURCE/$TARBALL"
+
+DEPENDS="python3"
+BUILD_DEPENDS="python3 python3-setuptools"
+
+HOST_ARCH="i486 x86_64"
+
+# What is the latest version available today?
+current_version()
+{
+	wget -O - $WEB_SITE 2>/dev/null | sed "/$SOURCE [0-9]/!d;s|.*$SOURCE ||;s|<.*||"
+}
+
+# Rules to configure and make the package.
+compile_rules()
+{
+	python3 setup.py build &&
+	python3 setup.py install --root=$DESTDIR
+}
+
+# Rules to gen a SliTaz package suitable for Tazpkg.
+genpkg_rules()
+{
+	cp -a $install/usr	$fs
+}

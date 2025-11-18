@@ -1,0 +1,35 @@
+# SliTaz package receipt.
+
+PACKAGE="spice-protocol"
+VERSION="0.14.5"
+CATEGORY="x-window"
+SHORT_DESC="Headers defining SPICE protocol"
+MAINTAINER="maintainer@slitaz.org"
+LICENSE="BSD"
+WEB_SITE="https://www.spice-space.org/"
+TARBALL="$PACKAGE-$VERSION.tar.xz"
+WGET_URL="https://www.spice-space.org/download/releases/$TARBALL"
+
+BUILD_DEPENDS="meson"
+
+HOST_ARCH="i486 x86_64"
+
+# Rules to configure and make the package.
+compile_rules()
+{
+	meson	_build			\
+		--buildtype=release	\
+		--prefix=/usr
+
+	ninja	-C _build &&
+	ninja	-C _build install
+}
+
+# Rules to gen a SliTaz package suitable for Tazpkg.
+genpkg_rules()
+{
+	mkdir -p $fs/usr/lib
+
+	cp -a $install/usr/include $fs/usr
+	cp -a $install/usr/share/pkgconfig $fs/usr/lib
+}
