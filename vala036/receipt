@@ -1,0 +1,41 @@
+# SliTaz package receipt.
+
+PACKAGE="vala036"
+VERSION="0.36.4"
+CATEGORY="development"
+SHORT_DESC="Compiler for the GObject type system"
+MAINTAINER="mimas@slitaz.org"
+LICENSE="LGPL2.1"
+TARBALL="vala-$VERSION.tar.xz"
+WEB_SITE="https://wiki.gnome.org/Projects/Vala"
+WGET_URL="$GNOME_MIRROR/vala/${VERSION%.*}/$TARBALL"
+TAGS="compiler"
+HOST_ARCH="i486 arm x86_64"
+
+DEPENDS="glib"
+BUILD_DEPENDS="flex bison glib-dev pkg-config"
+
+current_version()
+{
+	wget -O - $(dirname $WGET_URL) 2>/dev/null | \
+	sed "/$PACKAGE-[0-9]/!d;/tar/!d;s|.*$PACKAGE-\\(.*\\).tar.*\".*|\\1|" | sort -Vr | sed q
+}
+
+# Rules to configure and make the package.
+compile_rules()
+{
+	./configure $CONFIGURE_ARGS &&
+	make && make install
+}
+
+# Rules to gen a SliTaz package suitable for Tazpkg.
+genpkg_rules()
+{
+	mkdir -p $fs/usr/lib $fs/usr/share
+	cp -a $install/usr/bin $fs/usr
+	cp -a $install/usr/lib/*.so* $fs/usr/lib
+	cp -a $install/usr/lib/pkgconfig $fs/usr/lib
+	cp -a $install/usr/include $fs/usr
+	cp -a $install/usr/share/vala* $fs/usr/share
+	cp -a $install/usr/share/aclocal $fs/usr/share
+}

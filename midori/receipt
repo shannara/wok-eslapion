@@ -14,18 +14,20 @@ WGET_URL="https://launchpad.net/$PACKAGE/trunk/$VERSION/+download/$TARBALL"
 
 GENERIC_MENUS="no"
 SUGGESTED="midori-lang"
-DEPENDS="libnotify libunique libsoup webkit2gtk libxslt xorg-libXss \
-libsoup248-gnome gcr-base harfbuzz-icu gst-plugins-base-1.0 libsecret \
+DEPENDS="libnotify libunique libsoup-gnome webkitgtk libxslt xorg-libXss \
+gcr-base gcr-ui harfbuzz-icu gst-plugins-base-1.0 libsecret \
 mesa libegl-mesa libwebp"
 BUILD_DEPENDS="glib-dev gtk+-dev gtk+3-dev libnotify-dev libsoup-dev \
-libunique-dev webkit2gtk-dev libxslt-dev xorg-libXss-dev gcr-dev"
+libunique-dev webkitgtk-dev libxslt-dev xorg-libXss-dev"
 
 # Handle cross compilation
 case "$ARCH" in
-	i?86) 
+	i?86|x86_64) 
 		BUILD_DEPENDS="$BUILD_DEPENDS cmake desktop-file-utils-extra 
-		librsvg-apps python vala"
+		librsvg-apps python vala036 gcr328"
 esac
+
+HOST_ARCH="i486 x86_64"
 
 current_version()
 {
@@ -56,12 +58,15 @@ compile_rules()
 	patch -p1 < $stuff/midori-cmake.patch
 
 	# Let's pkg-config found libsoup248 
-	export PKG_CONFIG_PATH="/usr/lib/pkgconfig:/usr/lib/libsoup248/pkgconfig"
+	#export PKG_CONFIG_PATH="/usr/lib/libsoup248/pkgconfig:/usr/lib/pkgconfig"
 
 	# Fix build with new glib/gtk
 	find . -type f -regex '.*\.\(c\|vala\)' -exec sed -i \
     	's/Gtk.STOCK_FILE/"text-x-generic"/g;s/Gtk.STOCK_CLOSE/"window-close"/g;s/Gtk.STOCK_ADD/"list-add"/g;s/Gtk.STOCK_HELP/"help-browser"/g;s/Gtk.STOCK_APPLY/""/g;s/Gtk.STOCK_CANCEL/""/g;s/Gtk.STOCK_COPY/"edit-copy"/g;s/Gtk.STOCK_DELETE/"edit-delete"/g;s/Gtk.STOCK_EDIT/""/g;s/Gtk.STOCK_OPEN/"document-open"/g;s/Gtk.STOCK_PREFERENCES/"preferences-system"/g;s/Gtk.STOCK_PROPERTIES/"document-properties"/g;s/Gtk.STOCK_SAVE/"document-save"/g;s/Gtk.STOCK_CLEAR/"edit-clear"/g;s/Gtk.STOCK_DIRECTORY/"folder"/g' \
     	"{}" +;
+
+	# Disable webkit2gtk because not stable, use webkitgtk and gcr 3.28.1
+	# -DHALF_BRO_INCOM_WEBKIT2=ON
 
 	mkdir -p build && cd build
 	cmake \
@@ -69,7 +74,7 @@ compile_rules()
 		-DCMAKE_INSTALL_PREFIX=/usr \
 		-DCMAKE_INSTALL_LIBDIR=lib \
 		-DUSE_GTK3=OFF \
-		-DHALF_BRO_INCOM_WEBKIT2=ON \
+		-DHALF_BRO_INCOM_WEBKIT2=OFF \
 		-DUSE_ZEITGEIST=0 .. &&
 	#./configure \
 	#	--prefix=/usr \
