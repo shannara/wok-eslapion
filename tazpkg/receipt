@@ -63,6 +63,7 @@ compile_rules()
 	# don't copy package and fs twice
 	# Use tar.xz instead cpio.lzma, extract on root directly
 	patch -p1 < $stuff/tazpkg-rework-install.patch
+	patch -p1 < $stuff/tazpkg-rework-extract.patch
 
 	# Ensure we don't add .orig / .rej
 	rm -rf modules/*.orig modules/*.rej

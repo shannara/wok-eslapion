@@ -35,7 +35,9 @@ compile_rules()
 	patch -p1 < $stuff/fix-syslinux-install.patch
 
 	# Add grub2 support and remove webboot option
-	#patch -p1 < $stuff/grub2-support.patch
+	if [ "$SLITAZ_ARCH" == "x86_64" ]; then
+		patch -p1 < $stuff/grub2-support.patch
+	fi
 	#patch -p1 < $stuff/remove-webboot-option.patch
 
 	make &&
