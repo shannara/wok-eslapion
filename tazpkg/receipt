@@ -65,6 +65,9 @@ compile_rules()
 	patch -p1 < $stuff/tazpkg-rework-install.patch
 	patch -p1 < $stuff/tazpkg-rework-extract.patch
 
+	# Patch to improve package managment
+	patch -p1 < $stuff/tazpkg-upgradelock.patch
+
 	# Ensure we don't add .orig / .rej
 	rm -rf modules/*.orig modules/*.rej
 
@@ -78,6 +81,9 @@ compile_rules()
 
 genpkg_rules()
 {
+	mkdir -p $fs/etc/init.d
+	cp -a $stuff/check_tazpkgupg.sh $fs/etc/init.d
+
 	cp -a $install/* $fs
 	chown -R root.root $fs
 
@@ -128,6 +134,11 @@ EOT
 
 post_install()
 {
+	# Remove lockfile if exist, now tazpkg upgraded
+	if [ -f /var/lock/tazpkgup.lock ]; then
+		rm /var/lock/tazpkgup.lock
+	fi
+
 	# Ensure symlink for locale doc always exist
 	if [ -f $1/etc/locale.conf ]; then
 		locale=$(cat $1/etc/locale.conf | awk -F'LANG=' '{print $2}' \
@@ -157,4 +168,11 @@ NOTIFY_GEOM="360x80-0+24"
 EOT
 	fi
 	:
+
+
+	if [ -f $1/etc/rcS.conf ]; then
+		grep -qs check_tazpkgupg "$1/etc/rcS.conf" ||
+			sed -i 's/network.sh /network.sh check_tazpkgupg.sh /' \
+				"$1/etc/rcS.conf"
+	fi
 }

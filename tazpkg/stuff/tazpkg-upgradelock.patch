@@ -1,0 +1,40 @@
+--- a/po/fr.po
++++ b/po/fr.po
+@@ -784,6 +784,10 @@
+ msgid "Package \"%s\" (%s) is installed."
+ msgstr "Le paquet « %s » (%s) est installé."
+ 
++#: modules/install:625
++msgid "run <c 32>tazpkg -gi tazpkg --forced</c> then relaunch <c 32>tazpkg -gi %s</c>"
++msgstr "Lancer <c 32>tazpkg -gi tazpkg --forced</c> puis relancer <c 32>tazpkg -gi %s</c>"
++
+ #: modules/link:20
+ msgid "Package \"%s\" is already installed."
+ msgstr "Le paquet « %s » est déjà installé."
+--- a/po/tazpkg.pot
++++ b/po/tazpkg.pot
+@@ -778,6 +778,10 @@
+ msgid "Package \"%s\" (%s) is installed."
+ msgstr ""
+ 
++#: modules/install:625
++msgid "run <c 32>tazpkg -gi tazpkg --forced</c> then relaunch <c 32>tazpkg -gi %s</c>"
++msgstr ""
++
+ #: modules/link:20
+ msgid "Package \"%s\" is already installed."
+ msgstr ""
+--- a/modules/install
++++ b/modules/install
+@@ -619,4 +619,11 @@
+ 	fi
+ fi
+ 
++if [ -f /var/lock/tazpkgup.lock ] && [ "$PACKAGE" != "tazpkg" ]; then
++newline
++emsg "<n><c 31>$(_ 'You need upgrade tazpkg first !')</c><n>"
++emsg "$(_ "run <c 32>tazpkg -gi tazpkg --forced</c> then relaunch <c 32>tazpkg -gi %s</c>" "$PACKAGE")<n>"
++newline
++else
+ install_package "$(realpath "$1")"
++fi
