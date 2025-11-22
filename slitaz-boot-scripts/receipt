@@ -49,6 +49,9 @@ genpkg_rules()
 	# Add bridge feature
 	patch -p1 < $stuff/add-bridge.patch
 
+	# Fix raid boot support
+	patch -p1 < $stuff/fix-raid-boot-support.patch
+
 	cp -a $src/etc $fs
 	cp -a $src/usr $fs
 	cp -a $src/init $fs

@@ -4,7 +4,7 @@
  # Use ethernet
  
  eth() {
-+	if [ "$BRIDGE" == 'yes'; then
++	if [ "$BRIDGE" == 'yes' ]; then
 +		brctl addbr $INTERFACE
 +		brctl addif $INTERFACE $BRIDGE_IF
 +		brctl setfd $INTERFACE 0
