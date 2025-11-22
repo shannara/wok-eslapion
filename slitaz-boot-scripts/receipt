@@ -77,7 +77,7 @@ genpkg_rules()
 post_install()
 {
 	# Add bridge feature on network.conf
-	if ! greq -qs "BRIDGE" "$1/etc/network.conf"; then
+	if ! grep -qs "BRIDGE" "$1/etc/network.conf"; then
 		sed -i '/INTERFACE=.*/a \
 \
 # Bridge interface\
