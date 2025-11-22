@@ -13,6 +13,8 @@ WGET_URL="https://www.kernel.org/pub/linux/utils/raid/mdadm/$TARBALL"
 
 BUILD_DEPENDS="udev-dev"
 
+HOST_ARCH="i486 x86_64"
+
 current_version()
 {
 	wget -O - $(dirname $WGET_URL) 2>/dev/null | \

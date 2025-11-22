@@ -55,6 +55,7 @@ post_install()
 		j="$(openssl x509 -hash -noout -in $i)"
 		[ -n "$j" ] && ln -s $i $j.0
 	  done
+	ln -s ../ca-bundle.crt          $1/etc/ssl/certs/ca-certificates.crt
 }
 
 post_remove()

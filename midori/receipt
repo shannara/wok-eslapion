@@ -15,7 +15,7 @@ WGET_URL="https://launchpad.net/$PACKAGE/trunk/$VERSION/+download/$TARBALL"
 GENERIC_MENUS="no"
 SUGGESTED="midori-lang"
 DEPENDS="libnotify libunique libsoup-gnome webkitgtk libxslt xorg-libXss \
-gcr-base gcr-ui harfbuzz-icu gst-plugins-base-1.0 libsecret \
+gcr-base gcr-ui harfbuzz-icu gst-plugins-base-1.0 libsecret faenza-icon-theme \
 mesa libegl-mesa libwebp"
 BUILD_DEPENDS="glib-dev gtk+-dev gtk+3-dev libnotify-dev libsoup-dev \
 libunique-dev webkitgtk-dev libxslt-dev xorg-libXss-dev"

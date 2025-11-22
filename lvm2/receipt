@@ -39,12 +39,16 @@ compile_rules()
 	# 2.03.08 unrecognised:
 	#	--enable-applib
 
+	# These options seem break lvm
+	# lvcreate, lvremove, vgchange stuck
+	# lvm2 in 4.0 work and don't have these options
+	# --enable-udev_sync
+	# --enable_udev_rules
+
 	./configure					\
 		--enable-cmdlib				\
 		--enable-dmeventd			\
 		--with-udevdir=/lib/udev/rules.d	\
-		--enable-udev_sync			\
-		--enable-udev_rules			\
 		--enable-cmdlib				\
 		--enable-readline			\
 		--enable-pkgconfig			\
