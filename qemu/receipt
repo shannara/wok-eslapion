@@ -15,7 +15,7 @@ TAGS="virtualization emulator"
 
 DEPENDS="alsa-lib libgnutls libtasn1 libsasl vde2 libcurl ncurses \
 attr util-linux-uuid libgio glib libusb zlib liblzma pixman libsdl2 \
-spice-server"
+spice-server linux-bridge"
 BUILD_DEPENDS="gettext perl alsa-lib-dev gnutls-dev libtasn1-dev \
 vde2-dev curl-dev attr-dev util-linux-uuid-dev libgio-dev glib-dev \
 autoconf automake libtool bison flex libusb-dev ncurses-dev xz-dev \

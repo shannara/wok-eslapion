@@ -1,0 +1,32 @@
+--- a/etc/init.d/network.sh
++++ b/etc/init.d/network.sh
+@@ -90,6 +90,13 @@
+ # Use ethernet
+ 
+ eth() {
++	if [ "$BRIDGE" == 'yes'; then
++		brctl addbr $INTERFACE
++		brctl addif $INTERFACE $BRIDGE_IF
++		brctl setfd $INTERFACE 0
++		ifconfig $BRIDGE_IF up
++	fi
++
+ 	if [ "$WIFI" != 'yes' ]; then
+ 		notification start "$(_ 'Starting Ethernet interface %s...' "$INTERFACE")"
+ 		ifconfig $INTERFACE up
+--- a/etc/network.conf
++++ b/etc/network.conf
+@@ -7,6 +7,13 @@
+ # Set default interface.
+ INTERFACE="eth0"
+ 
++# Bridge interface
++# Enable bridge interface at boot time.
++# Set INTERFACE with name of bridge (ex vmbr0)
++# Set BRIDGE_IF with interface part of bridge (ex eth0)
++BRIDGE="no"
++BRIDGE_IF=""
++
+ # Dynamic IP address.
+ # Enable/disable DHCP client at boot time.
+ DHCP="yes"

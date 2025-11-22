@@ -46,6 +46,9 @@ genpkg_rules()
 	# Ensure openbox menu link is set correctly
 	patch -p1 < $stuff/fix-openbox-menu-link.patch
 
+	# Add bridge feature
+	patch -p1 < $stuff/add-bridge.patch
+
 	cp -a $src/etc $fs
 	cp -a $src/usr $fs
 	cp -a $src/init $fs
