@@ -11,6 +11,7 @@ WEB_SITE="https://www.kernel.org/pub/linux/utils/raid/mdadm/ANNOUNCE"
 TARBALL="$PACKAGE-$VERSION.tar.xz"
 WGET_URL="https://www.kernel.org/pub/linux/utils/raid/mdadm/$TARBALL"
 
+DEPENDS="linux-md"
 BUILD_DEPENDS="udev-dev"
 
 HOST_ARCH="i486 x86_64"
