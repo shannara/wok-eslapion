@@ -23,4 +23,6 @@ genpkg_rules()
 	cd $fs/usr/bin && ln -s qemu-system-${PACKAGE#qemu-} $PACKAGE
 	# Copy OVMF.fd (from debian12, 2022.11)
 	cp -a $stuff/OVMF.fd -d $fs/usr/share/qemu/x64
+	# Copy initrd-kvm.gz (required if virtio used)
+	cp -a $stuff/initrd-kvm.gz $fs/usr/share/qemu/x64
 }

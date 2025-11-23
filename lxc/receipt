@@ -95,6 +95,12 @@ genpkg_rules()
 
 post_install()
 {
+	# Ensure br_netfilter module loaded at startup
+	if ! grep -q br_netfilter $1/etc/rcS.conf; then
+ 		sed -i 's/LOAD_MODULES="/&br_netfilter /' "$1/etc/rcS.conf"
+	fi
+	modprobe br_netfilter
+
         grep ^RUN_DAEMONS "$1/etc/rcS.conf" | grep -q "cgroupfs" || sed -i \
           's/RUN_DAEMONS="/&cgroupfs /' "$1/etc/rcS.conf"
 

@@ -45,4 +45,9 @@ post_install()
     if ! grep -q br_netfilter $1/etc/rcS.conf; then
         sed -i 's/LOAD_MODULES="/&br_netfilter /' "$1/etc/rcS.conf"
     fi
+    modprobe br_netfilter
+
+    echo ''
+    echo "add yourself to docker group if you want use Docker as user"
+    echo "su -c \"addgroup <username> docker\" or \"subox \$USER docker\""
 }

@@ -101,6 +101,12 @@ pre_remove()
 
 post_install()
 {
+	# Ensure br_netfilter module loaded at startup
+	if ! grep -q br_netfilter $1/etc/rcS.conf; then
+	sed -i 's/LOAD_MODULES="/&br_netfilter /' "$1/etc/rcS.conf"
+	fi
+	modprobe br_netfilter
+
 	grep -qs kvm "$1/etc/group" || chroot "$1/" addgroup -S kvm
 	echo ''
 	echo "add yourself to kvm group if you want to use kvm acceleration"
