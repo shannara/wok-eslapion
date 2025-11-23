@@ -80,6 +80,8 @@ genpkg_rules()
 	cp -a $install/usr/bin/qemu-img $fs/usr/bin
 	cp -a $install/usr/bin/qemu-nbd $fs/usr/bin
 
+	cp -a $install/usr/libexec $fs/usr
+
 	cp -a $install/usr/share/qemu $fs/usr/share
 	cp -a $src/docs $install/usr/share/doc
 
