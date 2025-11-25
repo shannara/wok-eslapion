@@ -11,7 +11,7 @@ WEB_SITE="https://github.com/nemuTUI/nemu"
 WGET_URL="https://github.com/nemuTUI/nemu/archive/refs/tags/v$VERSION.tar.gz"
 TAGS="virtualization emulator"
 
-DEPENDS="libarchive libjson-c libsqlite ncursesw"
+DEPENDS="libcap libarchive libjson-c libsqlite ncursesw"
 BUILD_DEPENDS="cmake libarchive-dev libjson-c-dev sqlite-dev ncursesw-dev openssl-dev"
 HOST_ARCH="i486 x86_64"
 
@@ -38,4 +38,11 @@ genpkg_rules()
 
 	cp -a $install/usr/bin/* $fs/usr/bin
 	cp -a $install/usr/share/nemu $fs/usr/share
+}
+
+# Pre and post install command for Tazpkg.
+post_install()
+{
+	# nemu binary need cap_net_admin capabilities to manage tap/bridge interfaces
+	setcap cap_net_admin=eip "$1/usr/bin/nemu"
 }
