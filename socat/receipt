@@ -1,7 +1,7 @@
 # SliTaz package receipt.
 
 PACKAGE="socat"
-VERSION="2.0.0-b9"
+VERSION="1.8.0.3"
 CATEGORY="network"
 SHORT_DESC="Reads and writes data across network connections."
 MAINTAINER="pascal.bellard@slitaz.org"
@@ -11,10 +11,10 @@ WEB_SITE="http://www.dest-unreach.org/$PACKAGE/"
 TARBALL="$PACKAGE-$VERSION.tar.gz"
 WGET_URL="${WEB_SITE}download/$TARBALL"
 
+DEPENDS="ncurses openssl readline libatomic"
 BUILD_DEPENDS="ncurses-dev openssl-dev"
-DEPENDS="libwrap ncurses openssl readline"
 
-HOST_ARCH="i486"
+HOST_ARCH="i486 x86_64"
 
 # What is the latest version available today?
 current_version()

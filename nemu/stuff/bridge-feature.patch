@@ -1,3 +1,166 @@
+--- a/src/nm_database.h
++++ b/src/nm_database.h
+@@ -6,7 +6,7 @@
+ 
+ #include <sqlite3.h>
+ 
+-#define NM_DB_VERSION "21"
++#define NM_DB_VERSION "22"
+ 
+ /* PRAGMAS */
+ static const char NM_SQL_PRAGMA_FOREIGN_ON[] =
+@@ -35,6 +35,7 @@
+     "mac_addr TEXT NOT NULL, ipv4_addr TEXT, if_drv TEXT NOT NULL, "
+     "vhost INTEGER NOT NULL, macvtap INTEGER NOT NULL, parent_eth TEXT, "
+     "altname TEXT, netuser INTEGER NOT NULL, hostfwd TEXT, smb TEXT, "
++    "bridge INTEGER DEFAULT 0, bridge_eth TEXT, "
+     "vm_id INTEGER NOT NULL, "
+     "FOREIGN KEY(vm_id) REFERENCES vms(id) ON DELETE CASCADE)";
+ 
+@@ -110,7 +111,7 @@
+ 
+ static const char NM_SQL_VMS_SELECT_PROPS_BY_ID[] =
+     "SELECT if_name, mac_addr, if_drv, ipv4_addr, vhost, "
+-    "macvtap, parent_eth, altname, netuser, hostfwd, smb FROM ifaces "
++    "macvtap, parent_eth, altname, netuser, bridge, bridge_eth, hostfwd, smb FROM ifaces "
+     "WHERE vm_id=%s ORDER BY if_name ASC";
+ 
+ static const char NM_SQL_VMS_SELECT_TEAMS[] =
+@@ -218,9 +219,9 @@
+ 
+ static const char NM_SQL_IFACES_INSERT_NEW[] =
+     "INSERT INTO ifaces(vm_id, if_name, mac_addr, "
+-    "if_drv, vhost, macvtap, altname, netuser) "
++    "if_drv, vhost, macvtap, altname, netuser, bridge, bridge_eth) "
+     "VALUES((SELECT id FROM vms WHERE name='%s'), "
+-    "'%s', '%s', '%s', %s, %s, '%s', %s)";
++    "'%s', '%s', '%s', %s, %s, '%s', %s, %s, '%s')";
+ 
+ static const char NM_SQL_IFACES_SELECT_MAX_MADDR[] =
+     "SELECT COALESCE(MAX(mac_addr), 'de:ad:be:ef:00:00') FROM ifaces";
+@@ -275,6 +276,14 @@
+     "UPDATE ifaces SET netuser=%s WHERE "
+     "vm_id=(SELECT id FROM vms WHERE name='%s') AND if_name='%s'";
+ 
++static const char NM_SQL_IFACES_UPDATE_BRIDGE[] =
++    "UPDATE ifaces SET bridge=%s WHERE "
++    "vm_id=(SELECT id FROM vms WHERE name='%s') AND if_name='%s'";
++
++static const char NM_SQL_IFACES_UPDATE_BETH[] =
++    "UPDATE ifaces SET bridge_eth='%s' WHERE "
++    "vm_id=(SELECT id FROM vms WHERE name='%s') AND if_name='%s'";
++
+ static const char NM_SQL_IFACES_UPDATE_HOSTFWD[] =
+     "UPDATE ifaces SET hostfwd='%s' WHERE "
+     "vm_id=(SELECT id FROM vms WHERE name='%s') AND if_name='%s'";
+@@ -507,6 +516,8 @@
+     NM_SQL_IF_PET,
+     NM_SQL_IF_ALT,
+     NM_SQL_IF_USR,
++    NM_SQL_IF_BGE,
++    NM_SQL_IF_BETH,
+     NM_SQL_IF_FWD,
+     NM_SQL_IF_SMB,
+     NM_IFS_IDX_COUNT
+--- a/src/nm_edit_net.h
++++ b/src/nm_edit_net.h
+@@ -10,6 +10,8 @@
+     nm_str_t maddr;
+     nm_str_t ipv4;
+     nm_str_t netuser;
++    nm_str_t bridge;
++    nm_str_t bridge_eth;
+     nm_str_t hostfwd;
+     nm_str_t smb;
+ #if defined (NM_OS_LINUX)
+@@ -22,6 +24,7 @@
+ 
+ #if defined (NM_OS_LINUX)
+ #define NM_INIT_NET_IF (nm_iface_t) { \
++                        NM_INIT_STR, NM_INIT_STR, \
+                         NM_INIT_STR, NM_INIT_STR, \
+                         NM_INIT_STR, NM_INIT_STR, \
+                         NM_INIT_STR, NM_INIT_STR, \
+--- a/src/nm_edit_vm.c
++++ b/src/nm_edit_vm.c
+@@ -548,7 +548,9 @@
+ #endif
+                     NM_DISABLE,
+                     (altname) ? if_name_copy.data : "",
+-                    NM_DISABLE);
++                    NM_DISABLE,
++                    NM_DISABLE,
++                    "");
+             nm_db_edit(query->data);
+ 
+             nm_str_free(&if_name);
+--- a/src/nm_vm_control.c
++++ b/src/nm_vm_control.c
+@@ -723,6 +723,14 @@
+                         nm_vect_str_ctx(&vm->ifs, NM_SQL_IF_SMB + idx_shift));
+             }
+ 
++        } else if (nm_str_cmp_st(nm_vect_str(&vm->ifs, NM_SQL_IF_BGE + idx_shift),
++            NM_ENABLE) == NM_OK) {
++            nm_vect_insert_cstr(argv, "-netdev");
++            nm_str_format(&buf,
++                    "bridge,br=%s,id=net-%s",
++                    nm_vect_str(&vm->ifs, NM_SQL_IF_BETH + idx_shift)->data,
++                    id.data);
++
+         } else if (nm_str_cmp_st(nm_vect_str(&vm->ifs,
+                         NM_SQL_IF_MVT + idx_shift),
+                     NM_DISABLE) == NM_OK) {
+@@ -877,27 +885,30 @@
+          * If we need to setup IPv4 address or altname we must create
+          * the tap interface yourself.
+          */
+-        if ((nm_str_cmp_st(nm_vect_str(&vm->ifs, NM_SQL_IF_USR + idx_shift),
++        if ((nm_str_cmp_st(nm_vect_str(&vm->ifs, NM_SQL_IF_BGE + idx_shift),
+                         NM_DISABLE) == NM_OK)) {
+-            if ((!(*flags & NM_VMCTL_INFO)) &&
+-                    (nm_net_iface_exists(nm_vect_str(&vm->ifs,
+-                                                     NM_SQL_IF_NAME +
+-                                                     idx_shift)) != NM_OK) &&
+-                    (nm_str_cmp_st(nm_vect_str(&vm->ifs, NM_SQL_IF_MVT +
+-                                               idx_shift),
+-                                   NM_DISABLE) == NM_OK)) {
+-                nm_net_add_tap(nm_vect_str(&vm->ifs,
+-                            NM_SQL_IF_NAME + idx_shift));
++            if ((nm_str_cmp_st(nm_vect_str(&vm->ifs, NM_SQL_IF_USR + idx_shift),
++                            NM_DISABLE) == NM_OK)) {
++                if ((!(*flags & NM_VMCTL_INFO)) &&
++                        (nm_net_iface_exists(nm_vect_str(&vm->ifs,
++                                                         NM_SQL_IF_NAME +
++                                                         idx_shift)) != NM_OK) &&
++                        (nm_str_cmp_st(nm_vect_str(&vm->ifs, NM_SQL_IF_MVT +
++                                                   idx_shift),
++                                       NM_DISABLE) == NM_OK)) {
++                    nm_net_add_tap(nm_vect_str(&vm->ifs,
++                                NM_SQL_IF_NAME + idx_shift));
+ 
+-                if (nm_vect_str_len(&vm->ifs, NM_SQL_IF_IP4 + idx_shift) != 0) {
+-                    nm_net_set_ipaddr(nm_vect_str(&vm->ifs,
+-                                NM_SQL_IF_NAME + idx_shift),
+-                            nm_vect_str(&vm->ifs, NM_SQL_IF_IP4 + idx_shift));
+-                }
+-                if (nm_vect_str_len(&vm->ifs, NM_SQL_IF_ALT + idx_shift) != 0) {
+-                    nm_net_set_altname(nm_vect_str(&vm->ifs,
+-                                NM_SQL_IF_NAME + idx_shift),
+-                            nm_vect_str(&vm->ifs, NM_SQL_IF_ALT + idx_shift));
++                    if (nm_vect_str_len(&vm->ifs, NM_SQL_IF_IP4 + idx_shift) != 0) {
++                        nm_net_set_ipaddr(nm_vect_str(&vm->ifs,
++                                    NM_SQL_IF_NAME + idx_shift),
++                                nm_vect_str(&vm->ifs, NM_SQL_IF_IP4 + idx_shift));
++                    }
++                    if (nm_vect_str_len(&vm->ifs, NM_SQL_IF_ALT + idx_shift) != 0) {
++                        nm_net_set_altname(nm_vect_str(&vm->ifs,
++                                    NM_SQL_IF_NAME + idx_shift),
++                                nm_vect_str(&vm->ifs, NM_SQL_IF_ALT + idx_shift));
++                    }
+                 }
+             }
+         }
 --- a/src/nm_add_vm.c
 +++ b/src/nm_add_vm.c
 @@ -456,7 +456,9 @@
@@ -11,6 +174,35 @@
          );
          nm_db_edit(query.data);
  
+--- a/src/nm_window.c
++++ b/src/nm_window.c
+@@ -340,6 +340,14 @@
+ 
+     getmaxyx(action_window, rows, cols);
+ 
++    if (nm_str_cmp_st(nm_vect_str(&vm->ifs, NM_SQL_IF_BGE + idx_shift),
++                NM_ENABLE) == NM_OK) {
++        nm_str_format(&buf, "%-12s%s", "Bridge mode: ", "enabled");
++        NM_PR_VM_INFO();
++
++        goto out;
++    }
++
+     if (nm_str_cmp_st(nm_vect_str(&vm->ifs, NM_SQL_IF_USR + idx_shift),
+                 NM_ENABLE) == NM_OK) {
+         nm_str_format(&buf, "%-12s%s", "User mode: ", "enabled");
+@@ -489,6 +497,11 @@
+         if (nm_str_cmp_st(nm_vect_str(&vm_->ifs, NM_SQL_IF_USR + idx_shift),
+                     NM_ENABLE) == NM_OK) {
+             nm_str_format(&buf, "eth%zu%-8s%s [user mode]",
++                    n, ":",
++                    nm_vect_str_ctx(&vm_->ifs, NM_SQL_IF_NAME + idx_shift));
++        } else if (nm_str_cmp_st(nm_vect_str(&vm_->ifs, NM_SQL_IF_BGE + idx_shift),
++                    NM_ENABLE) == NM_OK) {
++            nm_str_format(&buf, "eth%zu%-8s%s [bridge mode]",
+                     n, ":",
+                     nm_vect_str_ctx(&vm_->ifs, NM_SQL_IF_NAME + idx_shift));
+         } else {
 --- a/src/nm_edit_net.c
 +++ b/src/nm_edit_net.c
 @@ -24,6 +24,8 @@
@@ -132,190 +324,50 @@
          nm_db_edit(query.data);
      }
  
---- a/src/nm_edit_vm.c
-+++ b/src/nm_edit_vm.c
-@@ -548,7 +548,9 @@
- #endif
-                     NM_DISABLE,
-                     (altname) ? if_name_copy.data : "",
--                    NM_DISABLE);
-+                    NM_DISABLE,
-+                    NM_DISABLE,
-+                    "");
-             nm_db_edit(query->data);
+--- a/sh/upgrade_db.sh
++++ b/sh/upgrade_db.sh
+@@ -6,7 +6,7 @@
+ fi
  
-             nm_str_free(&if_name);
---- a/src/nm_window.c
-+++ b/src/nm_window.c
-@@ -340,6 +340,14 @@
+ DB_PATH="$1"
+-DB_ACTUAL_VERSION=21
++DB_ACTUAL_VERSION=22
+ DB_CURRENT_VERSION=$(sqlite3 "$DB_PATH" -line 'PRAGMA user_version;' | sed 's/.*[[:space:]]=[[:space:]]//')
+ USER=$(whoami)
+ RC=0
+@@ -146,15 +146,17 @@
+         local netuser=$(echo $n | cut -d '|' -f 11)
+         local hostfwd=$(echo $n | cut -d '|' -f 12)
+         local smb=$(echo $n | cut -d '|' -f 13)
++        local bridge=$(echo $n | cut -d '|' -f 14)
++        local bridge_eth=$(echo $n | cut -d '|' -f 15)
+         local vm_id=$(sqlite3 "$DB_PATH" --quote "SELECT id FROM vms WHERE name='"${vm_name}"'")
  
-     getmaxyx(action_window, rows, cols);
+         sqlite3 "$DB_PATH" --line "PRAGMA foreign_keys=ON; INSERT INTO ifaces "`
+             `"(if_name, mac_addr, if_drv, vhost, macvtap, netuser, vm_id, ipv4_addr, "`
+-            `"parent_eth, hostfwd, smb, altname"`
++            `"parent_eth, hostfwd, smb, altname, bridge, bridge_eth"`
+             `") VALUES "`
+             `"('"${if_name}"','"${mac_addr}"','"${if_drv}"',"${vhost}","${macvtap}",`
+             `"${netuser}","${vm_id}",'"${ipv4_addr}"','"${parent_eth}"','"${hostfwd}"',`
+-            `'"${smb}"','"${altname}"')" || rc=1
++            `'"${smb}"','"${altname}"',"${bridge}", '"${bridge_eth}"')" || rc=1
+     done
  
-+    if (nm_str_cmp_st(nm_vect_str(&vm->ifs, NM_SQL_IF_BGE + idx_shift),
-+                NM_ENABLE) == NM_OK) {
-+        nm_str_format(&buf, "%-12s%s", "Bridge mode: ", "enabled");
-+        NM_PR_VM_INFO();
+     IFS="$oIFS"
+@@ -380,6 +382,15 @@
+             (
+             sqlite3 "$DB_PATH" -line 'ALTER TABLE drives ADD format TEXT NOT NULL DEFAULT "qcow2";' &&
+             sqlite3 "$DB_PATH" -line 'PRAGMA user_version=21'
++            ) || RC=1
++            ;;
 +
-+        goto out;
-+    }
-+
-     if (nm_str_cmp_st(nm_vect_str(&vm->ifs, NM_SQL_IF_USR + idx_shift),
-                 NM_ENABLE) == NM_OK) {
-         nm_str_format(&buf, "%-12s%s", "User mode: ", "enabled");
-@@ -489,6 +497,11 @@
-         if (nm_str_cmp_st(nm_vect_str(&vm_->ifs, NM_SQL_IF_USR + idx_shift),
-                     NM_ENABLE) == NM_OK) {
-             nm_str_format(&buf, "eth%zu%-8s%s [user mode]",
-+                    n, ":",
-+                    nm_vect_str_ctx(&vm_->ifs, NM_SQL_IF_NAME + idx_shift));
-+        } else if (nm_str_cmp_st(nm_vect_str(&vm_->ifs, NM_SQL_IF_BGE + idx_shift),
-+                    NM_ENABLE) == NM_OK) {
-+            nm_str_format(&buf, "eth%zu%-8s%s [bridge mode]",
-                     n, ":",
-                     nm_vect_str_ctx(&vm_->ifs, NM_SQL_IF_NAME + idx_shift));
-         } else {
---- a/src/nm_database.h
-+++ b/src/nm_database.h
-@@ -34,7 +34,8 @@
-     "CREATE TABLE ifaces(if_name TEXT NOT NULL, "
-     "mac_addr TEXT NOT NULL, ipv4_addr TEXT, if_drv TEXT NOT NULL, "
-     "vhost INTEGER NOT NULL, macvtap INTEGER NOT NULL, parent_eth TEXT, "
--    "altname TEXT, netuser INTEGER NOT NULL, hostfwd TEXT, smb TEXT, "
-+    "altname TEXT, netuser INTEGER NOT NULL, bridge INTEGER DEFAULT 0, "
-+    "bridge_eth TEXT, hostfwd TEXT, smb TEXT, "
-     "vm_id INTEGER NOT NULL, "
-     "FOREIGN KEY(vm_id) REFERENCES vms(id) ON DELETE CASCADE)";
++        ( 21 )
++            (
++            sqlite3 "$DB_PATH" -line 'ALTER TABLE ifaces ADD bridge integer DEFAULT 0;' &&
++            sqlite3 "$DB_PATH" -line 'ALTER TABLE ifaces ADD bridge_eth TEXT;' &&
++            sqlite3 "$DB_PATH" -line 'UPDATE ifaces SET bridge="0";' &&
++            sqlite3 "$DB_PATH" -line 'PRAGMA user_version=22'
+             ) || RC=1
+             ;;
  
-@@ -110,7 +111,7 @@
- 
- static const char NM_SQL_VMS_SELECT_PROPS_BY_ID[] =
-     "SELECT if_name, mac_addr, if_drv, ipv4_addr, vhost, "
--    "macvtap, parent_eth, altname, netuser, hostfwd, smb FROM ifaces "
-+    "macvtap, parent_eth, altname, netuser, bridge, bridge_eth, hostfwd, smb FROM ifaces "
-     "WHERE vm_id=%s ORDER BY if_name ASC";
- 
- static const char NM_SQL_VMS_SELECT_TEAMS[] =
-@@ -218,9 +219,9 @@
- 
- static const char NM_SQL_IFACES_INSERT_NEW[] =
-     "INSERT INTO ifaces(vm_id, if_name, mac_addr, "
--    "if_drv, vhost, macvtap, altname, netuser) "
-+    "if_drv, vhost, macvtap, altname, netuser, bridge, bridge_eth) "
-     "VALUES((SELECT id FROM vms WHERE name='%s'), "
--    "'%s', '%s', '%s', %s, %s, '%s', %s)";
-+    "'%s', '%s', '%s', %s, %s, '%s', %s, %s, '%s')";
- 
- static const char NM_SQL_IFACES_SELECT_MAX_MADDR[] =
-     "SELECT COALESCE(MAX(mac_addr), 'de:ad:be:ef:00:00') FROM ifaces";
-@@ -275,6 +276,14 @@
-     "UPDATE ifaces SET netuser=%s WHERE "
-     "vm_id=(SELECT id FROM vms WHERE name='%s') AND if_name='%s'";
- 
-+static const char NM_SQL_IFACES_UPDATE_BRIDGE[] =
-+    "UPDATE ifaces SET bridge=%s WHERE "
-+    "vm_id=(SELECT id FROM vms WHERE name='%s') AND if_name='%s'";
-+
-+static const char NM_SQL_IFACES_UPDATE_BETH[] =
-+    "UPDATE ifaces SET bridge_eth='%s' WHERE "
-+    "vm_id=(SELECT id FROM vms WHERE name='%s') AND if_name='%s'";
-+
- static const char NM_SQL_IFACES_UPDATE_HOSTFWD[] =
-     "UPDATE ifaces SET hostfwd='%s' WHERE "
-     "vm_id=(SELECT id FROM vms WHERE name='%s') AND if_name='%s'";
-@@ -507,6 +516,8 @@
-     NM_SQL_IF_PET,
-     NM_SQL_IF_ALT,
-     NM_SQL_IF_USR,
-+    NM_SQL_IF_BGE,
-+    NM_SQL_IF_BETH,
-     NM_SQL_IF_FWD,
-     NM_SQL_IF_SMB,
-     NM_IFS_IDX_COUNT
---- a/src/nm_edit_net.h
-+++ b/src/nm_edit_net.h
-@@ -10,6 +10,8 @@
-     nm_str_t maddr;
-     nm_str_t ipv4;
-     nm_str_t netuser;
-+    nm_str_t bridge;
-+    nm_str_t bridge_eth;
-     nm_str_t hostfwd;
-     nm_str_t smb;
- #if defined (NM_OS_LINUX)
-@@ -22,6 +24,7 @@
- 
- #if defined (NM_OS_LINUX)
- #define NM_INIT_NET_IF (nm_iface_t) { \
-+                        NM_INIT_STR, NM_INIT_STR, \
-                         NM_INIT_STR, NM_INIT_STR, \
-                         NM_INIT_STR, NM_INIT_STR, \
-                         NM_INIT_STR, NM_INIT_STR, \
---- a/src/nm_vm_control.c
-+++ b/src/nm_vm_control.c
-@@ -723,6 +723,14 @@
-                         nm_vect_str_ctx(&vm->ifs, NM_SQL_IF_SMB + idx_shift));
-             }
- 
-+        } else if (nm_str_cmp_st(nm_vect_str(&vm->ifs, NM_SQL_IF_BGE + idx_shift),
-+            NM_ENABLE) == NM_OK) {
-+            nm_vect_insert_cstr(argv, "-netdev");
-+            nm_str_format(&buf,
-+                    "bridge,br=%s,id=net-%s",
-+                    nm_vect_str(&vm->ifs, NM_SQL_IF_BETH + idx_shift)->data,
-+                    id.data);
-+
-         } else if (nm_str_cmp_st(nm_vect_str(&vm->ifs,
-                         NM_SQL_IF_MVT + idx_shift),
-                     NM_DISABLE) == NM_OK) {
---- a/src/nm_vm_control.c
-+++ b/src/nm_vm_control.c
-@@ -885,27 +885,30 @@
-          * If we need to setup IPv4 address or altname we must create
-          * the tap interface yourself.
-          */
--        if ((nm_str_cmp_st(nm_vect_str(&vm->ifs, NM_SQL_IF_USR + idx_shift),
-+        if ((nm_str_cmp_st(nm_vect_str(&vm->ifs, NM_SQL_IF_BGE + idx_shift),
-                         NM_DISABLE) == NM_OK)) {
--            if ((!(*flags & NM_VMCTL_INFO)) &&
--                    (nm_net_iface_exists(nm_vect_str(&vm->ifs,
--                                                     NM_SQL_IF_NAME +
--                                                     idx_shift)) != NM_OK) &&
--                    (nm_str_cmp_st(nm_vect_str(&vm->ifs, NM_SQL_IF_MVT +
--                                               idx_shift),
--                                   NM_DISABLE) == NM_OK)) {
--                nm_net_add_tap(nm_vect_str(&vm->ifs,
--                            NM_SQL_IF_NAME + idx_shift));
-+            if ((nm_str_cmp_st(nm_vect_str(&vm->ifs, NM_SQL_IF_USR + idx_shift),
-+                            NM_DISABLE) == NM_OK)) {
-+                if ((!(*flags & NM_VMCTL_INFO)) &&
-+                        (nm_net_iface_exists(nm_vect_str(&vm->ifs,
-+                                                         NM_SQL_IF_NAME +
-+                                                         idx_shift)) != NM_OK) &&
-+                        (nm_str_cmp_st(nm_vect_str(&vm->ifs, NM_SQL_IF_MVT +
-+                                                   idx_shift),
-+                                       NM_DISABLE) == NM_OK)) {
-+                    nm_net_add_tap(nm_vect_str(&vm->ifs,
-+                                NM_SQL_IF_NAME + idx_shift));
- 
--                if (nm_vect_str_len(&vm->ifs, NM_SQL_IF_IP4 + idx_shift) != 0) {
--                    nm_net_set_ipaddr(nm_vect_str(&vm->ifs,
--                                NM_SQL_IF_NAME + idx_shift),
--                            nm_vect_str(&vm->ifs, NM_SQL_IF_IP4 + idx_shift));
--                }
--                if (nm_vect_str_len(&vm->ifs, NM_SQL_IF_ALT + idx_shift) != 0) {
--                    nm_net_set_altname(nm_vect_str(&vm->ifs,
--                                NM_SQL_IF_NAME + idx_shift),
--                            nm_vect_str(&vm->ifs, NM_SQL_IF_ALT + idx_shift));
-+                    if (nm_vect_str_len(&vm->ifs, NM_SQL_IF_IP4 + idx_shift) != 0) {
-+                        nm_net_set_ipaddr(nm_vect_str(&vm->ifs,
-+                                    NM_SQL_IF_NAME + idx_shift),
-+                                nm_vect_str(&vm->ifs, NM_SQL_IF_IP4 + idx_shift));
-+                    }
-+                    if (nm_vect_str_len(&vm->ifs, NM_SQL_IF_ALT + idx_shift) != 0) {
-+                        nm_net_set_altname(nm_vect_str(&vm->ifs,
-+                                    NM_SQL_IF_NAME + idx_shift),
-+                                nm_vect_str(&vm->ifs, NM_SQL_IF_ALT + idx_shift));
-+                    }
-                 }
-             }
-         }
