@@ -1,3 +1,28 @@
+--- a/sh/upgrade_db.sh
++++ b/sh/upgrade_db.sh
+@@ -6,7 +6,7 @@
+ fi
+ 
+ DB_PATH="$1"
+-DB_ACTUAL_VERSION=22
++DB_ACTUAL_VERSION=23
+ DB_CURRENT_VERSION=$(sqlite3 "$DB_PATH" -line 'PRAGMA user_version;' | sed 's/.*[[:space:]]=[[:space:]]//')
+ USER=$(whoami)
+ RC=0
+@@ -389,6 +389,13 @@
+             sqlite3 "$DB_PATH" -line "ALTER TABLE ifaces ADD bridge_eth TEXT;" &&
+             sqlite3 "$DB_PATH" -line "UPDATE ifaces SET bridge='0';" &&
+             sqlite3 "$DB_PATH" -line 'PRAGMA user_version=22'
++            ) || RC=1
++            ;;
++
++        ( 22 )
++            (
++            sqlite3 "$DB_PATH" -line "ALTER TABLE vms ADD sport INTEGER;" &&
++            sqlite3 "$DB_PATH" -line 'PRAGMA user_version=23'
+             ) || RC=1
+             ;;
+ 
 --- a/src/nm_database.h
 +++ b/src/nm_database.h
 @@ -28,7 +28,8 @@
