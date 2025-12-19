@@ -1,7 +1,7 @@
 # SliTaz package receipt.
 
 PACKAGE="open-iscsi"
-VERSION="2.0.873"
+VERSION="2.1.1"
 CATEGORY="network"
 SHORT_DESC="Implementation of RFC3720 userland utilities."
 MAINTAINER="pascal.bellard@slitaz.org"
@@ -10,8 +10,13 @@ TARBALL="$PACKAGE-$VERSION.tar.gz"
 WEB_SITE="https://www.open-iscsi.com/"
 WGET_URL="https://github.com/open-iscsi/open-iscsi/archive/refs/tags/$VERSION.tar.gz"
 
-DEPENDS="linux-scsi"
-BUILD_DEPENDS="linux-module-headers"
+DEPENDS="linux-scsi open-isns kmod"
+BUILD_DEPENDS="automake libtool openssl-dev util-linux-mount-dev \
+kmod-dev open-isns-dev linux64-module-headers"
+
+CONFIG_FILES="/etc/iscsi"
+
+HOST_ARCH="i486 x86_64"
 
 # What is the latest version available today?
 current_version()
@@ -23,18 +28,25 @@ current_version()
 # Rules to configure and make the package.
 compile_rules()
 {
-	sed -i 's/ install_kernel / /' Makefile
-	sed -i 's|dirent.h>|&\n#include <sys/types.h>\n#include <sys/stat.h>|' \
-		usr/iscsi_sysfs.c
-	make KSRC=/usr/src/linux KARCH=i686 user
-	make DESTDIR=$DESTDIR install
+	#sed -i 's/ install_kernel / /' Makefile
+	#sed -i 's|dirent.h>|&\n#include <sys/types.h>\n#include <sys/stat.h>|' \
+	#	usr/iscsi_sysfs.c
+
+	export CFLAGS="$CFLAGS -DNO_SYSTEMD=yes -Wno-zero-length-bounds"
+
+	make NO_SYSTEMD=yes
+	make NO_SYSTEMD=yes DESTDIR=$install install
 }
 
 # Rules to gen a SliTaz package suitable for Tazpkg.
 genpkg_rules()
 {
+	mkdir -p $fs/usr/lib $fs
 	cp -a $install/etc $fs
 	cp -a $install/sbin $fs
+	cp -a $install/usr/lib64/*.so* $fs/usr/lib
+
+	cook_config_dotnew
 }
 
 post_install()
@@ -42,4 +54,6 @@ post_install()
 	if  [ ! -f "$1/etc/iscsi/initiatorname.iscsi" ]; then
 		echo "InitiatorName=$($1/sbin/iscsi-iname)" > "$1/etc/iscsi/initiatorname.iscsi"
 	fi
+
+	config_dotnew "$CONFIG_FILES"
 }

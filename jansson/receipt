@@ -14,7 +14,7 @@ WGET_URL="https://github.com/akheron/jansson/archive/v$VERSION.tar.gz"
 DEPENDS="xorg-libX11"
 BUILD_DEPENDS="automake libtool xorg-libX11-dev"
 
-HOST_ARCH="i486 arm"
+HOST_ARCH="i486 arm x86_64"
 
 current_version()
 {

@@ -30,6 +30,10 @@ compile_rules()
 	patch -p1 < $stuff/build_libwebkit.patch
 	export LDFLAGS="$LDFLAGS -lGL"
 
+	# Thanks purpleleaf found issue
+	# need to use html.duckduckgo.com instead of full rich page
+	sed -i 's|http://duckduckgo.com|http://html.duckduckgo.com/html|g' src/tazweb.c
+
 	make -j 1 &&
 	make DESTDIR=$install install
 }

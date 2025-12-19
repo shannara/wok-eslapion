@@ -21,6 +21,8 @@ vde2-dev curl-dev attr-dev util-linux-uuid-dev libgio-dev glib-dev \
 autoconf automake libtool bison flex libusb-dev ncurses-dev xz-dev \
 file ninja meson pixman-dev libsdl2-dev spice-protocol spice-server-dev"
 
+CONFIG_FILES="/etc/qemu/bridge.conf"
+
 HOST_ARCH="i486 x86_64"
 
 # What is the latest version available today?
@@ -72,7 +74,8 @@ compile_rules()
 # Rules to gen a SliTaz package suitable for Tazpkg.
 genpkg_rules()
 {
-	mkdir -p $fs/usr/bin $fs/usr/share $fs/etc/udev/rules.d
+	mkdir -p $fs/usr/bin $fs/usr/share \
+	$fs/etc/qemu $fs/etc/udev/rules.d
 
 	cp -a $install/usr/bin/qemu-*-i386 $fs/usr/bin
 	cp -a $install/usr/bin/qemu-ga $fs/usr/bin
@@ -81,6 +84,8 @@ genpkg_rules()
 	cp -a $install/usr/bin/qemu-nbd $fs/usr/bin
 
 	cp -a $install/usr/libexec $fs/usr
+	# Set suid for qemu-bridge-helper
+	chmod u+s $fs/usr/libexec/qemu-bridge-helper
 
 	cp -a $install/usr/share/qemu $fs/usr/share
 	cp -a $src/docs $install/usr/share/doc
@@ -94,6 +99,11 @@ genpkg_rules()
 
 	# Add udev rule for kvm access
 	cp $stuff/65-kvm.rules $fs/etc/udev/rules.d
+
+	# Add bridge.conf
+	cp $stuff/bridge.conf $fs/etc/qemu
+
+	cook_config_dotnew
 }
 
 pre_remove()
@@ -116,4 +126,6 @@ post_install()
 
 	# Ask udev to reload rules
 	udevadm trigger
+
+	config_dotnew "$CONFIG_FILES"
 }

@@ -1,0 +1,57 @@
+# SliTaz package receipt.
+
+PACKAGE="open-isns"
+VERSION="0.103"
+CATEGORY="network"
+SHORT_DESC="iSNS server and client for Linux."
+MAINTAINER="maintainer@slitaz.org"
+LICENSE="GPL"
+TARBALL="$PACKAGE-$VERSION.tar.gz"
+WEB_SITE="https://github.com/gonzoleeman/open-isns/"
+WGET_URL="https://github.com/gonzoleeman/open-isns/archive/refs/tags/v$VERSION.tar.gz"
+
+DEPENDS=""
+BUILD_DEPENDS="automake libtool openssl-dev meson linux64-module-headers"
+
+CONFIG_FILES="/etc/isns"
+
+HOST_ARCH="i486 x86_64"
+
+# What is the latest version available today?
+current_version()
+{
+	wget -O - https://github.com/gonzoleeman/open-isns/releases 2>/dev/null | \
+	sed '/archive.*tar/!d;s|.*/v*\(.*\).tar.*|\1|;q'
+}
+
+# Rules to configure and make the package.
+compile_rules()
+{
+	meson _build \
+	    --prefix=/usr \
+	    --libdir=/lib \
+	    --bindir=/usr/bin \
+	    --sbindir=/usr/sbin \
+	    --buildtype=release \
+	-Dslp=disabled \
+	-Dsystemddir=""
+
+	ninja -C _build
+	DESTDIR=$install ninja -C _build install
+}
+
+# Rules to gen a SliTaz package suitable for Tazpkg.
+genpkg_rules()
+{
+	mkdir -p $fs/usr $fs/lib
+	cp -a $install/etc $fs
+	cp -a $install/lib/*.so* $fs/lib
+	cp -a $install/usr/sbin $fs/usr
+
+	cook_config_dotnew
+}
+
+post_install()
+{
+	config_dotnew "$CONFIG_FILES"
+}

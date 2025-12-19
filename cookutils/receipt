@@ -13,7 +13,7 @@ TAGS="slitaz"
 HOST_ARCH="i486 arm x86_64"
 CONFIG_FILES="/etc/slitaz/cook.site /etc/slitaz/cook.conf"
 
-DEPENDS="sdft"
+DEPENDS="sdft tar"
 SPLIT="cookutils-daemon"
 
 current_version()
@@ -46,11 +46,13 @@ compile_rules()
 	mkdir -p $DESTDIR/usr/bin $DESTDIR/etc/slitaz
 	make DESTDIR=$DESTDIR install
 	sed -i 's|://mirror.switch.ch/ftp/mirror|s://ftp.gnu.org|' $DESTDIR/etc/slitaz/cook.conf
+	sed -i 's|hg.slitaz.org/wok|hg.slitaz.org/wok-current|' $DESTDIR/etc/slitaz/cook.conf
 
 	case $ARCH in
 	    x86_64)
 		sed -i 's|ARCH="i486"|ARCH="x86_64"|' $DESTDIR/etc/slitaz/cook.conf
-		sed -i 's|-march=nocona -Os -pipe|-march=nocona -Os -pipe -fomit-frame-pointer -fPIC|' $DESTDIR/etc/slitaz/cook.conf ;;
+		sed -i 's|-march=nocona -Os -pipe|-march=nocona -Os -pipe -fomit-frame-pointer -fPIC|' $DESTDIR/etc/slitaz/cook.conf
+		sed -i 's|ARCH -Os -pipe -fomit-frame-pointer|nocona -Os -pipe -fomit-frame-pointer -fPIC|' $DESTDIR/etc/slitaz/cook.conf ;;
 	esac
 
 	# Remove aufs from CROSS_SETUP, use overlay now

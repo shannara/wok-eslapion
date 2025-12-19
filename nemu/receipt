@@ -19,7 +19,10 @@ HOST_ARCH="i486 x86_64"
 compile_rules()
 {
 	# Patch to add bridge feature
-	patch -p1 < $stuff/bridge-feature.patch
+	patch -p1 < $stuff/nemu-add-bridge-feature.patch
+
+	# Patch to add spice fixed port feature
+	patch -p1 < $stuff/nemu-add-spice-port-feature.patch
 
 	mkdir build && cd build
 	cmake \
@@ -41,8 +44,9 @@ genpkg_rules()
 }
 
 # Pre and post install command for Tazpkg.
-post_install()
-{
+#post_install()
+#{
+	# Seem not necessary for bridge, need more test
 	# nemu binary need cap_net_admin capabilities to manage tap/bridge interfaces
-	setcap cap_net_admin=eip "$1/usr/bin/nemu"
-}
+	#setcap cap_net_admin=eip "$1/usr/bin/nemu"
+#}

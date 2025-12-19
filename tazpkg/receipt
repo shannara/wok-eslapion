@@ -111,10 +111,15 @@ config_dotnew() {
 	for file in $1; do
 		# In case of folder we need config files inside
 		if [ -d $root/$file ]; then
-			dir=$file
-			for f in $(ls $root/$dir |grep '.new'); do
-				config_dotnew $dir/${f%.new}
-			done
+			if [ "$(ls -A $root/$file)" ]; then
+				dir=$file
+				for f in $(ls $root/$dir |grep '.new'); do
+					config_dotnew $dir/${f%.new}
+				done
+			else
+				# Folder config is empty, we can remove .new
+				rmdir $root/$file.new
+			fi
 		else
 			# If no config file, mv it over
 			if [ ! -r $root/$file ]; then
