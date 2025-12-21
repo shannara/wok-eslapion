@@ -43,8 +43,9 @@ compile_rules()
 	./autogen.sh
 	./configure						\
 		--prefix=/usr					\
-                --with-docdir=/usr/share/doc/$PACKAGE-$VERSION  \
+		--with-docdir=/usr/share/doc/$PACKAGE-$VERSION  \
 		--sysconfdir=/etc				\
+		--localstatedir=/var				\
 		--mandir=/usr/share/man				\
 		$CONFIGURE_ARGS &&
 	make &&

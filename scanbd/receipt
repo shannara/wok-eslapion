@@ -1,7 +1,7 @@
 # SliTaz package receipt.
 
 PACKAGE="scanbd"
-VERSION="f909458c"
+VERSION="1.4.0"
 CATEGORY="system-tools"
 SHORT_DESC="Scanner button daemon looking for scanner button pressed."
 MAINTAINER="maintainer@slitaz.org"
@@ -9,7 +9,7 @@ LICENSE="GPL2"
 WEB_SITE="https://gitlab.com/sane-project/frontend/scanbd/"
 
 TARBALL="$PACKAGE-$VERSION.tar.gz"
-WGET_URL="https://gitlab.com/sane-project/frontend/scanbd/-/archive/$VERSION/$TARBALL"
+WGET_URL="https://sourceforge.net/projects/scanbd/files/releases/$TARBALL"
 
 DEPENDS="libconfuse dbus udev sane-backends"
 BUILD_DEPENDS="libconfuse-dev libusb-compat-dev dbus-dev \
@@ -39,31 +39,30 @@ compile_rules()
 genpkg_rules()
 {
 	mkdir -p $fs/usr/sbin $fs/etc/init.d $fs/etc/udev/rules.d
+	mkdir -p $fs/etc/scanbd/scanner.d
 	mkdir -p $fs/etc/dbus-1/system.d $fs/etc/scanbd
 	cp -a $install/usr/sbin/* $fs/usr/sbin
+	cp -a $install/etc/scanbd/scanner.d/* $fs/etc/scanbd/scanner.d
+	cp -a $install/etc/scanbd/* $fs/etc/scanbd
 	cp -a $src/integration/99-saned.rules $fs/etc/udev/rules.d
 	sed -i 's/GROUP="saned"/GROUP="scanner"/' \
 		$fs/etc/udev/rules.d/99-saned.rules
 	cp -a $src/conf/scanbd.conf $fs/etc/scanbd
-	sed -i 's|SANE_CONFIG_DIR=/etc/scanbd|SANE_CONFIG_DIR=/etc/sane.d|g' \
-		$fs/etc/scanbd/scanbd.conf
 	cp -a $src/integration/scanbd_dbus.conf $fs/etc/dbus-1/system.d
-	cp -a $stuff/scanbd $fs/etc/init.d
-
-	# Need rework this, need to comment few devices, 
-	# seem try to read option, scsi option, not compat for all devices
-	sed -i -e 's|include(scanner.d/fujitsu.conf|#include(scanner.d/fujitsu.conf|g' \
-		-e 's|include(scanner.d/hp.conf|#include(scanner.d/hp.conf|g' \
-		-e 's|include(scanner.d/snapscan.conf|#include(scanner.d/snapscan.conf|g' \
-		-e 's|include(scanner.d/canon.conf|#include(scanner.d/canon.conf|g' \
-		-e 's|include(scanner.d/plustek.conf|#include(scanner.d/plustek.conf|g' \
+	sed -i 's|<policy user="saned">|<policy user="root">|g' \
+		$fs/etc/dbus-1/system.d/scanbd_dbus.conf
+	sed -i 's|user    = saned|#user    = saned|g' \
 		$fs/etc/scanbd/scanbd.conf
-	sed -i 's|include(scanner.d/|include(/etc/sane.d/|g' $fs/etc/scanbd/scanbd.conf
+	sed -i 's|# user    = root|user    = root|g' \
+		$fs/etc/scanbd/scanbd.conf
+	cp -a $stuff/scanbd $fs/etc/init.d
 }
 
 post_install()
 {
 	chroot "$1/" adduser -D -s /bin/false -h /dev/null saned
+	/etc/init.d/inetd stop
+	sleep 1
 
 	[ -s "$1/etc/inetd.conf" ] &&
 	! grep -qs sane-port "$1/etc/inetd.conf" &&
@@ -72,12 +71,16 @@ sane-port  stream  tcp     nowait  root     /usr/sbin/saned   saned
 sane-port  stream  tcp     nowait  root     /usr/sbin/scanbm   scanbm
 EOT
 	true
+	/etc/init.d/inetd start
 }
 
 post_remove()
 {
         echo "Removing user/group saned"
         chroot "$1/" deluser saned
+	/etc/init.d/inetd stop
+	sleep 1
 	grep -q sane-port           "$1/etc/inetd.conf" &&
 	sed -i '/sane-port/d'       "$1/etc/inetd.conf"
+	/etc/init.d/inetd start
 }
