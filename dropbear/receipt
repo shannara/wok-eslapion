@@ -1,7 +1,7 @@
 # SliTaz package receipt.
 
 PACKAGE="dropbear"
-VERSION="2025.88"
+VERSION="2025.89"
 CATEGORY="security"
 SHORT_DESC="Lightweight SSH2 server and client"
 MAINTAINER="pascal.bellard@slitaz.org"
