@@ -12,7 +12,7 @@ TARBALL="$PACKAGE-$VERSION.tar.gz"
 WGET_URL="https://sourceforge.net/projects/scanbd/files/releases/$TARBALL"
 
 DEPENDS="libconfuse dbus udev sane-backends"
-BUILD_DEPENDS="libconfuse-dev libusb-compat-dev dbus-dev \
+BUILD_DEPENDS="file libconfuse-dev libusb-compat-dev dbus-dev \
 udev-dev sane-backends-dev"
 
 HOST_ARCH="i486 x86_64"
@@ -39,15 +39,18 @@ compile_rules()
 genpkg_rules()
 {
 	mkdir -p $fs/usr/sbin $fs/etc/init.d $fs/etc/udev/rules.d
-	mkdir -p $fs/etc/scanbd/scanner.d
-	mkdir -p $fs/etc/dbus-1/system.d $fs/etc/scanbd
+	mkdir -p $fs/etc/scanbd/scripts $fs/etc/scanbd/scanner.d
+	mkdir -p $fs/etc/dbus-1/system.d
 	cp -a $install/usr/sbin/* $fs/usr/sbin
 	cp -a $install/etc/scanbd/scanner.d/* $fs/etc/scanbd/scanner.d
-	cp -a $install/etc/scanbd/* $fs/etc/scanbd
+	cp -a $install/etc/scanbd/scanbd.conf $fs/etc/scanbd
+	cp -a $install/etc/scanbd/*.script $fs/etc/scanbd/scripts
 	cp -a $src/integration/99-saned.rules $fs/etc/udev/rules.d
 	sed -i 's/GROUP="saned"/GROUP="scanner"/' \
 		$fs/etc/udev/rules.d/99-saned.rules
 	cp -a $src/conf/scanbd.conf $fs/etc/scanbd
+	sed -i 's|SANE_CONFIG_DIR=/usr/local/etc|SANE_CONFIG_DIR=/etc|g' \
+		$fs/etc/scanbd/scanbd.conf
 	cp -a $src/integration/scanbd_dbus.conf $fs/etc/dbus-1/system.d
 	sed -i 's|<policy user="saned">|<policy user="root">|g' \
 		$fs/etc/dbus-1/system.d/scanbd_dbus.conf
