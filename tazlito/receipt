@@ -37,6 +37,8 @@ compile_rules()
 
 	# Patch for support efi livecd
 	patch -p1 < $stuff/support-efi.patch
+	# Patch to have both 32/64 efi loader
+	patch -p1 < $stuff/support-efi32.patch
 
 	# patch for support x86_64
 	case $ARCH in

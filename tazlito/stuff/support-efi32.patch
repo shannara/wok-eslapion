@@ -1,0 +1,36 @@
+--- a/tazlito
++++ b/tazlito
+@@ -502,19 +502,26 @@
+ 		busybox stat -c "%s %n" {} \; | grep -v $efi_img
+ 	while [ -s "$1" ]; do
+ 		local efifile
++		local efigrub
+ 		case "$1" in
+-		*taz)	efifile=bootia32.efi ;;
+-		*taz64) efifile=bootx64.efi ;;
++		*taz)	efifile=bootia32 efigrub=grub2-efi ;;
++		*taz64) efifile=bootx64 efigrub=grub2-efi-x64 ;;
+ 		esac
+-		if [ ! -s $basedir/EFI/boot/$efifile ] &&
++		if [ ! -s $basedir/EFI/boot/${efifile}.efi ] &&
+ 		   [ $(get $((0x82)) "$1") = $((0x4550)) ]; then
+ 			mkdir -p $basedir/EFI/boot 2> /dev/null
+ 			ln "$1" "$basedir/EFI/boot/vmlinuz"
+ 			## Add grub bootloader stuff
+-			for i in "source/grub2-efi-x64-2.04/bootx64-live.efi,$efifile" "stuff/grub-live.cfg,grub.cfg"; do
+-				ln "/home/slitaz/wok/grub2-efi-x64/${i%,*}" "$basedir/EFI/boot/${i#*,}" &&
+-					stat -c "%s %n" "/home/slitaz/wok/grub2-efi-x64/${i%,*}"
+-			done 2> /dev/null	
++			for i in "source/${efigrub}-2.04/${efifile}-live.efi,${efifile}.efi" "stuff/grub-live.cfg,grub.cfg"; do
++				ln "/home/slitaz/wok/$efigrub/${i%,*}" "$basedir/EFI/boot/${i#*,}" &&
++					stat -c "%s %n" "/home/slitaz/wok/$efigrub/${i%,*}"
++			done 2> /dev/null
++			## Ensure we have bootia32 for x64
++			if [ "$efifile" == "bootx64" ]; then
++				ln "/home/slitaz/wok/grub2-efi/source/grub2-efi-2.04/bootia32-live.efi" \
++					"$basedir/EFI/boot/bootia32.efi" &&
++				stat -c "%s %n" "/home/slitaz/wok/grub2-efi/source/grub2-efi-2.04/bootia32-live.efi"
++			fi
+ 			stat -c "%s %n" "$1"
+ 			for i in $basedir/boot/rootfs* ; do
+ 				ln "$i" $basedir/EFI/boot/ &&

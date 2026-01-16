@@ -51,19 +51,15 @@ genpkg_rules()
 	cp -a $src/conf/scanbd.conf $fs/etc/scanbd
 	sed -i 's|SANE_CONFIG_DIR=/usr/local/etc|SANE_CONFIG_DIR=/etc|g' \
 		$fs/etc/scanbd/scanbd.conf
+	sed -i 's|  group   = lp|  group   = scanner|g' \
+		$fs/etc/scanbd/scanbd.conf
 	cp -a $src/integration/scanbd_dbus.conf $fs/etc/dbus-1/system.d
-	sed -i 's|<policy user="saned">|<policy user="root">|g' \
-		$fs/etc/dbus-1/system.d/scanbd_dbus.conf
-	sed -i 's|user    = saned|#user    = saned|g' \
-		$fs/etc/scanbd/scanbd.conf
-	sed -i 's|# user    = root|user    = root|g' \
-		$fs/etc/scanbd/scanbd.conf
 	cp -a $stuff/scanbd $fs/etc/init.d
 }
 
 post_install()
 {
-	chroot "$1/" adduser -D -s /bin/false -h /dev/null saned
+	chroot "$1/" adduser -u 115 -g 115 -D -H -g "Saned User" -s /bin/false -h /dev/null saned
 	/etc/init.d/inetd stop
 	sleep 1
 

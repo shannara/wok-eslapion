@@ -13,6 +13,8 @@ WGET_URL="https://github.com/man-pages-zh/man2html/archive/$VERSION.tar.gz"
 DEPENDS="glib"
 BUILD_DEPENDS="glib-dev"
 
+HOST_ARCH="i486 x86_64"
+
 current_version()
 {
 	wget -O - ${WGET_URL%/arch*}/tags 2>/dev/null | \

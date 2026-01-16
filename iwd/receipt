@@ -1,0 +1,65 @@
+# SliTaz package receipt.
+
+PACKAGE="iwd"
+VERSION="3.10"
+CATEGORY="utilities"
+TAGS="wifi"
+SHORT_DESC="Internet Wireless Daemon."
+MAINTAINER="HGT@slitaz.org"
+LICENSE="GPL2.1+"
+WEB_SITE="https://iwd.wiki.kernel.org/"
+
+TARBALL="$PACKAGE-$VERSION.tar.gz"
+WGET_URL="https://mirrors.edge.kernel.org/pub/linux/network/wireless/$TARBALL"
+
+DEPENDS="dbus ncursesw readline"
+BUILD_DEPENDS="dbus-dev file glibc-dev libtinfo linux-api-headers linux64-module-headers
+	ncursesw-dev readline-dev"
+
+CONFIG_FILES="/etc/iwd/main.conf"
+
+HOST_ARCH="i486 arm x86_64"
+
+# Rules to configure and make the package.
+compile_rules()
+{
+	sed -i	's|Requires.private|# Requires.private|' \
+		/usr/lib/pkgconfig/readline.pc &&
+
+	./configure				\
+		LIBS="-lncursesw"		\
+		--prefix=/usr			\
+		--libexecdir=/usr/sbin		\
+		--sysconfdir=/etc		\
+		--mandir=/usr/share/man		\
+		--localstatedir=/var		\
+		--disable-systemd-service	\
+		--enable-tools			\
+		--enable-wired			\
+		$CONFIGURE_ARGS			\
+		$ARCH_ARGS &&
+	make &&
+	make	install DESTDIR=$DESTDIR
+}
+
+# Rules to gen a SliTaz package suitable for Tazpkg.
+genpkg_rules()
+{
+	mkdir -p $fs/var/lib/$PACKAGE
+	mkdir -p $fs/etc/$PACKAGE
+	mkdir -p $fs/etc/init.d
+
+	cook_copy_folders	bin
+	cook_copy_folders	sbin
+	cook_copy_folders	system.d
+
+	cp -a $src/doc/main.conf	$fs/etc/iwd
+	cp -a $stuff/etc/init.d/iwd	$fs/etc/init.d/iwd
+
+	cook_config_dotnew
+}
+
+post_install()
+{
+	config_dotnew "$CONFIG_FILES"
+}

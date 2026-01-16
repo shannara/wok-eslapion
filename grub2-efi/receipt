@@ -86,6 +86,17 @@ compile_rules()
 		minicmd minix minix2 mmap msdospart normal ntfs part_apple \
 		part_bsd part_gpt reiserfs scsi search search_fs_file \
 		xfs xnu
+
+        # Build grub bootloader for livecd
+	../grub-mkimage -d . -o ../bootia32-live.efi -O i386-efi -p /boot/grub \
+		-c $stuff/grub-embed.cfg \
+		all_video appleldr boot btrfs cat chain configfile echo \
+		efi_gop efi_uga elf ext2 extcmd fat gettext gfxterm gzio hfs \
+		hfsplus iso9660 keylayouts linux loadbios loadenv loopback \
+		ls lsacpi lsefimmap lsefisystab lssal lvm memdisk memrw \
+		minicmd minix minix2 mmap msdospart normal ntfs part_apple \
+		part_bsd part_gpt reiserfs scsi search search_fs_file \
+		xfs xnu
 }
 
 # Rules to gen a SliTaz package suitable for Tazpkg.

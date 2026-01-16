@@ -41,10 +41,11 @@ compile_rules()
 # Rules to gen a SliTaz package suitable for Tazpkg.
 genpkg_rules()
 {
-	mkdir -p $fs/usr/lib $fs
+	mkdir -p $fs/usr/lib $fs/etc/init.d
 	cp -a $install/etc $fs
 	cp -a $install/sbin $fs
 	cp -a $install/usr/lib64/*.so* $fs/usr/lib
+	cp -a $stuff/iscsid $fs/etc/init.d
 
 	cook_config_dotnew
 }

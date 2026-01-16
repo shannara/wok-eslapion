@@ -1,0 +1,64 @@
+#!/bin/sh
+# /etc/init.d/iwd: Start, stop and restart iwd on SliTaz,
+# at boot time or with a command. Daemons options are configured
+# with /etc/daemons.conf
+#
+. /etc/init.d/rc.functions
+. /etc/daemons.conf
+
+NAME=iwd
+DESC="$(_ 'daemon for wireless adapters')"
+DAEMON=/usr/sbin/iwd
+PIDFILE=/var/run/iwd.pid
+OPTIONS="$IWD_OPTIONS"
+[ -n "$IWD_OPTIONS" ] ||
+OPTIONS=""
+
+case "$1" in
+	(start)
+		if active_pidfile $PIDFILE iwd
+		  then
+			_ '%s is already running.' $NAME
+			exit 1
+		fi
+		action 'Starting %s: %s...' "$DESC" $NAME
+		newline
+		$DAEMON $OPTIONS &
+		p=$(pidof iwd)
+		echo "${p%% *}" > $PIDFILE      
+		status
+		;;
+	(stop)
+		if ! active_pidfile $PIDFILE iwd
+		  then
+			_ '%s is not running.' $NAME
+			exit 1
+		fi
+		action 'Stopping %s: %s...' "$DESC" $NAME
+		newline
+		kill $(cat $PIDFILE)
+		status
+		;;
+	(restart)
+		if ! active_pidfile $PIDFILE iwd
+		  then
+			_ '%s is not running.' $NAME
+			exit 1
+		fi
+		action 'Restarting %s: %s...' "$DESC" $NAME
+		newline
+		kill $(cat $PIDFILE)
+		sleep 2
+		$DAEMON $OPTIONS &
+		p=$(pidof iwd)
+		echo "${p%% *}" > $PIDFILE      
+		status
+		;;
+	(*)
+		emsg "<n><b>$(_ 'Usage:')</b> $0 [start|stop|restart]"
+		newline
+		exit 1
+		;;
+esac
+
+exit 0

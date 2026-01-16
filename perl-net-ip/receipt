@@ -15,6 +15,8 @@ WGET_URL="https://www.cpan.org/modules/by-module/Net/$TARBALL"
 DEPENDS="perl"
 BUILD_DEPENDS="perl"
 
+HOST_ARCH="i486 x86_64"
+
 current_version()
 {
 	wget -O - $WEB_SITE 2>/dev/null | \

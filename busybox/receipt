@@ -282,6 +282,19 @@ post_install()
 {
 	config_dotnew "$CONFIG_FILES"
 
+	# Fix old bug #194 (http run by default)
+	# Ensure http not in inetd.conf
+	httpline="http stream tcp nowait root /usr/sbin/httpd httpd _i _u 80:80"
+	httpregex="http\tstream\ttcp\tnowait\troot\t/usr/sbin/httpd\thttpd\t"
+	sedregex="http\tstream\ttcp\tnowait\troot\t\/usr\/sbin\/httpd\thttpd\t"
+	httpcheck=$(grep 'http' $1/etc/inetd.conf | sed -e 's/\t/ /g' -e 's/-/_/g')
+
+	if echo "$httpcheck" | grep -q "$httpline"; then
+		sed -i "/${sedregex}\-i \-u 80:80/d" $1/etc/inetd.conf
+		/etc/init.d/inetd stop >/dev/null
+		/etc/init.d/inetd start
+	fi
+
 	local i
 	[ -f $1/etc/resolv.conf-busybox-install ] &&
 	mv -f $1/etc/resolv.conf-busybox-install $1/etc/resolv.conf
