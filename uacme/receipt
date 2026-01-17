@@ -11,7 +11,7 @@ WEB_SITE="http://github.com/ndilieto/uacme/"
 WGET_URL="$WEB_SITE/archive/refs/tags/upstream/$TARBALL"
 HOST_ARCH="i486 arm x86_64"
 
-DEPENDS="libssl libcurl"
+DEPENDS="libssl libcurl nettle libgnutls"
 BUILD_DEPENDS="openssl-dev curl-dev libcurl"
 
 # Rules to configure and make the package.
