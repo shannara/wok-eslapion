@@ -1,0 +1,24 @@
+# SliTaz package receipt.
+
+PACKAGE="qemu-guest-agent"
+VERSION="6.2.0"
+CATEGORY="misc"
+SHORT_DESC="QEMU Guest Agent daemon."
+MAINTAINER="erjo@slitaz.org"
+LICENSE="GPL2"
+WEB_SITE="https://www.qemu.org"
+TAGS="virtualization"
+WANTED="qemu"
+
+DEPENDS="glib"
+
+HOST_ARCH="i486 x86_64"
+
+# Rules to gen a SliTaz package suitable for Tazpkg.
+genpkg_rules()
+{
+	mkdir -p $fs/usr/bin $fs/etc/qemu $fs/etc/init.d
+	cp -a $install/usr/bin/qemu-ga $fs/usr/bin
+	cp -a $src/scripts/$PACKAGE/fsfreeze-hook* $fs/etc/qemu
+	cp -a $stuff/qemu-guest-agent $fs/etc/init.d
+}

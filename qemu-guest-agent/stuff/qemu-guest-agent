@@ -1,0 +1,65 @@
+#!/bin/sh
+# /etc/init.d/qemu-guest-agent: Start, stop and restart qemu-guest-agent on SliTaz,
+# at boot time or with a command. Daemons options are configured
+# with /etc/daemons.conf
+#
+. /etc/init.d/rc.functions
+. /etc/daemons.conf
+
+NAME=qemu-guest-agent
+DESC="$(_ 'QEMU Guest Agent daemon')"
+DAEMON=/usr/bin/qemu-ga
+PIDFILE=/var/run/qemu-guest-agent.pid
+LOGFILE=/var/log/qemu-guest-agent.log
+OPTIONS="$QEMU_GA_OPTIONS"
+[ -n "$QEMU_GA_OPTIONS" ] ||
+OPTIONS="-f $PIDFILE -t /var/run -l $LOGFILE"
+
+case "$1" in
+	(start)
+		if active_pidfile $PIDFILE qemu-ga
+		  then
+			_ '%s is already running.' $NAME
+			exit 1
+		fi
+		action 'Starting %s: %s...' "$DESC" $NAME
+		newline
+		$DAEMON $OPTIONS -d
+		p=$(pidof qemu-ga)
+		echo "${p%% *}" > $PIDFILE      
+		status
+		;;
+	(stop)
+		if ! active_pidfile $PIDFILE qemu-ga
+		  then
+			_ '%s is not running.' $NAME
+			exit 1
+		fi
+		action 'Stopping %s: %s...' "$DESC" $NAME
+		newline
+		kill $(cat $PIDFILE)
+		status
+		;;
+	(restart)
+		if ! active_pidfile $PIDFILE qemu-ga
+		  then
+			_ '%s is not running.' $NAME
+			exit 1
+		fi
+		action 'Restarting %s: %s...' "$DESC" $NAME
+		newline
+		kill $(cat $PIDFILE)
+		sleep 2
+		$DAEMON $OPTIONS -d
+		p=$(pidof qemu-ga)
+		echo "${p%% *}" > $PIDFILE      
+		status
+		;;
+	(*)
+		emsg "<n><b>$(_ 'Usage:')</b> $0 [start|stop|restart]"
+		newline
+		exit 1
+		;;
+esac
+
+exit 0
