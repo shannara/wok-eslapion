@@ -1,0 +1,45 @@
+# SliTaz package receipt.
+
+PACKAGE="virt-viewer"
+VERSION="10.0"
+CATEGORY="x-window"
+SHORT_DESC="Graphical console client for connecting to virtual machines"
+MAINTAINER="maintainer@slitaz.org"
+LICENSE="GPL"
+WEB_SITE="https://gitlab.com/virt-viewer/virt-viewer/"
+TARBALL="$PACKAGE-$VERSION.tar.gz"
+WGET_URL="https://gitlab.com/$PACKAGE/$PACKAGE/-/archive/v$VERSION/$TARBALL"
+
+DEPENDS="adwaita-icon-theme gtk+3 spice-gtk vte-gtk3"
+BUILD_DEPENDS="meson spice-protocol spice-gtk-dev gtk+3-dev vte-gtk3-dev"
+
+HOST_ARCH="i486 x86_64"
+
+# Rules to configure and make the package.
+compile_rules()
+{
+	# Patch to be build with meson >= 0.61
+	# see https://bugs.gentoo.org/831963 
+	patch -p1 < $stuff/virt-viewer-meson-0.61.patch
+
+	meson   _build			\
+		--buildtype=release	\
+		--prefix=/usr		\
+	-Dlibvirt=disabled		\
+	-Dvnc=disabled			\
+	-Dovirt=disabled		\
+	-Dspice=enabled			\
+	-Dvte=enabled			\
+	-Dgit_werror=disabled
+
+	ninja	-C _build &&
+	ninja	-C _build install
+}
+
+# Rules to gen a SliTaz package suitable for Tazpkg.
+genpkg_rules()
+{
+	mkdir -p $fs/usr
+
+	cp -a $install/usr/bin $fs/usr
+}

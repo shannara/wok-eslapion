@@ -10,7 +10,7 @@ WEB_SITE="https://www.qemu.org"
 TAGS="virtualization"
 WANTED="qemu"
 
-DEPENDS="glib"
+DEPENDS="glib linux64-kvm"
 
 HOST_ARCH="i486 x86_64"
 
@@ -21,4 +21,17 @@ genpkg_rules()
 	cp -a $install/usr/bin/qemu-ga $fs/usr/bin
 	cp -a $src/scripts/$PACKAGE/fsfreeze-hook* $fs/etc/qemu
 	cp -a $stuff/qemu-guest-agent $fs/etc/init.d
+}
+
+post_install()
+{
+	chroot "$1/" modprobe -a virtio-pci virtio-blk
+	grep -qs virtio-pci "$1/etc/rcS.conf" ||
+		sed -i 's/LOAD_MODULES="/&virtio-pci virtio-blk /' \
+			"$1/etc/rcS.conf"
+}
+
+post_remove()
+{
+	sed -i "s/virtio-pci virtio-blk //" "$1/etc/rcS.conf"
 }

@@ -1,0 +1,53 @@
+# SliTaz package receipt.
+
+PACKAGE="spice-vdagent"
+VERSION="0.23.0"
+CATEGORY="x-window"
+SHORT_DESC="SPICE Agent for Linux guests"
+MAINTAINER="maintainer@slitaz.org"
+LICENSE="BSD"
+WEB_SITE="https://www.spice-space.org/"
+TARBALL="$PACKAGE-$VERSION.tar.bz2"
+WGET_URL="https://www.spice-space.org/download/releases/$TARBALL"
+
+DEPENDS="alsa-lib dbus libdrm udev xorg-libpciaccess pcre glib \
+linux64-kvm xorg-xf86-video-qxl"
+BUILD_DEPENDS="spice-protocol alsa-lib-dev dbus-dev libdrm-dev \
+udev-dev xorg-libpciaccess-dev"
+
+HOST_ARCH="i486 x86_64"
+
+# Rules to configure and make the package.
+compile_rules()
+{
+	./configure			\
+	    --prefix=/usr 		\
+	    --sysconfdir=/etc		\
+	    --localstatedir=/var	\
+	    --sbindir=/usr/bin
+	make
+	make DESTDIR=$install install
+}
+
+# Rules to gen a SliTaz package suitable for Tazpkg.
+genpkg_rules()
+{
+	mkdir -p $fs/usr/bin $fs/etc/init.d
+
+	cp -a $install/etc/* $fs/etc
+	cp -a $stuff/spice-vdagentd $fs/etc/init.d
+	cp -a $install/usr/bin/spice* $fs/usr/bin
+}
+
+post_install()
+{
+	chroot "$1/" modprobe -a uinput
+	grep -qs uinput "$1/etc/rcS.conf" ||
+		sed -i 's/LOAD_MODULES="/&uinput /' \
+			"$1/etc/rcS.conf"
+}
+
+post_remove()
+{
+	sed -i "s/uinput //" "$1/etc/rcS.conf"
+}

@@ -1,0 +1,44 @@
+# SliTaz package receipt.
+
+PACKAGE="spice-gtk"
+VERSION="0.42"
+CATEGORY="x-window"
+SHORT_DESC="GTK+ client library for SPICE"
+MAINTAINER="maintainer@slitaz.org"
+LICENSE="BSD"
+WEB_SITE="https://www.spice-space.org/"
+TARBALL="$PACKAGE-$VERSION.tar.xz"
+WGET_URL="https://www.spice-space.org/download/gtk/$TARBALL"
+
+DEPENDS="libgio pcre gtk+3 gstreamer-1.0 lz4-lib libsasl \
+json-glib"
+BUILD_DEPENDS="meson spice-protocol pixman-dev openssl-dev jpeg-dev \
+python3-six python3-pyparsing json-glib-dev lz4-dev cyrus-sasl-dev \
+gtk+3-dev gstreamer-1.0-dev gst-plugins-base-1.0-dev"
+
+HOST_ARCH="i486 x86_64"
+
+# Rules to configure and make the package.
+compile_rules()
+{
+	meson	_build					\
+		--buildtype=release			\
+		--prefix=/usr				\
+	-Dgtk=enabled					\
+	-Dusbredir=disabled				\
+	-Dvalgrind=false				\
+	-Dwayland-protocols=disabled			\
+	-Dwebdav=disabled
+
+	ninja	-C _build &&
+	ninja	-C _build install
+}
+
+# Rules to gen a SliTaz package suitable for Tazpkg.
+genpkg_rules()
+{
+	mkdir -p $fs/usr/lib $fs/usr/bin
+
+	cp -a $install/usr/bin/spicy* $fs/usr/bin
+	cp -a $install/usr/lib/*.so* $fs/usr/lib
+}

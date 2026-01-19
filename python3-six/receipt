@@ -1,0 +1,38 @@
+# SliTaz package receipt.
+
+PACKAGE="python3-six"
+VERSION="1.17.0"
+CATEGORY="development"
+SHORT_DESC="Six is a Python 2 and 3 compatibility library."
+MAINTAINER="HGT@slitaz.org"
+LICENSE="MIT"
+WEB_SITE="https://pypi.org/project/six/"
+REPOLOGY="python:six"
+
+SOURCE="six"
+TARBALL="$SOURCE-$VERSION.tar.gz"
+WGET_URL="https://files.pythonhosted.org/packages/source/${SOURCE:0:1}/$SOURCE/$TARBALL"
+
+DEPENDS="python3"
+BUILD_DEPENDS="python3-dev python3-setuptools"
+
+HOST_ARCH="i486 arm x86_64"
+
+# What is the latest version available today?
+current_version()
+{
+    wget -O - $WEB_SITE 2>/dev/null | \
+    sed '/release_/!d;/project/!d;s|.*six/||;s|/.*||;q'
+}
+
+# Rules to configure and make the package.
+compile_rules()
+{
+    python3 setup.py install --root=$DESTDIR
+}
+
+# Rules to gen a SliTaz package suitable for Tazpkg.
+genpkg_rules()
+{
+    cook_copy_folders    lib
+}

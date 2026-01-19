@@ -1,0 +1,66 @@
+#!/bin/sh
+# /etc/init.d/spice-vdagentd: Start, stop and restart spice-vdagentd on SliTaz,
+# at boot time or with a command. Daemons options are configured
+# with /etc/daemons.conf
+#
+. /etc/init.d/rc.functions
+. /etc/daemons.conf
+
+NAME=spice-vdagentd
+DESC="$(_ 'SPICE Guest Agent daemon')"
+DAEMON=/usr/bin/spice-vdagentd
+PIDFILE=/var/run/spice-vdagentd.pid
+OPTIONS="$SPICEAGENT_OPTIONS"
+[ -n "$SPICEAGENT_OPTIONS" ] ||
+OPTIONS=""
+
+[ -d /run/spice-vdagentd ] || mkdir -p /run/spice-vdagentd
+
+case "$1" in
+	(start)
+		if active_pidfile $PIDFILE spice-vdagentd
+		  then
+			_ '%s is already running.' $NAME
+			exit 1
+		fi
+		action 'Starting %s: %s...' "$DESC" $NAME
+		newline
+		$DAEMON $OPTIONS
+		p=$(pidof spice-vdagentd)
+		echo "${p%% *}" > $PIDFILE      
+		status
+		;;
+	(stop)
+		if ! active_pidfile $PIDFILE spice-vdagentd
+		  then
+			_ '%s is not running.' $NAME
+			exit 1
+		fi
+		action 'Stopping %s: %s...' "$DESC" $NAME
+		newline
+		kill $(cat $PIDFILE)
+		status
+		;;
+	(restart)
+		if ! active_pidfile $PIDFILE spice-vdagentd
+		  then
+			_ '%s is not running.' $NAME
+			exit 1
+		fi
+		action 'Restarting %s: %s...' "$DESC" $NAME
+		newline
+		kill $(cat $PIDFILE)
+		sleep 2
+		$DAEMON $OPTIONS
+		p=$(pidof spice-vdagentd)
+		echo "${p%% *}" > $PIDFILE      
+		status
+		;;
+	(*)
+		emsg "<n><b>$(_ 'Usage:')</b> $0 [start|stop|restart]"
+		newline
+		exit 1
+		;;
+esac
+
+exit 0
