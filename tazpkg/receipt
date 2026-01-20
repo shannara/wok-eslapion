@@ -173,11 +173,4 @@ NOTIFY_GEOM="360x80-0+24"
 EOT
 	fi
 	:
-
-
-	if [ -f $1/etc/rcS.conf ]; then
-		grep -qs check_tazpkgupg "$1/etc/rcS.conf" ||
-			sed -i 's/network.sh /network.sh check_tazpkgupg.sh /' \
-				"$1/etc/rcS.conf"
-	fi
 }

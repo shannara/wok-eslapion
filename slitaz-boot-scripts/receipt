@@ -52,6 +52,12 @@ genpkg_rules()
 	# Fix raid/kvm boot support
 	patch -p1 < $stuff/fix-raid-kvm-boot-support.patch
 
+	# Add check_tazpkgupg.sh on rcSconf
+	# race condition with tazlito (rcS.conf not exist when tazpkg installed)
+	# also overwrite by rcSconf up post_install
+	sed -i 's/network.sh /network.sh check_tazpkgupg.sh /' \
+		$src/usr/bin/rcSconf
+
 	cp -a $src/etc $fs
 	cp -a $src/usr $fs
 	cp -a $src/init $fs
