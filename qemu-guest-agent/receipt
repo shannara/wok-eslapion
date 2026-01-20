@@ -29,9 +29,15 @@ post_install()
 	grep -qs virtio-pci "$1/etc/rcS.conf" ||
 		sed -i 's/LOAD_MODULES="/&virtio-pci virtio-blk /' \
 			"$1/etc/rcS.conf"
+
+	grep -qs qemu-guest-agent "$1/etc/rcS.conf" ||
+		sed -i 's/RUN_DAEMONS="/&qemu-guest-agent /' "$1/etc/rcS.conf"
+
+	chroot "$1/" /etc/init.d/qemu-guest-agent start >/dev/null
 }
 
 post_remove()
 {
 	sed -i "s/virtio-pci virtio-blk //" "$1/etc/rcS.conf"
+	sed -i 's/qemu-guest-agent //' "$1/etc/rcS.conf"
 }

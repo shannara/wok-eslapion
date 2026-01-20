@@ -11,7 +11,7 @@ TARBALL="$PACKAGE-$VERSION.tar.bz2"
 WGET_URL="https://www.spice-space.org/download/releases/$TARBALL"
 
 DEPENDS="alsa-lib dbus libdrm udev xorg-libpciaccess pcre glib \
-linux64-kvm xorg-xf86-video-qxl"
+qemu-guest-agent xorg-xf86-video-qxl"
 BUILD_DEPENDS="spice-protocol alsa-lib-dev dbus-dev libdrm-dev \
 udev-dev xorg-libpciaccess-dev"
 
@@ -45,9 +45,15 @@ post_install()
 	grep -qs uinput "$1/etc/rcS.conf" ||
 		sed -i 's/LOAD_MODULES="/&uinput /' \
 			"$1/etc/rcS.conf"
+
+	grep -qs spice-vdagentd "$1/etc/rcS.conf" ||
+		sed -i 's/RUN_DAEMONS="/&spice-vdagentd /' "$1/etc/rcS.conf"
+
+	chroot "$1/" /etc/init.d/spice-vdagentd start >/dev/null
 }
 
 post_remove()
 {
 	sed -i "s/uinput //" "$1/etc/rcS.conf"
+	sed -i 's/spice-vdagentd //' "$1/etc/rcS.conf"
 }
