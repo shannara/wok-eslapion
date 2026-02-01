@@ -1,0 +1,53 @@
+# SliTaz package receipt.
+
+PACKAGE="uwsgi-python3"
+SOURCE="uwsgi"
+VERSION="2.0.31"
+CATEGORY="network"
+SHORT_DESC="uwsgi (fast web application server)."
+MAINTAINER="shann@slitaz.org"
+LICENSE="GPL2"
+WEB_SITE="https://uwsgi-docs.readthedocs.io/en/latest/"
+
+TARBALL="$SOURCE-$VERSION.tar.gz"
+WGET_URL="https://github.com/unbit/$SOURCE/archive/refs/tags/$VERSION.tar.gz"
+
+DEPENDS="libcap libssl pcre python3"
+BUILD_DEPENDS="libcap-dev openssl-dev pam-dev python3-dev"
+
+HOST_ARCH="i486 x86_64"
+
+current_version()
+{
+	wget -O - ${WGET_URL%/arch*}/releases 2>/dev/null | \
+	sed '/archive.*tar/!d;s|.*/\(.*\).tar.*|\1|;q'
+}
+
+# Rules to configure and make the package.
+compile_rules()
+{
+	cat > buildconf/package.ini <<EOF
+[uwsgi]
+inherit = base
+plugin_build_dir = .
+plugin_dir = /usr/lib/uwsgi
+embedded_plugins =  null
+EOF
+	
+	# build uwsgi
+	python3 uwsgiconfig.py --build package
+
+	# build plugins
+	plugins="cache ping http syslog python"
+	for plugin in $plugins; do
+		python3 uwsgiconfig.py --plugin plugins/$plugin package
+	done
+}
+
+# Rules to gen a SliTaz package suitable for Tazpkg.
+genpkg_rules()
+{
+	mkdir -p $fs/usr/bin $fs/usr/lib/uwsgi
+	cp -a $src/uwsgi $fs/usr/bin
+	cp -a $src/*.so $fs/usr/lib/uwsgi
+}

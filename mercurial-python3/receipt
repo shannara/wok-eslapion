@@ -40,6 +40,10 @@ compile_rules()
 				/usr/bin/i486-slitaz-linux-gcc ;;
 	esac &&
 
+	# Patch XSS CVE-2025-2361
+	# see https://foss.heptapod.net/mercurial/mercurial-devel/-/commit/a5c72ed2
+	patch -p1 < $stuff/CVE-2025-2361.patch
+
 	python3 setup.py install		\
 		--root="$DESTDIR"	\
 		--optimize=1 &&
