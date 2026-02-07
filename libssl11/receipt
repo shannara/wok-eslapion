@@ -1,7 +1,7 @@
 # SliTaz package receipt.
 
 PACKAGE="libssl11"
-VERSION="1.1.1zd"
+VERSION="1.1.1ze"
 CATEGORY="security"
 SHORT_DESC="OpenSSL libraries (1.1.1 series)."
 MAINTAINER="pascal.bellard@slitaz.org"

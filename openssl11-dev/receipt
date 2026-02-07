@@ -1,7 +1,7 @@
 # SliTaz package receipt.
 
 PACKAGE="openssl11-dev"
-VERSION="1.1.1zd"
+VERSION="1.1.1ze"
 CATEGORY="development"
 SHORT_DESC="Open source Secure Sockets Layer devel files (1.1.1 series)."
 MAINTAINER="pascal.bellard@slitaz.org"
