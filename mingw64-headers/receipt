@@ -1,0 +1,52 @@
+# SliTaz package receipt.
+
+PACKAGE="mingw64-headers"
+SOURCE="mingw-w64"
+VERSION="8.0.0"
+CATEGORY="development"
+SHORT_DESC="MinGW64 headers."
+MAINTAINER="devel@slitaz.org"
+LICENSE="PublicDomain"
+TARBALL="$SOURCE-v$VERSION.tar.bz2"
+WEB_SITE="http://www.mingw.org/"
+WGET_URL="$SF_MIRROR/mingw-w64/$TARBALL"
+
+DEPENDS=""
+BUILD_DEPENDS=""
+
+HOST_ARCH="x86_64"
+
+# Configuration only needs included if we're in the build/wok environment
+if [ -e $WOK/mingw64-toolchain/stuff/mingw64.conf ] ; then
+	. $WOK/mingw64-toolchain/stuff/mingw64.conf
+fi
+
+# Rules to configure and make the package.
+compile_rules()
+{	
+	#mkdir -p $DESTDIR$MINGW64_ROOT
+	#cp -a include $DESTDIR$MINGW64_ROOT
+	#cp -a profile/*.h $DESTDIR$MINGW64_ROOT/include
+
+	cd $src/mingw-w64-headers
+	./configure --prefix=$MINGW64_ROOT --host=$MINGW64_TARGET
+	make
+	make DESTDIR=$install install
+}
+
+# Rules to gen a SliTaz package suitable for Tazpkg.
+genpkg_rules()
+{
+	mkdir -p $fs/$MINGW64_ROOT/mingw
+	ln -s ../include $fs/$MINGW64_ROOT/mingw/include	
+	cp -a $install/usr/* $fs/$MINGW64_ROOT
+
+        #rm $install/usr/include/pthread_signal.h                                  
+        #rm $install/usr/include/pthread_time.h                                    
+        #rm $install/usr/include/pthread_unistd.h                                  
+                                                                                  
+        #_dummystring="/* Dummy header, which gets overriden, if winpthread library gets installed.  */"
+        #echo "${_dummystring}" > $fs/$MINGW64_ROOT/include/pthread_signal.h                                 
+        #echo "${_dummystring}" > $fs/$MINGW64_ROOT/include/pthread_time.h                                   
+        #echo "${_dummystring}" > $fs/$MINGW64_ROOT/include/pthread_unistd.h
+}

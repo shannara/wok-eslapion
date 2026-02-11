@@ -1,0 +1,60 @@
+# SliTaz package receipt.
+
+PACKAGE="mingw64-binutils"
+SOURCE="binutils"
+VERSION="2.37"
+CATEGORY="development"
+SHORT_DESC="MinGW64 binutils."
+MAINTAINER="devel@slitaz.org"
+LICENSE="GPL2"
+TARBALL="$SOURCE-$VERSION.tar.bz2"
+WEB_SITE="http://www.mingw-w64.org/"
+WGET_URL="$GNU_MIRROR/$SOURCE/$TARBALL"
+TAGS="assembler linker"
+
+DEPENDS="glibc-base zlib"
+BUILD_DEPENDS="slitaz-toolchain bison flex gcc"
+
+HOST_ARCH="x86_64"
+
+# Configuration only needs included if we're in the build/wok environment
+if [ -e $WOK/mingw64-toolchain/stuff/mingw64.conf ] ; then
+	. $WOK/mingw64-toolchain/stuff/mingw64.conf
+fi
+
+# Rules to configure and make the package.
+compile_rules()
+{
+	cd $src
+
+	# https://bugzilla.redhat.com/show_bug.cgi?id=1230079
+	#patch -p1 < $stuff/fix_right_hand.patch
+
+	./configure \
+		--prefix=/usr \
+		--with-sysroot=$MINGW64_ROOT \
+		--target=$MINGW64_TARGET \
+		--disable-multilib \
+		--disable-shared \
+		--disable-debug \
+		--disable-werror \
+		--with-system-zlib \
+		--with-zlib=yes \
+		$CONFIGURE_ARGS &&
+	make CFLAGS="-O2 -fno-exceptions -Wno-error=unused-but-set-variable" LDFLAGS="-s" &&
+	make DESTDIR=$DESTDIR install
+}
+
+# Rules to gen a SliTaz package suitable for Tazpkg.
+genpkg_rules()
+{
+	mkdir -p $fs$MINGW64_ROOT
+	cp -a $install/usr/bin $fs/usr
+	cp -a $install$MINGW64_ROOT/* $fs$MINGW64_ROOT
+	# do not need to copy lib/libiberty.a
+
+	strip -s $fs$MINGW64_ROOT/bin/*
+	
+	#Create a symlink for --with-sysroot
+	#ln -s . $fs$MINGW64_ROOT/usr
+}
