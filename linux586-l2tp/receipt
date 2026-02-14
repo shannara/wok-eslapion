@@ -1,0 +1,41 @@
+# SliTaz package receipt.
+
+PACKAGE="linux586-l2tp"
+VERSION="5.10.238"
+CATEGORY="base-system"
+SHORT_DESC="The Linux kernel l2tp module for 586."
+MAINTAINER="devel@slitaz.org"
+LICENSE="GPL2"
+DEPENDS="linux586"
+WANTED="linux"
+PROVIDE="linux-l2tp:linux586"
+WEB_SITE="https://www.kernel.org/"
+
+# Rules to gen a SliTaz package suitable for Tazpkg.
+genpkg_rules()
+{
+    local path
+    src=$WOK/linux586/source/tmp
+    install=$install/linux586
+    path=lib/modules/$VERSION-slitaz586/kernel
+    mkdir -p $fs/$path
+    export src install
+    $wanted_stuff/list_modules.sh net/l2tp | while read module; do
+    	dir=$path/$(dirname $module)
+    	[ -d $fs/$dir ] || mkdir -p $fs/$dir
+        cp -a $install/$path/$module $fs/$dir
+    done
+
+    rm -rf $fs/$path/net/ipv6 2> /dev/null
+}
+
+# Post install/remove commands for Tazpkg.
+post_install()
+{
+	chroot "$1/" depmod -a $VERSION-slitaz586
+}
+
+post_remove()
+{
+	chroot "$1/" depmod -a $VERSION-slitaz586
+}

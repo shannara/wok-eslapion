@@ -26,6 +26,7 @@ udev-dev autoconf automake"
 # --nox32    : skip the x86 compilation
 # --nox64    : skip the x86_64 cross compilation
 # --nopae    : skip the PAE compilation
+# --no586    : skip the x86 586 compilation
 # --nonomods : skip bzImage without modules build
 #
 
@@ -244,11 +245,12 @@ EOT
 
 	cd $src
 
-	# On x86_64, exclude 32 bits and pae builds
+	# On x86_64, exclude 32 bits, pae and 586 builds
 	case $SLITAZ_ARCH in
 		x86_64)
 			nox32="yes"
-			nopae="yes" ;;
+			nopae="yes"
+			no586="yes" ;;
 	esac
 	
 	#
@@ -405,6 +407,58 @@ EOT
                 cp .config config-modules-pae
 	else
                 echo "* Skipping: x86 PAE Kernel..."
+	fi
+
+	#
+	# Linux Arch i586 - GCC arch i486
+	#
+	if [ ! "$no586" ]; then
+                echo "Compiling: i586 Kernel..."
+
+                # Build 586 bzImage without modules first
+                if [ ! "$nonomods" ]; then
+                	 [ -d $DESTDIR/linux586 ] || mkdir -p $DESTDIR/linux586 ||
+                	         return 1
+                        cp -f $stuff/$PACKAGE-slitaz-586.config .config
+                        sed -i 's/CONFIG_MODULES=y/# CONFIG_MODULES is not set/' .config
+                        echo -e "\n* Configure bzImage 586 without modules...\n"
+                        yes '' | make ARCH=i386 oldconfig
+                        echo -e "\n* Building bzImage 586 without modules...\n"
+                        make ARCH=i386 bzImage || exit 1
+                        mv arch/x86/boot/bzImage $DESTDIR/linux586
+                        mv System.map System.map-without-modules586
+                        mv vmlinux vmlinux-without-modules586
+                        mv .config config-without-modules586
+                fi
+
+                # Build PAE bzImage with modules
+                cp -f $stuff/$PACKAGE-slitaz-586.config .config
+                echo -e "\n* Configure bzImage 586 with modules...\n"
+                yes '' | make ARCH=i386 oldconfig
+                echo -e "\n* Building bzImage 586 with modules...\n"
+                make ARCH=i386 bzImage &&
+                make ARCH=i386 modules &&
+                make ARCH=i386 INSTALL_MOD_PATH=$DESTDIR/linux586 modules_install &&
+                make ARCH=i386 INSTALL_HDR_PATH=$DESTDIR/linux586/usr headers_install &&
+                ln .config $WOK/$PACKAGE/source/slitaz/config586
+                [ -s arch/x86/boot/bzImage ] || return 1
+                mkdir -p $DESTDIR/linux586/boot 2> /dev/null
+                mv arch/x86/boot/bzImage $DESTDIR/linux586/boot/vmlinuz-$VERSION-slitaz586
+                KVERSION=$VERSION-slitaz586
+                install_module_headers $DESTDIR/linux586
+
+                # Compress all modules.
+                if [ -d "$DESTDIR/linux586/lib/modules/$VERSION-slitaz586" ]; then
+                        $stuff/gztazmod.sh $DESTDIR/linux586/lib/modules/$VERSION-slitaz586
+                else
+                        return 1
+                fi
+                ln System.map System.map-modules586
+                ln vmlinux vmlinux-modules586
+                ln Module.symvers Module.symvers-modules586
+                cp .config config-modules586
+	else
+                echo "* Skipping: x86 586 Kernel..."
 	fi
 }
 

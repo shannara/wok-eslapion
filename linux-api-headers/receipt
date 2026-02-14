@@ -11,7 +11,8 @@ SOURCE="linux"
 TARBALL="$SOURCE-$KBASEVER.tar.xz"
 WEB_SITE="https://www.kernel.org/"
 WGET_URL="https://www.kernel.org/pub/linux/kernel/v${KBASEVER%.*}.x/$TARBALL"
-PROVIDE="linux-headers linux64-api-headers linux64-headers"
+PROVIDE="linux-headers linux64-api-headers linux64-headers \
+linux586-api-headers linux586-headers"
 HOST_ARCH="i486 x86_64"
 
 BUILD_DEPENDS="bash rsync wget" # bootstrap x86_64 remove wget bdep
