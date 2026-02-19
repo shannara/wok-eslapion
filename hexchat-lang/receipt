@@ -1,7 +1,7 @@
 # SliTaz package receipt.
 
 PACKAGE="hexchat-lang"
-VERSION="2.16.1"
+VERSION="2.16.2"
 CATEGORY="localization"
 SHORT_DESC="IRC client using GTK+ - localised messages."
 MAINTAINER="maintainer@slitaz.org"
@@ -9,6 +9,8 @@ LICENSE="GPL2"
 WEB_SITE="https://hexchat.github.io/"
 
 WANTED="hexchat"
+
+HOST_ARCH="i486 x86_64"
 
 # Rules to gen a SliTaz package suitable for Tazpkg.
 genpkg_rules()

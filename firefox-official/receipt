@@ -21,7 +21,7 @@ esac
 
 PROVIDE="browser-html5"
 SUGGESTED="vlc"
-DEPENDS="adwaita-icon-theme librsvg alsa-lib dbus-glib gtk+ gtk+3 libatomic xorg-libXt libwrap"
+DEPENDS="adwaita-icon-theme librsvg alsa-lib dbus-glib gtk+ gtk+3 libatomic xorg-libXt libwrap pulseaudio"
 
 CONFIG_FILES="/opt/mozilla/firefox/distribution/policies.json"
 

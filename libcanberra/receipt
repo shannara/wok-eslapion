@@ -10,7 +10,7 @@ TARBALL="$PACKAGE-$VERSION.tar.xz"
 WEB_SITE="http://0pointer.de/lennart/projects/libcanberra/"
 WGET_URL="$WEB_SITE/$TARBALL"
 
-DEPENDS="libvorbis libogg gstreamer alsa-lib gtk+"
+DEPENDS="libvorbis libogg gstreamer alsa-lib gtk+ libltdl"
 BUILD_DEPENDS="libvorbis-dev libogg-dev gstreamer-dev alsa-lib-dev \
 libtool gtk+-dev"
 

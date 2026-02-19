@@ -1,7 +1,7 @@
 # SliTaz package receipt.
 
 PACKAGE="hexchat-plugin"
-VERSION="2.16.1"
+VERSION="2.16.2"
 CATEGORY="network"
 SHORT_DESC="IRC client using GTK+ with plugins support."
 MAINTAINER="lenios@slitaz.org"
@@ -17,6 +17,8 @@ DEPENDS="dbus-glib gettext-base gtk+ harfbuzzopenssl libcanberra libxml2
 	xorg-libXdamage"
 BUILD_DEPENDS="gtk+-dev libcanberra-dev libxml2-dev meson openssl-dev
 	shared-mime-info"
+
+HOST_ARCH="i486 x86_64"
 
 # What is the latest version available today?
 current_version()
