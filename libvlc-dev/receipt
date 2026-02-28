@@ -1,7 +1,7 @@
 # SliTaz package receipt.
 
 PACKAGE="libvlc-dev"
-VERSION="3.0.10"
+VERSION="3.0.23"
 CATEGORY="development"
 SHORT_DESC="MPEG, VCD/DVD, and DivX library - development files."
 MAINTAINER="jozee@slitaz.org"

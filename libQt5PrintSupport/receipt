@@ -1,7 +1,7 @@
 # SliTaz package receipt.
 
 PACKAGE="libQt5PrintSupport"
-VERSION="5.14.2"
+VERSION="5.15.18"
 CATEGORY="development"
 SHORT_DESC="Qt5 PrintSupport library."
 MAINTAINER="maintainer@slitaz.org"

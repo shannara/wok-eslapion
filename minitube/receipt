@@ -1,21 +1,22 @@
 # SliTaz package receipt.
 
 PACKAGE="minitube"
-VERSION="2.4-1"
+VERSION="3.9.3"
 CATEGORY="multimedia"
 SHORT_DESC="Minitube is a native YouTube client"
 MAINTAINER="al.bobylev@gmail.com"
 LICENSE="GPL3"
 WEB_SITE="https://flavio.tordini.org/minitube"
-#TARBALL="$PACKAGE-$VERSION.tar.gz"
-#deb# TARBALL="$PACKAGE.deb"
-#deb# WGET_URL="https://flavio.tordini.org/files/minitube/minitube.deb"
-TARBALL="${PACKAGE}-${VERSION}.mga5.i586.rpm"
-WGET_URL="https://download.tuxfamily.org/slitaz/sources/packages-cooking/${TARBALL:0:1}/$TARBALL"
+TARBALL="$PACKAGE-$VERSION.tar.gz"
+#WGET_URL="https://github.com/flaviotordini/minitube/archive/refs/tags/$VERSION.tar.gz"
+WGET_URL="git|https://github.com/flaviotordini/minitube.git"
+BRANCH="$VERSION"
 
-DEPENDS="libQtCore libQtDBus libQtGui libQtNetwork libQtScript libQtSql \
- libQtXml libQtOpenGL phonon phonon-vlc libvlc libgnutls cacerts"
-# BUILD_DEPENDS="wget cacerts Qt4-dev qmake qt4-phonon"
+DEPENDS="libQt5Core libQt5DBus libQt5Gui libQt5Network libQt5Script libQt5Sql libQt5Xml \
+libQt5Xcb libQt5Qml libQt5OpenGL libQt5Widgets libQt5X11Extras mpv-gl libgnutls cacerts"
+BUILD_DEPENDS="wget cacerts libQt5Qml Qt5-dev qt5-qmake icu-dev git mesa-dev mpv-gl-dev"
+
+HOST_ARCH="i486 x86_64"
 
 # What is the latest version available today?
 current_version()
@@ -25,28 +26,29 @@ current_version()
 }
 
 # Rules to configure and make the package.
-#deb#compile_rules()
-#deb#{
-	# put default icons to resources (instead of to hicolor icon theme)
-#	cp -a $stuff/*.png $src/images
-#	cp -a $stuff/*.png $src/
-#	patch -p0 < $stuff/icons.diff
+compile_rules()
+{
+	# See https://github.com/flaviotordini/minitube/issues/175
+	# ../src/yt/invidious/invidious.cpp:3:10: fatal error: cachedhttp.h:
+	git submodule init
+	git submodule update
 
-#	mkdir build; cd build
-#	qmake ../minitube.pro &&
-#	make && make INSTALL_ROOT=$install install
-#deb#	busybox ar vx $src/$TARBALL
-#deb#	tar xf data.tar*
-#deb#}
+	# put default icons to resources (instead of to hicolor icon theme)
+	cp -a $stuff/*.png $src/images
+	cp -a $stuff/*.png $src/
+	patch -p0 < $stuff/icons.diff
+
+	mkdir build; cd build
+	qmake-qt5 ../minitube.pro &&
+	make && make INSTALL_ROOT=$install install
+}
 
 # Rules to gen a SliTaz package suitable for Tazpkg.
 genpkg_rules()
 {
-#	cp -a $install/* $fs
+	cp -a $install/* $fs
 	mkdir -p	$fs/usr
-	cp -a $src/*	$fs/usr
-
-#deb#	cp -a $src/usr	$fs
+#	cp -a $src/*	$fs/usr
 
 	# remove big icons
 	for size in 64 128 256 512 scalable; do

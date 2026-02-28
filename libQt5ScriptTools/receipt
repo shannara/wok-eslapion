@@ -1,7 +1,7 @@
 # SliTaz package receipt.
 
 PACKAGE="libQt5ScriptTools"
-VERSION="5.14.2"
+VERSION="5.15.18"
 CATEGORY="development"
 SHORT_DESC="Qt5 ScriptTools library."
 MAINTAINER="maintainer@slitaz.org"

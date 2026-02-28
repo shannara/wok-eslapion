@@ -1,7 +1,7 @@
 # SliTaz package receipt.
 
 PACKAGE="Qt5-dev"
-VERSION="5.14.2"
+VERSION="5.15.18"
 CATEGORY="development"
 SHORT_DESC="qt5 x11 toolkit"
 MAINTAINER="maintainer@slitaz.org"

@@ -1,7 +1,7 @@
 # SliTaz package receipt.
 
 PACKAGE="qt5"
-VERSION="5.14.2"
+VERSION="5.15.18"
 CATEGORY="meta"
 TAGS="qt"
 SHORT_DESC="qt x11 toolkit"
@@ -9,10 +9,11 @@ MAINTAINER="maintainer@slitaz.org"
 LICENSE="GPL3 LGPL3"
 WEB_SITE="https://www.qt.io/"
 
-SOURCE="qt-everywhere-src"
+#SOURCE="qt-everywhere-src"
+SOURCE="qt-everywhere-opensource-src"
 TARBALL="$SOURCE-$VERSION.tar.xz"
-#WGET_URL="https://download.qt.io/archive/qt/${VERSION%.*}/$VERSION/single/$TARBALL"
-WGET_URL="https://web.archive.org/web/20211201212948/http://mirrors.ocf.berkeley.edu/qt/archive/qt/${VERSION%.*}/$VERSION/single/$TARBALL"
+#WGET_URL="https://web.archive.org/web/20211201212948/http://mirrors.ocf.berkeley.edu/qt/archive/qt/${VERSION%.*}/$VERSION/single/$TARBALL"
+WGET_URL="https://mirrors.ocf.berkeley.edu/qt/archive/qt/${VERSION%.*}/$VERSION/single/$TARBALL"
 
 SUGGESTED="libQt5Plugins libQt5ScriptTools"
 PROVIDE="qt-x11-opensource-src Qt5"
@@ -24,7 +25,8 @@ BUILD_DEPENDS="alsa-lib-dev cups-dev dbus-dev eudev-dev gcc glib-dev
 	freetype-dev harfbuzz-dev libjpeg-turbo-dev libpng-dev 
 	libxcb-dev libxkbcommon-dev mesa-dev openssl-dev pcre-dev 
 	sqlite-dev tslib-dev xorg-libX11-dev xorg-libXcomposite-dev 
-	xorg-libXrender-dev zlib-dev"
+	xorg-libXrender-dev zlib-dev xcb-util-wm-dev xcb-util-image-dev 
+	xcb-util-keysyms-dev xcb-util-renderutil-dev xcb-util-xrm-dev"
 
 HOST_ARCH="i486 x86_64"
 
@@ -42,9 +44,13 @@ compile_rules()
 {
 	export LD_LIBRARY_PATH="$LD_LIBRARY_PATH:${src}/lib"
 
-	# Patch to be build with gcc 10
+	# Patch to be build with gcc 10 (qt 5.14.2)
 	# see https://bugs.gentoo.org/722102
-	patch -p1 < $stuff/qtlocation-5.14.2-gcc-10.patch
+	#patch -p1 < $stuff/qtlocation-5.14.2-gcc-10.patch
+
+	# Patchs from Fedora for qt5
+	patch -p1 < $stuff/qtbase-everywhere-src-5.15.2-libglvnd.patch
+	patch -p1 < $stuff/CVE-2025-5455-qtbase-5.15.patch
 
 	./configure						\
 		-prefix		/usr				\
@@ -65,6 +71,7 @@ compile_rules()
 		-system-harfbuzz				\
 		-system-sqlite					\
 		-glib						\
+		-openssl	yes				\
 		-optimized-qmake				\
 		-opengl						\
 		-opensource					\

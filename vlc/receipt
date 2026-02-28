@@ -1,7 +1,7 @@
 # SliTaz package receipt.
 
 PACKAGE="vlc"
-VERSION="3.0.10"
+VERSION="3.0.23"
 CATEGORY="multimedia"
 TAGS="audio video multimedia movie player"
 SHORT_DESC="MPEG, VCD/DVD, and DivX player."

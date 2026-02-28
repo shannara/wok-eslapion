@@ -16,7 +16,7 @@ EXTRA_SOURCE_FILES="$WAFTOOL"
 
 CONFIG_FILES="/etc/mpv"
 
-DEPENDS="alsa-lib bzlib ffmpeg glib glibc-base gmp lame lcms libdrm \
+DEPENDS="alsa-lib bzlib ffmpeg glib glibc-base gmp lame lcms2 libdrm \
 	libegl-mesa libjpeg liblzma libpng libsdl libtasn1 libtinfo \
 	libv4l libxcb libxml2 lua nettle pcre udev xorg-libX11 \
 	xorg-libXau xorg-libXdamage xorg-libXdmcp xorg-libXext \
@@ -50,14 +50,16 @@ compile_rules()
 
 #	./bootstrap.py	# needs python3 to fetch waf
 
-	./waf configure			\
-		--prefix=/usr		\
-		--confdir=/etc/mpv	\
-		--disable-debug		\
-		--disable-debug-build	\
-		--disable-gl		\
-		--disable-libass	\
-		--disable-manpage-build	\
+	./waf configure				\
+		--prefix=/usr			\
+		--confdir=/etc/mpv		\
+		--includedir=/usr/include	\
+		--enable-libmpv-shared		\
+		--disable-debug			\
+		--disable-debug-build		\
+		--disable-gl			\
+		--disable-libass		\
+		--disable-manpage-build		\
 		--disable-oss-audio &&
 	./waf build &&
 	./waf install --destdir=$DESTDIR
@@ -66,11 +68,12 @@ compile_rules()
 # Rules to gen a SliTaz package suitable for Tazpkg.
 genpkg_rules()
 {
-#	mkdir $install/etc
-#	mkdir $install/etc/mpv
+	mkdir -p $fs/etc/mpv $fs/usr/lib
 	cp $WOK/$PACKAGE/source/$PACKAGE-$VERSION/etc/*.conf \
-				$install/etc/mpv
-	cp -a $install/*	$fs
+					$fs/etc/mpv
+	cp -a $install/usr/bin		$fs/usr
+	cp -a $install/usr/lib/*.so*	$fs/usr/lib
+	cp -a $install/usr/share	$fs/usr
 
 	cook_config_dotnew
 }
