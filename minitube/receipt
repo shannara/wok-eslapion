@@ -13,7 +13,7 @@ WGET_URL="git|https://github.com/flaviotordini/minitube.git"
 BRANCH="$VERSION"
 
 DEPENDS="libQt5Core libQt5DBus libQt5Gui libQt5Network libQt5Script libQt5Sql libQt5Xml \
-libQt5Xcb libQt5Qml libQt5OpenGL libQt5Widgets libQt5X11Extras mpv-gl libgnutls cacerts"
+libQt5Plugins libQt5Xcb libQt5Qml libQt5OpenGL libQt5Widgets libQt5X11Extras mpv-gl cacerts"
 BUILD_DEPENDS="wget cacerts libQt5Qml Qt5-dev qt5-qmake icu-dev git mesa-dev mpv-gl-dev"
 
 HOST_ARCH="i486 x86_64"
