@@ -266,6 +266,8 @@ drivers/ata/pata_triflex.ko.xz
 drivers/ata/sata_inic162x.ko.xz
 drivers/isdn/capi/kernelcapi.ko.xz
 drivers/media/rc/rc-core.ko.xz
+net/ipv4/netfilter/nf_defrag_ipv4.ko.xz
+net/ipv4/netfilter/nf_reject_ipv4.ko.xz
 net/ipv6/netfilter/nf_defrag_ipv6.ko.xz
 drivers/hid/intel-ish-hid/intel-ishtp-hid.ko.xz
 drivers/hid/intel-ish-hid/intel-ishtp.ko.xz

@@ -14,6 +14,7 @@ WGET_URL="https://github.com/jristz/epdfview/archive/$VERSION.tar.gz"
 
 DEPENDS="gtk+ poppler glib libpng xorg-libXdamage gcc-lib-base"
 BUILD_DEPENDS="gtk+-dev poppler-dev poppler cairo-dev"
+CONFLICTS="epdfview-cups"
 
 HOST_ARCH="i486 x86_64"
 

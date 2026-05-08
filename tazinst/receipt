@@ -40,10 +40,6 @@ compile_rules()
 	fi
 	#patch -p1 < $stuff/remove-webboot-option.patch
 
-	# Fix old bug #218 (kernel boot mismatch slitaz / slitaz64)
-	# race condition with diff arch live / iso install
-	patch -p1 < $stuff/fix-boot-kernel.patch
-
 	make &&
 	make DESTDIR=$DESTDIR VERSION=$VERSION install
 }

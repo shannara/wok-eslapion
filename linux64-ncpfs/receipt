@@ -1,7 +1,7 @@
 # SliTaz package receipt.
 
 PACKAGE="linux64-ncpfs"
-VERSION="5.10.238"
+VERSION="5.10.255"
 CATEGORY="base-system"
 SHORT_DESC="The Linux kernel ncpfs module."
 MAINTAINER="devel@slitaz.org"
