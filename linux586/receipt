@@ -1,7 +1,7 @@
 # SliTaz package receipt.
 
 PACKAGE="linux586"
-VERSION="5.10.238"
+VERSION="5.10.255"
 CATEGORY="base-system"
 SHORT_DESC="The Linux kernel and modules for 586."
 MAINTAINER="devel@slitaz.org"
@@ -83,4 +83,9 @@ kernel /boot/vmlinuz-$VERSION-slitaz586 root=$root_dev
 ----
 EOT
 	fi
+
+	# GRUB2 stuff.
+	for cfgfile in $(find $root/boot -name "grub.cfg"); do
+		grub-mkconfig -o $root/$cfgfile
+	done
 }

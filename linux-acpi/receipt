@@ -1,7 +1,7 @@
 # SliTaz package receipt.
 
 PACKAGE="linux-acpi"
-VERSION="5.10.238"
+VERSION="5.10.255"
 CATEGORY="base-system"
 SHORT_DESC="The Linux kernel acpi modules."
 DEPENDS="linux"

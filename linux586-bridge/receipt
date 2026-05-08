@@ -1,7 +1,7 @@
 # SliTaz package receipt.
 
 PACKAGE="linux586-bridge"
-VERSION="5.10.238"
+VERSION="5.10.255"
 CATEGORY="base-system"
 SHORT_DESC="The Linux kernel bridge modules for 586."
 MAINTAINER="devel@slitaz.org"

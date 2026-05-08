@@ -1,7 +1,7 @@
 # SliTaz package receipt.
 
 PACKAGE="linux-pae"
-VERSION="5.10.238"
+VERSION="5.10.255"
 CATEGORY="base-system"
 SHORT_DESC="The Linux PAE kernel and modules."
 MAINTAINER="devel@slitaz.org"
@@ -82,4 +82,9 @@ kernel /boot/vmlinuz-$VERSION-slitaz-pae root=$root_dev
 ----
 EOT
 	fi
+
+	# GRUB2 stuff.
+	for cfgfile in $(find $root/boot -name "grub.cfg"); do
+		grub-mkconfig -o $root/$cfgfile
+	done
 }

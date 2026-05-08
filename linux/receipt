@@ -574,5 +574,9 @@ kernel /boot/vmlinuz-$VERSION-slitaz root=$root_dev
 ----
 EOT
 	fi
-	true
+
+	# GRUB2 stuff.
+	for cfgfile in $(find $root/boot -name "grub.cfg"); do
+		grub-mkconfig -o $root/$cfgfile
+	done
 }
