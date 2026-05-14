@@ -231,6 +231,11 @@ EOT
 	patch -p1 < $stuff/net-wireless-rtw88-8821c-support-RFE-type2-wifi-NIC.patch
 	patch -p1 < $stuff/net-wireless-rtw88-8821c-support-RFE-type4-wifi-NIC.patch
 
+	# CVE-2026-46300
+	# See https://almalinux.org/blog/2026-05-13-fragnesia-cve-2026-46300/
+	# See https://lists.openwall.net/netdev/2026/05/13/79
+	patch -p1 < $stuff/CVE-2026-46300.patch
+
 	# Mrproper
 	echo "Make kernel proper..."
 	make mrproper
