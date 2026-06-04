@@ -1,7 +1,7 @@
 # SliTaz package receipt.
 
 PACKAGE="linux64-dlm"
-VERSION="5.10.255"
+VERSION="5.10.258"
 CATEGORY="base-system"
 SHORT_DESC="The Linux kernel dlmfs module."
 MAINTAINER="devel@slitaz.org"

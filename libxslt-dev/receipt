@@ -1,7 +1,7 @@
 # SliTaz package receipt.
 
 PACKAGE="libxslt-dev"
-VERSION="1.1.43"
+VERSION="1.1.45"
 CATEGORY="development"
 SHORT_DESC="XSLT support for libxml2 - development files."
 MAINTAINER="pankso@slitaz.org"

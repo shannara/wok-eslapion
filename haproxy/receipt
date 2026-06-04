@@ -1,7 +1,7 @@
 # SliTaz package receipt.
 
 PACKAGE="haproxy"
-VERSION="2.0.31"
+VERSION="2.6.12"
 CATEGORY="network"
 SHORT_DESC="Reliable, High Performance TCP/HTTP Load Balancer."
 MAINTAINER="shann@slitaz.org"

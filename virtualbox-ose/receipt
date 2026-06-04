@@ -39,6 +39,11 @@ compile_rules()
 	# Create symlink for /usr/src/linux/build
 	ln -s /usr/src/linux /usr/src/linux/build
 
+	# Need to be build correctly with curl 8.17 (failed with 8.17 ok with 8.4)
+	# see https://github.com/VirtualBox/virtualbox/issues/458
+	# see https://gitweb.gentoo.org/repo/gentoo.git/tree/app-emulation/virtualbox/files/virtualbox-7.2.2-curl-8.16.patch?id=864c093
+	patch -p1 < $stuff/fix-build-curl-8.16.patch
+
 	grep -rl 'uname -m' $src | xargs sed -i 's|\(.\)uname -m|\1echo x86_64|'
 	patch -p1 < $stuff/001-disable-update.patch
 	patch -p1 < $stuff/004-drop-Wno-format.patch

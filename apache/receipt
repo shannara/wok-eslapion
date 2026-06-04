@@ -37,6 +37,9 @@ compile_rules()
 	grep -q Slitaz config.layout || \
 		cat $stuff/slitaz.layout >> config.layout
 
+	# Fix CVE-2026-49975 HTTP/2 Bomb
+	patch -p1 < $stuff/CVE-2026-49975.patch
+
 	./configure				\
 		--mandir=/usr/share/man		\
 		--enable-mpms-shared=all	\

@@ -1,7 +1,7 @@
 # SliTaz package receipt.
 
 PACKAGE="libgpg-error"
-VERSION="1.44"
+VERSION="1.61"
 CATEGORY="security"
 SHORT_DESC="Common error messages for GnuPG."
 MAINTAINER="erjo@slitaz.org"
@@ -26,7 +26,7 @@ current_version()
 compile_rules()
 {
 	# Integrity check: https://www.gnupg.org/download/integrity_check.html
-	echo "c16ab473d1e558ba1712c77ace38bd03e467cbb0  $SRC/$TARBALL" | sha1sum -c || exit 1
+	echo "ec35eea78798a0321986168ea28d55baccd5934b  $SRC/$TARBALL" | sha1sum -c || exit 1
 
 	./configure $CONFIGURE_ARGS &&
 	make &&

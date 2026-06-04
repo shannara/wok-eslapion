@@ -1,7 +1,7 @@
 # SliTaz package receipt.
 
 PACKAGE="curl"
-VERSION="8.4.0"
+VERSION="8.17.0"
 CATEGORY="network"
 SHORT_DESC="Tool and libraries for transfering files with URL syntax."
 MAINTAINER="pankso@slitaz.org"
@@ -12,7 +12,7 @@ TARBALL="$PACKAGE-$VERSION.tar.bz2"
 WGET_URL="https://curl.haxx.se/download/$TARBALL"
 
 DEPENDS="libcurl libgnutls libidn libssl zlib"
-BUILD_DEPENDS="gnutls-dev libidn-dev openssl-dev"
+BUILD_DEPENDS="gnutls-dev libidn-dev openssl-dev libpsl-dev"
 
 HOST_ARCH="i486 arm x86_64"
 

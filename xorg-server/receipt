@@ -123,6 +123,27 @@ compile_rules()
 	patch -p1 < $stuff/CVE-2025-62230_2.patch
 	patch -p1 < $stuff/CVE-2025-62231.patch
 
+
+	# Patch xorg CVEs Apr 2026
+	#  see https://lists.x.org/archives/xorg-devel/2026-April/059446.html
+	patch -p1 < $stuff/CVE-2026-33999.patch
+	patch -p1 < $stuff/CVE-2026-34000.patch
+	patch -p1 < $stuff/CVE-2026-34001.patch
+	patch -p1 < $stuff/CVE-2026-34002.patch
+	patch -p1 < $stuff/CVE-2026-34003_1.patch
+	patch -p1 < $stuff/CVE-2026-34003_2.patch
+
+	# Patch xorg CVEs Jun 2026
+	# see https://lists.x.org/archives/xorg-announce/2026-June/003702.html
+	patch -p1 < $stuff/0001-bb5158f962dc935e58ef8b4b5fcb31be201a6e07.patch
+	patch -p1 < $stuff/0003-543e108516428fc8c3bea91d6563ad266f9a801e.patch
+	patch -p1 < $stuff/0004-867b59b33bee669cb412f1314e47c52eacf6e00b.patch
+	patch -p1 < $stuff/0005-f5abfb61994471023d8c6470428c8e30c411cc0b.patch
+	patch -p1 < $stuff/0006-bdd7bf57af208b1ddf57d4683d67104443b44812.patch
+	patch -p1 < $stuff/0007-6d459e4daf715bea8abdafa8fb130be2f8a1d145.patch
+	patch -p1 < $stuff/0008-ecc634f1b2f7aa473d3a267eada98c4918bf9e05.patch
+	patch -p1 < $stuff/0009-339c279514326134b0878fc23ce6e9520440ce7f.patch
+
 	# Fix libshadow
 	# See https://gitlab.archlinux.org/archlinux/packaging/packages/xorg-server/-/tree/1.20.13-3?ref_type=tags
 	patch -p1 < $stuff/fix-libshadow.patch

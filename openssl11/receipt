@@ -2,7 +2,7 @@
 
 PACKAGE="openssl11"
 SOURCE="openssl"
-VERSION="1.1.1ze"
+VERSION="1.1.1zg"
 _realver="1.1.1w"
 CATEGORY="security"
 SHORT_DESC="Open source Secure Sockets Layer (1.1.1 series)."
@@ -56,6 +56,10 @@ compile_rules()
 	# Backport fix CVE 2025-68160, CVE-2025-69418, CVE-2025-[69419-69421], CVE-2026-[22795-22796]
 	# Thanks to Ken Zalewski!
 	patch -p1 < $stuff/0007-openssl-1.1.1ze-CVEs.patch
+
+	# Backport fix CVE-2026-[28387-28390]
+	# Thanks to Ken Zalewski!
+	patch -p1 < $stuff/0008-openssl-1.1.1zg-CVEs.patch
 
 	# Add -Wa,--noexecstack here so that libcrypto's assembler modules will be
 	# marked as not requiring an executable stack (compatibility improvement).

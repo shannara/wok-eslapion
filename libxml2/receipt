@@ -1,7 +1,7 @@
 # SliTaz package receipt.
 
 PACKAGE="libxml2"
-VERSION="2.9.14"
+VERSION="2.11.9"
 CATEGORY="system-tools"
 SHORT_DESC="XML C parser and toolkit."
 MAINTAINER="pankso@slitaz.org"
@@ -38,9 +38,9 @@ current_version()
 # and binaries are splited into libxml2-tools
 compile_rules()
 {
-	# CVEs
-	patch -p1 < $stuff/CVE-2024-25062.patch
-	patch -p1 < $stuff/CVE-2024-34459.patch
+	# CVEs (related to 2.9.14)
+	#patch -p1 < $stuff/CVE-2024-25062.patch
+	#patch -p1 < $stuff/CVE-2024-34459.patch
 	#patch -p1 < $stuff/CVE-2024-40896.patch
 
 	autoreconf -fi &&

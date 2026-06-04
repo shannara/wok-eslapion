@@ -8,7 +8,7 @@ MAINTAINER="maintainer@slitaz.org"
 LICENSE="GPL3 LGPL3"
 WEB_SITE="https://www.qt.io/"
 
-DEPENDS="glib zlib"
+DEPENDS="glib zlib icu"
 WANTED="qt5"
 
 HOST_ARCH="i486 x86_64"

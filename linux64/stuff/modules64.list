@@ -1,5 +1,6 @@
 drivers/acpi/video.ko.xz
 drivers/acpi/button.ko.xz
+arch/x86/kernel/msr.ko.xz
 arch/x86/kernel/cpuid.ko.xz
 drivers/char/virtio_console.ko.xz
 drivers/char/lp.ko.xz
@@ -22,7 +23,6 @@ drivers/vhost/vhost_iotlb.ko.xz
 drivers/usb/dwc3/dwc3.ko.xz
 drivers/usb/dwc3/dwc3-pci.ko.xz
 drivers/usb/c67x00/c67x00.ko.xz
-drivers/usb/storage/uas.ko.xz
 drivers/usb/storage/ums-alauda.ko.xz
 drivers/usb/storage/ums-cypress.ko.xz
 drivers/usb/storage/ums-datafab.ko.xz

@@ -1,14 +1,14 @@
 # SliTaz package receipt.
 
 PACKAGE="libcurl"
-VERSION="8.4.0"
+VERSION="8.17.0"
 CATEGORY="network"
 SHORT_DESC="Curl library files."
 MAINTAINER="pankso@slitaz.org"
 LICENSE="MIT"
 WEB_SITE="https://curl.haxx.se/"
 
-DEPENDS="libcrypto libidn libssl zlib"
+DEPENDS="libcrypto libidn libssl libpsl zlib"
 WANTED="curl"
 
 HOST_ARCH="i486 arm x86_64"

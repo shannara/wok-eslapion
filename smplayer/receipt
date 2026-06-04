@@ -1,7 +1,7 @@
 # SliTaz package receipt.
 
 PACKAGE="smplayer"
-VERSION="24.5.0"
+VERSION="25.6.0"
 CATEGORY="multimedia"
 TAGS="player audio video movie"
 SHORT_DESC="QT-based front-end for MPlayer or mpv."
@@ -10,11 +10,12 @@ LICENSE="GPL2"
 WEB_SITE="https://www.smplayer.info/"
 
 TARBALL="$PACKAGE-$VERSION.tar.bz2"
-WGET_URL="$SF_MIRROR/$PACKAGE/$TARBALL"
+WGET_URL="https://github.com/smplayer-dev/$PACKAGE/releases/download/v$VERSION/$TARBALL"
 
 SUGGESTED="mpv smplayer-themes"
-DEPENDS="libQtCore libQtDBus libQtGui libQtScript libQtXml mplayer-cli"
-BUILD_DEPENDS="qmake Qt4-dev"
+DEPENDS="libQt5Core libQt5DBus libQt5Gui libQt5Script libQt5Xml libQt5Widgets \
+libQt5Qml libQt5Xcb mplayer"
+BUILD_DEPENDS="qt5-qmake libQt5Qml Qt5-dev"
 
 HOST_ARCH="i486 x86_64"
 
@@ -30,6 +31,9 @@ current_version()
 # Rules to configure and make the package.
 compile_rules()
 {
+	# Ensure qmake symlink exist
+	ln -s /usr/bin/qmake-qt5 /usr/bin/qmake
+
 	# Some default setting incompatible with minimal mplayer
 	sed -i '/use_ass_subtitles/s/true/false/' \
 		src/preferences.cpp
@@ -44,14 +48,14 @@ genpkg_rules()
 
 	cp -a $install/usr/bin				$fs/usr
 	cp -fa $install/usr/share/applications/*	$fs/usr/share/applications
-	cp -a $install/usr/share/$PACKAGE		$fs/usr/share
+	cp -a $install/usr/share/smplayer		$fs/usr/share
 	cp -a $install/usr/share/icons			$fs/usr/share
-	rm						$fs/usr/share/$PACKAGE/translations/*
+	rm						$fs/usr/share/smplayer/translations/*
 
 	for i in de en_US es fr it pt_BR ru_RU
 	  do
-		cp -a $install/usr/share/$PACKAGE/translations/smplayer_$i.qm \
-			$fs/usr/share/$PACKAGE/translations/
+		cp -a $install/usr/share/smplayer/translations/smplayer_$i.qm \
+			$fs/usr/share/smplayer/translations/
 	  done
 
 	for size in 64 128 192 256 512 scalable

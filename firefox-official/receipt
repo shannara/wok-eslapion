@@ -1,7 +1,7 @@
 # SliTaz package receipt.
 
 PACKAGE="firefox-official"
-VERSION="128.14.0esr"
+VERSION="140.11.0esr"
 CATEGORY="network"
 TAGS="web-browser"
 SHORT_DESC="Official Firefox build by the Mozilla foundation (English language)."
@@ -9,8 +9,8 @@ MAINTAINER="al.bobylev@gmail.com"
 LICENSE="MPL2"
 WEB_SITE="https://www.mozilla.org/firefox"
 
-TARBALL="firefox-${VERSION}-${SLITAZ_ARCH}.tar.bz2"
-SRCTAR="firefox-$VERSION.tar.bz2"
+TARBALL="firefox-${VERSION}-${SLITAZ_ARCH}.tar.xz"
+SRCTAR="firefox-$VERSION.tar.xz"
 
 case $SLITAZ_ARCH in
 	i?86)

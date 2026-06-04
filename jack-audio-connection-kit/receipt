@@ -12,7 +12,7 @@ WEB_SITE="https://jackaudio.org"
 TARBALL="$PACKAGE-$VERSION.tar.gz"
 WGET_URL="https://github.com/jackaudio/jack2/archive/v$VERSION.tar.gz"
 
-DEPENDS="alsa-lib libogg libsamplerate libsndfile ncurses readline"
+DEPENDS="alsa-lib libogg libdb libsamplerate libsndfile ncurses readline"
 BUILD_DEPENDS="alsa-lib-dev db-dev libsamplerate-dev python3 util-linux-uuid-dev"
 
 HOST_ARCH="i486 arm x86_64"

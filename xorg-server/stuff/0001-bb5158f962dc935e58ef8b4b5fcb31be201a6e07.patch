@@ -1,0 +1,24 @@
+--- ./dix/dixfonts.c.orig	2021-12-15 13:01:24.000000000 -0600
++++ ./dix/dixfonts.c	2026-06-02 18:34:10.934961594 -0500
+@@ -671,6 +671,10 @@
+                  * is BadFontName, indicating the alias resolution
+                  * is complete.
+                  */
++                if (resolvedlen > XLFDMAXFONTNAMELEN) {
++                    err = BadFontName;
++                    goto ContBadFontName;
++                }
+                 memmove(tmp_pattern, resolved, resolvedlen);
+                 if (c->haveSaved) {
+                     char *tmpname;
+@@ -934,6 +938,10 @@
+                     memmove(c->savedName, name, namelen + 1);
+                 aliascount = 20;
+             }
++            if (namelen > XLFDMAXFONTNAMELEN) {
++                err = BadFontName;
++                goto ContBadFontName;
++            }
+             memmove(c->current.pattern, name, namelen);
+             c->current.patlen = namelen;
+             c->current.max_names = 1;
