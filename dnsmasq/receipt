@@ -1,7 +1,7 @@
 # SliTaz package receipt.
 
 PACKAGE="dnsmasq"
-VERSION="2.92rel2"
+VERSION="2.93"
 CATEGORY="network"
 SHORT_DESC="Lightweight, DNS forwarder and DHCP server."
 MAINTAINER="pascal.bellard@slitaz.org"
