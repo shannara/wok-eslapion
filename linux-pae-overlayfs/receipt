@@ -1,7 +1,7 @@
 # SliTaz package receipt.
 
 PACKAGE="linux-pae-overlayfs"
-VERSION="5.10.255"
+VERSION="5.10.260"
 CATEGORY="base-system"
 SHORT_DESC="The Linux kernel overlayfs module."
 MAINTAINER="devel@slitaz.org"

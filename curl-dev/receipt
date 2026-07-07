@@ -8,7 +8,7 @@ MAINTAINER="pankso@slitaz.org"
 LICENSE="MIT"
 WEB_SITE="https://curl.haxx.se/"
 
-DEPENDS="curl gnutls-dev libidn-dev openssl-dev pkg-config"
+DEPENDS="curl gnutls-dev libpsl-dev libidn-dev openssl-dev pkg-config"
 WANTED="curl"
 
 HOST_ARCH="i486 arm x86_64"

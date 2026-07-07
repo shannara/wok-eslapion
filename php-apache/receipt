@@ -33,7 +33,7 @@ pre_install()
 
 post_install()
 {
-	grep -q php5_module "$1/etc/apache/httpd.conf" ||
+	grep -q php7_module "$1/etc/apache/httpd.conf" ||
 	{
 	    sed -e 's|mod_rewrite.so|mod_rewrite.so\nLoadModule php7_module share/apache/modules/libphp7.so|' \
 	    	-e 's|DirectoryIndex index.html|DirectoryIndex index.html index.php|' \

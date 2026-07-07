@@ -1,7 +1,7 @@
 # SliTaz package receipt.
 
 PACKAGE="linux586-firmware"
-VERSION="5.10.255"
+VERSION="5.10.260"
 CATEGORY="non-free"
 SHORT_DESC="Firmware thats compiled from linux source code."
 MAINTAINER="slaxemulator@gmail.com"

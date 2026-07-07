@@ -19,7 +19,7 @@ BUILD_DEPENDS="apache apache-dev apr-dev apr-util-dev c-client
 	libtool libunixODBC libvpx-dev libxml2-dev libzip-dev 
 	mhash-dev mysql-dev net-snmp-dev openldap-dev openssl11-dev 
 	perl pkg-config postgresql-dev re2c sed sqlite-dev 
-	unixODBC-dev"
+	unixODBC-dev pcre-dev"
 
 HOST_ARCH="i486 arm x86_64"
 
@@ -47,12 +47,15 @@ case "$ARCH" in
 		ARCH_ARGS="						\
 			--prefix=/usr					\
 			--sysconfdir=/etc				\
+			--datadir=/usr/share/php			\
 			--infodir=/usr/share/info			\
 			--mandir=/usr/share/man				\
+			--localstatedir=/var				\
 			--config-cache					\
 			--enable-calendar				\
 			--enable-dba=shared				\
 			--enable-exif					\
+			--enable-fpm					\
 			--enable-ftp					\
 			--enable-gd=shared				\
 			--enable-maintainer-zts				\
@@ -70,6 +73,8 @@ case "$ARCH" in
 			--with-mysql-sock=/var/run/mysqld/mysql.sock	\
 			--with-mysqli=shared				\
 			--with-openssl=shared				\
+			--with-pcre-dir=/usr				\
+			--with-pcre-regex=/usr				\
 			--with-pdo-mysql=shared				\
 			--with-pdo-pgsql=shared				\
 			--with-pdo-sqlite=shared,/usr			\
@@ -127,8 +132,21 @@ compile_rules()
 	# Production configuration file.
 	mkdir -p $DESTDIR/etc
 	cp $src/php.ini-production	$DESTDIR/etc/php.ini || exit 1
+        sed -i -e 's|.dll|.so|g;s|extension=php_|extension=|g' $DESTDIR/etc/php.ini
 	sed -i	-e 's|extension_dir = "./"|extension_dir = "/usr/share/php/"|' \
 		$DESTDIR/etc/php.ini
+
+	# Ensure each extension have .so suffix
+        for ext in $(grep ";extension=" $DESTDIR/etc/php.ini)
+	do
+	    extso=$(IFS=''; echo $ext | awk -F' ' '{print $1}' | awk -F'=' '{print $2}')
+ 	    if [ ! -z "$extso" ]; then
+		sed -i -e "s|;extension=$extso|;extension=$extso.so|g" $DESTDIR/etc/php.ini
+	    fi
+ 	done
+
+        # Don't expose php                                   
+        sed -i -e "s|expose_php = On|expose_php = Off|g" $DESTDIR/etc/php.ini
 }
 
 # Rules to gen a SliTaz package suitable for Tazpkg.

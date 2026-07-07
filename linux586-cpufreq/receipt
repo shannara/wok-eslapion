@@ -1,7 +1,7 @@
 # SliTaz package receipt.
 
 PACKAGE="linux586-cpufreq"
-VERSION="5.10.255"
+VERSION="5.10.260"
 CATEGORY="base-system"
 SHORT_DESC="The Linux kernel cpufreq modules for 586."
 MAINTAINER="devel@slitaz.org"

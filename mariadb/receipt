@@ -18,7 +18,7 @@ DATABASE_FILES="/var/lib/mysql"
 CROSS="bug: can not run test programm"
 
 DEPENDS="busybox libmariadbclient mariadb-client zlib slitaz-base-files \
-gcc-lib-base"
+gcc-lib-base bzlib"
 BUILD_DEPENDS="cmake ncurses-dev bison openssl-dev"
 
 HOST_ARCH="i486 x86_64"

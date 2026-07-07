@@ -1,0 +1,21 @@
+# SliTaz package receipt.
+
+PACKAGE="firmware-ath10k-QCA99X0"
+VERSION="20240610"
+CATEGORY="non-free"
+SHORT_DESC="Firmware files for atheros ath10k QCA99X0"
+MAINTAINER="mojo@slitaz.org"
+LICENSE="other"
+DEPENDS="linux-wireless"
+WEB_SITE="https://git.kernel.org/cgit/linux/kernel/git/firmware/linux-firmware.git"
+WANTED="firmware"
+
+HOST_ARCH="i486 x86_64"
+
+# Rules to gen a SliTaz package suitable for Tazpkg.
+genpkg_rules()
+{
+    mkdir -p $fs/lib/firmware $fs/usr/share/licenses
+    cp -a $install/lib/firmware/ath10k/QCA99X0   $fs/lib/firmware
+    cp -a $install/usr/share/licenses/LICENCE.atheros_firmware $fs/usr/share/licenses
+}

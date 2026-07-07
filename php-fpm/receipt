@@ -1,0 +1,51 @@
+# SliTaz package receipt.
+
+PACKAGE="php-fpm"
+VERSION="7.4.33"
+CATEGORY="development"
+SHORT_DESC="FPM module for PHP web programming language."
+MAINTAINER="shann@slitaz.org"
+LICENSE="BSD"
+WEB_SITE="https://www.php.net/"
+
+DEPENDS="php"
+WANTED="php"
+
+CONFIG_FILES="/etc/php/php-fpm.conf"
+
+HOST_ARCH="i486 x86_64"
+
+# Rules to gen a SliTaz package suitable for Tazpkg.
+genpkg_rules()
+{
+	mkdir -p $fs/etc/php/pool.d $fs/usr/sbin \
+		$fs/usr/share/php $fs/var/run/php
+	cp -a $stuff/init.d $fs/etc
+	cp -a $stuff/php-fpm.conf $fs/etc/php
+	cp -a $stuff/www.conf $fs/etc/php/pool.d
+	cp -a $install/usr/sbin/php-fpm $fs/usr/sbin
+	cp -a $install/usr/share/php/fpm $fs/usr/share/php
+
+	cook_config_dotnew
+}
+
+post_install()
+{
+	config_dotnew "$CONFIG_FILES"
+
+	sed -i 's/#LoadModule proxy_module/LoadModule proxy_module/g' \
+		$1/etc/apache/httpd.conf 
+	sed -i 's/#LoadModule proxy_fcgi_module/LoadModule proxy_fcgi_module/g' \
+		$1/etc/apache/httpd.conf
+
+        if ! grep -q ^phpFPM_OPTIONS "$1/etc/daemons.conf"; then
+                echo '# php-fpm options.' >> "$1/etc/daemons.conf"
+                echo 'phpFPM_OPTIONS="--fpm-config /etc/php/php-fpm.conf"' >> "$1/etc/daemons.conf"
+                echo '' >> "$1/etc/daemons.conf"
+        fi
+
+        [ -n "$quiet" ] && return
+        echo -e "\nTo starts $PACKAGE server you can run :\n"
+        echo "/etc/init.d/$PACKAGE start"
+        echo -e "Or add $PACKAGE to RUN_DAEMONS in /etc/rcS.conf\n"
+}

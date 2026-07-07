@@ -1,7 +1,7 @@
 # SliTaz package receipt.
 
 PACKAGE="linux586-kvm"
-VERSION="5.10.255"
+VERSION="5.10.260"
 CATEGORY="base-system"
 SHORT_DESC="The Linux kernel kvm and virtio modules for 586."
 MAINTAINER="devel@slitaz.org"

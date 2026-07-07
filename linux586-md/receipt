@@ -1,7 +1,7 @@
 # SliTaz package receipt.
 
 PACKAGE="linux586-md"
-VERSION="5.10.255"
+VERSION="5.10.260"
 CATEGORY="base-system"
 SHORT_DESC="The Linux kernel md modules for 586."
 MAINTAINER="devel@slitaz.org"

@@ -1,7 +1,7 @@
 # SliTaz package receipt.
 
 PACKAGE="firefox-official"
-VERSION="140.11.0esr"
+VERSION="140.12.0esr"
 CATEGORY="network"
 TAGS="web-browser"
 SHORT_DESC="Official Firefox build by the Mozilla foundation (English language)."

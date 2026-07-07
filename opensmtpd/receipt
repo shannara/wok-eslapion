@@ -1,0 +1,94 @@
+# SliTaz package receipt.
+
+PACKAGE="opensmtpd"
+VERSION="7.8.0p1"
+CATEGORY="network"
+SHORT_DESC="Free implementation of the server-side SMTP protocol."
+MAINTAINER="shann@slitaz.org"
+LICENSE="BSD"
+TARBALL="$PACKAGE-$VERSION.tar.gz"
+WEB_SITE="http://github.com/OpenSMTPD/OpenSMTPD/"
+WGET_URL="$WEB_SITE/archive/refs/tags/$VERSION/$VERSION.tar.gz"
+HOST_ARCH="i486 arm x86_64"
+
+DEPENDS="cacerts libssl libcrypto libevent libatomic"
+BUILD_DEPENDS="automake openssl-dev zlib-dev libevent-dev"
+
+CONFIG_FILES="/etc/smtpd/smtpd.conf"
+
+# Rules to configure and make the package.
+compile_rules()
+{
+	cd $src
+
+	# From archlinux PKGBUILD
+	sed -ri 's,/etc/mail,/etc/smtpd,g' usr.sbin/smtpd/smtpd.conf
+	autoreconf -vfi
+
+	./configure \
+	    --prefix=/usr \
+	    --sysconfdir=/etc/smtpd \
+	    --sbindir=/usr/sbin \
+	    --libexecdir=/usr/lib \
+	    --with-path-mbox=/var/spool/mail \
+	    --with-path-empty=/var/smtpd \
+	    --with-path-pidfile=/var/run/smtpd \
+	    --with-path-socket=/var/run/smtpd \
+	    --with-path-CAfile=/etc/ssl/certs/ca-certificates.crt \
+            --with-user-smtpd=smtpd \
+	    --with-user-queue=smtpq \
+	    --with-group-queue=smtpq \
+	    --without-rpath
+
+	make && make DESTDIR=$DESTDIR install
+}
+
+# Rules to gen a SliTaz package suitable for Tazpkg.
+genpkg_rules()
+{
+	mkdir -p $fs/usr/bin $fs/usr/lib \
+		$fs/etc/init.d $fs/etc/smtpd $fs/var/smtpd
+	cp -a $install/etc/smtpd/smtpd.conf $fs/etc/smtpd/smtpd.conf
+	cp -a $install/usr/bin/*	$fs/usr/bin
+	cp -a $install/usr/sbin		$fs/usr
+	cp -a $install/usr/lib/*	$fs/usr/lib
+
+	cp $stuff/daemon $fs/etc/init.d/opensmtpd
+
+	cook_config_dotnew
+}
+
+# Pre and post install commands for Tazpkg. 
+post_install()
+{
+	local user
+	local group
+
+	user=smtpd
+	group=smtpq
+
+	if ! grep -q $user "$1/etc/passwd"; then
+		echo
+		echo -n "Adding user/group $user..."
+		chroot "$1/" addgroup -S $user
+		chroot "$1/" adduser -S -D -H -G $user $user
+		status
+	fi
+
+        # add stmpq if needed                                           
+	if ! grep -q $group "$1/etc/passwd"; then
+		echo
+		echo -n "Adding user/group $group..."
+		chroot "$1/" addgroup -S $group
+		chroot "$1/" adduser -S -D -H -G $group $group
+		status
+	fi
+
+	if ! grep -q ^OPENSMTPD_OPTIONS $1/etc/daemons.conf; then
+	    echo '# OpenSMTPD daemon options.' >> $1/etc/daemons.conf
+	    echo 'OPENSMTPD_OPTIONS="-P system -f /etc/smtpd/smtpd.conf"' >> $1/etc/daemons.conf
+	    echo '' >> $root/etc/daemons.conf               
+	fi
+
+	config_dotnew $CONFIG_FILES
+}

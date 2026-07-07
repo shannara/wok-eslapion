@@ -144,6 +144,15 @@ post_install()
 		rm /var/lock/tazpkgup.lock
 	fi
 
+	# Ensure we use mirror.eslapion.org for current mirror
+	if ! grep -q mirror.eslapion.org $1/var/lib/tazpkg/mirror; then
+	    if grep -q "current64" $1/var/lib/tazpkg/mirror; then
+		echo "https://mirror.eslapion.org/packages/current64" > $1/var/lib/tazpkg/mirror
+	    else
+                echo "https://mirror.eslapion.org/packages/current" > $1/var/lib/tazpkg/mirror
+	    fi
+	fi
+
 	# Ensure symlink for locale doc always exist
 	if [ -f $1/etc/locale.conf ]; then
 		locale=$(cat $1/etc/locale.conf | awk -F'LANG=' '{print $2}' \
