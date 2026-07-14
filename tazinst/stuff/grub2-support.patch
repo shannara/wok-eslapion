@@ -92,7 +92,7 @@
  
 -# Change the colors.
 -#color yellow/brown light-green/black
-+menuentry 'SliTaz GNU/Linux rescue (Kernel $KERNEL)' {
++menuentry 'Eslapion GNU/Linux rescue (Kernel $KERNEL)' {
 +        load_video
 +        insmod gzio
 +        insmod part_gpt

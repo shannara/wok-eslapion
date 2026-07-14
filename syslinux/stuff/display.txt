@@ -1,4 +1,4 @@
 
-    SliTaz GNU/linux - Boot prompt
+    Eslapion GNU/Linux - Boot prompt
     Press <ENTER> to boot or <F1> for help.
   

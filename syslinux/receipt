@@ -161,7 +161,7 @@ EOT
 # Pre and post install commands for Tazpkg.
 post_install()
 {
-	sed -i "/MENU TITLE SliTaz GNU\/Linux/ s| [0-9X]*$| $(date +%Y%m%d)|" \
+	sed -i "/MENU TITLE Eslapion GNU\/Linux/ s| [0-9X]*$| $(date +%Y%m%d)|" \
 		"$1/boot/isolinux/isolinux.cfg"
 	sed '/MENU TITLE/!d;s/MENU TITLE //' > $1/etc/slitaz-version \
 		< "$1/boot/isolinux/isolinux.cfg"

@@ -65,7 +65,7 @@ Change default settings for SliTaz.
  	options.insert(option("auto_login","no"));
 -	options.insert(option("current_theme","default"));
 -	options.insert(option("lockfile","/var/run/slim.lock"));
-+	options.insert(option("current_theme","slitaz,base"));
++	options.insert(option("current_theme","eslapion"));
 +	options.insert(option("lockfile","/var/lock/slim.lock"));
  	options.insert(option("logfile","/var/log/slim.log"));
  	options.insert(option("authfile","/var/run/slim.auth"));

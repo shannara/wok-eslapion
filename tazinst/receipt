@@ -34,11 +34,23 @@ compile_rules()
 	# Thanks Saipul, fix miss folder search for syslinux install
 	patch -p1 < $stuff/fix-syslinux-install.patch
 
+	# Eslapion renaming
+	patch -p1 < $stuff/eslapion-rename.patch
+	patch -p1 < $stuff/eslapion-rename-installer.patch
+	# Disable webinstall not available
+	patch -p1 < $stuff/disable-webinstall.patch
+
+
 	# Add grub2 support and remove webboot option
 	if [ "$SLITAZ_ARCH" == "x86_64" ]; then
 		patch -p1 < $stuff/grub2-support.patch
 	fi
-	#patch -p1 < $stuff/remove-webboot-option.patch
+
+	if [ "$SLITAZ_ARCH" == "i486" ]; then
+		patch -p1 < $stuff/eslapion-rename-grub4dos.patch
+	fi
+
+	patch -p1 < $stuff/remove-webboot-option.patch
 
 	make &&
 	make DESTDIR=$DESTDIR VERSION=$VERSION install

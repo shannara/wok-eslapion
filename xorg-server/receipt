@@ -144,6 +144,11 @@ compile_rules()
 	patch -p1 < $stuff/0008-ecc634f1b2f7aa473d3a267eada98c4918bf9e05.patch
 	patch -p1 < $stuff/0009-339c279514326134b0878fc23ce6e9520440ce7f.patch
 
+	# Patch xorg CVEs July 2026
+	# see https://lists.x.org/archives/xorg/2026-July/062255.html
+	patch -p1 < $stuff/CVE-2026-55999.patch
+	patch -p1 < $stuff/CVE-2026-56000.patch
+
 	# Fix libshadow
 	# See https://gitlab.archlinux.org/archlinux/packaging/packages/xorg-server/-/tree/1.20.13-3?ref_type=tags
 	patch -p1 < $stuff/fix-libshadow.patch

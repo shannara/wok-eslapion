@@ -1,0 +1,37 @@
+--- a/installer.cgi
++++ b/installer.cgi
+@@ -302,34 +302,6 @@
+ 		"src_iso"
+ 	error_msg "$error" \
+ 		"source"
+-	br
+-	# web
+-	input_media "web" \
+-		"$media"
+-	label_media "web" \
+-		"$(_ 'Web:')" \
+-		"$media" \
+-		"$(_ 'Select a Eslapion version on the Web')"
+-	error="$?"
+-
+-	if [ "$media" = "web" ]; then
+-		input "text" \
+-			"src_web" \
+-			"$source" "" \
+-			"$(_ 'Select a version or enter the full URL to an ISO file')"\
+-			"web"
+-	else
+-		input "text" \
+-			"src_web" \
+-			"" \
+-			"none" \
+-			"$(_ 'Select a version or enter the full URL to an ISO file')"\
+-			"web"
+-	fi
+-	datalist "$(/usr/sbin/tazinst help web "$INSTFILE")" \
+-		"src_web"
+-	error_msg "$error" \
+-		"source"
+ }
+ 
+ select_root_uuid()

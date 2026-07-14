@@ -1,0 +1,39 @@
+#!/bin/sh
+#
+# SliTaz - Configs, release info, default paths, arch, kernel version, ...
+#
+. /lib/libtaz.sh
+. /etc/slitaz/slitaz.conf
+
+# /etc/slitaz/slitaz.conf
+: ${SLITAZ_ARCH=i486}
+: ${PKGS_DB=/var/lib/tazpkg}
+
+case "$1" in
+	*)
+		newline
+		boldify "Eslapion"
+		separator
+		cat << EOT
+Release      : $SLITAZ_RELEASE
+Architecture : $SLITAZ_ARCH
+Kernel       : $(uname -r)
+Machine type : $(uname -m)
+Home path    : $SLITAZ_HOME
+Configs      : $SLITAZ_CONFIGS
+Main config  : $SLITAZ_CONFIGS/slitaz.conf
+Log files    : $SLITAZ_LOGS
+Packages DB  : $PKGS_DB
+Installed    : $(ls $PKGS_DB/installed | wc -l) packages
+Mirror       : $(cat $PKGS_DB/mirror)
+System date  : $(date)
+--------------
+Boot options : $(cat /proc/cmdline)
+EOT
+		separator
+		newline ;;
+	*help|*usage)
+		echo "Usage: $(basename $0)" ;;
+esac
+
+exit 0

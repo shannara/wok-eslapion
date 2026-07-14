@@ -14,7 +14,7 @@ HOST_ARCH="i486 arm x86_64"
 
 CONFIG_FILES="/etc/slitaz/tazpkg.conf"
 
-DEPENDS="busybox gettext-base"
+DEPENDS="busybox gettext-base cacerts"
 SUGGESTED="tazpanel"
 BUILD_DEPENDS="gettext tidy-html5 libnotify-dev glib-dev"
 

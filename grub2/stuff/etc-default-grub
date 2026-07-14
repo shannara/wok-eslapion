@@ -4,7 +4,7 @@
 # For full documentation of the options in this file, see:
 #   https://www.gnu.org/software/grub/manual/grub/html_node/Simple-configuration.html
 
-GRUB_DISTRIBUTOR=`lsb_release -i -s 2> /dev/null || echo SliTaz`
+GRUB_DISTRIBUTOR=`lsb_release -i -s 2> /dev/null || echo Eslapion`
 
 #GRUB_DEFAULT=saved
 #GRUB_SAVEDEFAULT=true

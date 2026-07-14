@@ -1,0 +1,22 @@
+# SliTaz package receipt.
+
+PACKAGE="libinput-dev"
+VERSION="1.19.3"
+CATEGORY="development"
+SHORT_DESC="libinput (GUI input library), development files."
+MAINTAINER="shann@eslapion.org"
+LICENSE="MIT"
+WEB_SITE="https://www.freedesktop.org/wiki/Software/libinput/"
+
+DEPENDS="libinput pkg-config"
+WANTED="libinput"
+
+HOST_ARCH="i486 arm x86_64"
+
+# Rules to gen a SliTaz package suitable for Tazpkg.
+genpkg_rules()
+{
+	mkdir -p $fs/usr/lib
+	cp -a $install/usr/include              $fs/usr
+	cp -a $install/usr/lib/pkgconfig        $fs/usr/lib
+}

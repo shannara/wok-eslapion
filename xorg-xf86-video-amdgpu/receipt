@@ -12,7 +12,7 @@ WEB_SITE="https://www.x.org/"
 WGET_URL="$XORG_MIRROR/driver/$TARBALL"
 TAGS="xorg display"
 
-DEPENDS="xorg-server mesa-dri"
+DEPENDS="xorg-server mesa-dri libgl-mesa"
 BUILD_DEPENDS="xorg-server-dev xorg-xf86driproto"
 # libpthread-stubs-dev
 

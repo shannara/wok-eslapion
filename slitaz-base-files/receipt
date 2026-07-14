@@ -30,9 +30,10 @@ CONFIG_FILES="\
 /etc/services \
 /etc/shells \
 /etc/motd \
-/etc/slitaz-release \
 /etc/slitaz/slitaz.conf \
 /etc/sysctl.conf"
+
+# /etc/slitaz-release excluded, updated by version
 
 SECRET_FILES="\
 /etc/gshadow \
@@ -97,6 +98,12 @@ genpkg_rules()
 	# Copy all installed files and set permissions.
 	cp -a $install/* $fs
 
+	# Overlay for Eslapion
+	# remove /usr/bin/slitaz, renamed to /usr/bin/eslapion
+	# remove /etc/slitaz-release, symlink to eslapion-release
+	rm $fs/usr/bin/slitaz $fs/etc/slitaz-release
+	cp -a $stuff/eslapion_overlay/* $fs
+
 	chown -R root.root $fs/*
 	chmod 1777 $fs/tmp
 	chmod  640 $fs/etc/shadow
@@ -119,7 +126,7 @@ genpkg_rules()
 		sed -i "s/copy; [0-9]*/copy; $(date +%Y)/"
 
 	# Set 6.0 release version
-	sed -i 's/cooking/6.0/g' $fs/etc/slitaz-release
+	#sed -i 's/cooking/6.0/g' $fs/etc/slitaz-release
 
 	cook_config_dotnew
 }
@@ -146,9 +153,11 @@ post_install()
 	esac
 
 	# We ensure set 6.0 for slitaz-release
-	if grep -q current "$1/etc/slitaz-release"; then
-		sed -i 's/current.*/6.0/g' "$1/etc/slitaz-release"
-	fi
+	# /etc/slitaz-release should be exclude from config
+	# will be updated by pkg himself
+	#if grep -q current "$1/etc/slitaz-release"; then
+	#	sed -i 's/current.*/6.0/g' "$1/etc/slitaz-release"
+	#fi
 
 	config_dotnew "$CONFIG_FILES"
 

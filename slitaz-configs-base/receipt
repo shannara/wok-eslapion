@@ -36,6 +36,10 @@ genpkg_rules()
 	cd $src
 	patch -p1 < $stuff/fix-kmap-label-lxpanel.patch
 
+	# Patch for Eslapion theming
+	# Thanks Rantanplan for wallpaper artwork :)
+	patch -p1 < $stuff/eslapion-theme.patch
+
 	# Copy rootfs files and set permissions.
 	case "$ARCH" in
 		arm*)
@@ -49,23 +53,31 @@ genpkg_rules()
 			sed "s/exec dbus.*$/exec\"/" -i $fs/etc/skel/.xinitrc ;;
 		*)
 			mkdir -p \
-				$fs/usr/share
+				$fs/usr/share/images
 			# XDG user directories
 			for dir in Desktop Documents Downloads Images Music Public \
 				Templates Videos; do
 				mkdir -p $fs/etc/skel/$dir
 			done
 			cp -a $src/rootfs/boot $fs/
+			cp -a $stuff/splash.jpg $fs/boot/isolinux/
+			cp -a $stuff/splash.xpm.gz $fs/boot/grub/
 			cp -a $src/rootfs/etc/skel $fs/etc
+			cp -a $stuff/Xdefaults $fs/etc/skel/.Xdefaults
 			cp -a $src/rootfs/etc/polkit-1 $fs/etc ;;
 	esac
 
         # Add default gtk3 settings to have nice GTK3 apps
 	cp $stuff/gtk3-settings.ini $fs/etc/skel/.config/gtk-3.0/settings.ini
 	
-	for i in images pixmaps themes webhome; do
+	for i in pixmaps themes webhome; do
 		cp -r $src/rootfs/usr/share/$i $fs/usr/share
 	done
+
+	# Copy eslapion background
+	cp $stuff/eslapion-background.png $fs/usr/share/images/	
+	# workaround for users have default wallpaper
+	ln -s eslapion-background.png $fs/usr/share/images/slitaz-background.jpg
 
 	cp -a $src/rootfs/root $fs
 	chown -R root.root $fs

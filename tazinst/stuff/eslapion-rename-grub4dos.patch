@@ -1,0 +1,35 @@
+--- a/tazinst
++++ b/tazinst
+@@ -1603,9 +1603,9 @@
+ # Change the colors.
+ #color yellow/brown light-green/black
+ 
+-# For booting SliTaz from : $ROOT_UUID
++# For booting Eslapion from : $ROOT_UUID
+ #
+-title SliTaz GNU/Linux $(cat $TARGET_ROOT/etc/slitaz-release) (Kernel $KERNEL)
++title Eslapion GNU/Linux $(cat $TARGET_ROOT/etc/slitaz-release) (Kernel $KERNEL)
+ root (hd$(disknum $ROOT_UUID),$(partnum $ROOT_UUID))
+ kernel /boot/$KERNEL root=$(rootdev $ROOT_UUID) $KERNEL_ARGS$(rootdelay)
+ 
+@@ -1620,9 +1620,9 @@
+ 			mv $TARGET_ROOT/boot/tazinst.$$/$i $TARGET_ROOT/boot/
+ 		done
+ 		cat >> $TARGET_ROOT/boot/grub/menu.lst <<_EOF_
+-# For booting SliTaz Live from : $ROOT_UUID
++# For booting Eslapion Live from : $ROOT_UUID
+ #
+-title SliTaz GNU/Linux rescue $(cat $TARGET_ROOT/etc/slitaz-release) (Kernel $KERNEL)
++title Eslapion GNU/Linux rescue $(cat $TARGET_ROOT/etc/slitaz-release) (Kernel $KERNEL)
+ $(grub_password_command)
+ root (hd$(disknum $ROOT_UUID),$(partnum $ROOT_UUID))
+ kernel /boot/$KERNEL $(sed 's|.*gz ||' /proc/cmdline)
+@@ -1635,7 +1635,7 @@
+ 		log "$(_ 'Enabling Webboot using %s' $IPXE)"
+ 		mv -f $TARGET_ROOT/boot/tazinst.$$/$IPXE $TARGET_ROOT/boot/
+ 		cat >> $TARGET_ROOT/boot/grub/menu.lst <<_EOF_
+-# For booting SliTaz Live from the web
++# For booting Eslapion Live from the web
+ #
+ title SliTaz GNU/Linux web boot
+ $(grub_password_command)

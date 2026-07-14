@@ -1,0 +1,11 @@
+--- styles/default/base.css.orig
++++ styles/default/base.css
+@@ -85,7 +85,7 @@
+ #toolbarMenu menu li:focus,
+ .user #toolbarMenu menu li:hover > a:not([data-root]),
+ .root #toolbarMenu menu li:hover {
+-	background-color: hsla(30, 100%, 50%, 0.5);
++	background-color: #3BBECF;
+ }
+ 
+ 

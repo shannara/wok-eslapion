@@ -1,7 +1,7 @@
 # SliTaz package receipt.
 
 PACKAGE="libseccomp"
-VERSION="2.5.3"
+VERSION="2.6.1"
 CATEGORY="libs"
 SHORT_DESC="Interface to the Linux kernel's syscall filtering mechanism"
 MAINTAINER="maintainer@slitaz.org"

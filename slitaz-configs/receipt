@@ -12,7 +12,9 @@ WGET_URL="http://hg.slitaz.org/slitaz-configs/archive/$VERSION.tar.gz"
 HOST_ARCH="i486 arm x86_64"
 
 DEPENDS="slitaz-configs-base xorg-libXcomposite xorg-libXdamage \
-xorg-xcompmgr transset-df ttf-dejavu slim"
+xorg-xcompmgr transset-df ttf-dejavu slim openbox-theme-ia_ora-steel \
+ia_ora-gnome wonderland-cursors"
+
 BUILD_DEPENDS="" # see below
 SIBLINGS="slitaz-configs-base"
 
@@ -52,17 +54,22 @@ compile_rules()
 genpkg_rules()
 {
 	cd ${src}
+
+	# Define Eslapion theme
+	patch -p1 < $stuff/eslapion-theme.patch
+
 	case "$ARCH" in
 		i?86|x86_64)
 			# Copy rootfs files from the stuff and set permissions.
-			mkdir -p $fs/etc/xdg/openbox $fs/usr/share
+			mkdir -p $fs/etc/xdg/openbox $fs/usr/share/slim/themes
 			cp -a $src/rootfs/etc/xdg/openbox $fs/etc/xdg
 		
 			# /usr/share
-			for i in applications lxdm slim slitaz
+			for i in applications lxdm slitaz
 			do
 				cp -r $src/rootfs/usr/share/$i $fs/usr/share
 			done
+			cp -a $stuff/eslapion $fs/usr/share/slim/themes
 			cp -a $src/rootfs/usr/bin $fs/usr
 			cp -a $src/rootfs/etc/lxpanel $fs/etc
 			cp -a $src/rootfs/etc/slitaz $fs/etc
@@ -97,10 +104,10 @@ post_install()
 			# By default slim provide a base theme and config file have both
 			# base and slitaz who will be choose randomly, so make sure we use
 			# only slitaz theme.
-			if grep -q 'current_theme       slitaz,base' "$1/etc/slim.conf"; then
-				sed -i s/"current_theme .*"/"current_theme       slitaz"/ \
-					"$1/etc/slim.conf"
-			fi ;;
+		if ! grep -q 'current_theme       eslapion' "$1/etc/slim.conf"; then
+			sed -i s/"current_theme .*"/"current_theme       eslapion"/ \
+			"$1/etc/slim.conf"
+		fi ;;
 	esac
 
 	# Restore previous menu.xml symlink

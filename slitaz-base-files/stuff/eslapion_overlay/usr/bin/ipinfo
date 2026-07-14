@@ -1,0 +1,15 @@
+#!/bin/sh
+#
+# ipinfo: Show SliTaz local IP address 
+#
+. /etc/network.conf
+
+if [ "$WIFI" = "yes" ]; then
+	iface="$WIFI_INTERFACE"
+else
+	iface="$INTERFACE"
+fi
+
+ifconfig ${iface} | awk '/inet addr/{print substr($2,6)}'
+
+exit 0

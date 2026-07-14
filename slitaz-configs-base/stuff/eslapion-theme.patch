@@ -1,0 +1,46 @@
+--- a/rootfs/etc/skel/.config/lxsession/LXDE/desktop.conf
++++ b/rootfs/etc/skel/.config/lxsession/LXDE/desktop.conf
+@@ -18,8 +18,8 @@
+ iXft/Hinting=1
+ sXft/HintStyle=hintfull
+ sXft/RGBA=rgb
+-sNet/ThemeName=SliTaz
+-sNet/IconThemeName=SliTaz-Faenza-Dark
++sNet/ThemeName=Ia Ora Steel
++sNet/IconThemeName=SliTaz-Faenza
+ iNet/EnableEventSounds=0
+ iNet/EnableInputFeedbackSounds=0
+ sGtk/ColorScheme=
+@@ -29,7 +29,7 @@
+ iGtk/ButtonImages=1
+ iGtk/MenuImages=1
+ iGtk/CursorThemeSize=18
+-sGtk/CursorThemeName=slitaz-polar
++sGtk/CursorThemeName=wonderland
+ 
+ [Mouse]
+ AccFactor=20
+--- a/rootfs/etc/lxpanel/slitaz/panels/panel
++++ b/rootfs/etc/lxpanel/slitaz/panels/panel
+@@ -8,18 +8,18 @@
+     widthtype=percent
+     width=100
+     height=22
+-    transparent=1
++    transparent=0
+     tintcolor=#222222
+     alpha=255
+     autohide=0
+     heightwhenhidden=2
+     setdocktype=1
+     setpartialstrut=1
+-    usefontcolor=1
++    usefontcolor=0
+     fontsize=10
+     fontcolor=#cfcfcf
+     usefontsize=0
+-    background=1
++    background=0
+     backgroundfile=/usr/share/themes/Clearlooks Human Dark/gtk-2.0/Panels/panel-bg-dark.png
+     iconsize=22
+     loglevel=2

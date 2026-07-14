@@ -44,6 +44,9 @@ genpkg_rules()
 	# Init script use tazpanel cmdline
 	cd $fs/etc/init.d && ln -s ../../usr/bin/tazpanel .
 
+	# Override color on base.css to use eslapion theme
+	patch -p1 < $stuff/tazpanel-eslapion-css.patch
+
 	cook_config_dotnew
 }
 

@@ -1,0 +1,44 @@
+--- a/tazinst
++++ b/tazinst
+@@ -1684,10 +1684,10 @@
+ TIMEOUT 50
+ 
+ # default label
+-DEFAULT slitaz
++DEFAULT eslapion
+ 
+ # Menu settings
+-MENU TITLE SliTaz GNU/Linux boot menu
++MENU TITLE Eslapion GNU/Linux boot menu
+ MENU BACKGROUND splash.jpg
+ MENU WIDTH 78
+ MENU MARGIN 6
+@@ -1709,8 +1709,8 @@
+ MENU COLOR tabmsg       31;40   #30ffffff #00000000 std
+ 
+ # Labels
+-LABEL slitaz
+-	MENU LABEL SliTaz GNU/Linux $version
++LABEL eslapion
++	MENU LABEL Eslapion GNU/Linux $version
+ 	LINUX /boot/$KERNEL
+ 	APPEND root=$(rootdev $ROOT_UUID) $KERNEL_ARGS$(rootdelay)
+ 
+@@ -1725,7 +1725,7 @@
+ 		done
+ 		cat >> $TARGET_ROOT/boot/syslinux/syslinux.cfg <<EOF
+ LABEL live rescue
+-	MENU LABEL SliTaz GNU/Linux live/rescue $version
++	MENU LABEL Eslapion GNU/Linux live/rescue $version
+ 	LINUX /boot/$KERNEL
+ 	INITRD /boot/$ROOTFS
+ 	APPEND root=$(rootdev $ROOT_UUID) $(sed 's|.*gz ||' /proc/cmdline)
+@@ -1738,7 +1738,7 @@
+ 		mv -f $TARGET_ROOT/boot/tazinst.$$/$IPXE $TARGET_ROOT/boot/
+ 		cat >> $TARGET_ROOT/boot/syslinux/syslinux.cfg <<EOF
+ LABEL web zeb
+-	MENU LABEL SliTaz GNU/Linux web boot
++	MENU LABEL Eslapion GNU/Linux web boot
+ 	LINUX /boot/$IPXE
+ 
+ EOF
