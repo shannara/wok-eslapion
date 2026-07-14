@@ -52,6 +52,9 @@ compile_rules()
 
 	patch -p1 < $stuff/remove-webboot-option.patch
 
+	# Ensure right kernel copying (slitaz64, slitaz-pae)
+	patch -p1 < $stuff/fix-boot-kernel.patch
+
 	make &&
 	make DESTDIR=$DESTDIR VERSION=$VERSION install
 }

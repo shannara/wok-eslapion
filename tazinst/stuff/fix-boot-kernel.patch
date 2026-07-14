@@ -1,0 +1,11 @@
+--- a/tazinst
++++ b/tazinst
+@@ -1931,7 +1931,7 @@
+ 		log "$(_ 'Kernel name not found, falling back to: %s' "$(uname -r)")"
+ 	mkdir -p $TARGET_ROOT/boot || error8
+ 	for i in $SOURCE_ROOT/boot/bzImage* ; do
+-		cp $i $TARGET_ROOT/boot/${KERNEL%slitaz*}slitaz${i#*bzImage}
++		cp $i $TARGET_ROOT/boot/$KERNEL
+ 	done
+ 	mkdir $TARGET_ROOT/boot/tazinst.$$
+ 	for i in $(ls -r $SOURCE_ROOT/boot/rootfs?*.gz 2> /dev/null | sed q) \

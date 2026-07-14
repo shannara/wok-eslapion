@@ -63,13 +63,16 @@ post_install()
 		root_dev=$(cat $root/boot/grub/menu.lst | grep root= | sed 's/.*root=\([^ ]*\).*/\1/' | head -n 1)
 		grub_dev=$(cat $root/boot/grub/menu.lst | grep "root (" | head -n 1)
 		# Add new kernel entry in case of upgrade for installed system.
-		if ! grep -q $PACKAGE-$VERSION-slitaz-pae "$1/boot/grub/menu.lst"; then
+		if ! grep -q "vmlinuz-$VERSION-slitaz-pae " "$1/boot/grub/menu.lst"; then
 			cat >> "$1/boot/grub/menu.lst" <<EOT
 
 title SliTaz GNU/Linux (Kernel $VERSION-slitaz-pae)
 $grub_dev
 kernel /boot/vmlinuz-$VERSION-slitaz-pae root=$root_dev
 EOT
+			# Make it the default entry
+			last_entry=$(( $(grep -c '^title' "$1/boot/grub/menu.lst")-1 ))
+			sed -e "s/^default.*/default $last_entry/g" -i "$1/boot/grub/menu.lst"
 		fi
 		# Display information message.
 		cat <<EOT
@@ -87,4 +90,12 @@ EOT
 	for cfgfile in $(find $root/boot -name "grub.cfg"); do
 		grub-mkconfig -o $root/$cfgfile
 	done
+
+   # Syslinux stuff
+   if [ -f "$1/boot/syslinux/syslinux.cfg" ]; then
+           # Update title line
+           sed -i "s/(Kernel vmlinuz-.*)/(Kernel vmlinuz-$VERSION-slitaz-pae)/g" $1/boot/syslinux/syslinux.cfg
+           # Update kernel line
+           sed -i "s|/boot/vmlinuz.*slitaz-pae|/boot/vmlinuz-$VERSION-slitaz-pae|g" $1/boot/syslinux/syslinux.cfg
+   fi
 }

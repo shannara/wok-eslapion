@@ -43,7 +43,6 @@ genpkg_rules()
 	rm -f $fs/lib/modules/$VERSION-slitaz586/source
 	# Cook all packages with a kernel module
 	for i in $(cd $WOK; grep -l '^WANTED="linux"' linux586-*/receipt); do
-		[ ! -d "$install/lib/modules/$VERSION-slitaz586" ] && return 1
 		cook ${i%/receipt}
 	done
 	# Fixed modules.dep to use right path
@@ -64,14 +63,18 @@ post_install()
 		root_dev=$(cat $root/boot/grub/menu.lst | grep root= | sed 's/.*root=\([^ ]*\).*/\1/' | head -n 1)
 		grub_dev=$(cat $root/boot/grub/menu.lst | grep "root (" | head -n 1)
 		# Add new kernel entry in case of upgrade for installed system.
-		if ! grep -q $PACKAGE-$VERSION-slitaz586 "$1/boot/grub/menu.lst"; then
+		if ! grep -q "vmlinuz-$VERSION-slitaz586 " "$1/boot/grub/menu.lst"; then
 			cat >> "$1/boot/grub/menu.lst" <<EOT
 
 title SliTaz GNU/Linux (Kernel $VERSION-slitaz586)
 $grub_dev
 kernel /boot/vmlinuz-$VERSION-slitaz586 root=$root_dev
 EOT
+			# Make it the default entry
+			last_entry=$(( $(grep -c '^title' "$1/boot/grub/menu.lst")-1 ))
+			sed -e "s/^default.*/default $last_entry/g" -i "$1/boot/grub/menu.lst"
 		fi
+
 		# Display information message.
 		cat <<EOT
 ----
@@ -88,4 +91,12 @@ EOT
 	for cfgfile in $(find $root/boot -name "grub.cfg"); do
 		grub-mkconfig -o $root/$cfgfile
 	done
+
+   # Syslinux stuff
+   if [ -f "$1/boot/syslinux/syslinux.cfg" ]; then
+           # Update title line
+           sed -i "s/(Kernel vmlinuz-.*)/(Kernel vmlinuz-$VERSION-slitaz586)/g" $1/boot/syslinux/syslinux.cfg
+           # Update kernel line
+           sed -i "s|/boot/vmlinuz.*slitaz586|/boot/vmlinuz-$VERSION-slitaz586|g" $1/boot/syslinux/syslinux.cfg
+   fi
 }

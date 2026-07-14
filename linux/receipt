@@ -511,9 +511,14 @@ genpkg_rules()
 		$install/lib/modules/$VERSION-slitaz/modules.builtin \
 		$fs/lib/modules/$VERSION-slitaz
 
+	# Build others kernels specifically, avoid loop
+        for kernels in linux64 linux-pae linux586; do
+		cook $kernels
+	done
+
 	# Pack all packages with a kernel module
 	sed -i "/^$PACKAGE\$/d" $CACHE/broken 2>/dev/null || true
-	for i in $(cd $WOK; grep -l '^WANTED="linux"' */receipt); do
+	for i in $(cd $WOK; grep -l '^WANTED="linux"' linux-*/receipt | grep -v -E "linux-pae|linux-libre"); do
 		[ ! -d "$install/lib/modules/$VERSION-slitaz" ] && return 1
 		cook ${i%/receipt}
 	done
@@ -549,7 +554,7 @@ post_install()
 			"$1/boot/grub/device.map" | cut -f1 | sed "s/)$/.$grub_part)/g")" 
 
 		# Add and clean kernel entries in case of upgrade for installed system.
-		if ! grep -q vmlinuz-$VERSION-slitaz "$1/boot/grub/menu.lst"; then
+		if ! grep -q "vmlinuz-$VERSION-slitaz " "$1/boot/grub/menu.lst"; then
 
 			# Clean the old entry
 			# TODO: old vmlinuz file is removed but the entry is still there.
@@ -584,4 +589,12 @@ EOT
 	for cfgfile in $(find $root/boot -name "grub.cfg"); do
 		grub-mkconfig -o $root/$cfgfile
 	done
+
+	# Syslinux stuff
+	if [ -f "$1/boot/syslinux/syslinux.cfg" ]; then
+		# Update title line
+		sed -i "s/(Kernel vmlinuz-.*)/(Kernel vmlinuz-$VERSION-slitaz)/g" $1/boot/syslinux/syslinux.cfg
+		# Update kernel line
+		sed -i "s|/boot/vmlinuz.*slitaz|/boot/vmlinuz-$VERSION-slitaz|g" $1/boot/syslinux/syslinux.cfg
+	fi
 }

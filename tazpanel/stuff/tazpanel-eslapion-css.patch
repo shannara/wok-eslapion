@@ -1,5 +1,5 @@
---- styles/default/base.css.orig
-+++ styles/default/base.css
+--- a/styles/default/base.css
++++ b/styles/default/base.css
 @@ -85,7 +85,7 @@
  #toolbarMenu menu li:focus,
  .user #toolbarMenu menu li:hover > a:not([data-root]),
