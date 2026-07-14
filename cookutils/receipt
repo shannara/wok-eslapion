@@ -42,6 +42,11 @@ compile_rules()
 	patch -p1 -i $stuff/fix-svgcleaner_compressor.patch
 	patch -p1 -i $stuff/rework-tazpkg-install.patch
 	patch -p1 -i $stuff/fix-miss-extraversion.patch
+
+	# Patch for Eslapion and fix getfiles mirrors / extra.list
+	patch -p1 < $stuff/eslapion-rename.patch
+	patch -p1 < $stuff/cookutils-fix-getfile.patch
+
 	sed -i 's|preinit core-4in1|preinit core-4in1 core-5in1|' cookiso
 	mkdir -p $DESTDIR/usr/bin $DESTDIR/etc/slitaz
 	make DESTDIR=$DESTDIR install

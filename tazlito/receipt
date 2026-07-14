@@ -46,6 +46,9 @@ compile_rules()
 		patch -p1 < $stuff/support-x86_64.patch ;;
 	esac
 
+	# Eslapion rename
+	patch -p1 < $stuff/eslapion-rename.patch
+
 	sed -i "s/^VERSION=.*/VERSION=$VERSION/" tazlito
 	make DESTDIR=$DESTDIR VERSION=$VERSION install
 }

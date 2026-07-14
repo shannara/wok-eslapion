@@ -1,0 +1,21 @@
+--- modules/pkgdb
++++ /usr/libexec/cookutils/pkgdb
+@@ -206,12 +206,16 @@
+ [ -f $PKGS/bundle.tar.lzma ] && rm $PKGS/bundle.tar.lzma
+ # Make sure to get "mirrors" file
+ until [ -e 'mirrors' ]; do
+-	wget -q http://mirror1.slitaz.org/mirrors
++	#wget -q http://mirror1.slitaz.org/mirrors
++	#scp -P 2252 shann@mirror.slitaz.org:/var/www/mirror/mirrors mirrors
++        touch mirrors
+ 	echo -n '.' | dblog; sleep 5
+ done
+ # Make sure to get "extra.list" file
+ until [ -e $PKGS/extra.list ]; do
+-	wget -q -O $PKGS/extra.list http://mirror1.slitaz.org/packages/get.list
++	#wget -q -O $PKGS/extra.list http://mirror1.slitaz.org/packages/get.list
++	#scp -P 2252 shann@mirror.slitaz.org:/var/www/mirror/packages/get.list $PKGS/extra.list
++        cp /var/lib/tazpkg/extra.list .
+ 	echo -n '.' | dblog; sleep 5
+ done
+ busybox tar -chaf $PKGS/bundle.tar.lzma \
