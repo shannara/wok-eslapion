@@ -68,7 +68,7 @@ compile_rules()
 # Rules to gen a SliTaz package suitable for Tazpkg.
 genpkg_rules()
 {
-	mkdir -p $fs/boot/isolinux $install/usr/share/doc
+	mkdir -p $fs/boot/isolinux $fs/boot/syslinux $install/usr/share/doc
 	cp $stuff/iso2exe/README* $install/usr/share/doc
 	cp $stuff/iso2exe/init.custom $install/usr/share/doc
 	cp $src/doc/*.txt $install/usr/share/doc
@@ -156,6 +156,11 @@ EOT
 	lzma e $fs/boot/isolinux/kbd $fs/boot/isolinux/kbd.lzma # Add size field
 	mv -f $fs/boot/isolinux/kbd.lzma $fs/boot/isolinux/kbd
 	chown root.root $fs/boot/isolinux/*
+
+	# Copy splash.jpg to $fs/boot/syslinux
+	cp -a $stuff/splash.jpg $fs/boot/syslinux
+	chmod 600 $fs/boot/syslinux
+	chown root.root $fs/boot/syslinux/*
 }
 
 # Pre and post install commands for Tazpkg.

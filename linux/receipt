@@ -547,11 +547,8 @@ post_install()
 	# GRUB stuff.
 	if [ -f "$1/boot/grub/menu.lst" ]; then
 		# Current root device
-		root_dev="/dev/$(lsblk | grep '/$'| grep -o '[a-z]d[a-z][0-9]*')"
-		grub_part="$(( $(echo $root_dev | grep -o '[0-9]*$')-1 ))"
-		# Use device.map to find grub device number
-		grub_dev="$(grep $(echo $root_dev | grep -o  '^/dev/.d.' ) \
-			"$1/boot/grub/device.map" | cut -f1 | sed "s/)$/.$grub_part)/g")" 
+		root_dev=$(cat $root/boot/grub/menu.lst | grep root= | sed 's/.*root=\([^ ]*\).*/\1/' | head -n 1)
+		grub_dev=$(cat $root/boot/grub/menu.lst | grep "root (" | head -n 1)
 
 		# Add and clean kernel entries in case of upgrade for installed system.
 		if ! grep -q "vmlinuz-$VERSION-slitaz " "$1/boot/grub/menu.lst"; then
@@ -563,9 +560,9 @@ post_install()
 			# Add the new entry
 			cat >> "$1/boot/grub/menu.lst" << EOT
 
-title SliTaz GNU/Linux (Kernel $VERSION-slitaz)
-$grub_dev 
-kernel /boot/vmlinuz-$VERSION-slitaz root=$root_dev quiet
+title Eslapion GNU/Linux (Kernel $VERSION-slitaz)
+$grub_dev
+kernel /boot/vmlinuz-$VERSION-slitaz root=$root_dev
 EOT
 			# Make it the default entry
 			last_entry=$(( $(grep -c '^title' "$1/boot/grub/menu.lst")-1 ))
@@ -578,7 +575,7 @@ EOT
 ----
 GRUB is installed, these tree lines must be in your /boot/grub/menu.lst:
 
-title  SliTaz GNU/Linux (Kernel $VERSION-slitaz)
+title Eslapion GNU/Linux (Kernel $VERSION-slitaz)
 $grub_dev
 kernel /boot/vmlinuz-$VERSION-slitaz root=$root_dev
 ----

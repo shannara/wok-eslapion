@@ -66,7 +66,7 @@ post_install()
 		if ! grep -q "vmlinuz-$VERSION-slitaz-pae " "$1/boot/grub/menu.lst"; then
 			cat >> "$1/boot/grub/menu.lst" <<EOT
 
-title SliTaz GNU/Linux (Kernel $VERSION-slitaz-pae)
+title Eslapion GNU/Linux (Kernel $VERSION-slitaz-pae)
 $grub_dev
 kernel /boot/vmlinuz-$VERSION-slitaz-pae root=$root_dev
 EOT
@@ -79,7 +79,7 @@ EOT
 ----
 GRUB is installed, these tree lines must be in your /boot/grub/menu.lst:
 
-title  SliTaz GNU/Linux (Kernel $VERSION-slitaz-pae)
+title Eslapion GNU/Linux (Kernel $VERSION-slitaz-pae)
 $grub_dev
 kernel /boot/vmlinuz-$VERSION-slitaz-pae root=$root_dev
 ----
