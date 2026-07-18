@@ -1,7 +1,7 @@
 # SliTaz package receipt.
 
 PACKAGE="libssl"
-VERSION="3.0.18"
+VERSION="3.0.21"
 CATEGORY="security"
 SHORT_DESC="OpenSSL libraries."
 MAINTAINER="pascal.bellard@slitaz.org"
