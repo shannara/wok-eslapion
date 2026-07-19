@@ -6,7 +6,8 @@ CATEGORY="network"
 SHORT_DESC="A social media dashboard application for management of Twitter accounts."
 WEB_SITE="http://tweetdeck.com/"
 
-MAINTAINER="hackdorte@sapo.pt"
+#MAINTAINER="hackdorte@sapo.pt"
+MAINTAINER="maintainers@eslapion.org"
 LICENSE="GPLv3"
 TAGS="social twitter tweetdeck"
 

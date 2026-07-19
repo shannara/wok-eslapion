@@ -4,7 +4,8 @@ PACKAGE="gparted"
 VERSION="0.33.0"
 CATEGORY="system-tools"
 SHORT_DESC="A partition editor to graphically manage disk partitions"
-MAINTAINER="pankso@slitaz.org"
+#MAINTAINER="pankso@slitaz.org"
+MAINTAINER="maintainers@eslapion.org"
 LICENSE="GPL2"
 SUGGESTED="e2fsprogs dosfstools mtools ntfs-3g ntfsprogs jfsutils xfsprogs \
 reiserfsprogs reiser4progs btrfs-progs f2fs-tools hfsutils hfsprogs mdadm \

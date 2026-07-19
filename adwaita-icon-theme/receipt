@@ -5,7 +5,8 @@ VERSION="41.0"
 SERIES="${VERSION%%.*}"	# first two numbers from version
 CATEGORY="customization"
 SHORT_DESC="A collection of icons used at the basis for GNOME themes."
-MAINTAINER="al.bobylev@gmail.com"
+#MAINTAINER="al.bobylev@gmail.com"
+MAINTAINER="maintainers@eslapion.org"
 LICENSE="LGPL3 CC-BY-SA-3"
 WEB_SITE="https://github.com/GNOME/adwaita-icon-theme"
 

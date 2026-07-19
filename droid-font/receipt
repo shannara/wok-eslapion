@@ -5,7 +5,8 @@ VERSION="2010-04-09"
 GIT_HASH=22a27501a220e8f2ea5f9be3312bb0b64e32a71a
 CATEGORY="fonts"
 SHORT_DESC="Font family from Google's Android project"
-MAINTAINER="devl547@gmail.com"
+#MAINTAINER="devl547@gmail.com"
+MAINTAINER="maintainers@eslapion.org"
 LICENSE="Apache"
 WEB_SITE="https://android.googlesource.com/"
 # Located in git repo, so we need a snapshot and some dirty hacks.

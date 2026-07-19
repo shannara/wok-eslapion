@@ -6,7 +6,8 @@ CATEGORY="utilities"
 TAGS="ISO CD DVD convert"
 SHORT_DESC="iat (Iso9660 Analyzer Tool) converts many types of optical disk \
 image file formats into ISO-9660 format."
-MAINTAINER="chadi.elahmad@gmail.com"
+#MAINTAINER="chadi.elahmad@gmail.com"
+MAINTAINER="maintainers@eslapion.org"
 LICENSE="GPL2"
 WEB_SITE="https://sourceforge.net/projects/iat.berlios/"
 HANDBOOK_URL='http://www.slitaz.org/doc/handbook/utilities.html#iat'

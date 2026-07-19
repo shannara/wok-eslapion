@@ -4,7 +4,8 @@ PACKAGE="python-flask"
 VERSION="1.1.4"		# last version with support for Python 2
 CATEGORY="development"
 SHORT_DESC="A simple framework for building complex web applications."
-MAINTAINER="pascal.bellard@slitaz.org"
+#MAINTAINER="pascal.bellard@slitaz.org"
+MAINTAINER="maintainers@eslapion.org"
 LICENSE="BSD"
 WEB_SITE="https://palletsprojects.com/p/flask/"
 

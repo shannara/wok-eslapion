@@ -7,7 +7,8 @@ basever=${basever/./}
 CATEGORY="editors"
 TAGS="text-editor"
 SHORT_DESC="Advanced text editor, with gtk+ GUI."
-MAINTAINER="erjo@slitaz.org"
+#MAINTAINER="erjo@slitaz.org"
+MAINTAINER="maintainers@eslapion.org"
 LICENSE="other"
 WEB_SITE="https://www.vim.org/"
 

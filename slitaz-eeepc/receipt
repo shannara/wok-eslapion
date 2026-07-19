@@ -3,7 +3,8 @@
 PACKAGE="slitaz-eeepc"
 VERSION="1.2"
 CATEGORY="system-tools"
-MAINTAINER="pankso@slitaz.org"
+#MAINTAINER="pankso@slitaz.org"
+MAINTAINER="maintainers@eslapion.org"
 LICENSE="GPL3"
 WEB_SITE="http://www.slitaz.org/"
 

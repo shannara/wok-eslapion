@@ -7,7 +7,8 @@ VERSION="0.6.0"		# last version with qt4 support
 CATEGORY="system-tools"
 TAGS="terminal"
 SHORT_DESC="A Qt based terminal."
-MAINTAINER="al.bobylev@gmail.com"
+#MAINTAINER="al.bobylev@gmail.com"
+MAINTAINER="maintainers@eslapion.org"
 LICENSE="GPL2"
 WEB_SITE="https://github.com/lxqt/qterminal"
 

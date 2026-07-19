@@ -5,7 +5,8 @@ VERSION="1.78.0"
 
 CATEGORY="development"
 SHORT_DESC="Part of the Boost C++ Libraries collection."
-MAINTAINER="chadi.elahmad@gmail.com"
+#MAINTAINER="chadi.elahmad@gmail.com"
+MAINTAINER="maintainers@eslapion.org"
 LICENSE="MIT"
 WEB_SITE="https://www.boost.org/"
 
