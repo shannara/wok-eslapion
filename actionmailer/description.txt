@@ -1,2 +1,0 @@
-Email on Rails. Compose, deliver, receive, and test emails using the familiar 
-controller/view pattern. First-class support for multipart email and attachments.

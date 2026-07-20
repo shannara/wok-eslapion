@@ -1,2 +1,0 @@
-DBD::Pg is a Perl module that works with the DBI module
-to provide access to PostgreSQL databases.

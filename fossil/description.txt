@@ -1,2 +1,0 @@
-Fossil is a simple, high-reliability, distributed software
-configuration management system.

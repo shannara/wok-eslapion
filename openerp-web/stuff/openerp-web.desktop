@@ -1,7 +1,0 @@
-[Desktop Entry]
-Encoding=UTF-8
-Name=OpenERP Web Client
-Icon=openerp-web
-Exec=browser http://localhost:8080/
-Type=Application
-Categories=Office;

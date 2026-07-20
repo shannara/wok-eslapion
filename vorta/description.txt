@@ -1,3 +1,0 @@
-Vorta is a backup client for macOS and Linux desktops.
-It integrates the mighty Borg Backup with your favorite desktop environment
-to protect your data from disk failure, ransomware and theft.

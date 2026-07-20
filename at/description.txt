@@ -1,2 +1,0 @@
-At and batch read shell commands from standard input storing them as a job to 
-be scheduled for execution in the future.

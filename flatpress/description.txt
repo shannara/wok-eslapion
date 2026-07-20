@@ -1,3 +1,0 @@
-FlatPress is a lightweight, easy-to-set-up blogging engine.
-Plain and simple, just PHP. No database needed!
-Being around since 2006, FlatPress is mature and well-tested.

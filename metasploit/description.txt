@@ -1,3 +1,0 @@
-Metasploit Pro is an exploitation and vulnerability validation tool
-that helps you divide the penetration testing workflow into manageable
-sections.

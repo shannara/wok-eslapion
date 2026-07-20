@@ -1,8 +1,0 @@
-[Desktop Entry]
-Type=Application
-Name=Galaga
-Comment=Play Galaga Game
-Exec=xgalaga
-Icon=other
-Terminal=false
-Categories=Game;

@@ -1,3 +1,0 @@
-Udpxy is a UDP-to-HTTP multicast traffic relay daemon:
-It forwards UDP traffic from a given multicast subscription
-to the requesting HTTP client.

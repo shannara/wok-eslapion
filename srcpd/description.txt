@@ -1,3 +1,0 @@
-Srcpd is a gateway between any kind of model railway systems
-and user interface programs that support the Simple Railroad
-Command Protocol SRCP.

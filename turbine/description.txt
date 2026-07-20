@@ -1,3 +1,0 @@
-**Turbine** is an application to improve memory by cleaning 
-dead and frozen processes. Turbine is built to clear memory
-in SliTaz OS.

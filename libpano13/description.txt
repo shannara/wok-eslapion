@@ -1,1 +1,0 @@
-The cross-platform library behind the Hugin photo stitcher.

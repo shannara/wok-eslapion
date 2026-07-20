@@ -1,1 +1,0 @@
-A fullscreen console binary clock.

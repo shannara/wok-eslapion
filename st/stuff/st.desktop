@@ -1,6 +1,0 @@
-[Desktop Entry]
-Type=Application
-Name=St X Terminal
-Icon=xterm
-Exec=st
-Categories=System;

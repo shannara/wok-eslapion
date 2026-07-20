@@ -1,3 +1,0 @@
-This is a simple theme released into the Slitaz community. A theme that uses 
-bold colors. This package contains themes for GTK2, Openbox, Slim and 
-Wallpaper.

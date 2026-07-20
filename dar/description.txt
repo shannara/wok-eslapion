@@ -1,8 +1,0 @@
-Dar, which stands for Disk ARchive, is a robust and rich featured
-archiving and backup software.
-
-It is composed of:
-
-* a library called libdar that exposes both a C++ and a python API,
-* a command line program called dar that leverages all the features
-  of libdar.

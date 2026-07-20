@@ -1,3 +1,0 @@
-This FUSE-based VFS (Virtual FileSystem) enables all programs to look inside 
-archived or compressed files, or access remote files without recompiling the 
-programs or changing the kernel.

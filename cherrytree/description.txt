@@ -1,3 +1,0 @@
-cherrytree is a hierarchical note taking application, featuring rich text,
-syntax highlighting, images handling, hyperlinks, import/export with support
-for multiple formats, support for multiple languages, and more.

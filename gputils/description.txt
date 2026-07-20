@@ -1,3 +1,0 @@
-Gputils is a collection of tools for Microchip PIC microcontrollers.
-Its goal is to be fully compatible with Microchip's tools, MPASM,
-MPLINK, and MPLIB.

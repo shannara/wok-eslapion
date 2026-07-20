@@ -1,1 +1,0 @@
-GNU readline binding for Lua 5.2

@@ -1,1 +1,0 @@
-gFTP is a free multithreaded file transfer client for *NIX based machines.

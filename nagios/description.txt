@@ -1,3 +1,0 @@
-Nagios is a powerful, enterprise-class host, service, application,
-and network monitoring program.
-Designed to be fast, flexible, and rock-solid stable.

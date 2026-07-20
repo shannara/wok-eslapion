@@ -1,6 +1,0 @@
-#!/bin/sh
-
-cd /usr/share/coccinella && {
-	wish8.5 ./Coccinella.tcl "$@"
-	cd -
-}

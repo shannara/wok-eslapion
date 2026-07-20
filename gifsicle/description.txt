@@ -1,2 +1,0 @@
-Gifsicle is a command-line tool for creating, editing, and getting
-information about GIF images and animations.

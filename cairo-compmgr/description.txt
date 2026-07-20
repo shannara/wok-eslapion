@@ -1,2 +1,0 @@
-Cairo Composite Manager is a versatile and extensible composite manager which
-use cairo for rendering.

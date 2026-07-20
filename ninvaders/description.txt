@@ -1,2 +1,0 @@
-nInvaders is an ncurses-based clone of the popular Space Invaders clone.  Now
-you can play anywhere you have a console - no GUI needed.

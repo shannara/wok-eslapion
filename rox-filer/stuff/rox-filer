@@ -1,6 +1,0 @@
-#!/bin/sh
-
-APP_DIR="/usr/share/rox-filer/"
-export APP_DIR
-
-/usr/share/rox-filer/rox-filer $@

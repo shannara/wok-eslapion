@@ -1,4 +1,0 @@
-Aria2 is a lightweight multi-protocol and multi-source command-line download 
-utility.
-It supports HTTP, HTTPS, FTP, SFTP, BitTorrent and Metalink.
-Aria2 can be manipulated via built-in JSON-RPC and XML-RPC interfaces.

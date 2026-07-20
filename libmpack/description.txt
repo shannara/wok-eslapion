@@ -1,2 +1,0 @@
-Libmpack is a small binary serialization and RPC library
-that implements both the msgpack and msgpack-rpc specifications.

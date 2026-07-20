@@ -1,7 +1,0 @@
-#!/bin/sh
-
-LONG="RUN-VERSION-SCRIPT-IN-GIT-REPOSITORY-ONLY"
-SHORT=\"$LONG\"
-
-echo $LONG  > version-long
-echo $SHORT > version-short

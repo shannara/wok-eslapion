@@ -1,7 +1,0 @@
-LPeg is a new pattern-matching library for Lua,
-based on Parsing Expression Grammars (PEGs).
-This text is a reference manual for the library.
-For a more formal treatment of LPeg,
-as well as some discussion about its implementation,
-see A Text Pattern-Matching Tool based on
-Parsing Expression Grammars.
