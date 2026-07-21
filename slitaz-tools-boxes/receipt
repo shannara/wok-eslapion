@@ -64,6 +64,11 @@ genpkg_rules()
 {
 	mkdir -p $fs
 	cp -a $install/* $fs
+
+	# Remove tazbox-manage_i18n.desktop
+	# Thanks Ceel to report huge bug, could be drop locales without validation
+	rm $fs/usr/share/applications/tazbox-manage_i18n.desktop
+
 	# No CD-ROM on embedded devices
 	case "$ARCH" in
 		arm*) 
