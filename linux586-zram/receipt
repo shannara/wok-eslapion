@@ -1,7 +1,7 @@
 # SliTaz package receipt.
 
 PACKAGE="linux586-zram"
-VERSION="5.10.260"
+VERSION="5.10.261"
 CATEGORY="base-system"
 SHORT_DESC="Compressed caching"
 #MAINTAINER="devel@slitaz.org"

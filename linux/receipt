@@ -1,7 +1,7 @@
 # SliTaz package receipt.
 
 PACKAGE="linux"
-VERSION="5.10.260"
+VERSION="5.10.261"
 CATEGORY="base-system"
 SHORT_DESC="The Linux kernel and modules."
 #MAINTAINER="devel@slitaz.org"

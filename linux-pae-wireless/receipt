@@ -1,7 +1,7 @@
 # SliTaz package receipt.
 
 PACKAGE="linux-pae-wireless"
-VERSION="5.10.260"
+VERSION="5.10.261"
 CATEGORY="base-system"
 SHORT_DESC="The Linux kernel wireless modules."
 #MAINTAINER="devel@slitaz.org"

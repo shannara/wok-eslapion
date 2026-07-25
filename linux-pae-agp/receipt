@@ -1,7 +1,7 @@
 # SliTaz package receipt.
 
 PACKAGE="linux-pae-agp"
-VERSION="5.10.260"
+VERSION="5.10.261"
 CATEGORY="base-system"
 SHORT_DESC="The Linux kernel AGP modules."
 #MAINTAINER="erjo@slitaz.org"

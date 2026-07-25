@@ -1,7 +1,7 @@
 # SliTaz package receipt.
 
 PACKAGE="linux586-bluetooth"
-VERSION="5.10.260"
+VERSION="5.10.261"
 CATEGORY="base-system"
 SHORT_DESC="The Linux kernel bluetooth modules for 586."
 #MAINTAINER="devel@slitaz.org"

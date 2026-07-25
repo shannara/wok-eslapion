@@ -1,7 +1,7 @@
 # SliTaz package receipt.
 
 PACKAGE="linux586-nbd"
-VERSION="5.10.260"
+VERSION="5.10.261"
 CATEGORY="base-system"
 SHORT_DESC="The Linux kernel network block device modules for 586."
 #MAINTAINER="devel@slitaz.org"
