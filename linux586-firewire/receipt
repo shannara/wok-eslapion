@@ -1,7 +1,7 @@
 # SliTaz package receipt.
 
 PACKAGE="linux586-firewire"
-VERSION="5.10.261"
+VERSION="5.10.262"
 CATEGORY="base-system"
 SHORT_DESC="The Linux kernel firewire modules for 586."
 #MAINTAINER="devel@slitaz.org"

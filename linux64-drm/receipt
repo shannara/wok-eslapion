@@ -1,7 +1,7 @@
 # SliTaz package receipt.
 
 PACKAGE="linux64-drm"
-VERSION="5.10.261"
+VERSION="5.10.262"
 CATEGORY="base-system"
 SHORT_DESC="The Linux kernel drm module."
 #MAINTAINER="devel@slitaz.org"

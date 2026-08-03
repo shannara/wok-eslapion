@@ -1,7 +1,7 @@
 # SliTaz package receipt.
 
 PACKAGE="linux586-jffs2"
-VERSION="5.10.261"
+VERSION="5.10.262"
 CATEGORY="base-system"
 SHORT_DESC="The Linux kernel jffs2 module for 586."
 #MAINTAINER="devel@slitaz.org"

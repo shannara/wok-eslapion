@@ -15,7 +15,7 @@ WGET_URL="http://links.twibright.com/download/$TARBALL"
 
 SUGGESTED="gpm"
 DEPENDS="bzlib jpeg libcrypto libgomp liblzma libpng libssl libxcb ncurses
-	tiff xorg-libX11 xorg-libXau xorg-libXdmcp zlib"
+	tiff xorg-libX11 xorg-libXau xorg-libXdmcp zlib harfbuzz zstd"
 BUILD_DEPENDS="bzip2-dev gpm-dev jpeg-dev libpng-dev libxcb-dev openssl-dev
 	tiff-dev xorg-libX11-dev xorg-libXau-dev xorg-libXdmcp-dev xz-dev
 	zlib-dev"

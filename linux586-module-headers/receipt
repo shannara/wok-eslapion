@@ -1,7 +1,7 @@
 # SliTaz package receipt.
 
 PACKAGE="linux586-module-headers"
-VERSION="5.10.261"
+VERSION="5.10.262"
 CATEGORY="development"
 SHORT_DESC="Header files and scripts for building modules for linux kernel."
 #MAINTAINER="devel@slitaz.org"

@@ -1,0 +1,70 @@
+# SliTaz package receipt.
+
+PACKAGE="links-fb"
+VERSION="2.30"
+CATEGORY="network"
+TAGS="web-browser"
+SHORT_DESC="Light and fast web browser using Ncurses or Framebuffer."
+#MAINTAINER="pankso@slitaz.org"
+MAINTAINER="maintainers@eslapion.org"
+LICENSE="GPL2"
+WEB_SITE="http://links.twibright.com/"
+
+TARBALL="links-$VERSION.tar.gz"
+WGET_URL="http://links.twibright.com/download/$TARBALL"
+
+SUGGESTED="gpm"
+DEPENDS="libjpeg tiff libcrypto libgomp libpng libssl"
+BUILD_DEPENDS="gpm-dev jpeg-dev libpng-dev libxcb-dev openssl-dev tiff-dev \
+xorg-libX11-dev xorg-libXau-dev xorg-libXdmcp-dev xz-dev zlib-dev"
+
+HOST_ARCH="i486 arm"
+
+# Handle cross compilation
+case "$ARCH" in
+	arm*)
+		VERSION="2.7" 
+		TARBALL="$PACKAGE-$VERSION.tar.gz" 
+		WGET_URL="http://links.twibright.com/download/$TARBALL" ;;
+esac
+
+# Handle SliTaz arch
+case "$SLITAZ_ARCH" in
+	arm*) VERSION="2.7" ;;
+esac
+
+# What is the latest version available today?
+current_version()
+{
+	wget -O - ${WGET_URL%/*} 2>/dev/null | \
+	sed "/latest/d;/$PACKAGE-[0-9]/!d;/tar/!d;s|.*$PACKAGE-\\(.*\\).tar.*|\\1|" | sort -Vr | sed q
+}
+
+# Rules to configure and make the package.
+compile_rules()
+{
+	./configure			\
+		--prefix=/usr		\
+		--sysconfdir=/etc	\
+		--enable-graphics	\
+		--without-zstd		\
+		--without-bzip2		\
+		--without-lzma		\
+		--without-x		\
+		--without-freetype	\
+		--with-fb		\
+		$CONFIGURE_ARGS &&
+	make &&
+	make install DESTDIR=$DESTDIR
+}
+
+# Rules to gen a SliTaz package suitable for Tazpkg.
+genpkg_rules()
+{
+	mkdir -p $fs/usr/share/pixmaps
+	mkdir -p $fs/usr/share/webhome
+
+	cp -a $install/usr/bin		$fs/usr
+	cp $src/graphics/links.xpm	$fs/usr/share/pixmaps
+	cp $stuff/links.html		$fs/usr/share/webhome
+}

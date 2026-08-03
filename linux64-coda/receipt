@@ -1,7 +1,7 @@
 # SliTaz package receipt.
 
 PACKAGE="linux64-coda"
-VERSION="5.10.261"
+VERSION="5.10.262"
 CATEGORY="base-system"
 SHORT_DESC="The Linux kernel coda module."
 #MAINTAINER="devel@slitaz.org"
