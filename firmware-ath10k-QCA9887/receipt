@@ -16,7 +16,7 @@ HOST_ARCH="i486 x86_64"
 # Rules to gen a SliTaz package suitable for Tazpkg.
 genpkg_rules()
 {
-    mkdir -p $fs/lib/firmware $fs/usr/share/licenses
-    cp -a $install/lib/firmware/ath10k/QCA9887   $fs/lib/firmware
+    mkdir -p $fs/lib/firmware/ath10k $fs/usr/share/licenses
+    cp -a $install/lib/firmware/ath10k/QCA9887   $fs/lib/firmware/ath10k
     cp -a $install/usr/share/licenses/LICENCE.atheros_firmware $fs/usr/share/licenses
 }
