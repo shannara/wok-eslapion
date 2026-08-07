@@ -1,7 +1,7 @@
 # SliTaz package receipt.
 
 PACKAGE="mariadb-test"
-VERSION="10.5.29"
+VERSION="10.11.18"
 CATEGORY="misc"
 SHORT_DESC="SQL database system tests and benchs."
 #MAINTAINER="erjo@slitaz.org"

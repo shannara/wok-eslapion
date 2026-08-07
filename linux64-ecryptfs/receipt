@@ -1,7 +1,7 @@
 # SliTaz package receipt.
 
 PACKAGE="linux64-ecryptfs"
-VERSION="5.10.262"
+VERSION="5.10.264"
 CATEGORY="base-system"
 SHORT_DESC="The Linux kernel ecryptfs module."
 #MAINTAINER="devel@slitaz.org"

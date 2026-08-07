@@ -1,7 +1,7 @@
 # SliTaz package receipt.
 
 PACKAGE="linux586-sound"
-VERSION="5.10.262"
+VERSION="5.10.264"
 CATEGORY="base-system"
 SHORT_DESC="The Linux kernel sound modules for 586."
 #MAINTAINER="devel@slitaz.org"

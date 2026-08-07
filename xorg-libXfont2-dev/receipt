@@ -1,7 +1,7 @@
 # SliTaz package receipt.
 
 PACKAGE="xorg-libXfont2-dev"
-VERSION="2.0.8"
+VERSION="2.0.9"
 CATEGORY="development"
 SHORT_DESC="Development files for libXfont2."
 #MAINTAINER="maintainer@slitaz.org"

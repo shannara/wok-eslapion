@@ -1,7 +1,7 @@
 # SliTaz package receipt.
 
 PACKAGE="libmariadbclient"
-VERSION="10.5.29"
+VERSION="10.11.18"
 CATEGORY="misc"
 SHORT_DESC="SQL database system client libraries."
 #MAINTAINER="pascal.bellard@slitaz.org"

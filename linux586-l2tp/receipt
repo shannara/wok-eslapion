@@ -1,7 +1,7 @@
 # SliTaz package receipt.
 
 PACKAGE="linux586-l2tp"
-VERSION="5.10.262"
+VERSION="5.10.264"
 CATEGORY="base-system"
 SHORT_DESC="The Linux kernel l2tp module for 586."
 #MAINTAINER="devel@slitaz.org"
