@@ -1,0 +1,73 @@
+# SliTaz package receipt.
+
+PACKAGE="librewolf-official"
+SOURCE="librewolf"
+VERSION="153.0.3"
+_librewolfver="1"
+_firefoxver="${VERSION%.0}"
+CATEGORY="network"
+TAGS="web-browser"
+SHORT_DESC="Official LibreWolf build by the LibreWolf Community (English language)."
+#MAINTAINER="al.bobylev@gmail.com"
+MAINTAINER="maintainers@eslapion.org"
+LICENSE="MPL2"
+WEB_SITE="https://librewolf.net"
+
+TARBALL="$SOURCE-${VERSION}.tar.xz"
+SRCTAR="$SOURCE-${_firefoxver}-${_librewolfver}-linux-x86_64-package.tar.xz"
+WGET_URL="https://codeberg.org/api/packages/$SOURCE/generic/$SOURCE/${_firefoxver}-${_librewolfver}/$SRCTAR"
+
+PROVIDE="browser-html5"
+SUGGESTED="vlc"
+DEPENDS="adwaita-icon-theme librsvg alsa-lib dbus-glib gtk+ gtk+3 libatomic xorg-libXt libwrap pulseaudio"
+
+CONFIG_FILES="/opt/librewolf/distribution/policies.json"
+
+HOST_ARCH="x86_64"
+
+
+# Rules to configure and make the package.
+compile_rules()
+{
+	# Installation path
+	fx='/opt/librewolf'
+
+	mkdir -p $install$fx/distribution
+	mkdir -p $install/usr/bin
+	mkdir -p $install/usr/share/applications
+	mkdir -p $install/usr/share/icons/hicolor/128x128/apps
+
+	# Copy everything
+	cp -a $src/*		$install$fx
+
+	# Executable
+	ln -s $fx/librewolf	$install/usr/bin/librewolf-official
+
+	# Icons
+	ln -s $fx/browser/chrome/icons/default/default128.png \
+		$install/usr/share/icons/hicolor/128x128/apps/librewolf-official.png
+	for size in 16 32 48
+	  do
+		icon_folder="$install/usr/share/icons/hicolor/${size}x$size/apps"
+		mkdir -p $icon_folder
+		ln -s $fx/browser/chrome/icons/default/default$size.png \
+			$icon_folder/librewolf-official.png
+	  done
+
+	# Desktop shortcut
+	cp $stuff/librewolf-official.desktop \
+		$install/usr/share/applications
+	cp $stuff/librewolf-official-private.desktop \
+		$install/usr/share/applications
+	cp $stuff/librewolf-official-safe.desktop \
+		$install/usr/share/applications
+
+	#cp $stuff/policies.json	$install$fx/distribution
+}
+
+# Rules to gen a SliTaz package suitable for Tazpkg.
+genpkg_rules()
+{
+	cp -a $install/*		$fs
+	ln -s librewolf-official	$fs/usr/bin/browser-html5
+}

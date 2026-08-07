@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=LibreWolf Private Mode (official)
+GenericName=LibreWolf Private Mode.
+Comment=Open LibreWolf in private mode.
+Categories=GTK;Network;WebBrowser;
+Icon=librewolf-official
+Exec=librewolf-official --private-window
+MimeType=text/html;text/xml;application/xhtml+xml;application/vnd.mozilla.xul+xml;text/mml;x-scheme-handler/http;x-scheme-handler/https;
