@@ -18,7 +18,7 @@ DEPENDS="libjpeg tiff libcrypto libgomp libpng libssl"
 BUILD_DEPENDS="gpm-dev jpeg-dev libpng-dev libxcb-dev openssl-dev tiff-dev \
 xorg-libX11-dev xorg-libXau-dev xorg-libXdmcp-dev xz-dev zlib-dev"
 
-HOST_ARCH="i486 arm"
+HOST_ARCH="i486 arm x86_64"
 
 # Handle cross compilation
 case "$ARCH" in
