@@ -75,9 +75,7 @@ compile_rules()
 # Rules to gen a SliTaz package suitable for Tazpkg.
 genpkg_rules()
 {
-	mkdir -p $fs/lib
-	mkdir -p $fs/usr/lib
-	mkdir -p $fs/etc/bluetooth
+	mkdir -p $fs/lib $fs/usr/lib $fs/usr/sbin $fs/etc/bluetooth
 
 	cp -a $install/etc			$fs
 	cp -a $install/lib/bluetooth		$fs/lib
@@ -88,6 +86,12 @@ genpkg_rules()
 #	cp -a $install/usr/lib/alsa-lib/*.so*	$fs/usr/lib/alsa-lib
 	cp -a $install/usr/lib/cups		$fs/usr/lib
 #	cp -a $install/var			$fs
+
+
+	# Add bluetoothd to /usr/sbin, seem bug report by mchasard
+	# He follow https://doc.slitaz.org/en:guides:bluetooth without success
+	# See Slackware bluez.SlackBuild doing symlink, thanks and doing same
+	ln -s /lib/bluetooth/bluetoothd $fs/usr/sbin
 
 	#some extra tools and configuration files
 	cp -a $src/test/simple-agent		$fs/usr/bin/bluez-simple-agent
