@@ -1,7 +1,7 @@
 # SliTaz package receipt.
 
 PACKAGE="openssh-pam"
-VERSION="10.4p1"
+VERSION="10.5p1"
 CATEGORY="security"
 TAGS="ssh security"
 SHORT_DESC="Openbsd Secure Shell using PAM."
