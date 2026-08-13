@@ -1,7 +1,7 @@
 # SliTaz package receipt.
 
 PACKAGE="seamonkey-official"
-VERSION="2.53.18.2"
+VERSION="2.53.24"
 CATEGORY="network"
 TAGS="web-browser"
 SHORT_DESC="Official Seamonkey build by the seamonkey-project (English language)."
@@ -12,6 +12,7 @@ WEB_SITE="https://www.seamonkey-project.org"
 
 case $SLITAZ_ARCH in
         i?86)
+		VERSION="2.53.18.2" # Last version for x32
 		TARBALL="seamonkey-$VERSION.en-GB.linux-i686.tar.bz2"
                 WGET_URL="http://archive.seamonkey-project.org/releases/$VERSION/linux-i686/en-GB/$TARBALL" ;;
         x86_64)
@@ -19,8 +20,8 @@ case $SLITAZ_ARCH in
                 WGET_URL="http://archive.seamonkey-project.org/releases/$VERSION/linux-x86_64/en-GB/$TARBALL" ;;
 esac
 
-DEPENDS="adwaita-icon-theme librsvg alsa-lib curl glib gtk+3 jpeg libevent libIDL libnotify
-	libvpx xorg-libX11 xorg-libXt"
+DEPENDS="adwaita-icon-theme librsvg alsa-lib curl glib gtk+3 jpeg \
+libevent libIDL libnotify libvpx xorg-libX11 xorg-libXt pulseaudio"
 
 HOST_ARCH="i486 x86_64"
 
