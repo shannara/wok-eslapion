@@ -32,11 +32,15 @@ genpkg_rules()
 	done
 	install -o root -m 755 $stuff/compcache $fs/etc/init.d/
 	install -o root -m 644 $stuff/compcache.conf $fs/etc/
+
+	cook_config_dotnew
 }
 
 # Post install/remove commands for Tazpkg.
 post_install()
 {
+	config_dotnew "$CONFIG_FILES"
+
 	chroot "$root/" depmod -a $VERSION-slitaz64
 	grep ^RUN_DAEMONS "$1/etc/rcS.conf" | grep -q "compcache" || sed -i \
 	  's/RUN_DAEMONS="/RUN_DAEMONS="compcache /' "$1/etc/rcS.conf"
@@ -47,4 +51,3 @@ post_remove()
 {
 	chroot "$root/" depmod -a $VERSION-slitaz64
 }
-
