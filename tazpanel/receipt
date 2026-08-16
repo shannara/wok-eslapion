@@ -45,6 +45,9 @@ genpkg_rules()
 	mkdir -p $fs/etc/init.d
 	cp -a $install/* $fs
 
+	# Override tazpanel.desktop to use Eslapion name
+	cp -a $stuff/tazpanel.desktop $fs/usr/share/applications
+
 	# Init script use tazpanel cmdline
 	cd $fs/etc/init.d && ln -s ../../usr/bin/tazpanel .
 

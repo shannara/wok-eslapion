@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Eslapion Config Dialogs
+Name[fr]=Configuration d'Eslapion
+Name[ru]=Настройка Eslapion
+Exec=terminal -e "su -c slitaz-config"
+Icon=slitaz-icon
+Categories=System;

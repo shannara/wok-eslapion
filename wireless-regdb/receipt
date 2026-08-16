@@ -1,0 +1,35 @@
+# SliTaz package receipt.
+
+PACKAGE="wireless-regdb"
+VERSION="2026.05.30"
+CATEGORY="network"
+SHORT_DESC="Linux wireless regulatory database."
+#MAINTAINER="al.bobylev@gmail.com"
+MAINTAINER="maintainers@eslapion.org"
+LICENSE="free"
+WEB_SITE="https://wireless.wiki.kernel.org/en/developers/regulatory/wireless-regdb"
+
+TARBALL="$PACKAGE-$VERSION.tar.xz"
+WGET_URL="https://www.kernel.org/pub/software/network/$PACKAGE/$TARBALL"
+
+DEPENDS=""
+BUILD_DEPENDS=""
+
+# What is the latest version available today?
+current_version()
+{
+	wget -O - ${WGET_URL%/*} 2>/dev/null | \
+	sed "/$PACKAGE/!d;s|.*$PACKAGE-||;s|.tar.*||" | tail -n 1
+}
+
+# Rules to gen a SliTaz package suitable for Tazpkg.
+genpkg_rules()
+{
+	mkdir -p $fs/usr/lib/crda/pubkeys $fs/lib/firmware
+
+	cp -a $src/wens.key.pub.pem	$fs/usr/lib/crda/pubkeys
+	cp -a $src/*.bin		$fs/usr/lib/crda
+
+	cp -a $src/regulatory.db $fs/lib/firmware
+	cp -a $src/regulatory.db.p7s $fs/lib/firmware
+}

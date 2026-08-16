@@ -1,0 +1,17 @@
+[Desktop Entry]
+Type=Application
+Name=Eslapion Panel
+Comment=Eslapion administration and configuration Panel
+Exec=tazpanel
+Icon=tazpanel
+Categories=System;
+Comment[el]=Πίνακας διαχείρισης και ρύθμισης παραμέτρων Eslapion
+Comment[es]=Eslapion Administración y configuración del Panel
+Comment[fr]=Panneau de Configuration et d'Administration d'Eslapion
+Comment[pl]=Panel administracyjny i konfiguracyjny Eslapion
+Comment[pt]=Painel de configuração e administração do Eslapion
+Comment[pt_BR]=Painel de configuração e administração do Eslapion
+Comment[ru]=Панель администрирования и настройки Eslapion
+Comment[sv]=Eslapion administration och konfigurations panel
+Name[fr]=Tableau de bord Eslapion
+Name[ru]=Панель Eslapion

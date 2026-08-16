@@ -69,6 +69,9 @@ genpkg_rules()
 	# Thanks Ceel to report huge bug, could be drop locales without validation
 	rm $fs/usr/share/applications/tazbox-manage_i18n.desktop
 
+	# Copy slitaz-config.desktop to use Eslapion name
+	cp -a $stuff/slitaz-config.desktop $fs/usr/share/applications
+
 	# No CD-ROM on embedded devices
 	case "$ARCH" in
 		arm*) 
