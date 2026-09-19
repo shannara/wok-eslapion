@@ -1,7 +1,7 @@
 # SliTaz package receipt.
 
 PACKAGE="libpcap"
-VERSION="1.10.6"
+VERSION="1.10.7"
 CATEGORY="development"
 SHORT_DESC="Library for tcpdump."
 #MAINTAINER="sdaigl@lacitec.on.ca"

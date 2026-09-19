@@ -1,0 +1,37 @@
+# SliTaz package receipt.
+
+PACKAGE="linux-5.10-1-gpio"
+VERSION="5.10.264"
+CATEGORY="base-system"
+SHORT_DESC="The Linux kernel gpio module."
+#MAINTAINER="devel@slitaz.org"
+MAINTAINER="maintainers@eslapion.org"
+LICENSE="GPL2"
+DEPENDS="linux-5.10-1"
+WANTED="linux5.10"
+WEB_SITE="https://www.kernel.org/"
+
+# Rules to gen a SliTaz package suitable for Tazpkg.
+genpkg_rules()
+{
+    local path
+    path=lib/modules/$VERSION-slitaz/kernel
+    mkdir -p $fs/$path
+    export src install
+    $wanted_stuff/list_modules.sh drivers/gpio | while read module; do
+    	dir=$path/$(dirname $module)
+    	[ -d $fs/$dir ] || mkdir -p $fs/$dir
+        cp -a $install/$path/$module $fs/$dir
+    done
+}
+
+# Post install/remove commands for Tazpkg.
+post_install()
+{
+	chroot "$1/" depmod -a $VERSION-slitaz
+}
+
+post_remove()
+{
+	chroot "$1/" depmod -a $VERSION-slitaz
+}

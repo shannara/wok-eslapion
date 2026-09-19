@@ -2,13 +2,12 @@
 
 PACKAGE="linux64-usb-misc"
 VERSION="5.10.264"
-CATEGORY="base-system"
+CATEGORY="meta"
 SHORT_DESC="The Linux kernel misc. USB drivers, including the Lego USB tower."
 #MAINTAINER="rcx@zoominternet.net"
 MAINTAINER="maintainers@eslapion.org"
 LICENSE="GPL2"
-WANTED="linux"
-DEPENDS="linux64"
+DEPENDS="linux64-5.10-1-usb-misc"
 PROVIDE="linux-usb-misc:linux64"
 WEB_SITE="https://www.kernel.org/"
 
@@ -16,29 +15,14 @@ HOST_ARCH="i486 x86_64"
 # Rules to gen a SliTaz package suitable for Tazpkg.
 genpkg_rules()
 {
-    local path
-    src=$WOK/linux64/source/tmp
-    install=$install/linux64
-    path=lib/modules/$VERSION-slitaz64/kernel
-    mkdir -p $fs/$path
-    export src
-    export install
-    $wanted_stuff/list_modules.sh drivers/usb/misc | while read module; do
-    	dir=$path/$(dirname $module)
-    	[ -d $fs/$dir ] || mkdir -p $fs/$dir
-        cp -a $install/$path/$module $fs/$dir
-    done
-
+    mkdir -p $fs/etc
 }
 
-# Post install/remove commands for Tazpkg.
-post_install()
+# Pre and post install commands for Tazpkg.
+pre_install()
 {
-	chroot "$root/" depmod -a $VERSION-slitaz64
+    # Ensure not remove files
+    if [ -f files2remove.list ]; then
+        rm files2remove.list
+    fi
 }
-
-post_remove()
-{
-	chroot "$root/" depmod -a $VERSION-slitaz64
-}
-

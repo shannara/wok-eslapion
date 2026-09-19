@@ -2,22 +2,27 @@
 
 PACKAGE="linux586-without-modules-debug"
 VERSION="5.10.264"
-CATEGORY="base-system"
+CATEGORY="meta"
 SHORT_DESC="The Linux kernel debug files."
 #MAINTAINER="devel@slitaz.org"
 MAINTAINER="maintainers@eslapion.org"
 LICENSE="GPL2"
-WANTED="linux"
 PROVIDE="linux-debug:linux586-without-modules"
 WEB_SITE="https://www.kernel.org/"
+
+DEPENDS="linux586-5.10-1-without-modules-debug"
 
 # Rules to gen a SliTaz package suitable for Tazpkg.
 genpkg_rules()
 {
-	install=$install/linux586
-	mkdir -p $fs/boot   
-	cp $src/System.map-without-modules586 $fs/boot/System.map-$VERSION-slitaz586
-	cp $src/vmlinux-without-modules586 $fs/boot/vmlinux-$VERSION-slitaz586
-	cp $install/bzImage $fs/boot/vmlinuz-$VERSION-slitaz586
-	cp $src/config-without-modules586 $fs/boot/config-$VERSION-slitaz586
+    mkdir -p $fs/etc
+}
+
+# Pre and post install commands for Tazpkg.
+pre_install()
+{
+    # Ensure not remove files
+    if [ -f files2remove.list ]; then
+        rm files2remove.list
+    fi
 }

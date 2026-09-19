@@ -2,39 +2,26 @@
 
 PACKAGE="linux-sched"
 VERSION="5.10.264"
-CATEGORY="base-system"
+CATEGORY="meta"
 SHORT_DESC="The Linux kernel sched modules."
 #MAINTAINER="devel@slitaz.org"
 MAINTAINER="maintainers@eslapion.org"
 LICENSE="GPL2"
-DEPENDS="linux"
-WANTED="linux"
+DEPENDS="linux-5.10-1-sched"
 WEB_SITE="https://www.kernel.org/"
 
+HOST_ARCH="i486"
 # Rules to gen a SliTaz package suitable for Tazpkg.
 genpkg_rules()
 {
-    local path
-    path=lib/modules/$VERSION-slitaz/kernel
-    mkdir -p $fs/$path
-    
-    export src install
-    
-    $wanted_stuff/list_modules.sh net/sched | while read module; do
-    	dir=$path/$(dirname $module)
-    	[ -d $fs/$dir ] || mkdir -p $fs/$dir
-        cp -a $install/$path/$module $fs/$dir
-    done
+    mkdir -p $fs/etc
 }
 
-# Post install/remove commands for Tazpkg.
-post_install()
+# Pre and post install commands for Tazpkg.
+pre_install()
 {
-	chroot "$root/" depmod -a $VERSION-slitaz
+    # Ensure not remove files
+    if [ -f files2remove.list ]; then
+        rm files2remove.list
+    fi
 }
-
-post_remove()
-{
-	chroot "$root/" depmod -a $VERSION-slitaz
-}
-

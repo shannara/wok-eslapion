@@ -1,0 +1,486 @@
+# SliTaz package receipt.
+
+PACKAGE="linux5.10"
+VERSION="5.10.270"
+REVISION="2"
+CATEGORY="meta"
+SHORT_DESC="The Linux kernel and modules 5.10 LTS."
+#MAINTAINER="devel@slitaz.org"
+MAINTAINER="maintainers@eslapion.org"
+LICENSE="GPL2"
+TARBALL="linux-$VERSION.tar.xz"
+WEB_SITE="https://www.kernel.org/"
+WGET_URL="https://cdn.kernel.org/pub/linux/kernel/v${VERSION%%.*}.x/$TARBALL"
+HOST_ARCH="i486 arm x86_64"
+
+BUILD_DEPENDS="bash perl git xz lzma patch kmod bc findutils diffutils \
+sysfsutils-dev elfutils-dev libtool glib-dev libwrap-dev openssl-dev \
+udev-dev autoconf automake"
+
+# The receipt also handle some cook options for faster build: 
+# --nox32    : skip the x86 compilation
+# --nox64    : skip the x86_64 cross compilation
+# --nopae    : skip the PAE compilation
+# --no586    : skip the x86 586 compilation
+# --nonomods : skip bzImage without modules build
+#
+
+current_version()
+{
+	wget -O - $WEB_SITE 2> /dev/null | grep -A 1 longterm | \
+	sed '/strong/!d;s|.*<strong>||;s|</s.*||;q'
+}
+
+# Handle multiarch compilation. Less bdeps when cross-compiling for ARM
+case "$ARCH" in
+	arm) BUILD_DEPENDS="xz" ;;
+	#x86_64) BUILD_DEPENDS="xz" ;;
+esac
+
+# Handle multiarch installation. ARM use Busybox modutils, so avoid any
+# deps on kmod. SLITAZ_ARCH can have also custom post_install commands
+if [ -f $root/etc/slitaz/slitaz.conf ]; then
+	. $root/etc/slitaz/slitaz.conf
+	case "$SLITAZ_ARCH" in
+		arm) DEPENDS="" ;;
+	esac
+fi
+
+install_module_headers()
+{
+	local path
+	path=usr/src/linux-$KVERSION
+	mkdir -p $1/lib/modules/$KVERSION
+	ln -sf /$path $1/lib/modules/$KVERSION/build
+	install -D -m644 $src/Makefile \
+		$1/$path/Makefile
+	install -D -m644 $src/kernel/Makefile \
+		$1/$path/kernel/Makefile
+	install -D -m644 $src/.config \
+		$1/$path/.config
+	mkdir -p $1/$path/include
+
+	cp -a $src/include/* $1/$path/include/
+	rm -f $1/$path/include/Kbuild
+
+	# copy arch includes for external modules
+	mkdir -p $1/$path/arch/x86
+	cp -a $src/arch/x86/include $1/$path/arch/x86/
+
+	# copy files necessary for later builds, like nvidia and vmware
+  	cp -a $src/Module.symvers $1/$path/Module.symvers
+  	cp -a $src/scripts $1/$path
+  	# fix permissions on scripts dir
+  	chmod og-w -R $1/$path/scripts
+  	mkdir -p $1/$path/.tmp_versions
+
+	mkdir -p $1/$path/arch/x86/kernel
+	cp -a $src/arch/x86/Makefile $1/$path/arch/x86/
+	cp -a $src/arch/x86/Makefile_32.cpu $1/$path/arch/x86/
+	cp -a $src/arch/x86/kernel/asm-offsets.s $1/$path/arch/x86/kernel/
+
+	# add headers for lirc package
+	mkdir -p $1/$path/drivers/media
+	( cd $src/drivers/media ; find i2c -name '*.h' | cpio -o -H newc ) | \
+	( cd $1/$path/drivers/media ; cpio -idmu )
+
+	# add dm headers
+	mkdir -p $1/$path/drivers/md
+	cp -a $src/drivers/md/*.h  $1/$path/drivers/md
+
+	# add inotify.h
+	mkdir -p $1/$path/include/linux
+	cp -a $src/include/linux/inotify.h $1/$path/include/linux/
+
+	# add wireless headers
+	mkdir -p $1/$path/net/mac80211/
+	cp -a $src/net/mac80211/*.h $1/$path/net/mac80211/
+
+	# add dvb headers for external modules
+	# in reference to:
+	# http://bugs.archlinux.org/task/9912
+	#mkdir -p $1/$path/drivers/media/dvb-core
+	#cp -a $src/drivers/media/dvb-core/*.h $1/$path/drivers/media/dvb-core/
+
+	# add dvb headers for external modules
+	# in reference to:
+	# http://bugs.archlinux.org/task/11194
+	if [ -d $src/include/config/dvb/ ]; then
+		mkdir -p $1/$path/include/config/dvb/
+		cp $src/include/config/dvb/*.h $1/$path/include/config/dvb/
+	fi
+
+	# add dvb headers for http://mcentral.de/hg/~mrec/em28xx-new
+	# in reference to:
+	# http://bugs.archlinux.org/task/13146
+	mkdir -p $1/$path/drivers/media/dvb-frontends/
+	cp -a $src/drivers/media/dvb-frontends/lgdt330x.h $1/$path/drivers/media/dvb-frontends/
+	cp -a $src/drivers/media/i2c/msp3400-driver.h $1/$path/drivers/media/dvb-frontends/
+
+	# add dvb headers  
+	# in reference to:
+	# http://bugs.archlinux.org/task/20402
+	mkdir -p $1/$path/drivers/media/usb/dvb-usb
+	cp -a $src/drivers/media/usb/dvb-usb/*.h $1/$path/drivers/media/usb/dvb-usb/
+	mkdir -p $1/$path/drivers/media/dvb-frontends
+	cp -a $src/drivers/media/dvb-frontends/*.h $1/$path/drivers/media/dvb-frontends/
+	mkdir -p $1/$path/drivers/media/tuners
+	cp -a $src/drivers/media/tuners/*.h $1/$path/drivers/media/tuners/
+
+	mkdir -p $1/$path/fs
+	cp -a $src/fs/*.h $1/$path/fs/
+	
+	# copy in Kconfig files
+	for i in $(find . -name "Kconfig*"); do 
+		mkdir -p $1/$path/$(echo $i | sed 's|/Kconfig.*||')
+		cp -a $src/$i $1/$path/$i
+	done
+
+	chown -R root.root $1/$path
+	find $1/$path -type d -exec chmod 755 {} \;
+	# remove unneeded architectures
+	rm -rf $1/$path/arch/{alpha,arm,arm26,avr32,blackfin,cris,frv,h8300,ia64,m32r,m68k,m68knommu,mips,microblaze,mn10300,parisc,powerpc,ppc,s390,sh,sh64,sparc,sparc64,um,v850,xtensa}
+}	
+
+# Rules to configure and make the package.
+compile_rules()
+{
+	if [ -f "/usr/share/boot/initrd" ]; then
+		cp /usr/share/boot/initrd initrd.cpio
+	fi
+
+	# Handle cross compilation
+	case "$ARCH" in
+		arm)
+			echo "Compiling: $ARCH Kernel"
+			make mrproper
+			patch -Np1 < $stuff/$ARCH/linux-arm.patch || exit 1
+			cp -f $stuff/$ARCH/linux-arm.config .config
+			yes '' | make ARCH=$ARCH oldconfig
+			make ARCH=$ARCH CROSS_COMPILE=${HOST_SYSTEM}- bzImage &&
+			make ARCH=$ARCH CROSS_COMPILE=${HOST_SYSTEM}- modules &&
+			make ARCH=$ARCH CROSS_COMPILE=${HOST_SYSTEM}- \
+				INSTALL_MOD_PATH=$DESTDIR modules_install &&
+			mkdir -p $DESTDIR/boot &&
+			cp -a arch/arm/boot/zImage \
+				$DESTDIR/boot/linux-$VERSION-slitaz-$ARCH
+			#$stuff/gztazmod.sh $DESTDIR/lib/modules/$VERSION-slitaz
+			return 0 ;;
+		x86_64_cross)
+			echo "TODO: Maybe use default ? But cross compile in x86_64 chroot"
+			echo "so we can remove the 64 build by uclibc-cross-compiler-x86_64"
+			return 0 ;;
+	esac
+
+	echo "cook:linux" > $command
+
+	# SliTaz db stuff
+	[ -d $WOK/$PACKAGE/source/slitaz ] && rm -rf $WOK/$PACKAGE/source/slitaz
+	mkdir -p $WOK/$PACKAGE/source/slitaz
+	echo "$WGET_URL" > $WOK/$PACKAGE/source/slitaz/url
+	cp $stuff/gztazmod.sh $stuff/list_modules.sh $WOK/$PACKAGE/source/slitaz
+	cp $stuff/bootloader.sh $WOK/$PACKAGE/source/slitaz
+
+	# Apply patches
+	echo "Applying patches..."
+	while read patch_file; do
+		echo "$patch_file" >> $WOK/$PACKAGE/source/slitaz/patches
+		cp $stuff/$patch_file $WOK/$PACKAGE/source/slitaz
+		if [ -f done.$patch_file ]; then
+			echo "Skipping $patch_file" && continue
+		fi
+		echo "Apply $patch_file"
+		patch -p1 < $WOK/$PACKAGE/source/slitaz/$patch_file || return 1
+		touch done.$patch_file
+	done <<EOT
+EOT
+
+# Patch for 3.16.55, need tweak for 4.x
+#$PACKAGE-diff.u
+#$PACKAGE-freeinitrd.u
+#$PACKAGE-subroot.u
+#$PACKAGE-romfs.u
+#$PACKAGE-tcp_stealth.u
+#$PACKAGE-efi.u
+
+	# Patch for GCC > 6.x 
+	# usbip (format overflow / implicit-fallthrough)
+	# kernel (format overflow)
+	#patch -p1 < $stuff/linux-usbip-fix-format-overflow-gcc8.patch
+	#patch -p1 < $stuff/linux-usbip-fix-implicit-fallthrough-gcc8.patch
+	#patch -p1 < $stuff/linux-fix-format-overflow-gcc8.patch
+	#patch -p1 < $stuff/linux-fix-noreturn-attributes-gcc8.patch
+
+	# Patch for Picasso AMDGPU, until switch to 5.x
+	# see https://bugs.gentoo.org/696164
+	#patch -p1 < $stuff/picasso-amdgpu.patch
+
+	# Patch for rtw88 until switch to >= 5.16
+	# thanks for realtek patch and mageia bugtracker to found commit/patch :)
+	# see https://bugs.mageia.org/show_bug.cgi?id=30199
+	# see https://patchwork.kernel.org/project/linux-wireless/patch/20210202055012.8296-4-pkshih@realtek.com/#23945151
+	patch -p1 < $stuff/net-wireless-rtw88-8821c-correct-CCK-RSSI.patch
+	patch -p1 < $stuff/net-wireless-rtw88-8821c-support-RFE-type2-wifi-NIC.patch
+	patch -p1 < $stuff/net-wireless-rtw88-8821c-support-RFE-type4-wifi-NIC.patch
+
+	# CVE-2026-46300
+	# See https://almalinux.org/blog/2026-05-13-fragnesia-cve-2026-46300/
+	# See https://lists.openwall.net/netdev/2026/05/13/79
+	patch -p1 < $stuff/CVE-2026-46300.patch
+
+	# Mrproper
+	echo "Make kernel proper..."
+	make mrproper
+
+	echo "Build usbip..."
+	cd $src/tools/usb/usbip
+	./autogen.sh
+	./configure CFLAGS="$CFLAGS -Wno-error=uninitialized" \
+		--with-usbids-dir=/usr/share/misc \
+		--mandir=/usr/share/man $CONFIGURE_ARGS &&
+	make && make DESTDIR=$DESTDIR/usbip install || return 1
+
+	cd $src
+
+	# On x86_64, exclude 32 bits, pae and 586 builds
+	case $SLITAZ_ARCH in
+		x86_64)
+			nox32="yes"
+			nopae="yes"
+			no586="yes" ;;
+	esac
+	
+	#
+	# Arch x86_64: TODO have a real cross environment
+	#
+	if [ ! "$nox64" ]; then
+		echo "Compiling: x86_64 Kernel"
+
+		# Use cross toolchain x86_64
+		export PATH=$PATH:/cross/x86_64/tools/bin
+
+		# Build bzImage64 without modules first
+		if [ ! "$nonomods" ]; then
+			[ -d $DESTDIR/linux64 ] || mkdir -p $DESTDIR/linux64 ||
+				return 1
+			cp -f $stuff/linux-slitaz.config64 .config
+			sed -i 's/CONFIG_MODULES=y/# CONFIG_MODULES is not set/' .config
+			echo -e "\n* Configure bzImage64 without modules...\n"
+			yes '' | make ARCH=x86_64 CROSS_COMPILE=x86_64-slitaz-linux- oldconfig
+			echo -e "\n* Building bzImage64 without modules...\n"
+			make ARCH=x86_64 CROSS_COMPILE=x86_64-slitaz-linux- bzImage || exit 1
+			mv arch/x86/boot/bzImage $DESTDIR/linux64
+			mv System.map System.map-without-modules64
+			mv vmlinux vmlinux-without-modules64
+			mv .config config-without-modules64
+		fi
+		
+		# Build bzImage64 with modules
+		cp -f $stuff/linux-slitaz.config64 .config
+		echo -e "\n* Configure bzImage64 with modules...\n"
+		yes '' | make ARCH=x86_64 CROSS_COMPILE=x86_64-slitaz-linux- oldconfig
+		echo -e "\n* Building bzImage64 with modules...\n"
+		make ARCH=x86_64 CROSS_COMPILE=x86_64-slitaz-linux- bzImage &&
+		make ARCH=x86_64 CROSS_COMPILE=x86_64-slitaz-linux- modules &&
+		make ARCH=x86_64 INSTALL_MOD_PATH=$DESTDIR/linux64 modules_install &&
+		make ARCH=x86_64 INSTALL_HDR_PATH=$DESTDIR/linux64/usr headers_install &&
+		ln .config $WOK/$PACKAGE/source/slitaz/config64
+		[ -s arch/x86/boot/bzImage ] || return 1
+		mkdir -p $DESTDIR/linux64/boot 2> /dev/null
+		mv arch/x86/boot/bzImage $DESTDIR/linux64/boot/vmlinuz-$VERSION-slitaz64
+		KVERSION=$VERSION-slitaz64
+		install_module_headers $DESTDIR/linux64
+
+		if [ -d "$DESTDIR/linux64/lib/modules/$VERSION-slitaz64" ]; then
+			$stuff/gztazmod.sh $DESTDIR/linux64/lib/modules/$VERSION-slitaz64
+		fi
+
+		ln System.map System.map-modules64
+		ln vmlinux vmlinux-modules64
+		ln Module.symvers Module.symvers-modules64
+		cp .config config-modules64
+	else
+		echo "* Skipping: x86_64 Kernel..."
+	fi
+	
+	#
+	# Linux Arch i386 - GCC arch i486
+	#
+	if [ ! "$nox32" ]; then
+		echo "Compiling: i386 Kernel..."
+
+		# Build bzImage without modules first
+		if [ ! "$nonomods" ]; then
+			cp -f $stuff/linux-slitaz.config .config
+			sed -i 's/CONFIG_MODULES=y/# CONFIG_MODULES is not set/' .config
+			echo -e "\n* Configure bzImage without modules...\n"
+			yes '' | make ARCH=i386 oldconfig
+			echo -e "\n* Building bzImage without modules...\n"
+			make ARCH=i386 bzImage || exit 1
+			[ -d $DESTDIR ] || mkdir -p $DESTDIR
+			mv arch/x86/boot/bzImage $DESTDIR
+			mv System.map System.map-without-modules
+			mv vmlinux vmlinux-without-modules
+			mv .config config-without-modules
+		fi
+	
+		# Build bzImage with modules
+		cp -f $stuff/linux-slitaz.config .config
+		echo -e "\n* Configure bzImage with modules...\n"
+		yes '' | make ARCH=i386 oldconfig
+		ln .config $WOK/$PACKAGE/source/slitaz/config
+		echo -e "\n* Building bzImage with modules...\n"
+		make ARCH=i386 bzImage &&
+		make ARCH=i386 modules &&
+		make ARCH=i386 INSTALL_MOD_PATH=$DESTDIR modules_install &&
+		make ARCH=i386 INSTALL_HDR_PATH=$DESTDIR/usr headers_install &&
+		[ -s arch/x86/boot/bzImage ] || return 1
+		mkdir -p $DESTDIR/boot 2> /dev/null
+		mv arch/x86/boot/bzImage $DESTDIR/boot/vmlinuz-$VERSION-slitaz
+		KVERSION=$VERSION-slitaz
+		install_module_headers $DESTDIR
+	
+		# Compress all modules.
+		if [ -d "$DESTDIR/lib/modules/$VERSION-slitaz" ]; then
+			$stuff/gztazmod.sh $DESTDIR/lib/modules/$VERSION-slitaz
+		else
+			return 1
+		fi
+		ln System.map System.map-modules
+		ln vmlinux vmlinux-modules
+		ln Module.symvers Module.symvers-modules
+		cp .config config-modules
+        else                                                                                                                                                             
+                echo "* Skipping: x86 Kernel..."                                                                                                                      
+        fi
+
+	#
+	# Linux Arch i386 - GCC arch i486 - PAE
+	#
+	if [ ! "$nopae" ]; then
+                echo "Compiling: PAE Kernel..."
+
+                # Build PAE bzImage without modules first
+                if [ ! "$nonomods" ]; then
+                	 [ -d $DESTDIR/linux-pae ] || mkdir -p $DESTDIR/linux-pae ||
+                	         return 1
+                        cp -f $stuff/linux-slitaz-pae.config .config
+                        sed -i 's/CONFIG_MODULES=y/# CONFIG_MODULES is not set/' .config
+                        echo -e "\n* Configure bzImage PAE without modules...\n"
+                        yes '' | make ARCH=i386 oldconfig
+                        echo -e "\n* Building bzImage PAE without modules...\n"
+                        make ARCH=i386 bzImage || exit 1
+                        mv arch/x86/boot/bzImage $DESTDIR/linux-pae
+                        mv System.map System.map-without-modules-pae
+                        mv vmlinux vmlinux-without-modules-pae
+                        mv .config config-without-modules-pae
+                fi
+
+                # Build PAE bzImage with modules
+                cp -f $stuff/linux-slitaz-pae.config .config
+                echo -e "\n* Configure bzImage PAE with modules...\n"
+                yes '' | make ARCH=i386 oldconfig
+                echo -e "\n* Building bzImage PAE with modules...\n"
+                make ARCH=i386 bzImage &&
+                make ARCH=i386 modules &&
+                make ARCH=i386 INSTALL_MOD_PATH=$DESTDIR/linux-pae modules_install &&
+                make ARCH=i386 INSTALL_HDR_PATH=$DESTDIR/linux-pae/usr headers_install &&
+                ln .config $WOK/$PACKAGE/source/slitaz/configpae
+                [ -s arch/x86/boot/bzImage ] || return 1
+                mkdir -p $DESTDIR/linux-pae/boot 2> /dev/null
+                mv arch/x86/boot/bzImage $DESTDIR/linux-pae/boot/vmlinuz-$VERSION-slitaz-pae
+                KVERSION=$VERSION-slitaz-pae
+                install_module_headers $DESTDIR/linux-pae
+
+                # Compress all modules.
+                if [ -d "$DESTDIR/linux-pae/lib/modules/$VERSION-slitaz-pae" ]; then
+                        $stuff/gztazmod.sh $DESTDIR/linux-pae/lib/modules/$VERSION-slitaz-pae
+                else
+                        return 1
+                fi
+                ln System.map System.map-modules-pae
+                ln vmlinux vmlinux-modules-pae
+                ln Module.symvers Module.symvers-modules-pae
+                cp .config config-modules-pae
+	else
+                echo "* Skipping: x86 PAE Kernel..."
+	fi
+
+	#
+	# Linux Arch i586 - GCC arch i486
+	#
+	if [ ! "$no586" ]; then
+                echo "Compiling: i586 Kernel..."
+
+                # Build 586 bzImage without modules first
+                if [ ! "$nonomods" ]; then
+                	 [ -d $DESTDIR/linux586 ] || mkdir -p $DESTDIR/linux586 ||
+                	         return 1
+                        cp -f $stuff/linux-slitaz-586.config .config
+                        sed -i 's/CONFIG_MODULES=y/# CONFIG_MODULES is not set/' .config
+                        echo -e "\n* Configure bzImage 586 without modules...\n"
+                        yes '' | make ARCH=i386 oldconfig
+                        echo -e "\n* Building bzImage 586 without modules...\n"
+                        make ARCH=i386 bzImage || exit 1
+                        mv arch/x86/boot/bzImage $DESTDIR/linux586
+                        mv System.map System.map-without-modules586
+                        mv vmlinux vmlinux-without-modules586
+                        mv .config config-without-modules586
+                fi
+
+                # Build PAE bzImage with modules
+                cp -f $stuff/linux-slitaz-586.config .config
+                echo -e "\n* Configure bzImage 586 with modules...\n"
+                yes '' | make ARCH=i386 oldconfig
+                echo -e "\n* Building bzImage 586 with modules...\n"
+                make ARCH=i386 bzImage &&
+                make ARCH=i386 modules &&
+                make ARCH=i386 INSTALL_MOD_PATH=$DESTDIR/linux586 modules_install &&
+                make ARCH=i386 INSTALL_HDR_PATH=$DESTDIR/linux586/usr headers_install &&
+                ln .config $WOK/$PACKAGE/source/slitaz/config586
+                [ -s arch/x86/boot/bzImage ] || return 1
+                mkdir -p $DESTDIR/linux586/boot 2> /dev/null
+                mv arch/x86/boot/bzImage $DESTDIR/linux586/boot/vmlinuz-$VERSION-slitaz586
+                KVERSION=$VERSION-slitaz586
+                install_module_headers $DESTDIR/linux586
+
+                # Compress all modules.
+                if [ -d "$DESTDIR/linux586/lib/modules/$VERSION-slitaz586" ]; then
+                        $stuff/gztazmod.sh $DESTDIR/linux586/lib/modules/$VERSION-slitaz586
+                else
+                        return 1
+                fi
+                ln System.map System.map-modules586
+                ln vmlinux vmlinux-modules586
+                ln Module.symvers Module.symvers-modules586
+                cp .config config-modules586
+	else
+                echo "* Skipping: x86 586 Kernel..."
+	fi
+}
+
+# Rules to gen a SliTaz package suitable for Tazpkg.
+genpkg_rules()
+{
+	case "$ARCH" in
+		arm)
+			echo "Packing: ARM Kernel"
+			cp -a $install/* $fs
+			rm -f $fs/lib/modules/*/build $fs/lib/modules/*/source
+			return 0 ;;
+		x86_64_cross)
+			echo "TODO: use default or custom x86_64 packing"
+			return 0 ;;
+	esac
+
+	# Build kernels, avoiding loop with modules
+        for kernels in linux64 linux-pae linux586 linux; do
+		cook $kernels-${VERSION%.*}-$REVISION
+	done
+
+	# Check any module in kernel .config that's not added to a linux-* pkgs
+	# and remove aufs patches: we dont need them in HG wok.
+	$stuff/check_modules.sh
+
+	mkdir -p $fs/etc
+}

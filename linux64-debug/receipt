@@ -2,23 +2,28 @@
 
 PACKAGE="linux64-debug"
 VERSION="5.10.264"
-CATEGORY="base-system"
+CATEGORY="meta"
 SHORT_DESC="The Linux kernel debug files."
 #MAINTAINER="devel@slitaz.org"
 MAINTAINER="maintainers@eslapion.org"
 LICENSE="GPL2"
-WANTED="linux"
 WEB_SITE="https://www.kernel.org/"
 PROVIDE="linux-debug:linux64"
+
+DEPENDS="linux64-5.10-1-debug"
 
 HOST_ARCH="i486 x86_64"
 # Rules to gen a SliTaz package suitable for Tazpkg.
 genpkg_rules()
 {
-	mkdir -p $fs/boot   
-	cp $src/System.map-modules64 $fs/boot/System.map-$VERSION-slitaz64
-	cp $src/vmlinux-modules64 $fs/boot/vmlinux-$VERSION-slitaz64
-	cp $install/linux64/boot/vmlinuz-$VERSION-slitaz64 $fs/boot/
-	cp $src/Module.symvers-modules64 $fs/boot/Module.symvers-$VERSION-slitaz64
-	cp $src/config-modules64 $fs/boot/config-$VERSION-slitaz64
+    mkdir -p $fs/etc
+}
+
+# Pre and post install commands for Tazpkg.
+pre_install()
+{
+    # Ensure not remove files
+    if [ -f files2remove.list ]; then
+        rm files2remove.list
+    fi
 }

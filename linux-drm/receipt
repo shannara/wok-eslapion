@@ -2,48 +2,26 @@
 
 PACKAGE="linux-drm"
 VERSION="5.10.264"
-CATEGORY="base-system"
+CATEGORY="meta"
 SHORT_DESC="The Linux kernel drm module."
 #MAINTAINER="devel@slitaz.org"
 MAINTAINER="maintainers@eslapion.org"
 LICENSE="GPL2"
-DEPENDS="linux-agp"
-WANTED="linux"
+DEPENDS="linux-5.10-1-drm"
 WEB_SITE="https://www.kernel.org/"
 
+HOST_ARCH="i486"
 # Rules to gen a SliTaz package suitable for Tazpkg.
 genpkg_rules()
 {
-	local path
-	path=lib/modules/$VERSION-slitaz/kernel
-	mkdir -p $fs/$path
-	export src install
-	$wanted_stuff/list_modules.sh drivers/gpu/drm | while read module; do
-		dir=$path/$(dirname $module)
-		[ -d $fs/$dir ] || mkdir -p $fs/$dir
-		cp -a $install/$path/$module $fs/$dir
-	done
+    mkdir -p $fs/etc
+}
 
-    for i in $(cat $wanted_stuff/modules.list); do
-        if [ -f $fs/$path/$i ]; then
-	    rm -f $fs/$path/$i
-	fi
-    done
-
-    # Remove drivers/char/agp kernel modules cause there in linux-agp package
-    if [ -d $fs/$path/drivers/char/agp ]; then
-        rm -rf $fs/$path/drivers/char/agp
+# Pre and post install commands for Tazpkg.
+pre_install()
+{
+    # Ensure not remove files
+    if [ -f files2remove.list ]; then
+        rm files2remove.list
     fi
 }
-
-# Post install/remove commands for Tazpkg.
-post_install()
-{
-	chroot "$root/" depmod -a $VERSION-slitaz
-}
-
-post_remove()
-{
-	chroot "$root/" depmod -a $VERSION-slitaz
-}
-
