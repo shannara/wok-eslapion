@@ -2,17 +2,16 @@
 
 PACKAGE="virtualbox-ose-modules64"
 VERSION="7.0.26"
-CATEGORY="base-system"
+CATEGORY="meta"
 SHORT_DESC="virtualbox-ose kernel module."
 #MAINTAINER="pascal.bellard@slitaz.org"
 MAINTAINER="maintainers@eslapion.org"
 LICENSE="GPL2"
 WEB_SITE="https://www.virtualbox.org/"
 TAGS="virtualization"
-WANTED="virtualbox-ose"
 PROVIDE="virtualbox-ose-modules:linux64"
 
-DEPENDS="linux64"
+DEPENDS="virtualbox-ose-modules64-5.10-1"
 BUILD_DEPENDS=""
 SUGGESTED="virtualbox-ose"
 
@@ -20,24 +19,15 @@ HOST_ARCH="x86_64"
 
 # Rules to gen a SliTaz package suitable for Tazpkg.
 genpkg_rules()
-{	
-	EXTRAVERSION=_$kvers
-	mkdir -p $fs/lib/modules/$kvers-slitaz64/kernel/misc
-	cp $src/out/linux.amd64/release/bin/src/*/*.ko.xz \
-		$fs/lib/modules/$kvers-slitaz64/kernel/misc
+{
+    mkdir -p $fs/etc
 }
 
-post_install()
+# Pre and post install commands for Tazpkg.
+pre_install()
 {
-	chroot "$1/" depmod -a ${EXTRAVERSION#_}-slitaz64
-	chroot "$1/" modprobe -a vboxdrv vboxnetadp vboxnetflt
-	grep -qs vboxdrv "$1/etc/rcS.conf" ||
-		sed -i 's/LOAD_MODULES="/&vboxdrv vboxnetadp vboxnetflt /' \
-			"$1/etc/rcS.conf"
-}
-
-post_remove()
-{
-	sed -i "s/vboxdrv vboxnetadp vboxnetflt //" "$1/etc/rcS.conf"
-	chroot "$1/" depmod -a ${EXTRAVERSION#_}-slitaz64
+    # Ensure not remove files
+    if [ -f files2remove.list ]; then
+        rm files2remove.list
+    fi
 }
