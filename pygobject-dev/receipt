@@ -25,4 +25,6 @@ genpkg_rules()
 	cp -a $install/usr/share/pygobject	$fs/usr/share
 	cp -a $install/usr/share/gtk-doc	$fs/usr/share
 	cp -a $install/usr/lib/pkgconfig	$fs/usr/lib
+
+	find $fs -name "*.la" -delete
 }
