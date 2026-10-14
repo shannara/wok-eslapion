@@ -1,7 +1,7 @@
 # SliTaz package receipt.
 
 PACKAGE="cups-pam"
-VERSION="2.4.17"
+VERSION="2.4.20"
 CATEGORY="system-tools"
 SHORT_DESC="Common UNIX Printing System with PAM support."
 #MAINTAINER="pascal.bellard@slitaz.org"
@@ -38,6 +38,10 @@ compile_rules()
 
 	# Set list of wanted locales in LOCALE_PACK
 	. $WOK/slitaz-i18n/stuff/locale-pack.conf
+
+	# Fix getdata in cups 2.4.20
+	# Thanks Slackware
+	patch -p1 < $stuff/fix-getdata-cups.2.4.20.patch
 
 	# <= 2.0.2 unrecognised
 	#	--disable-ldap

@@ -1,7 +1,7 @@
 # SliTaz package receipt.
 
 PACKAGE="apache"
-VERSION="2.4.68"
+VERSION="2.4.69"
 CATEGORY="network"
 TAGS="webserver http server"
 SHORT_DESC="Secure, efficient and extensible HTTP server."

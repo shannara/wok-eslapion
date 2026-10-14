@@ -1,7 +1,7 @@
 # SliTaz package receipt."
 
 PACKAGE="cups-dev"
-VERSION="2.4.17"
+VERSION="2.4.20"
 CATEGORY="development"
 SHORT_DESC="Common UNIX Printing System - development files."
 #MAINTAINER="erjo@slitaz.org"

@@ -1,7 +1,7 @@
 # SliTaz package receipt.
 
 PACKAGE="libcups"
-VERSION="2.4.17"
+VERSION="2.4.20"
 CATEGORY="system-tools"
 TAGS="printer printing"
 SHORT_DESC="Common UNIX Printing System - libraries."

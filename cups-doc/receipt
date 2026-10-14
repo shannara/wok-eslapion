@@ -1,7 +1,7 @@
 # SliTaz package receipt.
 
 PACKAGE="cups-doc"
-VERSION="2.4.17"
+VERSION="2.4.20"
 CATEGORY="misc"
 SHORT_DESC="Documentation for cups."
 #MAINTAINER="slaxemulator@gmail.com"

@@ -150,6 +150,23 @@ compile_rules()
 	patch -p1 < $stuff/CVE-2026-55999.patch
 	patch -p1 < $stuff/CVE-2026-56000.patch
 
+	# Patch xorg CVEs Oct 2026
+	# see https://lists.x.org/archives/xorg-announce/2026-October/003747.html
+	# Thanks again Pat Slackware 
+	patch -p1 < $stuff/CVE-2026-88812.patch
+	patch -p1 < $stuff/CVE-2026-93515.patch
+	# Won't apply and the issue is minimal
+	#patch -p1 < $stuff/CVE-2026-93516.patch
+	patch -p1 < $stuff/CVE-2026-93517.patch
+	patch -p1 < $stuff/CVE-2026-93518.patch
+	patch -p1 < $stuff/CVE-2026-93519.patch
+	patch -p1 < $stuff/CVE-2026-93520.patch
+	patch -p1 < $stuff/CVE-2026-93521.patch
+	patch -p1 < $stuff/CVE-2026-93523.patch
+	patch -p1 < $stuff/CVE-2026-93524.patch
+	# Again, the code simply isn't there in this xorg-server.
+	#patch -p1 < $stuff/CVE-2026-93536.patch
+
 	# Fix libshadow
 	# See https://gitlab.archlinux.org/archlinux/packaging/packages/xorg-server/-/tree/1.20.13-3?ref_type=tags
 	patch -p1 < $stuff/fix-libshadow.patch
