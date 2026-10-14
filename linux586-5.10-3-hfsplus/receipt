@@ -1,0 +1,44 @@
+# SliTaz package receipt.
+
+PACKAGE="linux586-5.10-3-hfsplus"
+VERSION="5.10.271"
+CATEGORY="base-system"
+SHORT_DESC="The Linux kernel hfsplus module."
+#MAINTAINER="devel@slitaz.org"
+MAINTAINER="maintainers@eslapion.org"
+LICENSE="GPL2"
+DEPENDS="linux586-5.10-3"
+WANTED="linux5.10"
+WEB_SITE="https://www.kernel.org/"
+CONFIG_FILES="/etc/filesystems"
+
+# Rules to gen a SliTaz package suitable for Tazpkg.
+genpkg_rules()
+{
+    local path
+    src=$WOK/linux586/source/tmp
+    path=lib/modules/$VERSION-slitaz586/kernel
+    install=$install/linux586
+    mkdir -p $fs/$path $fs/etc
+    export src install
+    $wanted_stuff/list_modules.sh fs/hfsplus | while read module; do
+    	dir=$path/$(dirname $module)
+    	[ -d $fs/$dir ] || mkdir -p $fs/$dir
+        cp -a $install/$path/$module $fs/$dir
+    done
+    touch $fs/etc/filesystems
+}
+
+# Post install/remove commands for Tazpkg.
+post_install()
+{
+	grep -qs ^${PACKAGE##*-}$ "$1/etc/filesystems" || \
+		echo "${PACKAGE##*-}" >> "$1/etc/filesystems"
+	chroot "$1/" depmod -a $VERSION-slitaz586
+}
+
+post_remove()
+{
+	sed -i "/^${PACKAGE##*-}\$/d" "$1/etc/filesystems"
+	chroot "$1/" depmod -a $VERSION-slitaz586
+}

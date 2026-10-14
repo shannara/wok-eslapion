@@ -1,0 +1,23 @@
+# SliTaz package receipt.
+
+PACKAGE="linux586-5.10-3-debug"
+VERSION="5.10.271"
+CATEGORY="base-system"
+SHORT_DESC="The Linux kernel debug files."
+#MAINTAINER="devel@slitaz.org"
+MAINTAINER="maintainers@eslapion.org"
+LICENSE="GPL2"
+WANTED="linux5.10"
+WEB_SITE="https://www.kernel.org/"
+
+# Rules to gen a SliTaz package suitable for Tazpkg.
+genpkg_rules()
+{
+	install=$install/linux586
+	mkdir -p $fs/boot   
+	cp $src/System.map-modules586 $fs/boot/System.map-$VERSION-slitaz586
+	cp $src/vmlinux-modules586 $fs/boot/vmlinux-$VERSION-slitaz586
+	cp $install/boot/vmlinuz-$VERSION-slitaz586 $fs/boot/
+	cp $src/Module.symvers-modules586 $fs/boot/Module.symvers-$VERSION-slitaz586
+	cp $src/config-modules586 $fs/boot/config-$VERSION-slitaz586
+}

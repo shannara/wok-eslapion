@@ -1,8 +1,8 @@
 # SliTaz package receipt.
 
 PACKAGE="linux5.10"
-VERSION="5.10.270"
-REVISION="2"
+VERSION="5.10.271"
+REVISION="3"
 CATEGORY="meta"
 SHORT_DESC="The Linux kernel and modules 5.10 LTS."
 #MAINTAINER="devel@slitaz.org"
@@ -474,7 +474,15 @@ genpkg_rules()
 	esac
 
 	# Build kernels, avoiding loop with modules
-        for kernels in linux64 linux-pae linux586 linux; do
+	case "$SLITAZ_ARCH" in
+		i?86)
+			klist="linux64 linux-pae linux586 linux" ;;
+		x86_64)
+			klist="linux64" ;;
+	esac
+
+        for kernels in $klist
+	do
 		cook $kernels-${VERSION%.*}-$REVISION
 	done
 
