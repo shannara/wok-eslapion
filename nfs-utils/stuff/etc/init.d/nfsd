@@ -13,8 +13,10 @@ DESC="$(_ '%s daemon' NFS)"
 DAEMON=/usr/sbin/rpc.nfsd
 PID_FILE=/var/run/nfsd.pid
 OPTIONS="8"	# start 8 threads, default is 1 if omitted
+MOUNTD_DPORT="--port 39667"
 . /etc/daemons.conf
 [ -z "$NFSD_OPTIONS" ] || OPTIONS="$NFSD_OPTIONS"
+[ -z "$MOUNTD_PORT" ] || MOUNTD_DPORT="$MOUNTD_PORT"
 
 case "$1" in
 	(start)
@@ -38,7 +40,7 @@ case "$1" in
 		p=$(pidof nfsd)
 		echo "${p%% *}" > $PID_FILE
 		# Start RPC mount daemon:
-		/usr/sbin/rpc.mountd
+		/usr/sbin/rpc.mountd --port $MOUNTD_DPORT
 		status
 		;;
 	(stop)
@@ -88,7 +90,7 @@ case "$1" in
 		p=$(pidof nfsd)
 		echo "${p%% *}" > $PID_FILE
 		# Start RPC mount daemon:
-		/usr/sbin/rpc.mountd
+		/usr/sbin/rpc.mountd --port $MOUNTD_DPORT
 		status
 		;;
 	(*)

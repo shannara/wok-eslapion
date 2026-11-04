@@ -66,8 +66,8 @@ compile_rules()
 	mkdir -p $src/out/linux.amd64/release/bin
 	# linux64-module-headers seem not enought for build module
 	# Use linux kernel source and modules_prepare
-	# We could be overwrite kvers if needed (use it for 5.10-2)
-	#kvers=5.10.270
+	# We could be overwrite kvers if needed (use it for 5.10-4)
+	#kvers=5.10.272
 	tar xf $SRC/linux-$kvers.tar.xz
 	cd linux-$kvers
 	cp $WOK/linux/stuff/linux-slitaz.config64 .config

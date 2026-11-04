@@ -11,7 +11,7 @@ WEB_SITE="https://www.virtualbox.org/"
 TAGS="virtualization"
 PROVIDE="virtualbox-ose-modules:linux64"
 
-DEPENDS="virtualbox-ose-modules64-5.10-1"
+DEPENDS="virtualbox-ose-modules64-5.10-4"
 BUILD_DEPENDS=""
 SUGGESTED="virtualbox-ose"
 
@@ -29,5 +29,10 @@ pre_install()
     # Ensure not remove files
     if [ -f files2remove.list ]; then
         rm files2remove.list
+    fi
+
+    # For transition of multi kernel, ensure 5.10.264 tracked by tazpkg
+    if [ -d /lib/modules/5.10.264*/kernel ] && [ ! -f /var/lib/tazpkg/installed/virtualbox-ose-modules64-5.10-1/files.list ] ; then
+        tazpkg -gi virtualbox-ose-modules64-5.10-1 >/dev/null 2&>1
     fi
 }
