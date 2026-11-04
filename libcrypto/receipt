@@ -1,7 +1,7 @@
 # SliTaz package receipt.
 
 PACKAGE="libcrypto"
-VERSION="3.0.22"
+VERSION="3.5.9"
 CATEGORY="security"
 SHORT_DESC="General purpose cryptographic shared library."
 #MAINTAINER="pascal.bellard@slitaz.org"

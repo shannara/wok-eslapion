@@ -10,7 +10,7 @@ LICENSE="GPL2"
 WEB_SITE="https://www.virtualbox.org/"
 TAGS="virtualization"
 
-DEPENDS="virtualbox-ose-guestutils-5.10-4"
+DEPENDS="virtualbox-ose-guestutils-5.10-5"
 
 HOST_ARCH="x86_64"
 

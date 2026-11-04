@@ -11,7 +11,7 @@ WEB_SITE="https://www.virtualbox.org/"
 TAGS="virtualization"
 PROVIDE="virtualbox-ose-modules:linux64"
 
-DEPENDS="virtualbox-ose-modules64-5.10-4"
+DEPENDS="virtualbox-ose-modules64-5.10-5"
 BUILD_DEPENDS=""
 SUGGESTED="virtualbox-ose"
 
