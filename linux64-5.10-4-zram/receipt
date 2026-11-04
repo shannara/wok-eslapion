@@ -43,7 +43,14 @@ post_install()
 	chroot "$root/" depmod -a $VERSION-slitaz64
 	grep ^RUN_DAEMONS "$1/etc/rcS.conf" | grep -q "compcache" || sed -i \
 	  's/RUN_DAEMONS="/RUN_DAEMONS="compcache /' "$1/etc/rcS.conf"
-	[ -z "$1" ] && /etc/init.d/compcache start
+
+	# Manage stop/start compcache
+	if ! grep -q zram1 /proc/swaps ; then
+	    /etc/init.d/compcache start
+	else
+	    /etc/init.d/compcache stop && sleep 2
+	    /etc/init.d/compcache start
+	fi
 }
 
 post_remove()
