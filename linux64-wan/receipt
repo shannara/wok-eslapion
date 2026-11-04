@@ -1,7 +1,7 @@
 # SliTaz package receipt.
 
 PACKAGE="linux64-wan"
-VERSION="5.10.264"
+VERSION="5.10.272"
 CATEGORY="meta"
 SHORT_DESC="Wide Area Networks (WANs) kernel modules"
 #MAINTAINER="slaxemulator@gmail.com"
@@ -9,7 +9,7 @@ MAINTAINER="maintainers@eslapion.org"
 LICENSE="GPL2"
 PROVIDE="linux-wan:linux64"
 WEB_SITE="https://kernel.org/"
-DEPENDS="linux64-5.10-1-wan"
+DEPENDS="linux64-5.10-4-wan"
 
 HOST_ARCH="i486 x86_64"
 # Rules to gen a SliTaz package suitable for Tazpkg.
@@ -24,5 +24,10 @@ pre_install()
     # Ensure not remove files
     if [ -f files2remove.list ]; then
         rm files2remove.list
+    fi
+
+    # For transition of multi kernel, ensure 5.10.264 tracked by tazpkg
+    if [ -d /lib/modules/5.10.264*/kernel ] && [ ! -f /var/lib/tazpkg/installed/linux64-5.10-1-wan/files.list ] ; then
+        tazpkg -gi linux64-5.10-1-wan >/dev/null 2&>1
     fi
 }

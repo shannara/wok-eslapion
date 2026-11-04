@@ -1,13 +1,13 @@
 # SliTaz package receipt.
 
 PACKAGE="linux586-kvm"
-VERSION="5.10.264"
+VERSION="5.10.272"
 CATEGORY="meta"
 SHORT_DESC="The Linux kernel kvm and virtio modules for 586."
 #MAINTAINER="devel@slitaz.org"
 MAINTAINER="maintainers@eslapion.org"
 LICENSE="GPL2"
-DEPENDS="linux586-5.10-1-kvm"
+DEPENDS="linux586-5.10-4-kvm"
 PROVIDE="linux-kvm:linux586"
 WEB_SITE="https://www.kernel.org/"
 
@@ -23,5 +23,10 @@ pre_install()
     # Ensure not remove files
     if [ -f files2remove.list ]; then
         rm files2remove.list
+    fi
+
+    # For transition of multi kernel, ensure 5.10.264 tracked by tazpkg
+    if [ -d /lib/modules/5.10.264*/kernel ] && [ ! -f /var/lib/tazpkg/installed/linux586-5.10-1-kvm/files.list ] ; then
+        tazpkg -gi linux586-5.10-1-kvm >/dev/null 2&>1
     fi
 }

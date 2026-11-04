@@ -1,13 +1,13 @@
 # SliTaz package receipt.
 
 PACKAGE="linux-exofs"
-VERSION="5.10.264"
+VERSION="5.10.272"
 CATEGORY="meta"
 SHORT_DESC="The Linux kernel OSD based file system module."
 #MAINTAINER="devel@slitaz.org"
 MAINTAINER="maintainers@eslapion.org"
 LICENSE="GPL2"
-DEPENDS="linux-5.10-1-exofs"
+DEPENDS="linux-5.10-4-exofs"
 WEB_SITE="https://www.kernel.org/"
 
 HOST_ARCH="i486"
@@ -23,5 +23,10 @@ pre_install()
     # Ensure not remove files
     if [ -f files2remove.list ]; then
         rm files2remove.list
+    fi
+
+    # For transition of multi kernel, ensure 5.10.264 tracked by tazpkg
+    if [ -d /lib/modules/5.10.264*/kernel ] && [ ! -f /var/lib/tazpkg/installed/linux-5.10-1-exofs/files.list ] ; then
+        tazpkg -gi linux-5.10-1-exofs >/dev/null 2&>1
     fi
 }
