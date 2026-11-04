@@ -1,7 +1,7 @@
 # SliTaz package receipt.
 
 PACKAGE="cacerts"
-VERSION="20260607"
+VERSION="20261020"
 CATEGORY="security"
 SHORT_DESC="Certificate Authority Certificates."
 #MAINTAINER="al.bobylev@gmail.com"
