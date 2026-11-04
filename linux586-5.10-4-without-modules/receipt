@@ -1,0 +1,20 @@
+# SliTaz package receipt.
+
+PACKAGE="linux586-5.10-4-without-modules"
+VERSION="5.10.272"
+CATEGORY="base-system"
+SHORT_DESC="The Linux kernel without module support."
+#MAINTAINER="devel@slitaz.org"
+MAINTAINER="maintainers@eslapion.org"
+LICENSE="GPL2"
+WANTED="linux5.10"
+WEB_SITE="https://www.kernel.org/"
+
+# Rules to gen a SliTaz package suitable for Tazpkg.
+genpkg_rules()
+{
+	install=$install/linux586
+	mkdir -p $fs/boot   
+	cp -a $install/bzImage $fs/boot/vmlinuz-$VERSION-slitaz586-without-modules
+}
+

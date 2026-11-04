@@ -1,0 +1,43 @@
+# SliTaz package receipt.
+
+PACKAGE="linux-5.10-4-source"
+VERSION="5.10.272"
+CATEGORY="development"
+SHORT_DESC="The Linux kernel source files."
+#MAINTAINER="devel@slitaz.org"
+MAINTAINER="maintainers@eslapion.org"
+LICENSE="GPL2"
+WANTED="linux5.10"
+WEB_SITE="https://www.kernel.org/"
+DEPENDS="linux-5.10-4 slitaz-toolchain ncurses-dev perl xz lzma patch busybox-boot"
+
+# Rules to gen a SliTaz package suitable for Tazpkg.
+genpkg_rules()
+{
+	mkdir -p $fs/usr/src/kernel-patches \
+			$fs/lib/modules/$VERSION-slitaz \
+			$fs/usr/bin $fs/usr/sbin
+	cp -a $WOK/$WANTED/source/slitaz $fs/usr/src/kernel-patches
+	cp -a $stuff/buildtaz $fs/usr/src/kernel-patches/slitaz
+	cp -a $stuff/make-tazpkg.u $fs/usr/src/kernel-patches/slitaz
+	cp -a $stuff/get-linux-source $fs/usr/bin
+	cp -a $stuff/rdev $fs/usr/sbin
+	ln -s rdev $fs/usr/sbin/rootflags
+	ln -s rdev $fs/usr/sbin/ramsize
+	ln -s rdev $fs/usr/sbin/vidmode
+	sed -i "s|=XXX|=$VERSION|g" $fs/usr/bin/get-linux-source
+	ln -s /usr/src/linux-$VERSION \
+		$fs/lib/modules/$VERSION-slitaz/source
+}
+
+# Pre and post install commands for Tazpkg.
+post_install()
+{
+	rm $1/usr/src/linux 2> /dev/null
+	ln -s linux-$VERSION $1/usr/src/linux
+}
+
+pre_remove()
+{
+	rm $1/usr/src/linux 2> /dev/null
+}
