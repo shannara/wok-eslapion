@@ -1,10 +1,10 @@
 # SliTaz package receipt.
 
 PACKAGE="linux586-acpi"
-VERSION="5.10.272"
+VERSION="5.10.273"
 CATEGORY="meta"
 SHORT_DESC="The Linux kernel acpi modules for 586."
-DEPENDS="linux586-5.10-4-acpi"
+DEPENDS="linux586-5.10-5-acpi"
 #MAINTAINER="devel@slitaz.org"
 MAINTAINER="maintainers@eslapion.org"
 LICENSE="GPL2"

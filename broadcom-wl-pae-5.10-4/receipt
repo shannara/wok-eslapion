@@ -50,7 +50,7 @@ EOT
 # Rules to gen a SliTaz package suitable for Tazpkg.
 genpkg_rules()
 {
-    kvers=5.10.272Â
+    kvers=5.10.272
     EXTRAVERSION=_${kvers}
     mkdir -p $fs/lib/modules/${kvers}-slitaz-pae/kernel/drivers/net/wireless
     # Compress and install module

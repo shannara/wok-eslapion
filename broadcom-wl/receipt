@@ -10,7 +10,7 @@ SHORT_DESC="Broadcom 802.11abg Linux STA Networking Drivers"
 WEB_SITE="https://www.broadcom.com/support/download-search/?pf=Wireless+LAN+Infrastructure"
 TAGS="wireless wifi driver"
 
-DEPENDS="broadcom-wl-5.10-4"
+DEPENDS="broadcom-wl-5.10-5"
 
 # Rules to gen a SliTaz package suitable for Tazpkg.
 genpkg_rules()

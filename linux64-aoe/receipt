@@ -1,13 +1,13 @@
 # SliTaz package receipt.
 
 PACKAGE="linux64-aoe"
-VERSION="5.10.272"
+VERSION="5.10.273"
 CATEGORY="meta"
 SHORT_DESC="The Linux kernel ATA over Ethernet modules."
 #MAINTAINER="devel@slitaz.org"
 MAINTAINER="maintainers@eslapion.org"
 LICENSE="GPL2"
-DEPENDS="linux64-5.10-4-aoe"
+DEPENDS="linux64-5.10-5-aoe"
 PROVIDE="linux-aoe:linux64"
 WEB_SITE="https://www.kernel.org/"
 

@@ -1,13 +1,13 @@
 # SliTaz package receipt.
 
 PACKAGE="linux586-dlm"
-VERSION="5.10.272"
+VERSION="5.10.273"
 CATEGORY="meta"
 SHORT_DESC="The Linux kernel dlmfs module."
 #MAINTAINER="devel@slitaz.org"
 MAINTAINER="maintainers@eslapion.org"
 LICENSE="GPL2"
-DEPENDS="linux586-5.10-4-dlm"
+DEPENDS="linux586-5.10-5-dlm"
 PROVIDE="linux-dlm:linux586"
 WEB_SITE="https://www.kernel.org/"
 

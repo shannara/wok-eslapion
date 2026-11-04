@@ -1,0 +1,43 @@
+# SliTaz package receipt.
+
+PACKAGE="linux586-6.1-1-kvm"
+VERSION="6.1.191"
+CATEGORY="base-system"
+SHORT_DESC="The Linux kernel kvm and virtio modules for 586 6.1 LTS."
+#MAINTAINER="devel@slitaz.org"
+MAINTAINER="maintainers@eslapion.org"
+LICENSE="GPL2"
+DEPENDS="linux586-6.1-1"
+WANTED="linux6.1"
+WEB_SITE="https://www.kernel.org/"
+
+# Rules to gen a SliTaz package suitable for Tazpkg.
+genpkg_rules()
+{
+    local path
+    src=$WOK/linux586/source/tmp
+    path=lib/modules/$VERSION-eslapion586/kernel
+    install=$install/linux586
+    mkdir -p $fs/$path
+    export src install
+    $wanted_stuff/list_modules.sh arch/x86/kvm drivers/virtio \
+    drivers/char/hw_random/virtio-rng.ko.xz \
+    drivers/net/virtio_net.ko.xz drivers/block/virtio_blk.ko.xz | \
+    while read module; do
+    	dir=$path/$(dirname $module)
+    	[ -d $fs/$dir ] || mkdir -p $fs/$dir
+        cp -a $install/$path/$module $fs/$dir
+    done
+}
+
+# Post install/remove commands for Tazpkg.
+post_install()
+{
+	chroot "$root/" depmod -a $VERSION-eslapion586
+}
+
+post_remove()
+{
+	chroot "$root/" depmod -a $VERSION-eslapion586
+}
+

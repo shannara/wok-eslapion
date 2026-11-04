@@ -1,0 +1,39 @@
+# SliTaz package receipt.
+
+PACKAGE="linux-6.1-1-openvswitch"
+VERSION="6.1.191"
+CATEGORY="base-system"
+SHORT_DESC="The Linux kernel openvswitch module."
+#MAINTAINER="devel@slitaz.org"
+MAINTAINER="maintainers@eslapion.org"
+LICENSE="GPL2"
+DEPENDS="linux-6.1-1"
+WANTED="linux6.1"
+WEB_SITE="https://www.kernel.org/"
+
+# Rules to gen a SliTaz package suitable for Tazpkg.
+genpkg_rules()
+{
+    local path
+    path=lib/modules/$VERSION-eslapion/kernel
+    mkdir -p $fs/$path
+    export src install
+    $wanted_stuff/list_modules.sh net/openvswitch | while read module; do
+    	dir=$path/$(dirname $module)
+    	[ -d $fs/$dir ] || mkdir -p $fs/$dir
+        cp -a $install/$path/$module $fs/$dir
+    done
+
+    rm -rf $fs/$path/net/ipv6 2> /dev/null
+}
+
+# Post install/remove commands for Tazpkg.
+post_install()
+{
+	chroot "$1/" depmod -a $VERSION-eslapion
+}
+
+post_remove()
+{
+	chroot "$1/" depmod -a $VERSION-eslapion
+}

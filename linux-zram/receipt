@@ -1,7 +1,7 @@
 # SliTaz package receipt.
 
 PACKAGE="linux-zram"
-VERSION="5.10.272"
+VERSION="5.10.273"
 CATEGORY="meta"
 SHORT_DESC="Compressed caching"
 #MAINTAINER="devel@slitaz.org"
@@ -9,7 +9,7 @@ MAINTAINER="maintainers@eslapion.org"
 LICENSE="GPL2"
 WEB_SITE="https://www.kernel.org/"
 
-DEPENDS="linux-5.10-4-zram"
+DEPENDS="linux-5.10-5-zram"
 
 HOST_ARCH="i486"
 # Rules to gen a SliTaz package suitable for Tazpkg.

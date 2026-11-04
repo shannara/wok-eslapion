@@ -12,6 +12,13 @@ WEB_SITE="https://www.php.net/"
 DEPENDS="curl php"
 WANTED="php"
 
+# 8.5.12 failed on x86, issue with zend_jit_tls_x86
+# until fix, use 8.4 branch that supported
+case "$SLITAZ_ARCH" in
+    i?86)
+        VERSION="8.4.27" ;;
+esac
+
 HOST_ARCH="i486 x86_64"
 
 # Rules to gen a SliTaz package suitable for Tazpkg.

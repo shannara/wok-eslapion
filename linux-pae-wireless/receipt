@@ -1,7 +1,7 @@
 # SliTaz package receipt.
 
 PACKAGE="linux-pae-wireless"
-VERSION="5.10.272"
+VERSION="5.10.273"
 CATEGORY="meta"
 SHORT_DESC="The Linux kernel wireless modules."
 #MAINTAINER="devel@slitaz.org"
@@ -9,7 +9,7 @@ MAINTAINER="maintainers@eslapion.org"
 LICENSE="GPL2"
 PROVIDE="linux-wireless:linux-pae"
 WEB_SITE="https://www.kernel.org/"
-DEPENDS="linux-pae-5.10-4-wireless"
+DEPENDS="linux-pae-5.10-5-wireless"
 
 # Rules to gen a SliTaz package suitable for Tazpkg.
 genpkg_rules()

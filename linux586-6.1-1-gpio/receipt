@@ -1,0 +1,39 @@
+# SliTaz package receipt.
+
+PACKAGE="linux586-6.1-1-gpio"
+VERSION="6.1.191"
+CATEGORY="base-system"
+SHORT_DESC="The Linux kernel gpio module for 586 6.1 LTS."
+#MAINTAINER="devel@slitaz.org"
+MAINTAINER="maintainers@eslapion.org"
+LICENSE="GPL2"
+DEPENDS="linux586-6.1-1"
+WANTED="linux6.1"
+WEB_SITE="https://www.kernel.org/"
+
+# Rules to gen a SliTaz package suitable for Tazpkg.
+genpkg_rules()
+{
+    local path
+    src=$WOK/linux586/source/tmp
+    install=$install/linux586
+    path=lib/modules/$VERSION-eslapion586/kernel
+    mkdir -p $fs/$path
+    export src install
+    $wanted_stuff/list_modules.sh drivers/gpio | while read module; do
+    	dir=$path/$(dirname $module)
+    	[ -d $fs/$dir ] || mkdir -p $fs/$dir
+        cp -a $install/$path/$module $fs/$dir
+    done
+}
+
+# Post install/remove commands for Tazpkg.
+post_install()
+{
+	chroot "$1/" depmod -a $VERSION-eslapion586
+}
+
+post_remove()
+{
+	chroot "$1/" depmod -a $VERSION-eslapion586
+}

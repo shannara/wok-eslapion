@@ -1,7 +1,7 @@
 # SliTaz package receipt.
 
 PACKAGE="linux586-ocfs2"
-VERSION="5.10.272"
+VERSION="5.10.273"
 CATEGORY="meta"
 SHORT_DESC="ocfs2 filesystem"
 #MAINTAINER="slaxemulator@gmail.com"
@@ -9,7 +9,7 @@ MAINTAINER="maintainers@eslapion.org"
 LICENSE="GPL2"
 WEB_SITE="https://kernel.org/"
 PROVIDE="linux-ocfs2:linux586"
-DEPENDS="linux586-5.10-4-ocfs2"
+DEPENDS="linux586-5.10-5-ocfs2"
 
 # Rules to gen a SliTaz package suitable for Tazpkg.
 genpkg_rules()

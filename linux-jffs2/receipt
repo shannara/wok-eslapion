@@ -1,13 +1,13 @@
 # SliTaz package receipt.
 
 PACKAGE="linux-jffs2"
-VERSION="5.10.272"
+VERSION="5.10.273"
 CATEGORY="meta"
 SHORT_DESC="The Linux kernel jffs2 module."
 #MAINTAINER="devel@slitaz.org"
 MAINTAINER="maintainers@eslapion.org"
 LICENSE="GPL2"
-DEPENDS="linux-5.10-4-jffs2"
+DEPENDS="linux-5.10-5-jffs2"
 WEB_SITE="https://www.kernel.org/"
 
 HOST_ARCH="i486"

@@ -1,7 +1,7 @@
 # SliTaz package receipt.
 
 PACKAGE="linux64-6.1-1-without-modules"
-VERSION="6.1.190"
+VERSION="6.1.191"
 CATEGORY="base-system"
 SHORT_DESC="The Linux kernel without module support."
 #MAINTAINER="devel@slitaz.org"

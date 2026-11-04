@@ -1,14 +1,14 @@
 # SliTaz package receipt.
 
 PACKAGE="linux-arcnet"
-VERSION="5.10.272"
+VERSION="5.10.273"
 CATEGORY="meta"
 SHORT_DESC="arcnet kernel modules"
 #MAINTAINER="slaxemulator@gmail.com"
 MAINTAINER="maintainers@eslapion.org"
 LICENSE="GPL2"
 WEB_SITE="https://kernel.org/"
-DEPENDS="linux-5.10-4-arcnet"
+DEPENDS="linux-5.10-5-arcnet"
 
 HOST_ARCH="i486"
 # Rules to gen a SliTaz package suitable for Tazpkg.

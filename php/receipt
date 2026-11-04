@@ -9,11 +9,18 @@ MAINTAINER="maintainers@eslapion.org"
 LICENSE="BSD"
 WEB_SITE="https://www.php.net/"
 
+# 8.5.12 failed on x86, issue with zend_jit_tls_x86
+# until fix, use 8.4 branch that supported
+case "$SLITAZ_ARCH" in
+    i?86)
+        VERSION="8.4.27" ;;
+esac
+
 TARBALL="$PACKAGE-$VERSION.tar.bz2"
 WGET_URL="https://www.php.net/distributions/$TARBALL"
 
 PROVIDE="php:lighttpd"
-DEPENDS="libssl11 libzip libxml2 lighttpd php-common sqlite"
+DEPENDS="libssl libzip libxml2 lighttpd php-common sqlite"
 BUILD_DEPENDS="apache apache-dev apr-dev apr-util-dev c-client 
 	coreutils-conditions curl-dev cyrus-sasl-dev gettext 
 	jpeg-dev libldap libmcrypt-dev libmysqlclient libpng-dev 

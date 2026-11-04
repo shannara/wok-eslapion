@@ -1,13 +1,13 @@
 # SliTaz package receipt.
 
 PACKAGE="linux586-joystick"
-VERSION="5.10.272"
+VERSION="5.10.273"
 CATEGORY="meta"
 SHORT_DESC="The Linux kernel joystick modules for 586."
 #MAINTAINER="devel@slitaz.org"
 MAINTAINER="maintainers@eslapion.org"
 LICENSE="GPL2"
-DEPENDS="linux586-5.10-4-joystick"
+DEPENDS="linux586-5.10-5-joystick"
 PROVIDE="linux-joystick:linux586"
 WEB_SITE="https://www.kernel.org/"
 

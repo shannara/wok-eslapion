@@ -1,7 +1,7 @@
 # SliTaz package receipt.
 
 PACKAGE="linux64-6.1-1"
-VERSION="6.1.190"
+VERSION="6.1.191"
 CATEGORY="base-system"
 SHORT_DESC="The Linux 64 bits kernel and modules 6.1 LTS."
 #MAINTAINER="devel@slitaz.org"

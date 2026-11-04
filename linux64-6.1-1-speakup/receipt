@@ -1,7 +1,7 @@
 # SliTaz package receipt.
 
 PACKAGE="linux64-6.1-1-speakup"
-VERSION="6.1.190"
+VERSION="6.1.191"
 CATEGORY="base-system"
 SHORT_DESC="The Linux kernel Speakup modules 6.1 LTS."
 #MAINTAINER="erjo@slitaz.org"

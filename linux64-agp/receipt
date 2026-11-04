@@ -1,13 +1,13 @@
 # SliTaz package receipt.
 
 PACKAGE="linux64-agp"
-VERSION="5.10.272"
+VERSION="5.10.273"
 CATEGORY="meta"
 SHORT_DESC="The Linux kernel AGP modules."
 #MAINTAINER="erjo@slitaz.org"
 MAINTAINER="maintainers@eslapion.org"
 LICENSE="GPL2"
-DEPENDS="linux64-5.10-4-agp"
+DEPENDS="linux64-5.10-5-agp"
 PROVIDE="linux-agp:linux64"
 WEB_SITE="https://www.kernel.org/"
 

@@ -1,7 +1,7 @@
 # SliTaz package receipt.
 
 PACKAGE="linux6.1"
-VERSION="6.1.190"
+VERSION="6.1.191"
 REVISION="1"
 CATEGORY="meta"
 SHORT_DESC="The Linux kernel and modules 6.1 LTS."
@@ -336,13 +336,13 @@ EOT
 		make ARCH=i386 INSTALL_HDR_PATH=$DESTDIR/usr headers_install &&
 		[ -s arch/x86/boot/bzImage ] || return 1
 		mkdir -p $DESTDIR/boot 2> /dev/null
-		mv arch/x86/boot/bzImage $DESTDIR/boot/vmlinuz-$VERSION-slitaz
-		KVERSION=$VERSION-slitaz
+		mv arch/x86/boot/bzImage $DESTDIR/boot/vmlinuz-$VERSION-eslapion
+		KVERSION=$VERSION-eslapion
 		install_module_headers $DESTDIR
 	
 		# Compress all modules.
-		if [ -d "$DESTDIR/lib/modules/$VERSION-slitaz" ]; then
-			$stuff/gztazmod.sh $DESTDIR/lib/modules/$VERSION-slitaz
+		if [ -d "$DESTDIR/lib/modules/$VERSION-eslapion" ]; then
+			$stuff/gztazmod.sh $DESTDIR/lib/modules/$VERSION-eslapion
 		else
 			return 1
 		fi
@@ -388,13 +388,13 @@ EOT
                 ln .config $WOK/$PACKAGE/source/slitaz/configpae
                 [ -s arch/x86/boot/bzImage ] || return 1
                 mkdir -p $DESTDIR/linux-pae/boot 2> /dev/null
-                mv arch/x86/boot/bzImage $DESTDIR/linux-pae/boot/vmlinuz-$VERSION-slitaz-pae
-                KVERSION=$VERSION-slitaz-pae
+                mv arch/x86/boot/bzImage $DESTDIR/linux-pae/boot/vmlinuz-$VERSION-eslapion-pae
+                KVERSION=$VERSION-eslapion-pae
                 install_module_headers $DESTDIR/linux-pae
 
                 # Compress all modules.
-                if [ -d "$DESTDIR/linux-pae/lib/modules/$VERSION-slitaz-pae" ]; then
-                        $stuff/gztazmod.sh $DESTDIR/linux-pae/lib/modules/$VERSION-slitaz-pae
+                if [ -d "$DESTDIR/linux-pae/lib/modules/$VERSION-eslapion-pae" ]; then
+                        $stuff/gztazmod.sh $DESTDIR/linux-pae/lib/modules/$VERSION-eslapion-pae
                 else
                         return 1
                 fi
@@ -440,13 +440,13 @@ EOT
                 ln .config $WOK/$PACKAGE/source/slitaz/config586
                 [ -s arch/x86/boot/bzImage ] || return 1
                 mkdir -p $DESTDIR/linux586/boot 2> /dev/null
-                mv arch/x86/boot/bzImage $DESTDIR/linux586/boot/vmlinuz-$VERSION-slitaz586
-                KVERSION=$VERSION-slitaz586
+                mv arch/x86/boot/bzImage $DESTDIR/linux586/boot/vmlinuz-$VERSION-eslapion586
+                KVERSION=$VERSION-eslapion586
                 install_module_headers $DESTDIR/linux586
 
                 # Compress all modules.
-                if [ -d "$DESTDIR/linux586/lib/modules/$VERSION-slitaz586" ]; then
-                        $stuff/gztazmod.sh $DESTDIR/linux586/lib/modules/$VERSION-slitaz586
+                if [ -d "$DESTDIR/linux586/lib/modules/$VERSION-eslapion586" ]; then
+                        $stuff/gztazmod.sh $DESTDIR/linux586/lib/modules/$VERSION-eslapion586
                 else
                         return 1
                 fi

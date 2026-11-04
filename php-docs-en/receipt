@@ -9,6 +9,13 @@ MAINTAINER="maintainers@eslapion.org"
 LICENSE="BSD"
 WEB_SITE="https://www.php.net/docs.php"
 
+# 8.5.12 failed on x86, issue with zend_jit_tls_x86
+# until fix, use 8.4 branch that supported
+case "$SLITAZ_ARCH" in
+    i?86)
+        VERSION="8.4.27" ;;
+esac
+
 TARBALL="$PACKAGE-$VERSION.tar.gz"
 WGET_URL="https://www.php.net/distributions/manual/php_manual_en.tar.gz"
 

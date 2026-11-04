@@ -1,13 +1,13 @@
 # SliTaz package receipt.
 
 PACKAGE="linux64-media"
-VERSION="5.10.272"
+VERSION="5.10.273"
 CATEGORY="meta"
 SHORT_DESC="The Linux kernel media modules."
 #MAINTAINER="slaxemulator@gmail.com"
 MAINTAINER="maintainers@eslapion.org"
 LICENSE="GPL2"
-DEPENDS="linux64-5.10-4-media"
+DEPENDS="linux64-5.10-5-media"
 PROVIDE="linux-media:linux64"
 WEB_SITE="https://kernel.org/"
 

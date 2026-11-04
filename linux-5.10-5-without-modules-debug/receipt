@@ -1,0 +1,21 @@
+# SliTaz package receipt.
+
+PACKAGE="linux-5.10-5-without-modules-debug"
+VERSION="5.10.273"
+CATEGORY="base-system"
+SHORT_DESC="The Linux kernel debug files."
+#MAINTAINER="devel@slitaz.org"
+MAINTAINER="maintainers@eslapion.org"
+LICENSE="GPL2"
+WANTED="linux5.10"
+WEB_SITE="https://www.kernel.org/"
+
+# Rules to gen a SliTaz package suitable for Tazpkg.
+genpkg_rules()
+{
+	mkdir -p $fs/boot   
+	cp $src/System.map-without-modules $fs/boot/System.map-$VERSION-slitaz
+	cp $src/vmlinux-without-modules $fs/boot/vmlinux-$VERSION-slitaz
+	cp $install/bzImage $fs/boot/vmlinuz-$VERSION-slitaz
+	cp $src/config-without-modules $fs/boot/config-$VERSION-slitaz
+}

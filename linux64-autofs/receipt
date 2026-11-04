@@ -1,13 +1,13 @@
 # SliTaz package receipt.
 
 PACKAGE="linux64-autofs"
-VERSION="5.10.272"
+VERSION="5.10.273"
 CATEGORY="meta"
 SHORT_DESC="The Linux kernel automounter module."
 #MAINTAINER="devel@slitaz.org"
 MAINTAINER="maintainers@eslapion.org"
 LICENSE="GPL2"
-DEPENDS="linux64-5.10-4-autofs"
+DEPENDS="linux64-5.10-5-autofs"
 PROVIDE="linux-autofs:linux64"
 WEB_SITE="https://www.kernel.org/"
 

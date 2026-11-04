@@ -1,0 +1,21 @@
+# SliTaz package receipt.
+
+PACKAGE="linux-6.1-1-without-modules-debug"
+VERSION="6.1.191"
+CATEGORY="base-system"
+SHORT_DESC="The Linux kernel debug files."
+#MAINTAINER="devel@slitaz.org"
+MAINTAINER="maintainers@eslapion.org"
+LICENSE="GPL2"
+WANTED="linux6.1"
+WEB_SITE="https://www.kernel.org/"
+
+# Rules to gen a SliTaz package suitable for Tazpkg.
+genpkg_rules()
+{
+	mkdir -p $fs/boot   
+	cp $src/System.map-without-modules $fs/boot/System.map-$VERSION-eslapion
+	cp $src/vmlinux-without-modules $fs/boot/vmlinux-$VERSION-eslapion
+	cp $install/bzImage $fs/boot/vmlinuz-$VERSION-eslapion
+	cp $src/config-without-modules $fs/boot/config-$VERSION-eslapion
+}

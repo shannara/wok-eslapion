@@ -54,7 +54,7 @@ EOT
 
     # linux64-module-headers seem not enought for build module
     # Use linux kernel source and modules_prepare
-    kvers=6.1.190
+    kvers=6.1.191
     tar xf $SRC/linux-$kvers.tar.xz
     cd linux-$kvers
     cp $WOK/linux6.1/stuff/linux-slitaz.config64 .config
@@ -71,7 +71,7 @@ EOT
 # Rules to gen a SliTaz package suitable for Tazpkg.
 genpkg_rules()
 {
-    kvers=6.1.190
+    kvers=6.1.191
     EXTRAVERSION=_${kvers}
     mkdir -p $fs/lib/modules/${kvers}-eslapion64/kernel/drivers/net/wireless
     # Compress and install module

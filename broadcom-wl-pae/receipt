@@ -11,7 +11,7 @@ WEB_SITE="https://www.broadcom.com/support/download-search/?pf=Wireless+LAN+Infr
 TAGS="wireless wifi driver"
 PROVIDE="broadcom-wl:linux-pae"
 
-DEPENDS="broadcom-wl-pae-5.10-4"
+DEPENDS="broadcom-wl-pae-5.10-5"
 
 # Rules to gen a SliTaz package suitable for Tazpkg.
 genpkg_rules()

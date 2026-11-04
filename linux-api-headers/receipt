@@ -1,7 +1,7 @@
 # SliTaz package receipt.
 
 PACKAGE="linux-api-headers"
-VERSION="5.10.272"
+VERSION="5.10.273"
 CATEGORY="meta"
 SHORT_DESC="Kernel headers sanitized for use in userspace."
 #MAINTAINER="devel@slitaz.org"
@@ -12,7 +12,7 @@ PROVIDE="linux-headers linux64-api-headers linux64-headers \
 linux586-api-headers linux586-headers"
 HOST_ARCH="i486 arm x86_64"
 
-DEPENDS="linux-5.10-4-api-headers"
+DEPENDS="linux-5.10-5-api-headers"
 
 # Rules to gen a SliTaz package suitable for Tazpkg.
 genpkg_rules()

@@ -1,13 +1,13 @@
 # SliTaz package receipt.
 
 PACKAGE="linux64-nfsd"
-VERSION="5.10.272"
+VERSION="5.10.273"
 CATEGORY="meta"
 SHORT_DESC="The Linux kernel NFS server module."
 #MAINTAINER="devel@slitaz.org"
 MAINTAINER="maintainers@eslapion.org"
 LICENSE="GPL2"
-DEPENDS="linux64-5.10-4-nfsd"
+DEPENDS="linux64-5.10-5-nfsd"
 PROVIDE="linux-nfsd:linux64"
 WEB_SITE="https://www.kernel.org/"
 

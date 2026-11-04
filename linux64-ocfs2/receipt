@@ -1,14 +1,14 @@
 # SliTaz package receipt.
 
 PACKAGE="linux64-ocfs2"
-VERSION="5.10.272"
+VERSION="5.10.273"
 CATEGORY="meta"
 SHORT_DESC="ocfs2 filesystem"
 #MAINTAINER="slaxemulator@gmail.com"
 MAINTAINER="maintainers@eslapion.org"
 LICENSE="GPL2"
 WEB_SITE="https://kernel.org/"
-DEPENDS="linux64-5.10-4-ocfs2"
+DEPENDS="linux64-5.10-5-ocfs2"
 PROVIDE="linux-ocfs2:linux64"
 
 HOST_ARCH="i486 x86_64"

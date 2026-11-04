@@ -1,13 +1,13 @@
 # SliTaz package receipt.
 
 PACKAGE="linux-openvswitch"
-VERSION="5.10.272"
+VERSION="5.10.273"
 CATEGORY="meta"
 SHORT_DESC="The Linux kernel openvswitch module."
 #MAINTAINER="devel@slitaz.org"
 MAINTAINER="maintainers@eslapion.org"
 LICENSE="GPL2"
-DEPENDS="linux-5.10-4-openvswitch"
+DEPENDS="linux-5.10-5-openvswitch"
 WEB_SITE="https://www.kernel.org/"
 
 HOST_ARCH="i486"
