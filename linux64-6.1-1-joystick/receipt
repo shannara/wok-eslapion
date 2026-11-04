@@ -1,0 +1,49 @@
+# SliTaz package receipt.
+
+PACKAGE="linux64-6.1-1-joystick"
+VERSION="6.1.190"
+CATEGORY="base-system"
+SHORT_DESC="The Linux kernel joystick modules 6.1 LTS."
+#MAINTAINER="devel@slitaz.org"
+MAINTAINER="maintainers@eslapion.org"
+LICENSE="GPL2"
+DEPENDS="linux64-6.1-1"
+WANTED="linux6.1"
+WEB_SITE="https://www.kernel.org/"
+
+HOST_ARCH="i486 x86_64"
+# Rules to gen a SliTaz package suitable for Tazpkg.
+genpkg_rules()
+{
+    local path
+    src=$WOK/linux64/source/tmp
+    install=$install/linux64
+    path=lib/modules/$VERSION-eslapion64/kernel
+    mkdir -p $fs/$path
+    export src
+    export install
+    $wanted_stuff/list_modules.sh drivers/input/joystick drivers/input/gameport | \
+	while read module; do
+    	dir=$path/$(dirname $module)
+    	[ -d $fs/$dir ] || mkdir -p $fs/$dir
+        cp -a $install/$path/$module $fs/$dir
+    done
+
+    for i in $(cat $wanted_stuff/modules.list); do
+        if [ -f $fs/$path/$i ]; then
+	    rm -f $fs/$path/$i
+	fi
+    done
+}
+
+# Post install/remove commands for Tazpkg.
+post_install()
+{
+	chroot "$root/" depmod -a $VERSION-eslapion64
+}
+
+post_remove()
+{
+	chroot "$root/" depmod -a $VERSION-eslapion64
+}
+

@@ -16,9 +16,10 @@ DEPENDS="attr dbus flac gcc-lib-base gdbm jack-audio-connection-kit \
 	libcap libjson-c libsamplerate libsndfile libltdl libvorbis \
 	speex"
 BUILD_DEPENDS="alsa-lib-dev autoconf automake dbus-dev file flac-dev \
-	gcc intltool jack-audio-connection-kit-dev libcap-dev \
-	libjson-c-dev libsamplerate-dev libsndfile-dev libtool libvorbis-dev \
-	m4 pkg-config speex-dev udev-dev util-linux-uuid-dev"
+	bluez-dev sbc-dev gcc intltool jack-audio-connection-kit-dev \
+	libcap-dev libjson-c-dev libsamplerate-dev libsndfile-dev \
+	libtool libvorbis-dev m4 pkg-config speex-dev udev-dev \
+	util-linux-uuid-dev"
 SPLIT="pulseaudio-locale pulseaudio-man pulseaudio-vala pulseaudio-dev"
 
 CONFIG_FILES="
@@ -38,13 +39,16 @@ current_version()
 # Rules to configure and make the package.
 compile_rules()
 {
-	grep -rsl 'uname -m' $src | xargs sed -i 's|uname -m|echo i686|'
+	case "$SLITAZ_ARCH" in
+		i?86)
+			grep -rsl 'uname -m' $src | xargs sed -i 's|uname -m|echo i686|' ;;
+	esac
 
 	./bootstrap.sh &&
 	./configure					\
 		--sysconfdir=/etc			\
 		--localstatedir=/var			\
-		--disable-bluez4			\
+		--enable-bluez5				\
 		--disable-systemd-daemon		\
 		--disable-systemd-login			\
 		--disable-systemd-journal		\

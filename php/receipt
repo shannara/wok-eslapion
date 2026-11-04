@@ -1,7 +1,7 @@
 # SliTaz package receipt.
 
 PACKAGE="php"
-VERSION="7.4.33"
+VERSION="8.5.12"
 CATEGORY="development"
 SHORT_DESC="PHP web programming language."
 #MAINTAINER="pankso@slitaz.org"
@@ -18,7 +18,7 @@ BUILD_DEPENDS="apache apache-dev apr-dev apr-util-dev c-client
 	coreutils-conditions curl-dev cyrus-sasl-dev gettext 
 	jpeg-dev libldap libmcrypt-dev libmysqlclient libpng-dev 
 	libtool libunixODBC libvpx-dev libxml2-dev libzip-dev 
-	mhash-dev mysql-dev net-snmp-dev openldap-dev openssl11-dev 
+	mhash-dev mysql-dev net-snmp-dev openldap-dev openssl-dev 
 	perl pkg-config postgresql-dev re2c sed sqlite-dev 
 	unixODBC-dev pcre-dev"
 
@@ -41,10 +41,6 @@ case "$ARCH" in
 		# see https://forum.tinycorelinux.net/index.php/topic,22397.0.html
 		# seem also slackware 15.0 use this flag for php 7.4.x
 
-		# Adjust path for use OpenSSL 1.1
-		export PHP_OPENSSL_DIR="/usr/lib/openssl-1.1"
-		export PKG_CONFIG_PATH="$PKG_CONFIG_PATH:/usr/lib/openssl-1.1/pkgconfig"
-
 		ARCH_ARGS="						\
 			--prefix=/usr					\
 			--sysconfdir=/etc				\
@@ -59,7 +55,7 @@ case "$ARCH" in
 			--enable-fpm					\
 			--enable-ftp					\
 			--enable-gd=shared				\
-			--enable-maintainer-zts				\
+			--enable-zts					\
 			--disable-mbregex				\
 			--enable-mbstring				\
 			--enable-soap=shared,/usr			\
@@ -117,18 +113,9 @@ esac
 # Rules to configure and make the package.
 compile_rules()
 {
-	# Patch for CVE-2022-31631, CVE-2023-0[567-568,662]
-	# Thanks Pat and Slackware Team
-	patch -p1 < $stuff/CVE-2022-31631.patch
-	patch -p1 < $stuff/CVE-2023-0567.patch
-	patch -p1 < $stuff/CVE-2023-0568.patch
-
-	# Patch for bailout CVE-2026-109618, CVE-2026-109619
-	# See https://github.com/php/php-src/tree/PHP-7.4-CVE-2026-109618-109619
-	# Thanks community for backports to 7.4 branch
-	patch -p1 < $stuff/mitigation-bailout.patch
-
 	sed -i 's/pam_start/pam_nostart/' configure
+
+	./buildconf
 
 	./configure $ARCH_ARGS $CONFIGURE_ARGS &&
 	make $MAKEFLAGS &&

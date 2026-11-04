@@ -1,0 +1,23 @@
+# SliTaz package receipt.
+
+PACKAGE="linux64-6.1-1-debug"
+VERSION="6.1.190"
+CATEGORY="base-system"
+SHORT_DESC="The Linux kernel debug files."
+#MAINTAINER="devel@slitaz.org"
+MAINTAINER="maintainers@eslapion.org"
+LICENSE="GPL2"
+WANTED="linux6.1"
+WEB_SITE="https://www.kernel.org/"
+
+HOST_ARCH="i486 x86_64"
+# Rules to gen a SliTaz package suitable for Tazpkg.
+genpkg_rules()
+{
+	mkdir -p $fs/boot   
+	cp $src/System.map-modules64 $fs/boot/System.map-$VERSION-eslapion64
+	cp $src/vmlinux-modules64 $fs/boot/vmlinux-$VERSION-eslapion64
+	cp $install/linux64/boot/vmlinuz-$VERSION-eslapion64 $fs/boot/
+	cp $src/Module.symvers-modules64 $fs/boot/Module.symvers-$VERSION-eslapion64
+	cp $src/config-modules64 $fs/boot/config-$VERSION-eslapion64
+}

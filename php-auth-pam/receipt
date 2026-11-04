@@ -1,15 +1,15 @@
 # SliTaz package receipt.
 
 PACKAGE="php-auth-pam"
-VERSION="0.4"
+VERSION="2.2.5"
 CATEGORY="development"
 SHORT_DESC="PHP extension for PAM"
 #MAINTAINER="erjo@slitaz.org"
 MAINTAINER="maintainers@eslapion.org"
 LICENSE="BSD"
-TARBALL="${PACKAGE}_${VERSION}.orig.tar.gz"
+TARBALL="${PACKAGE}_${VERSION}.tar.gz"
 WEB_SITE="https://packages.debian.org/"
-WGET_URL="http://archive.debian.org/debian/pool/main/p/$PACKAGE/$TARBALL"
+WGET_URL="https://github.com/amishmm/php-pam/archive/v$VERSION.tar.gz"
 
 DEPENDS="php-apache pam"
 BUILD_DEPENDS="php-dev pam pam-dev autoconf automake sed coreutils-conditions"
@@ -20,14 +20,6 @@ HOST_ARCH="i486 x86_64"
 compile_rules()
 {
 	phpize
-	sed -i 's/^function_entry/zend_&/;s/pval /zval /' pam_auth.c # php 5.4
-
-	sed -e 's|(\(\*[a-z]*)\)->value.str.val;|Z_STRVAL(*\1;|' \
-		-e 's|(\*status)->value.str.val|Z_STR(**status)|' \
-		-e 's|(\*status)->value.str.len|Z_STRLEN(**status)|' \
-		-e 's|(\*status)->type|Z_TYPE_INFO(**status)|' \
-		-i pam_auth.c # php 7.3
-	
 	./configure $CONFIGURE_ARGS \
 		--prefix=/usr &&
 	
